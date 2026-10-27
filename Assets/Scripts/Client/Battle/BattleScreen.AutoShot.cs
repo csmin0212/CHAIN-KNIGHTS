@@ -8,7 +8,7 @@ using UnityEngine;
 namespace ChainKnights.Client.Battle
 {
     /// <summary>
-    /// 화면 확인용. 명령줄에 -autoshot &lt;폴더&gt; 를 주면 준비 화면 → 몇 턴의 선택과 공개 연출을 찍고 끝낸다.
+    /// 화면 확인용. 명령줄에 -autoshot &lt;폴더&gt; 를 주면 메인 메뉴, 덱 편성, 준비 화면, 몇 턴의 선택과 공개 연출을 찍고 끝낸다.
     /// -raid를 같이 주면 글라키에스전 (-hard면 날개가 있는 상급)을 찍는다. 발표 자료용 스크린샷을 뽑을 때도 쓴다.
     /// </summary>
     public sealed partial class BattleScreen
@@ -43,13 +43,19 @@ namespace ChainKnights.Client.Battle
 
             private IEnumerator Run(bool raid)
             {
-                yield return new WaitForSeconds(1f);
+                // 메인 메뉴 → 덱 편성 → 출격 준비 → 전투
+                yield return new WaitForSeconds(1.2f);
+                // 찍기는 그 프레임 끝에 일어나므로, 찍은 다음 한 프레임 넘기고 화면을 바꾼다.
+                Shot("00_home");
+                yield return null;
+                screen.ShowDeck();
+                yield return new WaitForSeconds(0.8f);
+                Shot("00_deck");
+                yield return null;
                 if (raid)
-                {
                     screen.quest = Quest.Glacies;
-                    screen.ShowSetup();
-                    yield return new WaitForSeconds(0.5f);
-                }
+                screen.ShowSetup();
+                yield return new WaitForSeconds(0.6f);
                 Shot("01_setup");
                 yield return new WaitForSeconds(0.3f);
                 screen.StartBattle();

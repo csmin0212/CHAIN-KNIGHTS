@@ -161,8 +161,10 @@ namespace ChainKnights.Client.Battle
             // 코스트 주화 (왼쪽 위 모서리)
             var coin = Ui.Coin(root, 56);
             coin.rectTransform.At(0, 1, 30, -30, 56, 56);
-            var cost = Ui.Label(coin.transform, def.Cost.ToString(), 26, Ui.PaperInk, TextAnchor.MiddleCenter, bold: true, serifFont: true);
+            // 주화 그림에 각인이 있어서 숫자는 밝은 글씨 + 진한 테두리로 띄운다.
+            var cost = Ui.Label(coin.transform, def.Cost.ToString(), 28, Ui.Memo, TextAnchor.MiddleCenter, bold: true, serifFont: true);
             cost.rectTransform.offsetMin = new Vector2(0, 2);
+            cost.AddOutline(0.9f, 2);
             return root;
         }
 
@@ -170,7 +172,7 @@ namespace ChainKnights.Client.Battle
         /// 카드 일러스트. 찾는 순서: card_{번호} → card_art_{직업}_{속성} → card_art_{직업}.
         /// 아무것도 없으면 속성 색 배경 + 큰 직업 문장으로 그린다. 공용(구골) 카드는 구골 그림을 쓴다.
         /// </summary>
-        private static void BuildArt(RectTransform window, CardDefinition def)
+        public static void BuildArt(RectTransform window, CardDefinition def)
         {
             string job = def.Job == Job.None ? "none" : Ui.JobKey(def.Job);
             string element = Ui.ElementKey(def.Element);

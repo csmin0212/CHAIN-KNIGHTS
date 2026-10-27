@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Profile;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -12,8 +14,8 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Battle
 {
     /// <summary>
-    /// 혼자 해 보는 전투 화면. 내 아서 1명 + AI 동료 3명.
-    /// 그림 방향은 Docs/아트_컨셉.md "모험가 길드의 서류" (화면 요소별 대응표 참고).
+    /// 게임 화면의 뿌리: 메인 메뉴(HomeScreen), 덱 편성(DeckScreen), 출격 준비, 혼자 하는 전투, 결과.
+    /// 전투는 내 아서 1명 + AI 동료 3명. 그림 방향은 Docs/아트_컨셉.md "모험가 길드의 서류".
     /// 판정은 모두 BattleSession이 하고, 이 클래스는 보여주기와 입력만 맡는다.
     /// </summary>
     public sealed partial class BattleScreen : MonoBehaviour
@@ -35,6 +37,7 @@ namespace ChainKnights.Client.Battle
 
         // 출격 준비에서 고른 것
         private Job myJob = Job.Warrior;
+        private PlayerProfile profile;
         private Quest quest = Quest.Golems;
         private RaidDifficulty raidLevel = RaidDifficulty.Medium;
 
@@ -70,6 +73,7 @@ namespace ChainKnights.Client.Battle
         private readonly float[] aiSubmitAt = new float[BattleRules.MaxArthurs];
         private readonly float[] aiSignalAt = new float[BattleRules.MaxArthurs];
         private Coroutine toastRoutine;
+        private CanvasGroup toastGroup;
         private bool shaking;
         private int damageDealt;
         private RectTransform currentSlot; // 지금 효과를 처리 중인 공개 카드 (투사체 출발점)
@@ -100,21 +104,75 @@ namespace ChainKnights.Client.Battle
             battleLayer = Ui.Rect(root, "Battle").Fill();
             fxLayer = Ui.Rect(root, "Fx").Fill();
             overlayLayer = Ui.Rect(root, "Overlay").Fill();
+            BuildToast();
 
-            ShowSetup();
+            // 확인용 실행(-autoshot)은 내 저장을 건드리지 않고 새 데이터로 돈다.
+            ProfileStore.ReadOnly = Environment.GetCommandLineArgs().Contains("-autoshot");
+            profile = ProfileStore.Load();
+            myJob = profile.MainJob;
+
+            ShowHome();
             StartAutoShotIfRequested();
+        }
+
+        /// <summary>모든 화면 위에 뜨는 짧은 알림 (어두운 알약 위 글씨).</summary>
+        private void BuildToast()
+        {
+            var layer = Ui.Rect(root, "Toast").Fill();
+            var pill = Ui.Box(layer, "Pill", Ui.Ink.WithAlpha(0.92f), 22);
+            pill.rectTransform.At(0.5f, 0, 0, 440, 760, 48);
+            pill.raycastTarget = false;
+            var rim = Ui.Box(pill.transform, "Rim", Ui.GoldDark, 22);
+            rim.rectTransform.Fill(inset: -1);
+            rim.transform.SetAsFirstSibling();
+            rim.raycastTarget = false;
+            toastLabel = Ui.Label(pill.transform, "", 20, Ui.Paper, TextAnchor.MiddleCenter, bold: true);
+            toastGroup = pill.gameObject.AddComponent<CanvasGroup>();
+            toastGroup.alpha = 0;
+        }
+
+        private void ClearScreens()
+        {
+            StopAllCoroutines();
+            Time.timeScale = 1f;
+            session = null;
+            resolving = false;
+            if (toastGroup != null)
+                toastGroup.alpha = 0;
+            battleLayer.anchoredPosition = Vector2.zero;
+            Ui.Clear(battleLayer);
+            Ui.Clear(fxLayer);
+            Ui.Clear(overlayLayer);
+        }
+
+        // ───────────────────────── 메인 메뉴 · 덱 편성 ─────────────────────────
+
+        private void ShowHome()
+        {
+            ClearScreens();
+            ApplyBackground("Backgrounds/bg_title");
+            Sound.Music("bgm_lobby");
+            HomeScreen.Build(overlayLayer, profile, this, new HomeScreen.Actions
+            {
+                Solo = ShowSetup,
+                Deck = ShowDeck,
+                Toast = Toast,
+            });
+        }
+
+        private void ShowDeck()
+        {
+            ClearScreens();
+            ApplyBackground("Backgrounds/bg_title");
+            Sound.Music("bgm_lobby");
+            new DeckScreen(profile, Toast, ShowHome).Build(overlayLayer);
         }
 
         // ───────────────────────── 출격 준비 (의뢰 게시판) ─────────────────────────
 
         private void ShowSetup()
         {
-            StopAllCoroutines();
-            Time.timeScale = 1f;
-            session = null;
-            Ui.Clear(battleLayer);
-            Ui.Clear(fxLayer);
-            Ui.Clear(overlayLayer);
+            ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_title") != null ? "Backgrounds/bg_title" : null);
             Sound.Music("bgm_lobby");
 
@@ -134,6 +192,8 @@ namespace ChainKnights.Client.Battle
                 var card = RegistrationChoice(panel.transform, job, job == myJob, () =>
                 {
                     myJob = job;
+                    profile.MainJob = job;
+                    ProfileStore.Save(profile);
                     ShowSetup();
                 });
                 card.At(0.5f, 1, (i - 1.5f) * 240, -224, 220, 164);
@@ -158,6 +218,10 @@ namespace ChainKnights.Client.Battle
 
             var go = Ui.SealButton(panel.transform, "출격", 34, StartBattle, out _);
             ((RectTransform)go.transform).At(0.5f, 0, 0, 82, 136, 136);
+            var deck = Ui.FrameButton(panel.transform, "덱 편성", 18, ShowDeck, out _);
+            ((RectTransform)deck.transform).At(0.5f, 0, 250, 82, 170, 50);
+            var home = Ui.FrameButton(overlayLayer, "◀ 접수대", 17, ShowHome, out _);
+            ((RectTransform)home.transform).At(0, 1, 110, -52, 160, 46);
         }
 
         private static void SectionLabel(Transform parent, string text, float y)
@@ -252,11 +316,14 @@ namespace ChainKnights.Client.Battle
 
         private void StartBattle()
         {
-            StopAllCoroutines();
-            Time.timeScale = 1f;
-            Ui.Clear(battleLayer);
-            Ui.Clear(fxLayer);
-            Ui.Clear(overlayLayer);
+            // 네 직업 덱이 모두 10장이어야 혼자 출격할 수 있다 (AI 동료도 내 덱을 쓴다).
+            string problem = DeckRules.ValidateAll(profile);
+            if (problem != null)
+            {
+                Toast($"{problem} · 덱 편성에서 채워 주세요");
+                return;
+            }
+            ClearScreens();
             ApplyBackground();
             Sound.Music(quest == Quest.Glacies ? "bgm_boss" : "bgm_battle");
             battleLayer.anchoredPosition = Vector2.zero;
@@ -277,7 +344,7 @@ namespace ChainKnights.Client.Battle
                 MaxHp = ArthurHp,
                 PhysicalDefense = ArthurDefense,
                 MagicDefense = ArthurDefense,
-                Deck = StarterDecks.For(job, maxLevel: true),
+                Deck = profile.BattleDeck(job),
             }).ToList();
 
             var enemies = quest == Quest.Glacies
@@ -324,9 +391,6 @@ namespace ChainKnights.Client.Battle
             BuildLog();
             BuildControls();
 
-            toastLabel = Ui.Label(battleLayer, "", 22, Ui.Danger, TextAnchor.MiddleCenter, bold: true);
-            toastLabel.rectTransform.At(0.5f, 0, 0, 440, 1000, 40);
-            toastLabel.AddOutline(0.8f);
         }
 
         private void BuildTopBar()
@@ -1103,10 +1167,9 @@ namespace ChainKnights.Client.Battle
         private IEnumerator ToastRoutine(string message)
         {
             toastLabel.text = message;
-            toastLabel.color = Ui.Danger;
-            yield return new WaitForSeconds(1.4f);
-            yield return Tween(0.3f, t => toastLabel.color = Ui.Danger.WithAlpha(1 - t));
-            toastLabel.text = "";
+            toastGroup.alpha = 1;
+            yield return new WaitForSecondsRealtime(1.6f);
+            yield return Tween(0.3f, t => toastGroup.alpha = 1 - t);
         }
 
         // ───────────────────────── 턴 처리 연출 ─────────────────────────
@@ -1470,9 +1533,11 @@ namespace ChainKnights.Client.Battle
             StartCoroutine(SlamStamp(stampAt, victory ? "완료" : "재도전", victory ? Ui.Wax : Bronze, 170, victory ? 46 : 34, -14, 0.45f));
 
             var again = Ui.FrameButton(overlayLayer, "다시 하기", 22, StartBattle, out _);
-            ((RectTransform)again.transform).At(0.5f, 0.5f, -140, -250, 240, 60);
+            ((RectTransform)again.transform).At(0.5f, 0.5f, -260, -250, 220, 60);
             var back = Ui.FrameButton(overlayLayer, "출격 준비", 22, ShowSetup, out _);
-            ((RectTransform)back.transform).At(0.5f, 0.5f, 140, -250, 240, 60);
+            ((RectTransform)back.transform).At(0.5f, 0.5f, 0, -250, 220, 60);
+            var home = Ui.FrameButton(overlayLayer, "접수대로", 22, ShowHome, out _);
+            ((RectTransform)home.transform).At(0.5f, 0.5f, 260, -250, 220, 60);
 
             StartCoroutine(Pop(sheet));
         }
