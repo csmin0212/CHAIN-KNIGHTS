@@ -665,6 +665,44 @@ namespace ChainKnights.Client.UI
             return MakeButton(seal, onClick, null, 1.06f);
         }
 
+        /// <summary>
+        /// 둥근 버튼 (괴밀아의 패스·전투개시): 어두운 테 + 색 얼굴 + 흰 글자. 전투의 패스(파랑)와 확정(빨강).
+        /// 그림(ui_round_button_*)이 오면 그것을 쓴다.
+        /// </summary>
+        public static Button RoundButton(Transform parent, string text, int size, Color face, Action onClick, out Text label)
+        {
+            var rim = Circle(parent, text, Hex("#0C0D12").WithAlpha(0.95f));
+            string art = face == Wax ? "UI/ui_round_button_red" : "UI/ui_round_button_blue";
+            if (!Art.TryApply(rim, art, Color.white))
+            {
+                var faceImage = Circle(rim.transform, "Face", face);
+                faceImage.rectTransform.Fill(inset: 4);
+                faceImage.raycastTarget = false;
+                var shine = Circle(faceImage.transform, "Shine", Color.white.WithAlpha(0.16f));
+                shine.rectTransform.Fill(0.12f, 0.5f, 0.88f, 0.9f);
+                shine.raycastTarget = false;
+                var ring = Rect(rim.transform, "Ring").gameObject.AddComponent<Image>();
+                ring.sprite = UiSprites.Ring(5);
+                ring.color = Color.white.WithAlpha(0.35f);
+                ring.rectTransform.Fill(inset: 7);
+                ring.raycastTarget = false;
+            }
+            rim.preserveAspect = true;
+            rim.AddShadow(0.55f, 5);
+            label = Label(rim.transform, text, size, Color.white, TextAnchor.MiddleCenter, bold: true);
+            label.AddOutline(0.6f, 1.5f);
+            return MakeButton(rim, onClick, null, 1.06f);
+        }
+
+        /// <summary>말풍선 (ui_speech_bubble). 왼쪽 아래 꼬리. 아군 신호에 쓴다.</summary>
+        public static Image Bubble(Transform parent, string name)
+        {
+            var bubble = Box(parent, name, Hex("#F7F3EA"), 10);
+            Art.TryApply(bubble, "UI/ui_speech_bubble", Color.white, 2f);
+            bubble.raycastTarget = false;
+            return bubble;
+        }
+
         // ───────────── HP 바 ─────────────
 
         /// <summary>

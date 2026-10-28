@@ -79,7 +79,7 @@ namespace ChainKnights.Client.Battle
     public sealed class PartyWidget
     {
         public RectTransform Root;
-        private Image border, highlight, readySeal;
+        private Image border, highlight, readySeal, readyBadge;
         private Text nameLabel, hpLabel, readyLabel, statusLabel;
         private Image hpFill;
         private RectTransform statusRow;
@@ -117,11 +117,14 @@ namespace ChainKnights.Client.Battle
             var portrait = Ui.Portrait(outer.transform, arthur.Job, 66, 4);
             portrait.rectTransform.At(0, 0.5f, 46, 0, 66, 66);
 
-            w.nameLabel = Ui.Heading(outer.transform, arthur.Name, Ui.H3 - 2, isPlayer ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
-            w.nameLabel.rectTransform.Inset(92, 0, 10, 9);
+            w.nameLabel = Ui.Label(outer.transform, arthur.Name, Ui.Body, isPlayer ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft, bold: true);
+            w.nameLabel.rectTransform.Inset(92, 0, 90, 10);
 
-            w.readyLabel = Ui.Label(outer.transform, "", Ui.Caption, Ui.Dim, TextAnchor.UpperRight, bold: true);
-            w.readyLabel.rectTransform.Inset(92, 0, 14, 13);
+            // 「선택 중 / 선택 완료 / 쓰러짐」 배지 (괴밀아의 선택중 메달)
+            w.readyBadge = Ui.Box(outer.transform, "Badge", Ui.Hex("#2B2C34"), 4);
+            w.readyBadge.rectTransform.At(1, 1, -46, -20, 68, 20);
+            w.readyBadge.raycastTarget = false;
+            w.readyLabel = Ui.Label(w.readyBadge.transform, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleCenter, bold: true);
 
             var barRect = Ui.Rect(outer.transform, "HpBar");
             barRect.Fill(0, 0.5f, 1, 0.5f);
@@ -145,15 +148,14 @@ namespace ChainKnights.Client.Battle
             w.statusLabel = Ui.Label(outer.transform, "", Ui.Caption, Ui.GoldHi, TextAnchor.LowerRight);
             w.statusLabel.rectTransform.Inset(92, 9, 12, 0);
 
-            // 선택 완료 봉랍: 카드 오른쪽 위 모서리에 걸쳐 찍힌다.
+            // 선택 완료 표시: 초상화 모서리의 작은 초록 봉랍
             w.readySeal = Ui.Rect(w.Root, "Ready").gameObject.AddComponent<Image>();
-            w.readySeal.rectTransform.At(1, 1, -2, 2, 40, 40);
+            w.readySeal.rectTransform.At(0, 1, 78, -8, 28, 28);
             w.readySeal.raycastTarget = false;
             if (!Art.TryApply(w.readySeal, "UI/ui_ready_check", Color.white))
             {
                 w.readySeal.sprite = UiSprites.Circle;
                 w.readySeal.color = Ui.Hex("#3E7A50");
-                Ui.Label(w.readySeal.transform, "◆", 18, Ui.Memo, TextAnchor.MiddleCenter, bold: true);
             }
 
             Ui.MakeButton(outer, onClick, glow, 1.02f);
@@ -173,13 +175,21 @@ namespace ChainKnights.Client.Battle
             readySeal.gameObject.SetActive(planning && submitted && hp > 0);
             if (hp <= 0)
             {
+                readyBadge.gameObject.SetActive(true);
+                readyBadge.color = Ui.Wax.WithAlpha(0.9f);
                 readyLabel.text = "쓰러짐";
-                readyLabel.color = Ui.Danger;
+                readyLabel.color = Color.white;
+            }
+            else if (planning)
+            {
+                readyBadge.gameObject.SetActive(true);
+                readyBadge.color = submitted ? Ui.Hex("#2E7D5B") : Ui.Hex("#2B2C34");
+                readyLabel.text = submitted ? "선택 완료" : "선택 중";
+                readyLabel.color = submitted ? Color.white : Ui.Dim;
             }
             else
             {
-                readyLabel.text = planning && !submitted ? "선택 중" : "";
-                readyLabel.color = Ui.Dim;
+                readyBadge.gameObject.SetActive(false);
             }
         }
 

@@ -53,6 +53,13 @@ namespace ChainKnights.Client.Battle
         private Image timerFill;
         private Text handHint;
         private CanvasGroup handHintGroup;
+        private Text myHpLabel;
+        private Image myHpFill;
+        private RectTransform elementWheel;
+        private readonly Dictionary<Element, RectTransform> wheelGlyphs = new Dictionary<Element, RectTransform>();
+        private RectTransform journalFull, journalCompact;
+        private Text journalLast;
+        private bool journalOpen;
         private RectTransform handArea, enemyArea, coinRow;
         private CanvasGroup handGroup, controlsGroup;
         private Button confirmButton, passButton;
@@ -474,32 +481,94 @@ namespace ChainKnights.Client.Battle
             stamp.At(1, 0.5f, -36, 0, 50, 50).Rotate(12);
             Ui.Pin(plate, 0, -2, 18);
 
-            // 턴 명판
+            // 턴 명판 + 그 아래 남은 시간 띠
             var turnPlate = Ui.Plate(battleLayer, "Turn", 0.9f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.8f));
-            turnPlate.rectTransform.At(0.5f, 1, -58, -46, 196, 54);
+            turnPlate.rectTransform.At(0.5f, 1, 0, -46, 220, 54);
             turnPlate.raycastTarget = false;
             turnLabel = Ui.Heading(turnPlate.transform, "TURN 1", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
-
-            // 황동 회중시계
-            var clock = Ui.Rect(battleLayer, "Timer");
-            clock.At(0.5f, 1, 92, -46, 84, 84);
-            var back = Ui.Circle(clock, "Back", Ui.Panel2);
-            back.rectTransform.Fill(inset: 8);
-            back.raycastTarget = false;
-            timerFill = Ui.Circle(clock, "Fill", Ui.Gold);
-            timerFill.rectTransform.Fill(inset: 10);
+            var timerGroove = Ui.Box(turnPlate.transform, "TimerGroove", Ui.Hex("#0B0C10"), 2);
+            timerGroove.rectTransform.Fill(0, 0, 1, 0, 10);
+            timerGroove.rectTransform.offsetMin = new Vector2(10, 4);
+            timerGroove.rectTransform.offsetMax = new Vector2(-10, 8);
+            timerGroove.raycastTarget = false;
+            timerFill = Ui.Box(timerGroove.transform, "TimerFill", Ui.Gold, 2);
+            timerFill.rectTransform.Fill();
             timerFill.type = Image.Type.Filled;
-            timerFill.fillMethod = Image.FillMethod.Radial360;
-            timerFill.fillOrigin = (int)Image.Origin360.Top;
-            timerFill.fillClockwise = false;
+            timerFill.fillMethod = Image.FillMethod.Horizontal;
+            timerFill.fillOrigin = (int)Image.OriginHorizontal.Left;
             timerFill.raycastTarget = false;
-            var hole = Ui.Circle(clock, "Hole", Ui.PanelColor);
-            hole.rectTransform.Fill(inset: 18);
-            hole.raycastTarget = false;
-            var ring = Ui.Icon(clock, "UI/ui_timer_ring", 84);
-            if (ring != null)
-                ring.rectTransform.Fill();
-            timerLabel = Ui.Number(clock, "20", 24, Ui.Memo, TextAnchor.MiddleCenter);
+
+            // TIME: 오른쪽 큰 숫자 (괴밀아)
+            var timeCaption = Ui.Label(battleLayer, "TIME", Ui.Small, Ui.Gold, TextAnchor.LowerRight, bold: true);
+            timeCaption.rectTransform.TopRight(40, 386, 200, 22);
+            timeCaption.AddShadow(0.7f, 1);
+            timerLabel = Ui.Number(battleLayer, "20", 64, Ui.Memo, TextAnchor.UpperRight);
+            timerLabel.rectTransform.TopRight(36, 404, 240, 70);
+            timerLabel.AddOutline(0.8f, 2);
+
+            // 오른쪽 위: 설정 단추, 속성 상성 바퀴
+            var menu = Ui.FrameButton(battleLayer, "≡", Ui.H3, () => Toast("설정은 준비 중입니다"), out _);
+            ((RectTransform)menu.transform).TopRight(24, 24, 44, 44);
+            BuildElementWheel();
+        }
+
+        /// <summary>속성 상성 바퀴: 다섯 속성 글자를 둥글게. 고른 대상의 속성은 흰 테, 그것에 강한 속성은 밝게 커진다.</summary>
+        private void BuildElementWheel()
+        {
+            wheelGlyphs.Clear();
+            elementWheel = Ui.Rect(battleLayer, "ElementWheel");
+            elementWheel.TopRight(80, 14, 96, 96);
+            var back = Ui.Circle(elementWheel, "Back", Ui.Ink.WithAlpha(0.6f));
+            back.rectTransform.Fill();
+            back.raycastTarget = false;
+            var elements = new[] { Element.Fire, Element.Wind, Element.Ice, Element.Light, Element.Dark };
+            for (int i = 0; i < elements.Length; i++)
+            {
+                float angle = Mathf.PI / 2 - i * Mathf.PI * 2 / elements.Length;
+                var glyph = Ui.Circle(elementWheel, elements[i].ToString(), Ui.ElementColor(elements[i]));
+                glyph.rectTransform.At(0.5f, 0.5f, Mathf.Cos(angle) * 32, Mathf.Sin(angle) * 32, 26, 26);
+                glyph.raycastTarget = false;
+                var ring = Ui.Rect(glyph.transform, "Ring").gameObject.AddComponent<Image>();
+                ring.sprite = UiSprites.Ring(6);
+                ring.color = Color.white.WithAlpha(0);
+                ring.rectTransform.Fill(inset: -3);
+                ring.raycastTarget = false;
+                var letter = Ui.Number(glyph.transform, CardText.ElementName(elements[i]), 12, Color.white, TextAnchor.MiddleCenter);
+                letter.AddOutline(0.7f, 1);
+                wheelGlyphs[elements[i]] = glyph.rectTransform;
+            }
+        }
+
+        /// <summary>어떤 속성에 강한지 (화 → 풍 → 빙 → 화, 광 ⇄ 암).</summary>
+        private static Element StrongAgainst(Element target)
+        {
+            switch (target)
+            {
+                case Element.Fire: return Element.Ice;
+                case Element.Wind: return Element.Fire;
+                case Element.Ice: return Element.Wind;
+                case Element.Light: return Element.Dark;
+                default: return Element.Light;
+            }
+        }
+
+        private void RefreshElementWheel()
+        {
+            if (elementWheel == null || session == null)
+                return;
+            var enemy = enemyTarget.Side == BattleSide.Enemy && enemyTarget.Index >= 0 ? session.Enemies[enemyTarget.Index] : null;
+            Element? target = enemy?.Element;
+            Element? strong = target.HasValue ? StrongAgainst(target.Value) : (Element?)null;
+            foreach (var pair in wheelGlyphs)
+            {
+                bool isTarget = target == pair.Key;
+                bool isStrong = strong == pair.Key;
+                pair.Value.localScale = Vector3.one * (isStrong ? 1.3f : isTarget ? 1.1f : 0.85f);
+                var image = pair.Value.GetComponent<Image>();
+                image.color = Ui.ElementColor(pair.Key).WithAlpha(isStrong || isTarget ? 1f : 0.45f);
+                var ring = pair.Value.Find("Ring").GetComponent<Image>();
+                ring.color = isStrong ? Ui.GoldHi : isTarget ? Color.white.WithAlpha(0.9f) : Color.clear;
+            }
         }
 
         private void BuildEnemies()
@@ -571,17 +640,16 @@ namespace ChainKnights.Client.Battle
                 floatAt.At(1, 0.5f, 70, -10, 10, 10);
                 partyFloatAt.Add(floatAt);
 
-                // 수신호 쪽지: 등록증 오른쪽에 붙는다.
-                var note = Ui.GuildPaper(battleLayer, "Memo", "ui_memo_note", Ui.Memo, 3);
-                note.rectTransform.At(0, 1, 336 + 92, y + 10, 184, 42).Rotate(i % 2 == 0 ? 1.5f : -1.5f);
-                note.raycastTarget = false;
+                // 신호 말풍선: 등록증 오른쪽에서 왼쪽을 가리킨다 (괴밀아의 "상단 갑니다").
+                var note = Ui.Bubble(battleLayer, "Bubble");
+                note.rectTransform.At(0, 1, 336 + 104, y + 12, 208, 54);
                 note.AddShadow(0.45f, 3);
                 var icon = Ui.Rect(note.transform, "Icon").gameObject.AddComponent<Image>();
-                icon.rectTransform.At(0, 0.5f, 22, 0, 26, 26);
+                icon.rectTransform.At(0, 0.5f, 24, 2, 24, 24);
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
-                var text = Ui.Label(note.transform, "", Ui.Small, Ui.PaperInk, TextAnchor.MiddleLeft, bold: true);
-                text.rectTransform.offsetMin = new Vector2(42, 0);
+                var text = Ui.Label(note.transform, "", Ui.Small, Ui.Hex("#2B2A30"), TextAnchor.MiddleLeft, bold: true);
+                text.rectTransform.offsetMin = new Vector2(42, 4);
                 text.rectTransform.offsetMax = new Vector2(-8, 0);
                 note.gameObject.SetActive(false);
                 bubbles.Add(note.rectTransform);
@@ -592,21 +660,44 @@ namespace ChainKnights.Client.Battle
 
         private void BuildLog()
         {
-            // 모험 일지: 양피지에 잉크로 한 줄씩. 오른쪽 위, 작게.
-            var paper = Ui.PaperBox(battleLayer, "Journal", 4);
-            paper.rectTransform.TopRight(24, 110, 300, 250);
+            // 모험 일지: 평소에는 마지막 한 줄만 보이는 탭, 누르면 양피지 전체가 펼쳐진다.
+            journalCompact = Ui.Rect(battleLayer, "JournalTab");
+            journalCompact.TopRight(24, 110, 300, 40);
+            var tabPlate = Ui.Plate(journalCompact, "Plate", 0.9f, 5);
+            tabPlate.rectTransform.Fill();
+            var tabTitle = Ui.Label(tabPlate.transform, "일지", Ui.Caption, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
+            tabTitle.rectTransform.Inset(12, 0, 0, 0);
+            journalLast = Ui.Label(tabPlate.transform, "", Ui.Caption, Ui.Text, TextAnchor.MiddleLeft);
+            journalLast.rectTransform.Inset(46, 0, 28, 0);
+            journalLast.horizontalOverflow = HorizontalWrapMode.Overflow;
+            journalLast.gameObject.AddComponent<RectMask2D>();
+            var arrow = Ui.Label(tabPlate.transform, "▾", Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
+            arrow.rectTransform.Inset(0, 0, 10, 0);
+            Ui.MakeButton(tabPlate, ToggleJournal, null, 1.02f);
+
+            journalFull = Ui.Rect(battleLayer, "Journal");
+            journalFull.TopRight(24, 156, 300, 300);
+            var paper = Ui.PaperBox(journalFull, "Paper", 4);
+            paper.rectTransform.Fill();
             paper.raycastTarget = false;
-            paper.color = paper.color.WithAlpha(0.94f);
+            paper.color = paper.color.WithAlpha(0.96f);
             paper.AddShadow(0.5f, 4);
             var title = Ui.Heading(paper.transform, "모험 일지", Ui.Body, Ui.PaperInk, TextAnchor.UpperLeft);
             title.rectTransform.TopLeft(18, 12, 200, 22);
             Ui.Rule(paper.transform, 18, 40, 264, Ui.Hex("#C9B48A"));
-
             var page = Ui.Rect(paper.transform, "Page");
             page.Inset(18, 14, 14, 48);
             page.gameObject.AddComponent<RectMask2D>();
             logLabel = Ui.Label(page, "", 13, Ui.PaperInk, TextAnchor.LowerLeft);
             logLabel.lineSpacing = 1.15f;
+            journalFull.gameObject.SetActive(journalOpen);
+        }
+
+        private void ToggleJournal()
+        {
+            journalOpen = !journalOpen;
+            if (journalFull != null)
+                journalFull.gameObject.SetActive(journalOpen);
         }
 
         private void BuildControls()
@@ -628,27 +719,42 @@ namespace ChainKnights.Client.Battle
             var controls = Ui.Rect(battleLayer, "Controls").Fill();
             controlsGroup = controls.gameObject.AddComponent<CanvasGroup>();
 
-            // 코스트: 황동 주화 (왼쪽 아래)
+            // 왼쪽 아래: 내 아서 얼굴 + 큰 HP 숫자 (괴밀아)
+            var me = session.Arthurs[Me];
+            var bust = Ui.Portrait(controls, me.Job, 118, 6);
+            bust.rectTransform.BottomLeft(40, 128, 118, 118);
+            bust.AddShadow(0.6f, 4);
+            var myName = Ui.Label(controls, me.Name, Ui.Small, Ui.GoldHi, TextAnchor.LowerLeft, bold: true);
+            myName.rectTransform.BottomLeft(172, 214, 260, 20);
+            myName.AddShadow(0.7f, 1);
+            myHpLabel = Ui.Number(controls, "", 40, Ui.Memo, TextAnchor.LowerLeft);
+            myHpLabel.rectTransform.BottomLeft(170, 168, 300, 48);
+            myHpLabel.AddOutline(0.8f, 2);
+            var myBar = Ui.Rect(controls, "MyHp");
+            myBar.BottomLeft(172, 150, 230, 12);
+            myHpFill = Ui.Bar(myBar, Ui.HpGreen);
+            deckLabel = Ui.Label(controls, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
+            deckLabel.rectTransform.BottomLeft(172, 128, 260, 18);
+            var keyHint = Ui.Label(controls, "1~5 카드 · Enter 확정", Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
+            keyHint.rectTransform.BottomLeft(40, 28, 320, 18);
+
+            // 아래 가운데: COST n / m + 주화 열
             costLabel = Ui.Number(controls, "", Ui.H3, Ui.GoldHi, TextAnchor.MiddleLeft);
-            costLabel.rectTransform.BottomLeft(40, 206, 320, 30);
+            costLabel.rectTransform.BottomLeft(40, 56, 150, 30);
             coinRow = Ui.Rect(controls, "Coins");
             coinRow.anchorMin = coinRow.anchorMax = new Vector2(0, 0);
             coinRow.pivot = new Vector2(0, 0.5f);
-            coinRow.anchoredPosition = new Vector2(40, 174);
-            coinRow.sizeDelta = new Vector2(380, 44);
+            coinRow.anchoredPosition = new Vector2(176, 71);
+            coinRow.sizeDelta = new Vector2(400, 36);
             var row = coinRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.spacing = 3;
             row.childAlignment = TextAnchor.MiddleLeft;
             row.childControlWidth = row.childControlHeight = false;
             row.childForceExpandWidth = row.childForceExpandHeight = false;
-            deckLabel = Ui.Label(controls, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
-            deckLabel.rectTransform.BottomLeft(40, 132, 320, 20);
-            var keyHint = Ui.Label(controls, "1~5 카드 · Enter 확정", Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
-            keyHint.rectTransform.BottomLeft(40, 110, 320, 20);
 
-            // 신호: 수신호 쪽지 3×2 (오른쪽 아래, 봉랍 왼쪽)
+            // 신호: 아이콘 + 글자 칩 2×3 (오른쪽 아래, 확정 왼쪽)
             signalHeader = Ui.Label(controls, "", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
-            signalHeader.rectTransform.BottomRight(206, 268, 316, 22);
+            signalHeader.rectTransform.BottomRight(160, 304, 316, 22);
             var signals = new[]
             {
                 (SignalKind.Attack, "공격 갈게"), (SignalKind.NeedDefense, "방어 부탁"), (SignalKind.NeedHeal, "회복 부탁"),
@@ -657,21 +763,23 @@ namespace ChainKnights.Client.Battle
             for (int i = 0; i < signals.Length; i++)
             {
                 var kind = signals[i].Item1;
-                var memo = Ui.GuildPaper(controls, signals[i].Item2, "ui_memo_note", Ui.Memo, 3);
-                memo.rectTransform.BottomRight(206 + (1 - i % 2) * 158, 216 - (i / 2) * 48, 150, 42);
-                memo.AddShadow(0.45f, 3);
-                var icon = Ui.Icon(memo.transform, SignalIcon(kind), 26);
+                var chip = Ui.FrameButton(controls, signals[i].Item2, Ui.Small, () => SendMySignal(kind), out var chipLabel);
+                ((RectTransform)chip.transform).BottomRight(160 + (1 - i % 2) * 158, 252 - (i / 2) * 48, 150, 42);
+                var icon = Ui.Icon(chip.transform, SignalIcon(kind), 24);
                 if (icon != null)
-                    icon.rectTransform.At(0, 0.5f, 22, 0, 26, 26);
-                var label = Ui.Label(memo.transform, signals[i].Item2, Ui.Small, Ui.PaperInk, TextAnchor.MiddleLeft, bold: true);
-                label.rectTransform.offsetMin = new Vector2(icon != null ? 42 : 12, 0);
-                signalButtons.Add(Ui.MakeButton(memo, () => SendMySignal(kind), null, 1.04f));
+                {
+                    icon.rectTransform.At(0, 0.5f, 22, 0, 24, 24);
+                    chipLabel.alignment = TextAnchor.MiddleLeft;
+                    chipLabel.rectTransform.offsetMin = new Vector2(40, 4);
+                }
+                signalButtons.Add(chip);
             }
 
-            confirmButton = Ui.SealButton(controls, "확정", 30, Confirm, out confirmLabel);
-            ((RectTransform)confirmButton.transform).BottomRight(44, 88, 140, 140);
-            passButton = Ui.FrameButton(controls, "패스", Ui.Small, Pass, out _);
-            ((RectTransform)passButton.transform).BottomRight(206, 64, 308, 40);
+            // 둥근 패스(파랑)와 확정(빨강)
+            confirmButton = Ui.RoundButton(controls, "확정", 34, Ui.Wax, Confirm, out confirmLabel);
+            ((RectTransform)confirmButton.transform).BottomRight(44, 84, 150, 150);
+            passButton = Ui.RoundButton(controls, "패스", Ui.Body, Ui.Hex("#2F6FB5"), Pass, out _);
+            ((RectTransform)passButton.transform).BottomRight(44, 254, 92, 92);
         }
 
         private static string SignalIcon(SignalKind kind)
@@ -749,6 +857,7 @@ namespace ChainKnights.Client.Battle
             timerFill.fillAmount = Mathf.Clamp01(timeLeft / PlanSeconds);
             timerFill.color = timeLeft < 5 ? Ui.Wax : Ui.Gold;
             timerLabel.text = Mathf.CeilToInt(Mathf.Max(timeLeft, 0)).ToString();
+            timerLabel.color = timeLeft < 5 ? Ui.Danger : Ui.Memo;
 
             HandleKeys();
 
@@ -791,6 +900,8 @@ namespace ChainKnights.Client.Battle
             }
 
             resolving = true;
+            if (handHintGroup != null)
+                handHintGroup.alpha = 0;
             handGroup.interactable = controlsGroup.interactable = false;
             timerFill.fillAmount = 0;
             timerLabel.text = "";
@@ -1082,10 +1193,13 @@ namespace ChainKnights.Client.Battle
 
             turnLabel.text = $"TURN {session.Turn}";
             int remaining = session.Cost - PickedCost;
-            costLabel.text = $"코스트 {remaining} / {session.Cost}";
+            costLabel.text = $"COST  {remaining} / {session.Cost}";
             RebuildCoins(remaining, session.Cost);
             var me = session.Arthurs[Me];
             deckLabel.text = $"덱 {me.DrawPileCount} · 버림 {me.DiscardCount}";
+            myHpLabel.text = shownArthurHp[Me].ToString("N0");
+            Ui.SetBar(myHpFill, shownArthurHp[Me] / (float)me.MaxHp);
+            RefreshElementWheel();
             int signalsLeft = BattleRules.SignalsPerTurn - session.Signals.Count(s => s.ArthurIndex == Me);
             signalHeader.text = $"신호 · 남은 {signalsLeft}";
 
@@ -1103,7 +1217,7 @@ namespace ChainKnights.Client.Battle
         private void RebuildCoins(int remaining, int cost)
         {
             Ui.Clear(coinRow);
-            float size = cost > 8 ? 34 : 42;
+            float size = cost > 8 ? 30 : 36;
             for (int i = 0; i < cost; i++)
             {
                 var coin = Ui.Coin(coinRow, size);
@@ -1170,6 +1284,8 @@ namespace ChainKnights.Client.Battle
         private void RebuildHand()
         {
             Ui.Clear(handArea);
+            if (handHintGroup != null)
+                handHintGroup.alpha = 0;
             var me = session.Arthurs[Me];
             var hand = me.Hand;
             bool locked = MyTurnLocked;
@@ -1234,6 +1350,8 @@ namespace ChainKnights.Client.Battle
                 log.RemoveAt(0);
             if (logLabel != null)
                 logLabel.text = string.Join("\n", log);
+            if (journalLast != null)
+                journalLast.text = System.Text.RegularExpressions.Regex.Replace(line, "<.*?>", "");
         }
 
         private void Toast(string message)
@@ -1535,11 +1653,19 @@ namespace ChainKnights.Client.Battle
                     var piece = PieceFor(e.ActorIndex, e.PartIndex);
                     StartCoroutine(Punch(piece.Shape, 0.12f, 0.3f));
                     StartCoroutine(Nudge(piece.Shape, new Vector2(-60, -10), 0.32f));
-                    if (session.Enemies[e.ActorIndex].Intents.Any(i => i.Action.TargetsAll && e.Message.Contains(i.Action.Name)))
-                        StartCoroutine(Vignette(Ui.Wax, 0.6f));
+                    bool big = session.Enemies[e.ActorIndex].Intents.Any(i => i.Action.TargetsAll && e.Message.Contains(i.Action.Name));
                     Log($"<color=#9B2F25>{e.Message}</color>");
                     string name = e.Message.Contains("「") ? e.Message.Substring(e.Message.IndexOf('「')) : e.Message;
-                    yield return Banner(name, Ui.Wax, 0.45f, session.Enemies[e.ActorIndex].Name, small: true);
+                    if (big)
+                    {
+                        // 큰 기술: 보스 그림이 화면을 가로지르는 컷인 + 붉은 물듦
+                        StartCoroutine(Vignette(Ui.Wax, 0.6f));
+                        yield return CutIn(PieceFor(e.ActorIndex, -1).ArtImage.sprite, name, session.Enemies[e.ActorIndex].Name);
+                    }
+                    else
+                    {
+                        yield return Banner(name, Ui.Wax, 0.45f, session.Enemies[e.ActorIndex].Name, small: true);
+                    }
                     break;
                 }
 
@@ -1837,6 +1963,55 @@ namespace ChainKnights.Client.Battle
             Time.timeScale = 0.05f;
             yield return new WaitForSecondsRealtime(seconds);
             Time.timeScale = 1f;
+        }
+
+        /// <summary>보스 컷인: 어두운 띠 위로 적 그림이 오른쪽에서 왼쪽으로 지나가고, 기술 이름이 크게 찍힌다.</summary>
+        private IEnumerator CutIn(Sprite art, string skill, string enemyName)
+        {
+            var band = Ui.Box(fxLayer, "CutIn", Ui.Ink.WithAlpha(0.92f), 1);
+            band.rectTransform.At(0.5f, 0.5f, 0, 60, 2400, 300);
+            band.raycastTarget = false;
+            var stripeTop = Ui.Box(band.transform, "Top", Ui.Wax, 1);
+            stripeTop.rectTransform.Fill(0, 1, 1, 1);
+            stripeTop.rectTransform.offsetMin = new Vector2(0, -5);
+            var stripeBottom = Ui.Box(band.transform, "Bottom", Ui.Wax, 1);
+            stripeBottom.rectTransform.Fill(0, 0, 1, 0);
+            stripeBottom.rectTransform.offsetMax = new Vector2(0, 5);
+            stripeTop.raycastTarget = stripeBottom.raycastTarget = false;
+
+            Image figure = null;
+            if (art != null)
+            {
+                figure = Ui.Rect(band.transform, "Figure").gameObject.AddComponent<Image>();
+                figure.sprite = art;
+                figure.preserveAspect = true;
+                figure.raycastTarget = false;
+                figure.rectTransform.At(0.5f, 0.5f, 520, 10, 560, 420);
+                figure.rectTransform.localScale = new Vector3(-1, 1, 1);
+            }
+            var label = Ui.Heading(band.transform, skill, 60, Ui.Memo, TextAnchor.MiddleLeft);
+            label.rectTransform.At(0.5f, 0.5f, -300, 18, 900, 80);
+            label.AddOutline(0.8f, 2);
+            var sub = Ui.Label(band.transform, enemyName, Ui.H3, Ui.Danger, TextAnchor.MiddleLeft, bold: true);
+            sub.rectTransform.At(0.5f, 0.5f, -300, -40, 900, 30);
+
+            var group = band.gameObject.AddComponent<CanvasGroup>();
+            var rect = band.rectTransform;
+            Sound.Play("sfx_critical", volume: 0.6f);
+            yield return Tween(0.16f, t =>
+            {
+                rect.localScale = new Vector3(1, t, 1);
+                label.rectTransform.anchoredPosition = new Vector2(-300 - 200 * (1 - t), 18);
+            });
+            float hold = 0.75f;
+            for (float t = 0; t < hold; t += Time.deltaTime)
+            {
+                if (figure != null)
+                    figure.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(520, 300, t / hold), 10);
+                yield return null;
+            }
+            yield return Tween(0.18f, t => group.alpha = 1 - t);
+            Destroy(band.gameObject);
         }
 
         /// <summary>화면 전체가 한 번 물든다 (전체 공격).</summary>
