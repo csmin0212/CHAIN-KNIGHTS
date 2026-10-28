@@ -1,4 +1,12 @@
-# UI 스타일 가이드
+# UI 스타일 가이드 (v2)
+
+> v2(2026-10-29): 아트 컨셉이 "길드 접수대의 서브컬처 카드 게임"으로 바뀌면서 규칙 몇 개가 달라졌다. **아래 v2 메모가 본문보다 우선한다.**
+> - 둥근 알약 **허용**. 칩·탭·작은 버튼은 알약(갈바테인·CVGwent·괴밀아 모두 알약). 큰 패널은 8~10px.
+> - 선(`Ui.Line`)은 황동이 아니라 **흰색 14%**. 패널 바탕은 `#202127`, 금은 `#D4B257` / `#EFD27C`, 봉랍은 `#C0362C`, 하이라이트 핑크 `Ui.Pink`.
+> - 양피지(`PaperBox`, `GuildPaper`)는 **문서(의뢰서·일지·정산서)에만**. 패널 바탕으로 쓰지 않는다.
+> - 글꼴: Pretendard Black/ExtraBold(제목) + Pretendard(본문) + Cinzel(영문 소제목)을 목표로 한다. TTF가 들어오기 전까지 Noto Sans KR / Noto Serif KR.
+> - 새 부품: `Ui.RoundButton`(둥근 패스·확정), `Ui.Bubble`(말풍선), `Ui.Figure`(캐릭터 창), `CardFace`(카드 v2). 메뉴는 `MenuButton` 글자 목록 대신 **타일**(HomeScreen.MenuTile 참고).
+> - 화면 구도와 카드·전투 규칙은 `Docs/아트_컨셉.md` v2가 기준.
 
 > 아트 컨셉(`Docs/아트_컨셉.md` "모험가 길드의 서류")을 **PC 게임 UI 문법**으로 화면에 옮기는 규칙.
 > 코드는 `Assets/Scripts/Client/UI/Ui.cs`가 전부 구현한다. 화면 코드는 여기 있는 부품만 조합한다.

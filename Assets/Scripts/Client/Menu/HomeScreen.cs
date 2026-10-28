@@ -9,8 +9,8 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 메인 메뉴: 길드 접수대. 왼쪽 스크림 위에 로고와 메뉴 목록, 오른쪽 위 재화, 왼쪽 아래 내 등록증, 오른쪽 아래 접수원 메모.
-    /// PC 게임 타이틀 메뉴 문법 (글자 메뉴 + 호버 반응). 규칙은 Docs/UI_스타일.md.
+    /// 메인 메뉴 v2: 길드 접수대. 왼쪽에 캐릭터(지금은 주 직업의 카드 그림, 전신 그림이 오면 교체)와 말풍선,
+    /// 오른쪽에 큰 타일 메뉴 (영문 소제목 + 큰 한글 제목 + 상태 한 줄). 구도는 Docs/아트_컨셉.md v2 "메인".
     /// </summary>
     public static class HomeScreen
     {
@@ -23,74 +23,144 @@ namespace ChainKnights.Client.Menu
             public Action<string> Toast;
         }
 
-        private sealed class Entry
+        private sealed class Tile
         {
-            public string Title, Sub;
-            public bool Recommended;
+            public string Eyebrow, Title, Status, Icon;
+            public bool Primary;
             public Action OnClick;
         }
 
-        private const float MenuX = Ui.Margin, MenuY = 280, MenuWidth = 520, MenuHeight = 72, MenuGap = Ui.Gap;
+        private const float ColumnX = 880, ColumnWidth = 1016, TileGap = 12;
 
         public static void Build(Transform layer, PlayerProfile profile, MonoBehaviour host, Actions actions)
         {
-            // 왼쪽 스크림: 그림 위에 글을 올리기 위한 어둠. 아래쪽도 살짝.
-            var scrim = Ui.Scrim(layer, "Scrim", Ui.Ink.WithAlpha(0.96f), Ui.Side.Left);
-            scrim.rectTransform.Fill(0, 0, 0, 1);
-            scrim.rectTransform.offsetMax = new Vector2(640, 0);
-            var floor = Ui.Scrim(layer, "Floor", Ui.Ink.WithAlpha(0.9f), Ui.Side.Bottom);
+            // 바닥과 오른쪽을 어둡게: 타일 글씨가 그림 위에서 읽히게
+            var floor = Ui.Scrim(layer, "Floor", Ui.Ink.WithAlpha(0.85f), Ui.Side.Bottom);
             floor.rectTransform.Fill(0, 0, 1, 0);
-            floor.rectTransform.offsetMax = new Vector2(0, 300);
+            floor.rectTransform.offsetMax = new Vector2(0, 420);
+            var right = Ui.Scrim(layer, "Right", Ui.Ink.WithAlpha(0.7f), Ui.Side.Right);
+            right.rectTransform.Fill(1, 0, 1, 1);
+            right.rectTransform.offsetMin = new Vector2(-1200, 0);
 
-            var logo = Ui.Icon(layer, "UI/logo_chain_knights", 520);
+            Character(layer, profile, host);
+            Wallet(layer, profile);
+
+            // 로고: 오른쪽 열 위
+            var logo = Ui.Icon(layer, "UI/logo_chain_knights", 360);
             if (logo != null)
             {
-                logo.rectTransform.TopLeft(MenuX, 48, 520, 163);
-                logo.AddShadow(0.7f, 4);
+                logo.rectTransform.TopLeft(ColumnX - 4, 86, 360, 113);
+                logo.AddShadow(0.7f, 3);
             }
             else
             {
-                Ui.Heading(layer, "CHAIN KNIGHTS", Ui.Display, Ui.GoldHi).rectTransform.TopLeft(MenuX, 80, 600, 70);
+                Ui.Heading(layer, "CHAIN KNIGHTS", Ui.H1, Ui.GoldHi).rectTransform.TopLeft(ColumnX, 100, 600, 60);
             }
-            Ui.Section(layer, "모험가 길드 접수대", MenuX + 14, 236, MenuWidth - 14);
+            var tagline = Ui.Label(layer, "모험가 길드 접수대", Ui.Small, Ui.Dim, TextAnchor.MiddleLeft);
+            tagline.rectTransform.TopLeft(ColumnX + 380, 150, 400, 24);
 
-            string lobbyHint = "준비 중 · 다른 모험가와 파티 모집";
-            var entries = new[]
+            string deckProblem = DeckRules.ValidateAll(profile);
+            var tiles = new[]
             {
-                new Entry { Title = "혼자 출격", Sub = "AI 동료 셋과 의뢰 수행", Recommended = true, OnClick = actions.Solo },
-                new Entry { Title = "광장으로", Sub = lobbyHint, OnClick = () => actions.Toast("광장(멀티플레이)은 준비 중입니다") },
-                new Entry { Title = "덱 편성", Sub = "직업마다 덱 10장", OnClick = actions.Deck },
-                new Entry { Title = "길드 보급", Sub = $"카드 뽑기 · 증표 {profile.Tokens}", OnClick = actions.Gacha },
-                new Entry { Title = "카드 도감", Sub = $"수집 {profile.Cards.Count} / {CardCatalog.All.Count} · 강화", OnClick = actions.Collection },
-                new Entry { Title = "설정", Sub = "소리 · 화면 · 준비 중", OnClick = () => actions.Toast("설정은 준비 중입니다") },
+                new Tile { Eyebrow = "QUEST", Title = "혼자 출격", Status = deckProblem != null ? $"{deckProblem} · 덱 편성에서 채우기" : "AI 동료 셋과 의뢰 수행 · 노멀 퀘스트 · 레이드", Icon = "Icons/icon_signal_attack", Primary = true, OnClick = actions.Solo },
+                new Tile { Eyebrow = "PLAZA", Title = "광장", Status = "준비 중 · 다른 모험가와 파티 모집", Icon = "Lobby/lobby_quest_board", OnClick = () => actions.Toast("광장(멀티플레이)은 준비 중입니다") },
+                new Tile { Eyebrow = "DECK", Title = "덱 편성", Status = $"직업마다 10장 · {CardText.JobName(profile.MainJob)} 조작", Icon = "Cards/card_back", OnClick = actions.Deck },
+                new Tile { Eyebrow = "SUPPLY", Title = "길드 보급", Status = $"카드 뽑기 · 길드 증표 {profile.Tokens}", Icon = "Gacha/gacha_chest", OnClick = actions.Gacha },
+                new Tile { Eyebrow = "ARCHIVE", Title = "카드 도감", Status = $"수집 {profile.Cards.Count} / {CardCatalog.All.Count} · 강화", Icon = "Icons/icon_signal_chain", OnClick = actions.Collection },
+                new Tile { Eyebrow = "OPTIONS", Title = "설정", Status = "소리 · 화면 · 준비 중", Icon = "UI/ui_cost_coin", OnClick = () => actions.Toast("설정은 준비 중입니다") },
             };
-            for (int i = 0; i < entries.Length; i++)
+
+            // 배치: 출격 타일은 가로 전체·높이 150, 나머지는 2열 그리드 높이 118
+            float y = 200;
+            float halfWidth = (ColumnWidth - TileGap) / 2;
+            var primary = MenuTile(layer, tiles[0], ColumnX, y, ColumnWidth, 150);
+            host.StartCoroutine(SlideIn(primary, 0f));
+            y += 150 + TileGap;
+            for (int i = 1; i < tiles.Length; i++)
             {
-                var slot = MenuRow(layer, entries[i], i);
-                host.StartCoroutine(SlideIn(slot, 0.05f * i));
+                int col = (i - 1) % 2, row = (i - 1) / 2;
+                var tile = MenuTile(layer, tiles[i], ColumnX + col * (halfWidth + TileGap), y + row * (118 + TileGap), halfWidth, 118);
+                host.StartCoroutine(SlideIn(tile, 0.05f * i));
             }
 
-            Wallet(layer, profile);
             Registration(layer, profile);
-            Memo(layer, profile);
 
-            var version = Ui.Label(layer, "CHAIN KNIGHTS · 기획 단계 빌드", Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.MiddleCenter);
-            version.rectTransform.BottomLeft(760, 14, 400, 18);
+            var version = Ui.Label(layer, "CHAIN KNIGHTS · 기획 단계 빌드", Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.MiddleRight);
+            version.rectTransform.BottomRight(Ui.Margin, 10, 400, 18);
         }
 
-        /// <summary>메뉴 한 줄. 추천 메뉴에는 봉랍색 "추천" 도장.</summary>
-        private static RectTransform MenuRow(Transform layer, Entry entry, int index)
+        /// <summary>
+        /// 왼쪽 캐릭터와 말풍선. 전신 그림(Characters/arthur_full_{job})이 있으면 그것을, 없으면 카드 공용 그림을 크게 세운다.
+        /// 말풍선은 "접수원의 메모": 지금 할 일을 한두 줄로.
+        /// </summary>
+        private static void Character(Transform layer, PlayerProfile profile, MonoBehaviour host)
         {
-            var slot = Ui.Rect(layer, "Slot");
-            slot.TopLeft(MenuX, MenuY + index * (MenuHeight + MenuGap), MenuWidth, MenuHeight);
-            var button = Ui.MenuButton(slot, entry.Title, entry.Sub, entry.OnClick, out var title);
-            ((RectTransform)button.transform).Fill();
-            if (entry.Recommended)
+            var window = Ui.Figure(layer, profile.MainJob, 700, 820, out var figure);
+            window.BottomLeft(60, 0, 700, 820);
+            host.StartCoroutine(Breathe(figure.rectTransform));
+
+            // 말풍선 (접수원의 메모)
+            string problem = DeckRules.ValidateAll(profile);
+            string text = problem != null
+                ? $"{problem}. 덱 편성에서 채워 주세요."
+                : "빙결룡 글라키에스 토벌 의뢰가 게시판에 붙었어요. 혼자 출격으로 실력을 확인해 보세요.";
+            var bubble = Ui.Bubble(layer, "Speech");
+            bubble.rectTransform.TopLeft(470, 150, 380, 128);
+            bubble.AddShadow(0.5f, 4);
+            var who = Ui.Label(bubble.transform, "접수원", Ui.Caption, Ui.GoldDark, TextAnchor.UpperLeft, bold: true);
+            who.rectTransform.TopLeft(22, 14, 300, 16);
+            var body = Ui.Label(bubble.transform, text, Ui.Small, problem != null ? Ui.Wax : Ui.Hex("#2B2A30"), TextAnchor.UpperLeft);
+            body.rectTransform.Inset(22, 24, 18, 34);
+            body.lineSpacing = 1.3f;
+        }
+
+        /// <summary>천천히 숨 쉬듯 위아래로 2px.</summary>
+        private static IEnumerator Breathe(RectTransform figure)
+        {
+            var home = figure.anchoredPosition;
+            while (figure != null)
             {
-                title.color = Ui.GoldHi;
-                var stamp = Ui.Stamp(button.transform, "추천", Ui.Wax, 52, 15);
-                stamp.At(0, 0.5f, 52 + entry.Title.Length * Ui.H2 + 44, 4, 52, 52).Rotate(12);
+                figure.anchoredPosition = home + new Vector2(0, 3 * Mathf.Sin(Time.time * 1.1f));
+                yield return null;
             }
+        }
+
+        /// <summary>메뉴 타일: 왼쪽 위 영문 소제목, 큰 한글 제목, 아래 상태 한 줄, 오른쪽 둥근 메달 아이콘. 호버하면 테두리가 금빛.</summary>
+        private static RectTransform MenuTile(Transform layer, Tile tile, float x, float y, float w, float h)
+        {
+            var slot = Ui.Rect(layer, tile.Title);
+            slot.TopLeft(x, y, w, h);
+            var plate = Ui.Plate(slot, "Plate", tile.Primary ? 0.94f : 0.88f, 8, tile.Primary ? Ui.Hex("#2A2416") : (Color?)null, tile.Primary ? Ui.Gold : (Color?)null);
+            plate.rectTransform.Fill();
+            var glow = Ui.Box(plate.transform, "Glow", Ui.GoldHi, 8);
+            glow.rectTransform.Fill();
+            glow.raycastTarget = false;
+            glow.color = Ui.GoldHi.WithAlpha(0);
+            glow.transform.SetSiblingIndex(0);
+
+            var eyebrow = Ui.Label(plate.transform, tile.Eyebrow, Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
+            eyebrow.rectTransform.TopLeft(22, 14, 300, 16);
+            var title = Ui.Heading(plate.transform, tile.Title, tile.Primary ? Ui.H1 : Ui.H2, tile.Primary ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
+            title.rectTransform.TopLeft(22, tile.Primary ? 34 : 30, w - 120, tile.Primary ? 56 : 40);
+            var status = Ui.Label(plate.transform, tile.Status, Ui.Small, Ui.Dim, TextAnchor.LowerLeft);
+            status.rectTransform.Inset(24, 14, 110, 0);
+            status.rectTransform.anchorMax = new Vector2(1, 0);
+            status.rectTransform.offsetMax = new Vector2(-110, 36);
+
+            float medal = tile.Primary ? 84 : 60;
+            var ring = Ui.Circle(plate.transform, "Medal", Ui.Hex("#15161B"));
+            ring.rectTransform.At(1, 0.5f, -(24 + medal / 2), 0, medal, medal);
+            ring.raycastTarget = false;
+            var rim = Ui.Rect(ring.transform, "Rim").gameObject.AddComponent<Image>();
+            rim.sprite = UiSprites.Ring(7);
+            rim.color = tile.Primary ? Ui.GoldHi : Ui.Gold.WithAlpha(0.8f);
+            rim.rectTransform.Fill();
+            rim.raycastTarget = false;
+            var icon = Ui.Icon(ring.transform, tile.Icon, medal * 0.6f);
+            if (icon != null)
+                icon.rectTransform.At(0.5f, 0.5f, 0, 0, medal * 0.6f, medal * 0.6f);
+
+            Ui.MakeButton(plate, tile.OnClick, glow, 1.015f);
             return slot;
         }
 
@@ -104,7 +174,7 @@ namespace ChainKnights.Client.Menu
             {
                 float k = 1 - Mathf.Pow(1 - t / 0.26f, 3);
                 group.alpha = k;
-                slot.anchoredPosition = end + new Vector2(-40 * (1 - k), 0);
+                slot.anchoredPosition = end + new Vector2(30 * (1 - k), 0);
                 yield return null;
             }
             group.alpha = 1;
@@ -149,56 +219,30 @@ namespace ChainKnights.Client.Menu
             }
         }
 
-        /// <summary>왼쪽 아래 내 등록증.</summary>
+        /// <summary>왼쪽 위 내 등록증 (작게): 이름 · 직업 · 레벨 · 명성.</summary>
         private static void Registration(Transform layer, PlayerProfile profile)
         {
             var card = Ui.Plate(layer, "Registration", 0.9f, 6, null, Ui.Gold);
-            card.rectTransform.BottomLeft(Ui.Margin, Ui.Margin, 440, 118);
+            card.rectTransform.TopLeft(Ui.Margin, Ui.Margin, 380, 92);
             card.raycastTarget = false;
             var band = Ui.Box(card.transform, "Band", Ui.Gold, 1);
             band.rectTransform.Fill(0, 0, 0, 1, 1);
             band.rectTransform.offsetMax = new Vector2(4, -1);
             band.raycastTarget = false;
 
-            var portrait = Ui.Portrait(card.transform, profile.MainJob, 88, 4);
-            portrait.rectTransform.At(0, 0.5f, 60, 0, 88, 88);
+            var portrait = Ui.Portrait(card.transform, profile.MainJob, 66, 4);
+            portrait.rectTransform.At(0, 0.5f, 48, 0, 66, 66);
 
             var kind = Ui.Label(card.transform, "모험가 등록증", Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
-            kind.rectTransform.TopLeft(120, 14, 280, 16);
-            var name = Ui.Heading(card.transform, $"{profile.Name} · {CardText.JobName(profile.MainJob)}", Ui.H3 + 1, Ui.GoldHi, TextAnchor.UpperLeft);
-            name.rectTransform.TopLeft(120, 32, 280, 28);
-            var info = Ui.Label(card.transform, $"모험가 Lv {profile.AdventurerLevel} · 명성 {profile.Renown:N0}", Ui.Small, Ui.Text, TextAnchor.UpperLeft);
-            info.rectTransform.TopLeft(120, 64, 280, 18);
-
+            kind.rectTransform.TopLeft(96, 12, 280, 16);
+            var name = Ui.Label(card.transform, $"{profile.Name} · {CardText.JobName(profile.MainJob)}", Ui.Body, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
+            name.rectTransform.TopLeft(96, 30, 280, 24);
+            var info = Ui.Label(card.transform, $"Lv {profile.AdventurerLevel} · 명성 {profile.Renown:N0}", Ui.Caption, Ui.Text, TextAnchor.UpperLeft);
+            info.rectTransform.TopLeft(96, 56, 280, 16);
             var barRect = Ui.Rect(card.transform, "Progress");
-            barRect.TopLeft(120, 92, 290, 8);
+            barRect.TopLeft(96, 76, 260, 6);
             var fill = Ui.Bar(barRect, Ui.Gold);
             fill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01((profile.Renown % 1000) / 1000f), 1);
-
-            var stamp = Ui.Stamp(card.transform, "동", Ui.Hex("#8A5A1A"), 48, 18);
-            stamp.At(1, 1, -34, -30, 48, 48).Rotate(10);
-        }
-
-        /// <summary>오른쪽 아래 접수원의 메모: 지금 해야 할 일을 한두 줄로.</summary>
-        private static void Memo(Transform layer, PlayerProfile profile)
-        {
-            string problem = DeckRules.ValidateAll(profile);
-            string text = problem != null
-                ? $"{problem}.\n덱 편성에서 채워 주세요."
-                : "빙결룡 글라키에스 토벌 의뢰가 게시판에 붙었어요.\n혼자 출격으로 실력을 확인해 보세요.";
-            var memo = Ui.Rect(layer, "Memo");
-            memo.BottomRight(Ui.Margin, Ui.Margin, 470, 118);
-            memo.Rotate(-1f);
-            var paper = Ui.GuildPaper(memo, "Paper", "ui_quest_paper", Ui.Paper);
-            paper.rectTransform.Fill();
-            paper.raycastTarget = false;
-            paper.AddShadow(0.5f, 5);
-            var title = Ui.Heading(paper.transform, "접수원의 메모", Ui.Body, Ui.PaperInk, TextAnchor.UpperLeft);
-            title.rectTransform.TopLeft(26, 14, 400, 22);
-            var body = Ui.Label(paper.transform, text, Ui.Small, problem != null ? Ui.Wax : Ui.PaperInk, TextAnchor.UpperLeft);
-            body.rectTransform.TopLeft(26, 44, 420, 60);
-            body.lineSpacing = 1.25f;
-            Ui.Pin(memo, 0, -2, 18);
         }
     }
 }

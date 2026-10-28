@@ -206,36 +206,43 @@ namespace ChainKnights.Client.Battle
             ApplyBackground(Art.Get("Backgrounds/bg_title") != null ? "Backgrounds/bg_title" : null);
             Sound.Music("bgm_lobby");
 
-            Ui.Backdrop(overlayLayer, 0.66f);
+            Ui.Backdrop(overlayLayer, 0.6f);
             Ui.Header(overlayLayer, "출격 준비", "의뢰를 고르고 내가 맡을 직업을 정한다 · 남은 세 직업은 AI 동료가 내 덱으로 싸운다", "◀ 접수대", ShowHome);
 
-            // 왼쪽: 의뢰 게시판
+            // 왼쪽: 의뢰 정보 (갈바테인 양식)
             var board = Ui.Frame(overlayLayer, "Board");
-            ((RectTransform)board.transform.parent).TopLeft(24, 124, 900, 700);
-            PanelTitle(board.transform, "의뢰 게시판", "게시판에 붙은 의뢰서를 고른다", 884);
-            var golems = QuestChoice(board.transform, "노멀 퀘스트", "시작의 대지 · 구골 무리",
-                "구골 3마리 · 속성이 제각각이라 체인 연습에 알맞다\n보수: 골드 · 강화 재료", "동", Bronze, quest == Quest.Golems, () =>
+            ((RectTransform)board.transform.parent).TopLeft(24, 124, 600, 860);
+            PanelTitle(board.transform, "의뢰 정보", "", 584);
+            var quests = new[]
             {
-                quest = Quest.Golems;
-                ShowSetup();
-            });
-            golems.TopLeft(16, 96, 852, 240);
-            golems.Rotate(0.6f);
-            var raid = QuestChoice(board.transform, $"레이드 · {RaidLevelName}", "빙결룡 글라키에스",
-                "발톱과 날개 부위 2개 · 부위를 부수면 패턴이 끊긴다\n전체 공격 예고는 봉랍 테두리 · 보수: 길드 증표", "금", Ui.Wax, quest == Quest.Glacies, () =>
+                (Quest.Golems, "노멀 퀘스트", "시작의 대지 · 구골 무리", "동", Bronze),
+                (Quest.Glacies, $"레이드 · {RaidLevelName}", "빙결룡 글라키에스", "금", Ui.Wax),
+            };
+            for (int i = 0; i < quests.Length; i++)
             {
-                quest = Quest.Glacies;
-                ShowSetup();
-            });
-            raid.TopLeft(16, 352, 852, 240);
-            raid.Rotate(-0.6f);
-            var tip = Ui.Label(board.transform, "아군이 낸 카드는 공개 전까지 보이지 않는다. 신호로 의도를 전하고, 같은 속성을 맞추면 체인.", Ui.Small, Ui.Dim, TextAnchor.MiddleLeft);
-            tip.rectTransform.TopLeft(36, 628, 820, 40);
+                var (value, kind, name, rank, color) = quests[i];
+                var row = QuestRow(board.transform, kind, name, rank, color, quest == value, () =>
+                {
+                    quest = value;
+                    ShowSetup();
+                });
+                row.TopLeft(16, 72 + i * 76, 552, 68);
+            }
+            QuestForm(board.transform, 16, 236, 552);
 
-            // 오른쪽: 파티 편성
+            // 가운데: 내 아서 (직업을 바꾸면 사람이 바뀐다)
+            var figure = Ui.Figure(overlayLayer, myJob, 560, 700, out var figureImage);
+            figure.At(0.5f, 0, 0, 390, 560, 700);
+            figureImage.AddShadow(0.5f, 6);
+            var myTag = Ui.Plate(overlayLayer, "MyTag", 0.92f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.8f));
+            myTag.rectTransform.At(0.5f, 0, -110, 62, 280, 44);
+            myTag.raycastTarget = false;
+            Ui.Label(myTag.transform, $"내가 맡음 · {CardText.JobName(myJob)}", Ui.Body, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+
+            // 오른쪽: 모험가 등록증 4장
             var partyPanel = Ui.Frame(overlayLayer, "Party");
-            ((RectTransform)partyPanel.transform.parent).TopRight(24, 124, 948, 700);
-            PanelTitle(partyPanel.transform, "파티", "내가 맡을 직업을 고른다 · 나머지는 AI 동료", 932);
+            ((RectTransform)partyPanel.transform.parent).TopRight(24, 124, 600, 860);
+            PanelTitle(partyPanel.transform, "모험가 등록증", "내가 맡을 직업을 고른다", 584);
             for (int i = 0; i < Jobs.Length; i++)
             {
                 var job = Jobs[i];
@@ -246,82 +253,135 @@ namespace ChainKnights.Client.Battle
                     ProfileStore.Save(profile);
                     ShowSetup();
                 });
-                card.TopLeft(16 + (i % 2) * 454, 96 + (i / 2) * 258, 446, 250);
+                card.TopLeft(16, 72 + i * 174, 552, 166);
             }
             string problem = DeckRules.ValidateAll(profile);
             var deckNote = Ui.Label(partyPanel.transform, problem != null ? $"{problem} · 덱 편성에서 채워야 출격할 수 있다" : "네 직업 덱이 모두 준비됐다",
                 Ui.Small, problem != null ? Ui.Danger : Ui.Good, TextAnchor.MiddleLeft, bold: true);
-            deckNote.rectTransform.TopLeft(36, 636, 860, 24);
+            deckNote.rectTransform.TopLeft(20, 776, 540, 24);
+            var deck = Ui.FrameButton(partyPanel.transform, "덱 편성", Ui.Small, ShowDeck, out _);
+            ((RectTransform)deck.transform).TopRight(16, 770, 120, 36);
 
-            // 아래 띠: 결정 버튼
-            var deck = Ui.FrameButton(overlayLayer, "덱 편성", Ui.Body, ShowDeck, out _);
-            ((RectTransform)deck.transform).BottomRight(214, 56, 160, 48);
-            var go = Ui.SealButton(overlayLayer, "출격", 32, StartBattle, out _);
-            ((RectTransform)go.transform).BottomRight(Ui.Margin, Ui.Margin, 132, 132);
-            var summary = Ui.Label(overlayLayer,
-                $"{(quest == Quest.Glacies ? "레이드 · 빙결룡 글라키에스" : "노멀 퀘스트 · 구골 무리")}   ·   내 직업 {CardText.JobName(myJob)}",
-                Ui.Body, Ui.Text, TextAnchor.MiddleLeft, bold: true);
-            summary.rectTransform.BottomLeft(44, 70, 900, 28);
-            summary.AddShadow(0.6f, 1);
+            // 출격: 큰 둥근 빨간 버튼 (갈바테인의 Approve 자리)
+            var go = Ui.RoundButton(overlayLayer, "출격", 36, Ui.Wax, StartBattle, out _);
+            ((RectTransform)go.transform).At(0.5f, 0, 222, 118, 150, 150);
         }
 
-        /// <summary>패널 머리: 제목(H2), 한 줄 아래 설명(Small), 아래 선.</summary>
+        /// <summary>의뢰 목록 한 줄: 랭크 메달 + 종류 + 이름. 고른 것은 금선.</summary>
+        private RectTransform QuestRow(Transform parent, string kind, string name, string rank, Color rankColor, bool selected, Action onClick)
+        {
+            var row = Ui.Plate(parent, name, selected ? 0.98f : 0.8f, 5, selected ? Ui.Panel2 : (Color?)null, selected ? Ui.Gold : (Color?)null);
+            var glow = Ui.Box(row.transform, "Glow", Ui.GoldHi, 5);
+            glow.rectTransform.Fill();
+            glow.raycastTarget = false;
+            glow.color = Ui.GoldHi.WithAlpha(0);
+            glow.transform.SetSiblingIndex(0);
+            var medal = Ui.Circle(row.transform, "Rank", Ui.Hex("#15161B"));
+            medal.rectTransform.At(0, 0.5f, 36, 0, 44, 44);
+            medal.raycastTarget = false;
+            var rim = Ui.Rect(medal.transform, "Rim").gameObject.AddComponent<Image>();
+            rim.sprite = UiSprites.Ring(7);
+            rim.color = rankColor;
+            rim.rectTransform.Fill();
+            rim.raycastTarget = false;
+            Ui.Heading(medal.transform, rank, Ui.Body, rankColor, TextAnchor.MiddleCenter);
+            var kindLabel = Ui.Label(row.transform, kind, Ui.Caption, rankColor, TextAnchor.UpperLeft, bold: true);
+            kindLabel.rectTransform.TopLeft(72, 12, 400, 16);
+            var nameLabel = Ui.Label(row.transform, name, Ui.Body, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft, bold: true);
+            nameLabel.rectTransform.TopLeft(72, 30, 440, 24);
+            if (selected)
+            {
+                var mark = Ui.Label(row.transform, "▶", Ui.Small, Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
+                mark.rectTransform.Inset(0, 0, 16, 0);
+            }
+            Ui.MakeButton(row, onClick, glow, 1.01f);
+            return row.rectTransform;
+        }
+
+        /// <summary>고른 의뢰의 양식: 제목, 조건 글머리, 보수, 의뢰 지역, 마감. 갈바테인의 의뢰 정보 패널.</summary>
+        private void QuestForm(Transform parent, float x, float y, float width)
+        {
+            bool raid = quest == Quest.Glacies;
+            Ui.Rule(parent, x, y, width);
+            string title = raid ? "빙결룡 글라키에스를 토벌해 주십시오." : "시작의 대지에 구골 무리가 나타났습니다.";
+            var titleLabel = Ui.Label(parent, "▶ " + title, Ui.Body, Ui.Text, TextAnchor.UpperLeft, bold: true);
+            titleLabel.rectTransform.TopLeft(x + 4, y + 18, width - 8, 48);
+            string[] lines = raid
+                ? new[] { "얼음 발톱과 서리 날개, 부위 2개를 가진 보스 1마리.", "부위를 부수면 그 부위의 패턴이 끊긴다.", "전체 공격 예고는 붉은 테두리로 표시된다.", $"난이도 {RaidLevelName} · 본체 HP 100,000" }
+                : new[] { "화·풍·화 속성 구골 3마리.", "속성이 제각각이라 체인 연습에 알맞다.", "부위 없음 · 본체만 노린다.", "각 3,000 HP · 물리 400 공격" };
+            for (int i = 0; i < lines.Length; i++)
+            {
+                var line = Ui.Label(parent, "- " + lines[i], Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
+                line.rectTransform.TopLeft(x + 8, y + 70 + i * 26, width - 16, 24);
+            }
+            var reward = Ui.Label(parent, raid ? "보수: 길드 증표 · 명성" : "보수: 골드 · 강화 재료", Ui.Small, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
+            reward.rectTransform.TopLeft(x + 4, y + 190, width - 8, 24);
+            var region = Ui.Label(parent, raid ? "의뢰지역 : 얼음 동굴" : "의뢰지역 : 시작의 대지", Ui.Caption, Ui.Dim, TextAnchor.LowerLeft);
+            region.rectTransform.TopLeft(x + 4, y + 230, 300, 20);
+            var due = Ui.Label(parent, "마감일 : 이번 턴", Ui.Caption, Ui.Dim, TextAnchor.LowerRight);
+            due.rectTransform.TopLeft(x + width - 300, y + 230, 296, 20);
+            var tip = Ui.Label(parent, "아군이 낸 카드는 공개 전까지 보이지 않는다. 신호로 의도를 전하고, 같은 속성을 맞추면 체인이 걸린다.", Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.UpperLeft);
+            tip.rectTransform.TopLeft(x + 4, y + 268, width - 8, 48);
+            tip.lineSpacing = 1.3f;
+        }
+
+        /// <summary>패널 머리: 제목(H2), 오른쪽 설명(Small), 아래 선.</summary>
         private static void PanelTitle(Transform panel, string title, string caption, float width)
         {
-            var label = Ui.Heading(panel, title, Ui.H2, Ui.GoldHi, TextAnchor.MiddleLeft);
-            label.rectTransform.TopLeft(Ui.Padding, Ui.Padding, width - 32, 36);
-            var hint = Ui.Label(panel, caption, Ui.Small, Ui.Dim);
-            hint.rectTransform.TopLeft(Ui.Padding, 56, width - 32, 20);
-            Ui.Rule(panel, Ui.Padding, 84, width - 32);
+            var label = Ui.Heading(panel, title, Ui.H2 - 4, Ui.GoldHi, TextAnchor.MiddleLeft);
+            label.rectTransform.TopLeft(20, 14, 400, 32);
+            if (!string.IsNullOrEmpty(caption))
+            {
+                var hint = Ui.Label(panel, caption, Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
+                hint.rectTransform.TopRight(20, 18, 340, 24);
+            }
+            Ui.Rule(panel, 20, 56, width - 40);
         }
 
-        /// <summary>직업 고르기: 모험가 등록증. 고른 것은 황동 선과 초록 봉랍.</summary>
+        /// <summary>모험가 등록증 (갈바테인 양식): 초상 · 등급 · 종족/직업 · 등록 번호 · 덱 요약. 고른 것은 금선.</summary>
         private static RectTransform RegistrationChoice(Transform parent, Job job, bool selected, PlayerProfile profile, Action onClick)
         {
             var rootRect = Ui.Rect(parent, CardText.JobName(job));
-            var card = Ui.Plate(rootRect, "Card", selected ? 0.96f : 0.8f, 6, selected ? Ui.Panel2 : (Color?)null, selected ? Ui.Gold : (Color?)null);
+            var card = Ui.Plate(rootRect, "Card", selected ? 0.98f : 0.8f, 6, selected ? Ui.Panel2 : (Color?)null, selected ? Ui.Gold : (Color?)null);
             card.rectTransform.Fill();
             var glow = Ui.Box(card.transform, "Glow", Ui.GoldHi, 6);
             glow.rectTransform.Fill();
             glow.raycastTarget = false;
             glow.color = Ui.GoldHi.WithAlpha(0);
             glow.transform.SetSiblingIndex(0);
-            if (selected)
-            {
-                var band = Ui.Box(card.transform, "Band", Ui.Gold, 1);
-                band.rectTransform.Fill(0, 0, 0, 1, 1);
-                band.rectTransform.offsetMax = new Vector2(4, -1);
-                band.raycastTarget = false;
-            }
 
-            var portrait = Ui.Portrait(card.transform, job, 104, 5);
-            portrait.rectTransform.TopLeft(24, 24, 104, 104);
+            var portrait = Ui.Portrait(card.transform, job, 120, 5);
+            portrait.rectTransform.TopLeft(16, 22, 120, 120);
+            if (!selected)
+                portrait.GetComponentInChildren<Image>().color = new Color(0.8f, 0.8f, 0.8f);
 
             var kind = Ui.Label(card.transform, "모험가 등록증", Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
-            kind.rectTransform.TopLeft(148, 26, 240, 16);
-            var name = Ui.Heading(card.transform, CardText.JobName(job), Ui.H2, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
-            name.rectTransform.TopLeft(148, 44, 240, 36);
-            var role = Ui.Label(card.transform, selected ? "내가 맡음" : "AI 동료", Ui.Small, selected ? Ui.Good : Ui.Dim, TextAnchor.UpperLeft, bold: true);
-            role.rectTransform.TopLeft(148, 86, 240, 20);
+            kind.rectTransform.TopLeft(156, 16, 240, 16);
+            var name = Ui.Heading(card.transform, CardText.JobName(job), Ui.H2 - 2, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
+            name.rectTransform.TopLeft(156, 32, 240, 34);
+            var role = Ui.Label(card.transform, selected ? "내가 맡음" : "AI 동료", Ui.Caption, selected ? Ui.Good : Ui.Dim, TextAnchor.UpperRight, bold: true);
+            role.rectTransform.TopRight(16, 18, 120, 18);
 
             var deck = profile.DeckFor(job);
             double average = deck.CardIds.Count > 0 ? deck.CardIds.Average(id => CardCatalog.Get(id).Cost) : 0;
             int awakened = deck.CardIds.Count(id => CardCatalog.Get(id).IsAwakenedFor(job));
             string problem = DeckRules.Validate(profile, deck);
-            Ui.Rule(card.transform, 24, 148, 382);
-            var deckLine = Ui.Label(card.transform, $"덱 {deck.CardIds.Count} / {BattleRules.DeckSize}  ·  평균 코스트 {average:0.0}  ·  각성 {awakened}장", Ui.Small, Ui.Text, TextAnchor.UpperLeft);
-            deckLine.rectTransform.TopLeft(24, 162, 382, 20);
-            var state = Ui.Label(card.transform, problem != null ? problem : JobRole(job), Ui.Caption, problem != null ? Ui.Danger : Ui.Dim, TextAnchor.UpperLeft);
-            state.rectTransform.TopLeft(24, 190, 382, 40);
-            state.lineSpacing = 1.2f;
+            var meta = Ui.Label(card.transform, $"종족 : 인간  |  직업 : {CardText.JobName(job)}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+            meta.rectTransform.TopLeft(156, 72, 380, 18);
+            var id = Ui.Label(card.transform, $"ED : {1000 + (int)job * 137:0000}  ·  {JobRole(job)}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+            id.rectTransform.TopLeft(156, 92, 380, 18);
+            Ui.Rule(card.transform, 156, 116, 380);
+            var deckLine = Ui.Label(card.transform, problem != null ? problem : $"덱 {deck.CardIds.Count} / {BattleRules.DeckSize}  ·  평균 코스트 {average:0.0}  ·  각성 {awakened}장",
+                Ui.Caption, problem != null ? Ui.Danger : Ui.Text, TextAnchor.UpperLeft, bold: problem != null);
+            deckLine.rectTransform.TopLeft(156, 126, 380, 20);
 
             if (selected)
             {
-                var seal = Ui.Icon(rootRect, "UI/ui_ready_check", 48);
+                var seal = Ui.Icon(rootRect, "UI/ui_ready_check", 40);
                 if (seal != null)
-                    seal.rectTransform.At(1, 1, -8, -6, 48, 48);
+                    seal.rectTransform.At(0, 1, 128, -14, 40, 40);
             }
-            Ui.MakeButton(card, onClick, glow, 1.015f);
+            Ui.MakeButton(card, onClick, glow, 1.01f);
             return rootRect;
         }
 
@@ -334,35 +394,6 @@ namespace ChainKnights.Client.Battle
                 case Job.Mage: return "마법 딜러 · 공격·방어 다운, 독";
                 default: return "힐러 · 회복, 피해 업, 상태이상 해제";
             }
-        }
-
-        /// <summary>의뢰 고르기: 압정에 꽂힌 의뢰서와 랭크 도장. 고른 것은 황동 빛.</summary>
-        private static RectTransform QuestChoice(Transform parent, string kind, string name, string description, string rank, Color rankColor, bool selected, Action onClick)
-        {
-            var rootRect = Ui.Rect(parent, name);
-            var glow = Ui.Box(rootRect, "Glow", Ui.GoldHi.WithAlpha(selected ? 0.7f : 0f), 6);
-            glow.rectTransform.Fill(inset: -5);
-            glow.raycastTarget = false;
-            var paper = Ui.GuildPaper(rootRect, "Paper", "ui_quest_paper", Ui.Paper);
-            paper.rectTransform.Fill();
-            paper.AddShadow(0.5f, 5);
-            if (!selected)
-                paper.color = new Color(0.86f, 0.84f, 0.8f);
-
-            var kindLabel = Ui.Label(paper.transform, kind, Ui.Small, rankColor, TextAnchor.UpperLeft, bold: true);
-            kindLabel.rectTransform.TopLeft(40, 30, 500, 20);
-            var nameLabel = Ui.Heading(paper.transform, name, Ui.H2, Ui.PaperInk, TextAnchor.UpperLeft);
-            nameLabel.rectTransform.TopLeft(40, 54, 600, 40);
-            Ui.Rule(paper.transform, 40, 104, 620, Ui.Hex("#C9B48A"));
-            var desc = Ui.Label(paper.transform, description, Ui.Small, Ui.PaperFaint, TextAnchor.UpperLeft);
-            desc.rectTransform.TopLeft(40, 116, 620, 80);
-            desc.lineSpacing = 1.3f;
-
-            var stamp = Ui.Stamp(paper.transform, rank, rankColor, 84, 32);
-            stamp.At(1, 0.5f, -70, 0, 84, 84).Rotate(12);
-            Ui.Pin(rootRect, 0, -2, 22);
-            Ui.MakeButton(paper, onClick, selected ? null : glow, 1.01f);
-            return rootRect;
         }
 
         private void ApplyBackground(string path = null)

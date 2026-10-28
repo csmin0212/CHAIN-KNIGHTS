@@ -17,27 +17,29 @@ namespace ChainKnights.Client.UI
     {
         // ───────────── 색 ─────────────
 
-        public static readonly Color Ink = Hex("#17181F");
-        public static readonly Color PanelColor = Hex("#1F2129");
-        public static readonly Color Panel2 = Hex("#2A2C36");
-        public static readonly Color Gold = Hex("#C9A96E");
-        public static readonly Color GoldHi = Hex("#E6C98A");
+        public static readonly Color Ink = Hex("#15161B");
+        public static readonly Color PanelColor = Hex("#202127");
+        public static readonly Color Panel2 = Hex("#2B2C34");
+        public static readonly Color Gold = Hex("#D4B257");
+        public static readonly Color GoldHi = Hex("#EFD27C");
         public static readonly Color GoldDark = Hex("#8A6A3A");
         public static readonly Color Paper = Hex("#EFE3C8");
         public static readonly Color Memo = Hex("#F4EAD2");
         public static readonly Color PaperInk = Hex("#3B3226");
         public static readonly Color PaperFaint = Hex("#7A6A50");
-        public static readonly Color Wax = Hex("#9B2F25");
+        public static readonly Color Wax = Hex("#C0362C");
         public static readonly Color WaxDark = Hex("#6D1F18");
-        public static readonly Color Text = Hex("#ECE6DA");
-        public static readonly Color Dim = Hex("#A9A6B3");
+        public static readonly Color Text = Hex("#F2EFE8");
+        public static readonly Color Dim = Hex("#9A9AA6");
+        /// <summary>하이라이트 (의뢰서 강조, 신규 표시). 갈바테인의 핑크.</summary>
+        public static readonly Color Pink = Hex("#FF7BA3");
         public static readonly Color Good = Hex("#7CCF95");
         public static readonly Color HpGreen = Hex("#5FB37A");
         public static readonly Color HpWarn = Hex("#E0A93B");
         public static readonly Color HpLow = Hex("#C8553D");
         public static readonly Color Danger = Hex("#E2735A");
         /// <summary>1px 선. 플레이트와 홈의 테두리.</summary>
-        public static readonly Color Line = Hex("#8A6A3A").WithAlpha(0.6f);
+        public static readonly Color Line = Color.white.WithAlpha(0.14f);
         /// <summary>글자 밑에 깔 잉크색 상자.</summary>
         public static readonly Color InkPlate = Hex("#14151B").WithAlpha(0.92f);
 
@@ -416,6 +418,53 @@ namespace ChainKnights.Client.UI
             else
                 Label(portrait.transform, CardText.JobName(job).Substring(0, 1), (int)(size * 0.4f), Ink, TextAnchor.MiddleCenter, bold: true);
             return edge;
+        }
+
+        /// <summary>
+        /// 캐릭터 그림 창. 전신 그림(Characters/arthur_full_{job})이 있으면 투명 배경 그대로 세우고,
+        /// 없으면 카드 공용 그림을 금선 액자 안에 크게 넣는다 (얼굴이 위에 오게 위를 맞춰 자른다).
+        /// 돌려주는 Rect는 창 전체. 숨 쉬는 움직임은 호출한 쪽에서 붙인다.
+        /// </summary>
+        public static RectTransform Figure(Transform parent, Job job, float w, float h, out Image image)
+        {
+            string key = JobKey(job);
+            var window = Rect(parent, "Figure");
+            window.sizeDelta = new Vector2(w, h);
+            var full = Art.Get($"Characters/arthur_full_{key}");
+            image = Rect(window, "Image").gameObject.AddComponent<Image>();
+            image.raycastTarget = false;
+            if (full != null)
+            {
+                image.sprite = full;
+                image.preserveAspect = true;
+                image.rectTransform.Fill();
+                return window;
+            }
+            var frame = Box(window, "Frame", Gold.WithAlpha(0.75f), 6);
+            frame.rectTransform.Fill();
+            frame.raycastTarget = false;
+            var mask = Rect(window, "Mask");
+            mask.Fill(inset: 1);
+            mask.gameObject.AddComponent<RectMask2D>();
+            image.transform.SetParent(mask, false);
+            var art = Art.Get($"Cards/card_art_{key}") ?? Art.Get($"Cards/card_art_{key}_fire");
+            if (art != null)
+            {
+                image.sprite = art;
+                float scale = Mathf.Max(w / art.rect.width, h / art.rect.height) * 1.12f;
+                image.rectTransform.anchorMin = image.rectTransform.anchorMax = new Vector2(0.5f, 1);
+                image.rectTransform.pivot = new Vector2(0.5f, 1);
+                image.rectTransform.anchoredPosition = new Vector2(0, 30);
+                image.rectTransform.sizeDelta = new Vector2(art.rect.width * scale, art.rect.height * scale);
+            }
+            else
+            {
+                image.color = JobColor(job);
+                image.rectTransform.Fill();
+            }
+            var fade = Scrim(mask, "Fade", Ink.WithAlpha(0.95f), Side.Bottom);
+            fade.rectTransform.Fill(0, 0, 1, 0.4f);
+            return window;
         }
 
         // ───────────── 글자 ─────────────
