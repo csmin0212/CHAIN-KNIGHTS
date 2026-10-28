@@ -77,6 +77,15 @@ namespace ChainKnights.Client.Battle
                     Shot($"00_gacha_b{i:00}");
                 }
                 yield return new WaitForSeconds(1.5f);
+                float supplyDeadline = Time.realtimeSinceStartup + 30;
+                while (screen.gacha.IsBusy && Time.realtimeSinceStartup < supplyDeadline)
+                    yield return null;
+                if (screen.gacha.IsBusy)
+                {
+                    Debug.LogError("AutoShot: supply animation did not complete within 30 seconds.");
+                    Application.Quit(1);
+                    yield break;
+                }
                 Shot("00_gacha_c");
                 yield return null;
                 screen.ShowCollection();
@@ -92,6 +101,17 @@ namespace ChainKnights.Client.Battle
                 for (int turn = 1; turn <= 3 && screen.session.Phase == BattlePhase.Planning; turn++)
                 {
                     yield return new WaitForSeconds(1.2f);
+                    // 첫 전투 안내: 첫 말풍선만 찍고 나머지는 넘긴다
+                    if (screen.tutorialHold)
+                    {
+                        Shot($"t{turn}_0_tutorial");
+                        yield return null;
+                        while (screen.tutorialHold)
+                        {
+                            screen.ShowNextTip();
+                            yield return null;
+                        }
+                    }
                     foreach (var card in screen.session.Arthurs[Me].Hand.ToList())
                     {
                         if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
@@ -128,7 +148,7 @@ namespace ChainKnights.Client.Battle
 
                 // 숨김 창의 백 버퍼는 검게 나오거나 캡처를 지원하지 않을 수 있다.
                 // 검증용으로만 캔버스를 카메라에 연결해 별도 렌더 타깃에 그린다.
-                var canvas = screen.root.GetComponent<Canvas>();
+                var canvas = screen.root.GetComponentInParent<Canvas>();
                 var camera = Camera.main;
                 var mode = canvas.renderMode;
                 var worldCamera = canvas.worldCamera;

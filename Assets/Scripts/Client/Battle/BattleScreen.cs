@@ -131,6 +131,23 @@ namespace ChainKnights.Client.Battle
             StartAutoShotIfRequested();
         }
 
+        /// <summary>화면이 바뀔 때 검정에서 밝아진다.</summary>
+        private IEnumerator FadeInScreen()
+        {
+            var veil = Ui.Box(root, "Veil", Ui.Ink, 1);
+            screenVeil = veil;
+            veil.rectTransform.Fill(inset: -600);
+            veil.raycastTarget = false;
+            veil.transform.SetAsLastSibling();
+            for (float t = 0; t < 0.28f; t += Time.unscaledDeltaTime)
+            {
+                veil.color = Ui.Ink.WithAlpha(1 - t / 0.28f);
+                yield return null;
+            }
+            screenVeil = null;
+            Destroy(veil.gameObject);
+        }
+
         /// <summary>모든 화면 위에 뜨는 짧은 알림 (플레이트 위 글씨).</summary>
         private void BuildToast()
         {
@@ -143,9 +160,14 @@ namespace ChainKnights.Client.Battle
             toastGroup.alpha = 0;
         }
 
+        private Image screenVeil;
+
         private void ClearScreens()
         {
             StopAllCoroutines();
+            if (screenVeil != null)
+                Destroy(screenVeil.gameObject);
+            StartCoroutine(FadeInScreen());
             Time.timeScale = 1f;
             settingsOpen = false;
             session = null;
@@ -574,6 +596,7 @@ namespace ChainKnights.Client.Battle
 
             BuildBattleView();
             Log($"<b>{q.Name}</b>");
+            BeginTutorialIfNeeded();
             BeginTurn();
         }
 
@@ -637,7 +660,7 @@ namespace ChainKnights.Client.Battle
             var turnPlate = Ui.Plate(battleLayer, "Turn", 0.9f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.8f));
             turnPlate.rectTransform.At(0.5f, 1, 0, -46, 220, 54);
             turnPlate.raycastTarget = false;
-            turnLabel = Ui.Heading(turnPlate.transform, "TURN 1", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
+            turnLabel = Ui.Banner(turnPlate.transform, "TURN 1", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
             var timerGroove = Ui.Box(turnPlate.transform, "TimerGroove", Ui.Hex("#0B0C10"), 2);
             timerGroove.rectTransform.Fill(0, 0, 1, 0, 10);
             timerGroove.rectTransform.offsetMin = new Vector2(10, 4);
@@ -873,30 +896,29 @@ namespace ChainKnights.Client.Battle
 
             // 왼쪽 아래: 내 아서 얼굴 + 큰 HP 숫자 (괴밀아)
             var me = session.Arthurs[Me];
-            var bust = Ui.Portrait(controls, me.Job, 118, 6);
-            bust.rectTransform.BottomLeft(40, 128, 118, 118);
-            bust.AddShadow(0.6f, 4);
+            BuildCharacterHud(controls);
             var myName = Ui.Label(controls, me.Name, Ui.Small, Ui.GoldHi, TextAnchor.LowerLeft, bold: true);
-            myName.rectTransform.BottomLeft(172, 214, 260, 20);
+            myName.text = $"{Ui.CharacterName(me.Job)} · {CardText.JobName(me.Job)}";
+            myName.rectTransform.BottomLeft(24, 404, 280, 20);
             myName.AddShadow(0.7f, 1);
             myHpLabel = Ui.Number(controls, "", 40, Ui.Memo, TextAnchor.LowerLeft);
-            myHpLabel.rectTransform.BottomLeft(170, 168, 300, 48);
+            myHpLabel.rectTransform.BottomLeft(24, 88, 280, 48);
             myHpLabel.AddOutline(0.8f, 2);
             var myBar = Ui.Rect(controls, "MyHp");
-            myBar.BottomLeft(172, 150, 230, 12);
+            myBar.BottomLeft(24, 72, 280, 12);
             myHpFill = Ui.Bar(myBar, Ui.HpGreen);
             deckLabel = Ui.Label(controls, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
-            deckLabel.rectTransform.BottomLeft(172, 128, 260, 18);
+            deckLabel.rectTransform.BottomLeft(24, 44, 280, 18);
             var keyHint = Ui.Label(controls, "1~5 카드 · Enter 확정", Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
             keyHint.rectTransform.BottomLeft(40, 28, 320, 18);
 
             // 아래 가운데: COST n / m + 주화 열
             costLabel = Ui.Number(controls, "", Ui.H3, Ui.GoldHi, TextAnchor.MiddleLeft);
-            costLabel.rectTransform.BottomLeft(40, 56, 150, 30);
+            costLabel.rectTransform.BottomLeft(600, 40, 180, 32);
             coinRow = Ui.Rect(controls, "Coins");
             coinRow.anchorMin = coinRow.anchorMax = new Vector2(0, 0);
             coinRow.pivot = new Vector2(0, 0.5f);
-            coinRow.anchoredPosition = new Vector2(176, 71);
+            coinRow.anchoredPosition = new Vector2(790, 56);
             coinRow.sizeDelta = new Vector2(400, 36);
             var row = coinRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.spacing = 3;
@@ -978,6 +1000,7 @@ namespace ChainKnights.Client.Battle
             StartCoroutine(FadeGroup(controlsGroup, 1, 0.25f));
             handGroup.interactable = controlsGroup.interactable = true;
             StartCoroutine(Banner($"TURN {session.Turn}", Ui.Gold, 0.45f, $"코스트 {session.Cost}", small: true));
+            TutorialOnTurn(session.Turn);
         }
 
         private void Update()
@@ -986,6 +1009,8 @@ namespace ChainKnights.Client.Battle
             if (session != null && !settingsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 OpenPause();
             if (session == null || resolving || session.Phase != BattlePhase.Planning || settingsOpen)
+                return;
+            if (tutorialHold)
                 return;
 
             float dt = Time.deltaTime;
@@ -1355,6 +1380,7 @@ namespace ChainKnights.Client.Battle
             deckLabel.text = $"덱 {me.DrawPileCount} · 버림 {me.DiscardCount}";
             myHpLabel.text = shownArthurHp[Me].ToString("N0");
             Ui.SetBar(myHpFill, shownArthurHp[Me] / (float)me.MaxHp);
+            RefreshCharacterHud();
             RefreshElementWheel();
             int signalsLeft = BattleRules.SignalsPerTurn - session.Signals.Count(s => s.ArthurIndex == Me);
             signalHeader.text = $"신호 · 남은 {signalsLeft}";
@@ -1893,6 +1919,8 @@ namespace ChainKnights.Client.Battle
             dim.rectTransform.Fill();
 
             var sheet = Ui.Rect(overlayLayer, "Settlement");
+            BuildResultCharacters(victory);
+            sheet.SetAsLastSibling();
             sheet.At(0.5f, 0.5f, 0, 40, 640, 560).Rotate(-1f);
             var paper = Ui.GuildPaper(sheet, "Paper", "ui_quest_paper", Ui.Paper);
             paper.rectTransform.Fill();
@@ -1900,7 +1928,7 @@ namespace ChainKnights.Client.Battle
             paper.AddShadow(0.6f, 8);
             Ui.Pin(sheet, 0, -4, 26);
 
-            var verdict = Ui.Heading(overlayLayer, victory ? "QUEST COMPLETE" : "QUEST FAILED", Ui.H2, victory ? Ui.GoldHi : Ui.Danger, TextAnchor.MiddleCenter);
+            var verdict = Ui.Banner(overlayLayer, victory ? "QUEST COMPLETE" : "QUEST FAILED", Ui.H2, victory ? Ui.GoldHi : Ui.Danger, TextAnchor.MiddleCenter);
             verdict.rectTransform.At(0.5f, 0.5f, 0, 364, 800, 40);
             verdict.AddShadow(0.7f, 2);
 
@@ -1981,8 +2009,13 @@ namespace ChainKnights.Client.Battle
         private static IEnumerator Pop(RectTransform rect)
         {
             var angles = rect.localEulerAngles;
-            yield return Tween(0.22f, t => rect.localScale = Vector3.one * (0.6f + 0.4f * t + 0.12f * Mathf.Sin(t * Mathf.PI)));
-            rect.localEulerAngles = angles;
+            yield return Tween(0.22f, t =>
+            {
+                if (rect != null)
+                    rect.localScale = Vector3.one * (0.6f + 0.4f * t + 0.12f * Mathf.Sin(t * Mathf.PI));
+            });
+            if (rect != null)
+                rect.localEulerAngles = angles;
         }
 
         private static IEnumerator Punch(Transform target, float amount, float duration)

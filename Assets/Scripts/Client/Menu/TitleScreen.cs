@@ -48,6 +48,9 @@ namespace ChainKnights.Client.Menu
             var version = Ui.Label(root, $"v{Application.version} · 기획 단계 빌드", Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.LowerRight);
             version.rectTransform.BottomRight(Ui.Margin, 12, 400, 18);
 
+            var quit = Ui.FrameButton(root, "게임 종료", Ui.Small, () => Application.Quit(), out _);
+            ((RectTransform)quit.transform).BottomLeft(Ui.Margin, 16, 120, 36);
+
             var hit = Ui.Box(root, "Hit", Color.clear, 1);
             hit.rectTransform.Fill();
             var group = root.gameObject.AddComponent<CanvasGroup>();
@@ -62,6 +65,7 @@ namespace ChainKnights.Client.Menu
                 host.StartCoroutine(FadeOut(group, onStart));
             }
             Ui.MakeButton(hit, Start, null, 1f, sound: false);
+            hit.transform.SetSiblingIndex(quit.transform.GetSiblingIndex());
             var keys = root.gameObject.AddComponent<AnyKey>();
             keys.OnPress = Start;
             host.StartCoroutine(Intro(group, logoRect, prompt));

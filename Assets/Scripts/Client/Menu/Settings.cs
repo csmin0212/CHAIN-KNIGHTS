@@ -147,6 +147,9 @@ namespace ChainKnights.Client.Menu
             ((RectTransform)resetRow).TopRight(28, y, 260, 40);
             BuildResetButton();
             y += 52;
+            var quit = Ui.FrameButton(panel.transform, "게임 종료", Ui.Small, () => { GameSettings.Save(); Application.Quit(); }, out var quitLabel);
+            quitLabel.color = Ui.Danger;
+            ((RectTransform)quit.transform).BottomRight(28, 34, 120, 36);
             var hint = Ui.Label(panel.transform, "설정은 바꾸는 즉시 적용되고 닫을 때 저장됩니다.", Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.LowerLeft);
             hint.rectTransform.Inset(28, 18, 28, 0);
             hint.rectTransform.anchorMax = new Vector2(1, 0);
