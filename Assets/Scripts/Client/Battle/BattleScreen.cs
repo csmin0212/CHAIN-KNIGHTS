@@ -879,7 +879,7 @@ namespace ChainKnights.Client.Battle
         {
             // 손패
             handArea = Ui.Rect(battleLayer, "Hand");
-            handArea.At(0.5f, 0, -80, 218, 1200, 340);
+            handArea.At(0.5f, 0, -80, 282, 1200, 340);
             handGroup = handArea.gameObject.AddComponent<CanvasGroup>();
 
             // 손패 위 효과 설명: 카드에 마우스를 올리면 전문이 뜬다 (카드에는 숫자만 있으므로).
@@ -1675,7 +1675,16 @@ namespace ChainKnights.Client.Battle
             Time.timeScale = 1f;
 
             if (session.Phase == BattlePhase.Ended)
+            {
+                // 승패 한 박자: 띠가 지나간 뒤 정산서
+                bool won = session.Outcome == BattleOutcome.Victory;
+                Sound.Play(won ? "sfx_victory" : "sfx_defeat");
+                if (won)
+                    Particles(battleLayer, Ui.GoldHi, 30, 500, rise: true);
+                yield return Banner(won ? "QUEST COMPLETE" : "QUEST FAILED", won ? Ui.GoldHi : Ui.Wax, 1.1f,
+                    won ? $"{CurrentQuest.Name} 토벌 완료" : "모든 동료가 쓰러졌다…");
                 ShowResult();
+            }
             else
                 BeginTurn();
         }
@@ -1910,7 +1919,6 @@ namespace ChainKnights.Client.Battle
         {
             bool victory = session.Outcome == BattleOutcome.Victory;
             resolving = false;
-            Sound.Play(victory ? "sfx_victory" : "sfx_defeat");
             var q = CurrentQuest;
             lastReward = victory ? profile.ApplyReward(q) : new List<(string, string)>();
             if (victory)
