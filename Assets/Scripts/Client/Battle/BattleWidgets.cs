@@ -431,8 +431,17 @@ namespace ChainKnights.Client.Battle
     }
 
     /// <summary>손패 카드에 마우스를 올리면 살짝 들려서 똑바로 선다 (슬레이 더 스파이어 손패처럼).</summary>
-    public sealed class HoverLift : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public sealed class HoverLift : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
+        /// <summary>오른쪽 버튼으로 눌렀을 때 (카드 상세 보기).</summary>
+        public Action RightClicked;
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Right)
+                RightClicked?.Invoke();
+        }
+
         private Vector2 basePosition;
         private float baseRotation;
         private int baseSibling;

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
+using ChainKnights.Client.Menu;
 using ChainKnights.Core.Battle;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -55,6 +56,12 @@ namespace ChainKnights.Client.Battle
                 // 찍기는 그 프레임 끝에 일어나므로, 찍은 다음 한 프레임 넘기고 화면을 바꾼다.
                 Shot("00_home");
                 yield return null;
+                NameEntry.Build(screen.overlayLayer, "모험가", _ => { });
+                yield return new WaitForSeconds(0.4f);
+                Shot("00_name");
+                yield return null;
+                screen.ShowHome();
+                yield return new WaitForSeconds(0.3f);
                 screen.OpenSettings(null);
                 yield return new WaitForSeconds(0.5f);
                 Shot("00_settings");
@@ -119,6 +126,15 @@ namespace ChainKnights.Client.Battle
                     }
                     yield return new WaitForSeconds(0.5f);
                     Shot($"t{turn}_a_plan");
+                    if (turn == 1)
+                    {
+                        yield return null;
+                        screen.ShowCardDetail(screen.session.Arthurs[Me].Hand[0]);
+                        yield return new WaitForSeconds(0.4f);
+                        Shot("t1_a_detail");
+                        yield return null;
+                        screen.CloseCardDetail();
+                    }
                     screen.Confirm();
 
                     while (!screen.resolving)

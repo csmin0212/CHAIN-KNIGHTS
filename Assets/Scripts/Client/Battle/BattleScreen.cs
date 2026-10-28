@@ -188,13 +188,26 @@ namespace ChainKnights.Client.Battle
             string summary = profile.ClearedQuests.Count > 0 || profile.Renown > 0
                 ? $"이어서 · {profile.Name} ({CardText.JobName(profile.MainJob)}) · 깬 의뢰 {profile.ClearedQuests.Count} / {QuestCatalog.All.Count} · 명성 {profile.Renown:N0}"
                 : null;
-            TitleScreen.Build(overlayLayer, this, summary, ShowHome);
+            TitleScreen.Build(overlayLayer, this, summary, () =>
+            {
+                // 첫 실행: 이름을 한 번 묻는다 (확인용 실행은 건너뛴다)
+                bool fresh = profile.Name == NameEntry.DefaultName && profile.ClearedQuests.Count == 0 && profile.Renown == 0;
+                if (fresh && !ProfileStore.ReadOnly)
+                    NameEntry.Build(overlayLayer, profile.Name, name =>
+                    {
+                        profile.Name = name;
+                        ProfileStore.Save(profile);
+                        ShowHome();
+                    });
+                else
+                    ShowHome();
+            });
         }
 
         private void ShowHome()
         {
             ClearScreens();
-            ApplyBackground("Backgrounds/bg_title");
+            ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
             HomeScreen.Build(overlayLayer, profile, this, new HomeScreen.Actions
             {
@@ -301,7 +314,7 @@ namespace ChainKnights.Client.Battle
         private void ShowSetup()
         {
             ClearScreens();
-            ApplyBackground(Art.Get("Backgrounds/bg_title") != null ? "Backgrounds/bg_title" : null);
+            ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
 
             Ui.Backdrop(overlayLayer, 0.6f);
@@ -694,6 +707,7 @@ namespace ChainKnights.Client.Battle
             elementWheel = Ui.Rect(battleLayer, "ElementWheel");
             elementWheel.TopRight(80, 14, 96, 96);
             var back = Ui.Circle(elementWheel, "Back", Ui.Ink.WithAlpha(0.6f));
+            Art.TryApply(back, "UI/ui_element_wheel", Color.white);
             back.rectTransform.Fill();
             back.raycastTarget = false;
             var elements = new[] { Element.Fire, Element.Wind, Element.Ice, Element.Light, Element.Dark };
@@ -1081,6 +1095,7 @@ namespace ChainKnights.Client.Battle
             resolving = true;
             if (handHintGroup != null)
                 handHintGroup.alpha = 0;
+            CloseCardDetail();
             handGroup.interactable = controlsGroup.interactable = false;
             timerFill.fillAmount = 0;
             timerLabel.text = "";
@@ -1402,9 +1417,7 @@ namespace ChainKnights.Client.Battle
             float size = cost > 8 ? 30 : 36;
             for (int i = 0; i < cost; i++)
             {
-                var coin = Ui.Coin(coinRow, size);
-                if (i >= remaining)
-                    coin.color = new Color(1, 1, 1, 0.22f);
+                Ui.Coin(coinRow, size, i < remaining);
             }
         }
 
@@ -1489,6 +1502,7 @@ namespace ChainKnights.Client.Battle
                 var lift = rect.gameObject.AddComponent<HoverLift>();
                 lift.Place(position, selected ? 0 : -offset * 4, i, selected);
                 string description = $"<color=#E6C98A>{card.Card.NameKo}</color>   " + string.Join("  ·  ", CardText.DescribeSkill(card.Card.SkillFor(me.Job), card.Level, card.Card.MaxLevel));
+                lift.RightClicked = () => ShowCardDetail(card);
                 lift.Hovered = on =>
                 {
                     if (handHint == null)
