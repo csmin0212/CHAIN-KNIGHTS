@@ -1,0 +1,26 @@
+{
+  "method": "Original procedural synthesis; no external samples",
+  "assets": [
+    {
+      "name": "sfx_stamp.wav",
+      "sample_rate": 44100,
+      "channels": 1,
+      "seconds": 0.28,
+      "peak": 0.7
+    },
+    {
+      "name": "sfx_card_flip.wav",
+      "sample_rate": 44100,
+      "channels": 1,
+      "seconds": 0.3,
+      "peak": 0.36
+    },
+    {
+      "name": "sfx_memo.wav",
+      "sample_rate": 44100,
+      "channels": 1,
+      "seconds": 0.16,
+      "peak": 0.22
+    }
+  ]
+}

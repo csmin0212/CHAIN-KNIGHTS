@@ -1,6 +1,6 @@
 {
-  "graphics": 75,
-  "audio": 14,
+  "graphics": 106,
+  "audio": 17,
   "errors": [],
   "walk_frames": {
     "Arthurs/arthur_walk_warrior.png": [
@@ -198,6 +198,14 @@
       "rms": 0.145
     },
     {
+      "name": "sfx_card_flip.wav",
+      "sample_rate": 44100,
+      "channels": 1,
+      "seconds": 0.3,
+      "peak": 0.36,
+      "rms": 0.0405
+    },
+    {
       "name": "sfx_card_play.wav",
       "sample_rate": 44100,
       "channels": 1,
@@ -254,12 +262,28 @@
       "rms": 0.1298
     },
     {
+      "name": "sfx_memo.wav",
+      "sample_rate": 44100,
+      "channels": 1,
+      "seconds": 0.16,
+      "peak": 0.22,
+      "rms": 0.0375
+    },
+    {
       "name": "sfx_part_break.wav",
       "sample_rate": 44100,
       "channels": 1,
       "seconds": 1.1,
       "peak": 0.63,
       "rms": 0.0613
+    },
+    {
+      "name": "sfx_stamp.wav",
+      "sample_rate": 44100,
+      "channels": 1,
+      "seconds": 0.28,
+      "peak": 0.7,
+      "rms": 0.0711
     },
     {
       "name": "sfx_victory.wav",
@@ -467,14 +491,6 @@
       "transparent_ratio": 0.3782,
       "max_alpha": 255
     },
-    "UI/ui_hp_frame.png": {
-      "transparent_ratio": 0.8752,
-      "max_alpha": 255
-    },
-    "UI/ui_hp_fill.png": {
-      "transparent_ratio": 0.6441,
-      "max_alpha": 255
-    },
     "UI/ui_timer_ring.png": {
       "transparent_ratio": 0.7158,
       "max_alpha": 255
@@ -560,6 +576,138 @@
       "max_alpha": 255
     },
     "Backgrounds/bg_field_ruins.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "UI/ui_wax_seal.png": {
+      "transparent_ratio": 0.2601,
+      "max_alpha": 255
+    },
+    "UI/ui_stamp_ring.png": {
+      "transparent_ratio": 0.8297,
+      "max_alpha": 255
+    },
+    "UI/ui_pin.png": {
+      "transparent_ratio": 0.4705,
+      "max_alpha": 255
+    },
+    "UI/ui_tag_paper.png": {
+      "transparent_ratio": 0.3504,
+      "max_alpha": 255
+    },
+    "UI/ui_memo_note.png": {
+      "transparent_ratio": 0.1802,
+      "max_alpha": 255
+    },
+    "UI/ui_quest_paper.png": {
+      "transparent_ratio": 0.0929,
+      "max_alpha": 255
+    },
+    "UI/ui_cost_coin.png": {
+      "transparent_ratio": 0.2246,
+      "max_alpha": 255
+    },
+    "UI/ui_hp_frame.png": {
+      "transparent_ratio": 0.5951,
+      "max_alpha": 255
+    },
+    "UI/ui_hp_fill.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_warrior_fire.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_warrior_ice.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_warrior_wind.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_warrior_light.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_warrior_dark.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_warrior.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_guardian_fire.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_guardian_ice.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_guardian_wind.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_guardian_light.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_guardian_dark.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_guardian.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_mage_fire.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_mage_ice.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_mage_wind.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_mage_light.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_mage_dark.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_mage.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_priest_fire.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_priest_ice.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_priest_wind.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_priest_light.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_priest_dark.png": {
+      "transparent_ratio": 0.0,
+      "max_alpha": 255
+    },
+    "Cards/card_art_priest.png": {
       "transparent_ratio": 0.0,
       "max_alpha": 255
     },

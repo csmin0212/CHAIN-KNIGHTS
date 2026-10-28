@@ -1,8 +1,8 @@
-param([string]$Root=(Get-Location).Path)
+param([string]$Root=(Get-Location).Path, [string]$ManifestFile='Docs/Art/guild_assets_manifest.json', [string]$OutputDirectory='Docs/Art/GuildPreviews')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
-$manifest=Get-Content -LiteralPath (Join-Path $Root 'Docs/Art/guild_assets_manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$previews=Join-Path $Root 'Docs/Art/GuildPreviews'
+$manifest=Get-Content -LiteralPath (Join-Path $Root $ManifestFile) -Raw -Encoding UTF8 | ConvertFrom-Json
+$previews=Join-Path $Root $OutputDirectory
 New-Item -ItemType Directory -Path $previews -Force | Out-Null
 foreach ($group in ($manifest.assets | Group-Object folder)) {
     $items=@($group.Group | Where-Object { Test-Path -LiteralPath (Join-Path $Root ("Assets/Resources/Art/"+$_.folder+"/"+$_.name+".png")) })

@@ -493,26 +493,6 @@
     },
     {
       "folder": "UI",
-      "name": "ui_hp_frame",
-      "width": 320,
-      "height": 32,
-      "border": 12,
-      "transparent": true,
-      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild RPG asset for Chain Knights. Cohesive original hand-painted game art, clean shapes, warm grounded adventure, restrained medieval craftsmanship, moderate detail, not photorealistic or pixel art. Palette charcoal #17181f, slate #2a2c36, thin aged brass #c9a96e, cream parchment #efe3c8; accent colors muted brick red #d9583b, frost blue #4c9bd6, leaf green #4fa36b, honey #e3b53b, violet #8a72c4. No text, lettering, numbers, logos, watermarks, mockup, extra objects or backdrop. One horizontal thin aged brass capsule-outline HP bar frame, 10:1 aspect, completely transparent empty interior and exterior. Slim 2 pixel frame at final size, simple rounded end caps, no ticks, no fill, no text, no ornaments. Pixel-clean broad shape, fills 96 percent canvas.",
-      "kind": "ui"
-    },
-    {
-      "folder": "UI",
-      "name": "ui_hp_fill",
-      "width": 320,
-      "height": 32,
-      "border": 12,
-      "transparent": true,
-      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild RPG asset for Chain Knights. Cohesive original hand-painted game art, clean shapes, warm grounded adventure, restrained medieval craftsmanship, moderate detail, not photorealistic or pixel art. Palette charcoal #17181f, slate #2a2c36, thin aged brass #c9a96e, cream parchment #efe3c8; accent colors muted brick red #d9583b, frost blue #4c9bd6, leaf green #4fa36b, honey #e3b53b, violet #8a72c4. No text, lettering, numbers, logos, watermarks, mockup, extra objects or backdrop. One horizontal white capsule-shaped bar fill, 10:1 aspect, subtle very light neutral gray bevel at lower edge, otherwise white for runtime tinting. True transparent exterior, no border or frame, no text, no glow, fills 96 percent canvas, straight sides and softly rounded ends.",
-      "kind": "ui"
-    },
-    {
-      "folder": "UI",
       "name": "ui_timer_ring",
       "width": 128,
       "height": 128,
@@ -738,6 +718,469 @@
       "transparent": false,
       "optional": true,
       "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild RPG asset for Chain Knights. Cohesive original hand-painted game art, clean shapes, warm grounded adventure, restrained medieval craftsmanship, moderate detail, not photorealistic or pixel art. Palette charcoal #17181f, slate #2a2c36, thin aged brass #c9a96e, cream parchment #efe3c8; accent colors muted brick red #d9583b, frost blue #4c9bd6, leaf green #4fa36b, honey #e3b53b, violet #8a72c4. No text, lettering, numbers, logos, watermarks, mockup, extra objects or backdrop. Full-bleed opaque 16:9 battle backdrop: weathered hilltop fortress ruins, broken slate columns and modest ancient brass compass relief at far edges, distant mountains, cool overcast late afternoon with one warm sunbreak. Center 70 percent broad empty stone courtyard low-detail for enemy sprites, horizon upper third, no characters, words, UI or foreground occluders. Grounded painterly adventurer guild expedition."
+    },
+    {
+      "name": "ui_wax_seal",
+      "folder": "UI",
+      "width": 256,
+      "height": 256,
+      "border": 0,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. One round handmade deep brick-red sealing-wax button. Gently irregular outer rim, matte wax, shallow concentric embossed circular rim. Large completely BLANK SOLID RED wax center, slightly lighter than rim for cream text added in code. No design or engraving in center; it is NOT a donut and must have an opaque central blank wax disc. Occupy 92 percent square canvas."
+    },
+    {
+      "name": "ui_stamp_ring",
+      "folder": "UI",
+      "width": 256,
+      "height": 256,
+      "border": 0,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. One EMPTY rubber-stamp impression: two simple concentric circular rings printed in faded dark brick-red ink. Irregular dry ink texture, small worn gaps and tiny edge bleed close to circles. Entire central 72 percent diameter TRANSPARENT, no words, symbols, emblems, star, badge, ribbon or filled disc. Exterior transparent too. Rings fit inside 90 percent square canvas, silhouette stays legible on cream paper."
+    },
+    {
+      "name": "ui_pin",
+      "folder": "UI",
+      "width": 64,
+      "height": 64,
+      "border": 0,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. One small round aged brass thumbtack head with subtly domed face, tiny thin pin stem barely showing at lower-right, three-quarter shallow angle. Plain metal head, clear simple silhouette, modest shine, no engraved motif, shadow or gems. Fills 85 percent square canvas."
+    },
+    {
+      "name": "ui_tag_paper",
+      "folder": "UI",
+      "width": 240,
+      "height": 64,
+      "border": 8,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. One wide horizontal rectangular cream parchment tag, ratio 15:4. Minimal flat light ivory center for dark enemy action text. Subtle paper grain, a few tiny fibers only on outer edge, four nearly square softly worn corners. No holes, ties, borders, frames, labels, folds or stains. Fills entire width and height except 2 percent transparent edge margin. Straight neutral edge spans for 9-slice, large completely blank center."
+    },
+    {
+      "name": "ui_memo_note",
+      "folder": "UI",
+      "width": 200,
+      "height": 60,
+      "border": 12,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. One wide horizontal light ivory memo slip, ratio 10:3. A SMALL triangular folded-down corner only at upper-right; flat unmarked very pale warm paper elsewhere. Crisp nearly square corners, subtle paper fiber, large blank center for short chat text. No ink, stamps, holes, border or shadows. Fills entire canvas with 2 percent transparent exterior margin; straight simple spans suitable for 9-slice."
+    },
+    {
+      "name": "ui_quest_paper",
+      "folder": "UI",
+      "width": 320,
+      "height": 200,
+      "border": 16,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. One landscape 8:5 adventurer quest parchment sheet, warm cream #EFE3C8. Mostly straight edges with a few SMALL shallow tears and slight uneven wear restricted to outer edge. Blank uniform light interior for title and quest info, very subtle grain. No writing, decorative frame, rolled scroll ends, holes, pins, wax seals or major stains. Nearly square corners, fills 96 percent canvas. Straight stretchable edge spans for 9-slice; tears must not enter central content."
+    },
+    {
+      "name": "ui_cost_coin",
+      "folder": "UI",
+      "width": 64,
+      "height": 64,
+      "border": 0,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. One aged brass coin, simple broad minted rim and one clean low-relief four-point compass rose engraving in center. Warm brass #C9A96E with restrained dark ochre recesses and gentle highlights. Exactly face-on circular silhouette, no lettering, numbers, surrounding glow, extra coins or elaborate filigree. Fills 92 percent square canvas, readable at 32-64px."
+    },
+    {
+      "name": "ui_hp_frame",
+      "folder": "UI",
+      "width": 320,
+      "height": 24,
+      "border": 0,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. ONLY a very long narrow rectangular HP BAR OUTLINE, 40:3 shape, transparent empty center. Flat aged brass rim, uniform THICK visible border equal to 2 pixels at final 320x24, tiny 3px rounded corners. Straight horizontal top and bottom, straight vertical end caps. No ellipse, capsule shape, gems, flourishes, gradients, ticks or extra bars. Large top and bottom empty margins on generated canvas are acceptable ONLY if necessary, but object outline must be one compact 40:3 rectangle that can be tightly trimmed. Final sprite must fill its 320x24 canvas edge-to-edge after trimming.",
+      "replace": true,
+      "trim": true,
+      "borders": [
+        8,
+        4,
+        8,
+        4
+      ]
+    },
+    {
+      "name": "ui_hp_fill",
+      "folder": "UI",
+      "width": 320,
+      "height": 24,
+      "border": 0,
+      "kind": "ui",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. Exactly one isolated orthographic UI asset, true transparent alpha outside the object, face-on, no cast shadow, no props or background. ONLY one very long thin solid WHITE HP BAR FILL, 40:3 rectangular shape. Opaque neutral white uniform interior, nearly square tiny rounded corners, no border or ornament. White for runtime color tint, neutral grayscale only. No capsule or ellipse, no glow or shadow. Long straight top and bottom and vertical end caps. One compact rectangular object, can be tightly trimmed to fill final 320x24 canvas edge-to-edge.",
+      "replace": true,
+      "trim": true,
+      "borders": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "full_bleed_fill": true
+    },
+    {
+      "name": "card_art_warrior_fire",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male adventurer as the reference: tousled chestnut hair, amber eyes, red scarf, practical steel shoulders over brown leather, broad sword. Preserve facial identity, hair, age, gender and costume colors. Action: Swings a broad sword in a sweeping cut with a small warm ember trail, determined stance.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_warrior.png"
+      ],
+      "job": "warrior",
+      "element": "fire"
+    },
+    {
+      "name": "card_art_warrior_ice",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male adventurer as the reference: tousled chestnut hair, amber eyes, red scarf, practical steel shoulders over brown leather, broad sword. Preserve facial identity, hair, age, gender and costume colors. Action: Raises a frost-edged broad sword, a few ice chips along the blade, calm ready stance.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_warrior.png"
+      ],
+      "job": "warrior",
+      "element": "ice"
+    },
+    {
+      "name": "card_art_warrior_wind",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male adventurer as the reference: tousled chestnut hair, amber eyes, red scarf, practical steel shoulders over brown leather, broad sword. Preserve facial identity, hair, age, gender and costume colors. Action: Steps into a quick sword slash, scarf moving and two pale wind strokes following the blade.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_warrior.png"
+      ],
+      "job": "warrior",
+      "element": "wind"
+    },
+    {
+      "name": "card_art_warrior_light",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male adventurer as the reference: tousled chestnut hair, amber eyes, red scarf, practical steel shoulders over brown leather, broad sword. Preserve facial identity, hair, age, gender and costume colors. Action: Raises the sword in a protective salute, soft warm ivory rays catching the steel edge.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_warrior.png"
+      ],
+      "job": "warrior",
+      "element": "light"
+    },
+    {
+      "name": "card_art_warrior_dark",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male adventurer as the reference: tousled chestnut hair, amber eyes, red scarf, practical steel shoulders over brown leather, broad sword. Preserve facial identity, hair, age, gender and costume colors. Action: Delivers a low precise sword strike, restrained violet shadow wisps around blade, heroic expression, no corruption.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_warrior.png"
+      ],
+      "job": "warrior",
+      "element": "dark"
+    },
+    {
+      "name": "card_art_warrior",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male adventurer as the reference: tousled chestnut hair, amber eyes, red scarf, practical steel shoulders over brown leather, broad sword. Preserve facial identity, hair, age, gender and costume colors. Neutral action portrait with signature equipment in ready position: no visible elemental magic, confident warm adventurer mood. Lighting warm natural and restrained.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_warrior.png"
+      ],
+      "job": "warrior"
+    },
+    {
+      "name": "card_art_guardian_fire",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same adult female guardian as the reference: short dark teal-black hair, light warm skin, calm face, slate-blue steel armor and cream padded collar, stout shield. Preserve facial identity, hair, age, gender and costume colors. Action: Braces a sturdy shield as small embers glance off its edge, protecting an ally outside frame.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_guardian.png"
+      ],
+      "job": "guardian",
+      "element": "fire"
+    },
+    {
+      "name": "card_art_guardian_ice",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same adult female guardian as the reference: short dark teal-black hair, light warm skin, calm face, slate-blue steel armor and cream padded collar, stout shield. Preserve facial identity, hair, age, gender and costume colors. Action: Plants a sturdy shield with a thin frost crust along its rim and a few blue ice chips.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_guardian.png"
+      ],
+      "job": "guardian",
+      "element": "ice"
+    },
+    {
+      "name": "card_art_guardian_wind",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same adult female guardian as the reference: short dark teal-black hair, light warm skin, calm face, slate-blue steel armor and cream padded collar, stout shield. Preserve facial identity, hair, age, gender and costume colors. Action: Holds shield forward as a subtle pale wind arc curves around it, cloak moving.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_guardian.png"
+      ],
+      "job": "guardian",
+      "element": "wind"
+    },
+    {
+      "name": "card_art_guardian_light",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same adult female guardian as the reference: short dark teal-black hair, light warm skin, calm face, slate-blue steel armor and cream padded collar, stout shield. Preserve facial identity, hair, age, gender and costume colors. Action: Raises shield in a reassuring protective stance with a subtle warm ivory barrier arc.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_guardian.png"
+      ],
+      "job": "guardian",
+      "element": "light"
+    },
+    {
+      "name": "card_art_guardian_dark",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same adult female guardian as the reference: short dark teal-black hair, light warm skin, calm face, slate-blue steel armor and cream padded collar, stout shield. Preserve facial identity, hair, age, gender and costume colors. Action: Holds shield firmly against a restrained violet shadow arc, vigilant heroic expression, no corruption.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_guardian.png"
+      ],
+      "job": "guardian",
+      "element": "dark"
+    },
+    {
+      "name": "card_art_guardian",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same adult female guardian as the reference: short dark teal-black hair, light warm skin, calm face, slate-blue steel armor and cream padded collar, stout shield. Preserve facial identity, hair, age, gender and costume colors. Neutral action portrait with signature equipment in ready position: no visible elemental magic, confident warm adventurer mood. Lighting warm natural and restrained.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_guardian.png"
+      ],
+      "job": "guardian"
+    },
+    {
+      "name": "card_art_mage_fire",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult female mage as the reference: long wavy dark plum hair, light warm skin, charcoal travelling cloak, cream shirt, simple brass clasp, violet crystal staff. Preserve facial identity, hair, age, gender and costume colors. Action: Casts a compact ember orb from staff tip, offhand directing a small curling flame.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_mage.png"
+      ],
+      "job": "mage",
+      "element": "fire"
+    },
+    {
+      "name": "card_art_mage_ice",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult female mage as the reference: long wavy dark plum hair, light warm skin, charcoal travelling cloak, cream shirt, simple brass clasp, violet crystal staff. Preserve facial identity, hair, age, gender and costume colors. Action: Casts a handful of frost shards from staff tip, elegant controlled gesture.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_mage.png"
+      ],
+      "job": "mage",
+      "element": "ice"
+    },
+    {
+      "name": "card_art_mage_wind",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult female mage as the reference: long wavy dark plum hair, light warm skin, charcoal travelling cloak, cream shirt, simple brass clasp, violet crystal staff. Preserve facial identity, hair, age, gender and costume colors. Action: Guides two pale wind ribbons with staff, hair and cloak gently moving.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_mage.png"
+      ],
+      "job": "mage",
+      "element": "wind"
+    },
+    {
+      "name": "card_art_mage_light",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult female mage as the reference: long wavy dark plum hair, light warm skin, charcoal travelling cloak, cream shirt, simple brass clasp, violet crystal staff. Preserve facial identity, hair, age, gender and costume colors. Action: Channels a small warm ivory star of light from staff, thoughtful focused expression.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_mage.png"
+      ],
+      "job": "mage",
+      "element": "light"
+    },
+    {
+      "name": "card_art_mage_dark",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult female mage as the reference: long wavy dark plum hair, light warm skin, charcoal travelling cloak, cream shirt, simple brass clasp, violet crystal staff. Preserve facial identity, hair, age, gender and costume colors. Action: Guides one compact violet shadow orb from staff tip, clever focused expression, no horror or corruption.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_mage.png"
+      ],
+      "job": "mage",
+      "element": "dark"
+    },
+    {
+      "name": "card_art_mage",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult female mage as the reference: long wavy dark plum hair, light warm skin, charcoal travelling cloak, cream shirt, simple brass clasp, violet crystal staff. Preserve facial identity, hair, age, gender and costume colors. Neutral action portrait with signature equipment in ready position: no visible elemental magic, confident warm adventurer mood. Lighting warm natural and restrained.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_mage.png"
+      ],
+      "job": "mage"
+    },
+    {
+      "name": "card_art_priest_fire",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male priest as the reference: tousled sandy blond hair, light skin, green eyes, sage travelling mantle and cream hooded linen robes, leather straps, four-point brass amulet. Preserve facial identity, hair, age, gender and costume colors. Action: Holds a prayer book open and conjures a gentle warm ember blessing from the other hand, healing rather than attacking.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_priest.png"
+      ],
+      "job": "priest",
+      "element": "fire"
+    },
+    {
+      "name": "card_art_priest_ice",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male priest as the reference: tousled sandy blond hair, light skin, green eyes, sage travelling mantle and cream hooded linen robes, leather straps, four-point brass amulet. Preserve facial identity, hair, age, gender and costume colors. Action: Offers a soft cooling blessing, a few pale frost motes hovering above an open palm and prayer book.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_priest.png"
+      ],
+      "job": "priest",
+      "element": "ice"
+    },
+    {
+      "name": "card_art_priest_wind",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male priest as the reference: tousled sandy blond hair, light skin, green eyes, sage travelling mantle and cream hooded linen robes, leather straps, four-point brass amulet. Preserve facial identity, hair, age, gender and costume colors. Action: Channels a gentle restorative breeze around prayer book, sage cloak moving.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_priest.png"
+      ],
+      "job": "priest",
+      "element": "wind"
+    },
+    {
+      "name": "card_art_priest_light",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male priest as the reference: tousled sandy blond hair, light skin, green eyes, sage travelling mantle and cream hooded linen robes, leather straps, four-point brass amulet. Preserve facial identity, hair, age, gender and costume colors. Action: Offers a warm ivory healing blessing from an open palm, prayer book held close, compassionate expression.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_priest.png"
+      ],
+      "job": "priest",
+      "element": "light"
+    },
+    {
+      "name": "card_art_priest_dark",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male priest as the reference: tousled sandy blond hair, light skin, green eyes, sage travelling mantle and cream hooded linen robes, leather straps, four-point brass amulet. Preserve facial identity, hair, age, gender and costume colors. Action: Purifies a small violet mist with a quiet protective blessing, open prayer book and compassionate expression, no evil or horror.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_priest.png"
+      ],
+      "job": "priest",
+      "element": "dark"
+    },
+    {
+      "name": "card_art_priest",
+      "folder": "Cards",
+      "width": 400,
+      "height": 316,
+      "border": 0,
+      "kind": "card_illustration",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Production 2D fantasy adventurers guild game art, grounded hand-painted illustration matching existing Chain Knights assets. Guild paperwork motif: charcoal #17181F, warm aged brass #C9A96E, cream parchment #EFE3C8, wax red #9B2F25. Restrained medieval craftsmanship, soft broad highlights, clear shapes, moderate detail. No text, numbers, letters, logos, watermarks, mockup, checkerboard, royal heraldry, stained glass, neon or rainbow gradients. One coherent full-bleed landscape game card illustration, ratio 100:79, final 400x316. Reference image is CHARACTER IDENTITY AND PAINT STYLE reference, NOT an edit target or a composition to copy. Show the SAME recognizable adventurer in a dynamic waist-up three-quarter skill-use scene; face clearly visible near upper third, both face and signature equipment inside safe central area. Quiet charcoal-brown painterly guild expedition background with indistinct stone/wood shapes, no other people. Character remains normally colored: elemental accents are limited to the skill effect and edge lighting, NOT a recolored costume or monochrome elemental background. Action readable at 200x158, no elaborate runic circles, no frame, cards, border or writing. The same young adult male priest as the reference: tousled sandy blond hair, light skin, green eyes, sage travelling mantle and cream hooded linen robes, leather straps, four-point brass amulet. Preserve facial identity, hair, age, gender and costume colors. Neutral action portrait with signature equipment in ready position: no visible elemental magic, confident warm adventurer mood. Lighting warm natural and restrained.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Arthurs/arthur_portrait_priest.png"
+      ],
+      "job": "priest"
     }
   ]
 }

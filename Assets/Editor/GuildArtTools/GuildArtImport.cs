@@ -16,6 +16,7 @@ namespace ChainKnights.GuildArtTools
         {
             public string folder, name, kind;
             public int width, height, border;
+            public int[] borders;
         }
         [Serializable] private class Report
         {
@@ -54,7 +55,9 @@ namespace ChainKnights.GuildArtTools
                 importer.maxTextureSize = 4096;
                 importer.spritePixelsPerUnit = 100;
                 int border = entry != null ? entry.border : 0;
-                importer.spriteBorder = new Vector4(border, border, border, border);
+                importer.spriteBorder = entry?.borders != null && entry.borders.Length == 4
+                    ? new Vector4(entry.borders[0], entry.borders[1], entry.borders[2], entry.borders[3])
+                    : new Vector4(border, border, border, border);
                 var settings = new TextureImporterSettings();
                 importer.ReadTextureSettings(settings);
                 settings.spriteMeshType = SpriteMeshType.FullRect;

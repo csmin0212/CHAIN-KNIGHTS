@@ -1,0 +1,136 @@
+{
+  "sources": [
+    {
+      "name": "ui_wax_seal",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-7ef052dd-5813-42f7-984e-17d5acdf6963.png"
+    },
+    {
+      "name": "ui_stamp_ring",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-de22fbfd-9e3e-4de3-9011-55a021d2ff1d.png"
+    },
+    {
+      "name": "ui_pin",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-4eab446d-d745-40e3-8927-5379806ef8b7.png"
+    },
+    {
+      "name": "ui_tag_paper",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-123bd7a7-408f-401d-bb8c-79187eba6515.png"
+    },
+    {
+      "name": "ui_memo_note",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-0339f8e2-9b0e-4817-997c-b500953f54a6.png"
+    },
+    {
+      "name": "ui_quest_paper",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-155f5276-eca8-4035-a81e-d4bc124755c7.png"
+    },
+    {
+      "name": "ui_cost_coin",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-d3571618-c4d6-4793-b97b-e08770ecccd9.png"
+    },
+    {
+      "name": "ui_hp_frame",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-8d721c0b-5c2f-4288-9455-3394b7ed5a0c.png"
+    },
+    {
+      "name": "ui_hp_fill",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-e3e9da86-6e32-4ed5-86eb-5a5535af4798.png"
+    },
+    {
+      "name": "card_art_warrior_fire",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-1819c208-5a98-4f3a-8cf3-399a6c8359da.png"
+    },
+    {
+      "name": "card_art_warrior_ice",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-de4be709-25ab-4d02-a56e-6a65e1c421e8.png"
+    },
+    {
+      "name": "card_art_warrior_wind",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-9b16bddd-a6be-41c6-bb7f-ad2868a7f17b.png"
+    },
+    {
+      "name": "card_art_warrior_light",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-8af17625-3e05-42b0-809f-ed18371df956.png"
+    },
+    {
+      "name": "card_art_warrior_dark",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-914ff647-2a57-4d9d-a8b1-901f0752ba1a.png"
+    },
+    {
+      "name": "card_art_warrior",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-54f68a36-8b6f-4dc2-a7c0-f27dd5765de4.png"
+    },
+    {
+      "name": "card_art_guardian_fire",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-81e27d83-dd21-4296-ad2a-d486e8b2b841.png"
+    },
+    {
+      "name": "card_art_guardian_ice",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-a7d0599d-ddfb-4e4b-ab60-7b242148072c.png"
+    },
+    {
+      "name": "card_art_guardian_wind",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-cfd0bd03-39c3-4279-8360-8d1982cbea5a.png"
+    },
+    {
+      "name": "card_art_guardian_light",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-cd2f90b2-cf2c-458f-ae8a-afddf239fc98.png"
+    },
+    {
+      "name": "card_art_guardian_dark",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-749f941c-317c-4fe3-aaff-5d75f61b1a19.png"
+    },
+    {
+      "name": "card_art_guardian",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-b3ab34b2-e078-43e5-a5fe-e158ac351498.png"
+    },
+    {
+      "name": "card_art_mage_fire",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-ed5e9d74-0541-43e0-8b56-d8f002b054ba.png"
+    },
+    {
+      "name": "card_art_mage_ice",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-44e778e2-7334-4657-bde7-4e04aed757e5.png"
+    },
+    {
+      "name": "card_art_mage_wind",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-c10eefa3-7a61-44c2-b243-75417bb44bce.png"
+    },
+    {
+      "name": "card_art_mage_light",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-798be393-848a-4ab4-b7f9-2881150c51eb.png"
+    },
+    {
+      "name": "card_art_mage_dark",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-abf3d8cc-3d12-43df-86a1-43627843f849.png"
+    },
+    {
+      "name": "card_art_mage",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-442914b5-bdc2-4bf1-b146-0b3de004a4d7.png"
+    },
+    {
+      "name": "card_art_priest_fire",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-dbde06c6-f0ae-412f-ba4c-46781904e65b.png"
+    },
+    {
+      "name": "card_art_priest_ice",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-41955765-0738-45f5-8e45-6c1cb0686a0b.png"
+    },
+    {
+      "name": "card_art_priest_wind",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-bb708660-7eff-4992-a109-9ed831645ec1.png"
+    },
+    {
+      "name": "card_art_priest_light",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-135b18b1-239b-4100-a5f4-63a9097f5d08.png"
+    },
+    {
+      "name": "card_art_priest_dark",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-550b3211-0da6-44a0-a754-d6faf4197d77.png"
+    },
+    {
+      "name": "card_art_priest",
+      "path": "C:\\Users\\joy64\\.codex\\generated_images\\01a17601-7b40-77a0-8a58-0c76f8596746\\exec-be3d3920-8989-4b93-ad45-05dcb389d5ae.png"
+    }
+  ]
+}
