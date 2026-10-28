@@ -20,6 +20,7 @@ namespace ChainKnights.Client.Menu
             public Action Deck;
             public Action Gacha;
             public Action Collection;
+            public Action Settings;
             public Action<string> Toast;
         }
 
@@ -67,7 +68,7 @@ namespace ChainKnights.Client.Menu
                 new Tile { Eyebrow = "DECK", Title = "덱 편성", Status = $"직업마다 10장 · {CardText.JobName(profile.MainJob)} 조작", Icon = "Cards/card_back", OnClick = actions.Deck },
                 new Tile { Eyebrow = "SUPPLY", Title = "길드 보급", Status = $"카드 뽑기 · 길드 증표 {profile.Tokens}", Icon = "Gacha/gacha_chest", OnClick = actions.Gacha },
                 new Tile { Eyebrow = "ARCHIVE", Title = "카드 도감", Status = $"수집 {profile.Cards.Count} / {CardCatalog.All.Count} · 강화", Icon = "Icons/icon_signal_chain", OnClick = actions.Collection },
-                new Tile { Eyebrow = "OPTIONS", Title = "설정", Status = "소리 · 화면 · 준비 중", Icon = "UI/ui_cost_coin", OnClick = () => actions.Toast("설정은 준비 중입니다") },
+                new Tile { Eyebrow = "OPTIONS", Title = "설정", Status = "소리 · 화면 · 전투 · 저장", Icon = "UI/ui_cost_coin", OnClick = actions.Settings },
             };
 
             // 배치: 출격 타일은 가로 전체·높이 150, 나머지는 2열 그리드 높이 118
@@ -102,7 +103,7 @@ namespace ChainKnights.Client.Menu
         /// </summary>
         private static void Character(Transform layer, PlayerProfile profile, MonoBehaviour host)
         {
-            var window = Ui.Figure(layer, profile.MainJob, 700, 820, out var figure);
+            var window = Ui.Figure(layer, profile.MainJob, 700, 820, out var figure, clerk: true);
             window.BottomLeft(60, 0, 700, 820);
             host.StartCoroutine(Breathe(figure.rectTransform));
 
@@ -114,7 +115,7 @@ namespace ChainKnights.Client.Menu
             var bubble = Ui.Bubble(layer, "Speech");
             bubble.rectTransform.TopLeft(470, 150, 380, 128);
             bubble.AddShadow(0.5f, 4);
-            var who = Ui.Label(bubble.transform, "접수원", Ui.Caption, Ui.GoldDark, TextAnchor.UpperLeft, bold: true);
+            var who = Ui.Label(bubble.transform, "마르그리트 · 길드 접수원", Ui.Caption, Ui.PaperInk, TextAnchor.UpperLeft, bold: true);
             who.rectTransform.TopLeft(22, 14, 300, 16);
             var body = Ui.Label(bubble.transform, text, Ui.Small, problem != null ? Ui.Wax : Ui.Hex("#2B2A30"), TextAnchor.UpperLeft);
             body.rectTransform.Inset(22, 24, 18, 34);
@@ -155,7 +156,7 @@ namespace ChainKnights.Client.Menu
             glow.color = Ui.GoldHi.WithAlpha(0);
             glow.transform.SetSiblingIndex(0);
 
-            var eyebrow = Ui.Label(plate.transform, tile.Eyebrow, Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
+            var eyebrow = Ui.Banner(plate.transform, tile.Eyebrow, Ui.Caption, Ui.Gold, TextAnchor.UpperLeft);
             eyebrow.rectTransform.TopLeft(22, 14, 300, 16);
             var title = Ui.Heading(plate.transform, tile.Title, tile.Primary ? Ui.H1 : Ui.H2, tile.Primary ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
             title.rectTransform.TopLeft(22, tile.Primary ? 34 : 30, w - 120, tile.Primary ? 56 : 40);

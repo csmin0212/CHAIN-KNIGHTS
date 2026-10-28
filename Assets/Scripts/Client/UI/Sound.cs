@@ -9,8 +9,21 @@ namespace ChainKnights.Client.UI
     /// </summary>
     public static class Sound
     {
-        private const float SfxVolume = 0.8f;
-        private const float MusicVolume = 0.35f;
+        private const float BaseSfx = 0.8f;
+        private const float BaseMusic = 0.35f;
+        private static float master = 1f, musicScale = 0.8f, sfxScale = 1f;
+        private static float SfxVolume => BaseSfx * master * sfxScale;
+        private static float MusicVolume => BaseMusic * master * musicScale;
+
+        /// <summary>설정의 음량 (0~1)을 적용한다.</summary>
+        public static void ApplyVolumes(float masterVolume, float musicVolume, float sfxVolume)
+        {
+            master = masterVolume;
+            musicScale = musicVolume;
+            sfxScale = sfxVolume;
+            if (music != null)
+                music.volume = MusicVolume;
+        }
 
         private static readonly Dictionary<string, AudioClip> cache = new Dictionary<string, AudioClip>();
         private static AudioSource sfx;

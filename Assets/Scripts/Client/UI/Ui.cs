@@ -620,12 +620,12 @@ namespace ChainKnights.Client.UI
         /// <summary>고스트 버튼: 플레이트 + 글자. 호버하면 테두리가 황동으로 밝아진다. 보통 버튼은 전부 이것.</summary>
         public static Button FrameButton(Transform parent, string text, int size, Action onClick, out Text label)
         {
-            var outer = Box(parent, text, Line, 5);
-            var glow = Box(outer.transform, "Glow", GoldHi, 5);
+            var outer = Box(parent, text, Line, 22);
+            var glow = Box(outer.transform, "Glow", GoldHi, 22);
             glow.rectTransform.Fill();
             glow.raycastTarget = false;
             glow.color = GoldHi.WithAlpha(0);
-            var inner = Box(outer.transform, "Fill", PanelColor.WithAlpha(0.96f), 4);
+            var inner = Box(outer.transform, "Fill", PanelColor.WithAlpha(0.96f), 21);
             inner.rectTransform.Fill(inset: 1);
             inner.raycastTarget = false;
             label = Label(outer.transform, text, size, Text, TextAnchor.MiddleCenter, bold: true);
@@ -636,8 +636,8 @@ namespace ChainKnights.Client.UI
         /// <summary>주요 버튼: 황동 채움에 잉크 글씨. 결정은 아니지만 가장 먼저 누를 버튼 (다시 하기, 뽑기).</summary>
         public static Button PrimaryButton(Transform parent, string text, int size, Action onClick, out Text label)
         {
-            var fill = Box(parent, text, Gold, 5);
-            var glow = Box(fill.transform, "Glow", GoldHi, 5);
+            var fill = Box(parent, text, Gold, 22);
+            var glow = Box(fill.transform, "Glow", GoldHi, 22);
             glow.rectTransform.Fill();
             glow.raycastTarget = false;
             glow.color = GoldHi.WithAlpha(0);

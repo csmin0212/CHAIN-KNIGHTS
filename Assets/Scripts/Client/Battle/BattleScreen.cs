@@ -20,7 +20,7 @@ namespace ChainKnights.Client.Battle
     /// </summary>
     public sealed partial class BattleScreen : MonoBehaviour
     {
-        private const float PlanSeconds = 20f;
+        private float PlanSeconds => GameSettings.PlanSeconds;
         private const int Me = 0;
         private const int ArthurHp = 6000; // 임시 수치. 직업 기본 능력치가 정해지면 바꾼다.
         private const int ArthurDefense = 100;
@@ -34,6 +34,7 @@ namespace ChainKnights.Client.Battle
         private PlayerProfile profile;
         private GachaScreen gacha;
         private QuestDef quest;
+        private bool settingsOpen;
         private string setupRegion;
         private List<(string name, string amount)> lastReward;
 
@@ -122,7 +123,11 @@ namespace ChainKnights.Client.Battle
             profile = ProfileStore.Load();
             myJob = profile.MainJob;
 
-            ShowHome();
+            GameSettings.ApplyAll();
+            if (Environment.GetCommandLineArgs().Contains("-autoshot"))
+                ShowHome();
+            else
+                ShowTitle();
             StartAutoShotIfRequested();
         }
 
@@ -142,6 +147,7 @@ namespace ChainKnights.Client.Battle
         {
             StopAllCoroutines();
             Time.timeScale = 1f;
+            settingsOpen = false;
             session = null;
             resolving = false;
             if (toastGroup != null)
@@ -154,6 +160,17 @@ namespace ChainKnights.Client.Battle
 
         // ───────────────────────── 메인 메뉴 · 덱 편성 ─────────────────────────
 
+        private void ShowTitle()
+        {
+            ClearScreens();
+            ApplyBackground("Backgrounds/bg_title");
+            Sound.Music("bgm_lobby");
+            string summary = profile.ClearedQuests.Count > 0 || profile.Renown > 0
+                ? $"이어서 · {profile.Name} ({CardText.JobName(profile.MainJob)}) · 깬 의뢰 {profile.ClearedQuests.Count} / {QuestCatalog.All.Count} · 명성 {profile.Renown:N0}"
+                : null;
+            TitleScreen.Build(overlayLayer, this, summary, ShowHome);
+        }
+
         private void ShowHome()
         {
             ClearScreens();
@@ -165,8 +182,73 @@ namespace ChainKnights.Client.Battle
                 Deck = ShowDeck,
                 Gacha = ShowGacha,
                 Collection = ShowCollection,
+                Settings = () => OpenSettings(null),
                 Toast = Toast,
             });
+        }
+
+        /// <summary>설정 모달. 전투 중이면 시간을 멈추고, 닫으면 다시 흐른다.</summary>
+        private void OpenSettings(Action onClosed)
+        {
+            if (settingsOpen)
+                return;
+            settingsOpen = true;
+            bool inBattle = session != null;
+            if (inBattle)
+                Time.timeScale = 0f;
+            new SettingsScreen(Toast, () =>
+            {
+                settingsOpen = false;
+                if (inBattle)
+                    Time.timeScale = 1f;
+                onClosed?.Invoke();
+            }, ResetSave).Build(overlayLayer);
+        }
+
+        private void ResetSave()
+        {
+            profile = PlayerProfile.CreateNew();
+            ProfileStore.Save(profile);
+            myJob = profile.MainJob;
+            quest = null;
+            setupRegion = null;
+            GameSettings.TutorialDone = false;
+            Toast("저장을 지우고 처음부터 시작합니다");
+            ShowTitle();
+        }
+
+        /// <summary>전투 일시정지: 설정 · 출격 준비로 · 접수대로.</summary>
+        private void OpenPause()
+        {
+            if (settingsOpen || session == null)
+                return;
+            settingsOpen = true;
+            Time.timeScale = 0f;
+            var pause = Ui.Rect(overlayLayer, "Pause").Fill();
+            Ui.Backdrop(pause, 0.7f, blockClicks: true);
+            var panel = Ui.Frame(pause, "Panel");
+            ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 420, 330);
+            var title = Ui.Heading(panel.transform, "일시정지", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
+            title.rectTransform.TopLeft(0, 20, 404, 40);
+            void Close()
+            {
+                settingsOpen = false;
+                Time.timeScale = 1f;
+                Destroy(pause.gameObject);
+            }
+            var resume = Ui.PrimaryButton(panel.transform, "계속하기  Esc", Ui.Body, Close, out _);
+            ((RectTransform)resume.transform).TopLeft(32, 84, 340, 48);
+            var settings = Ui.FrameButton(panel.transform, "설정", Ui.Body, () =>
+            {
+                Destroy(pause.gameObject);
+                settingsOpen = false;
+                OpenSettings(OpenPause);
+            }, out _);
+            ((RectTransform)settings.transform).TopLeft(32, 144, 340, 48);
+            var giveUp = Ui.FrameButton(panel.transform, "의뢰 포기 · 출격 준비로", Ui.Body, () => { Close(); ShowSetup(); }, out var giveUpLabel);
+            giveUpLabel.color = Ui.Danger;
+            ((RectTransform)giveUp.transform).TopLeft(32, 204, 340, 48);
+            pause.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;
         }
 
         private void ShowDeck()
@@ -577,7 +659,7 @@ namespace ChainKnights.Client.Battle
             timerLabel.AddOutline(0.8f, 2);
 
             // 오른쪽 위: 설정 단추, 속성 상성 바퀴
-            var menu = Ui.FrameButton(battleLayer, "≡", Ui.H3, () => Toast("설정은 준비 중입니다"), out _);
+            var menu = Ui.FrameButton(battleLayer, "≡", Ui.H3, OpenPause, out _);
             ((RectTransform)menu.transform).TopRight(24, 24, 44, 44);
             BuildElementWheel();
         }
@@ -901,7 +983,9 @@ namespace ChainKnights.Client.Battle
         private void Update()
         {
             PulseTelegraphs();
-            if (session == null || resolving || session.Phase != BattlePhase.Planning)
+            if (session != null && !settingsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                OpenPause();
+            if (session == null || resolving || session.Phase != BattlePhase.Planning || settingsOpen)
                 return;
 
             float dt = Time.deltaTime;
@@ -1451,6 +1535,7 @@ namespace ChainKnights.Client.Battle
         /// </summary>
         private IEnumerator PlayResolution(IReadOnlyList<BattleEvent> events)
         {
+            Time.timeScale = GameSettings.BattleSpeed;
             StartCoroutine(FadeGroup(handGroup, 0, 0.2f));
             StartCoroutine(FadeGroup(controlsGroup, 0.45f, 0.2f));
             telegraphed.Clear();
@@ -1561,6 +1646,7 @@ namespace ChainKnights.Client.Battle
             SyncShown();
             RefreshView();
             yield return new WaitForSeconds(0.3f);
+            Time.timeScale = 1f;
 
             if (session.Phase == BattlePhase.Ended)
                 ShowResult();
@@ -2076,9 +2162,10 @@ namespace ChainKnights.Client.Battle
         /// <summary>히트스톱: 강한 타격 순간에 시간을 거의 멈춘다.</summary>
         private static IEnumerator HitStop(float seconds)
         {
+            float before = Time.timeScale;
             Time.timeScale = 0.05f;
             yield return new WaitForSecondsRealtime(seconds);
-            Time.timeScale = 1f;
+            Time.timeScale = before;
         }
 
         /// <summary>보스 컷인: 어두운 띠 위로 적 그림이 오른쪽에서 왼쪽으로 지나가고, 기술 이름이 크게 찍힌다.</summary>

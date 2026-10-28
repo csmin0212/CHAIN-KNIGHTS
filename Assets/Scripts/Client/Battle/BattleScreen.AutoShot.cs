@@ -46,9 +46,21 @@ namespace ChainKnights.Client.Battle
             private IEnumerator Run(bool raid)
             {
                 // 메인 메뉴 → 덱 편성 → 출격 준비 → 전투
+                screen.ShowTitle();
+                yield return new WaitForSeconds(1.4f);
+                Shot("00_title");
+                yield return null;
+                screen.ShowHome();
                 yield return new WaitForSeconds(1.2f);
                 // 찍기는 그 프레임 끝에 일어나므로, 찍은 다음 한 프레임 넘기고 화면을 바꾼다.
                 Shot("00_home");
+                yield return null;
+                screen.OpenSettings(null);
+                yield return new WaitForSeconds(0.5f);
+                Shot("00_settings");
+                yield return null;
+                screen.ShowHome();
+                yield return new WaitForSeconds(0.3f);
                 yield return null;
                 screen.ShowDeck();
                 yield return new WaitForSeconds(0.8f);
