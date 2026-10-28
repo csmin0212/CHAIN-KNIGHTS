@@ -1,0 +1,816 @@
+{
+  "version": 2,
+  "style": "Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark.",
+  "source": "Tools/ArtPipeline/generate_v2_prompts.py",
+  "assets": [
+    {
+      "name": "Characters/arthur_full_warrior.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Garen, 18, broad-shouldered, auburn short hair brushing the eyes, amber-orange eyes, light plate breastplate with leather sleeves, a torn red scarf, a greatsword over the shoulder, fanged grin. Expression: neutral. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Accent color: burnt orange #E0562F accents on steel. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_warrior_smile.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Garen, 18, broad-shouldered, auburn short hair brushing the eyes, amber-orange eyes, light plate breastplate with leather sleeves, a torn red scarf, a greatsword over the shoulder, fanged grin. Expression: smiling wide. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Accent color: burnt orange #E0562F accents on steel. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_warrior_trouble.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Garen, 18, broad-shouldered, auburn short hair brushing the eyes, amber-orange eyes, light plate breastplate with leather sleeves, a torn red scarf, a greatsword over the shoulder, fanged grin. Expression: troubled, furrowed brow. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Accent color: burnt orange #E0562F accents on steel. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_warrior.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Garen, 18, broad-shouldered, auburn short hair brushing the eyes, amber-orange eyes, light plate breastplate with leather sleeves, a torn red scarf, a greatsword over the shoulder, fanged grin. Expression: neutral. bust from the chest up, facing the viewer. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Accent color: burnt orange #E0562F accents on steel. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_smile.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Garen, 18, broad-shouldered, auburn short hair brushing the eyes, amber-orange eyes, light plate breastplate with leather sleeves, a torn red scarf, a greatsword over the shoulder, fanged grin. Expression: smiling wide. bust from the chest up, facing the viewer. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Accent color: burnt orange #E0562F accents on steel. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_trouble.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Garen, 18, broad-shouldered, auburn short hair brushing the eyes, amber-orange eyes, light plate breastplate with leather sleeves, a torn red scarf, a greatsword over the shoulder, fanged grin. Expression: troubled, furrowed brow. bust from the chest up, facing the viewer. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Accent color: burnt orange #E0562F accents on steel. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Arthurs/arthur_portrait_warrior.png",
+      "size": "512x512",
+      "prompt": "Square portrait icon for CHAIN KNIGHTS, head and shoulders, centered. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Garen, 18, broad-shouldered, auburn short hair brushing the eyes, amber-orange eyes, light plate breastplate with leather sleeves, a torn red scarf, a greatsword over the shoulder, fanged grin. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Opaque simple backdrop in a darker tone of burnt orange #E0562F accents on steel."
+    },
+    {
+      "name": "Characters/arthur_full_guardian.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Isa, 24, tallest and sturdiest, dark navy short hair tucked behind the left ear, steel-blue sharp eyes, full heavy plate with a tower shield bearing a compass-and-chain crest, short red-lined cape, calm faint smile. Expression: neutral. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Accent color: navy blue #3E6FB5 accents with gold trim. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_guardian_smile.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Isa, 24, tallest and sturdiest, dark navy short hair tucked behind the left ear, steel-blue sharp eyes, full heavy plate with a tower shield bearing a compass-and-chain crest, short red-lined cape, calm faint smile. Expression: smiling wide. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Accent color: navy blue #3E6FB5 accents with gold trim. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_guardian_trouble.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Isa, 24, tallest and sturdiest, dark navy short hair tucked behind the left ear, steel-blue sharp eyes, full heavy plate with a tower shield bearing a compass-and-chain crest, short red-lined cape, calm faint smile. Expression: troubled, furrowed brow. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Accent color: navy blue #3E6FB5 accents with gold trim. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_guardian.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Isa, 24, tallest and sturdiest, dark navy short hair tucked behind the left ear, steel-blue sharp eyes, full heavy plate with a tower shield bearing a compass-and-chain crest, short red-lined cape, calm faint smile. Expression: neutral. bust from the chest up, facing the viewer. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Accent color: navy blue #3E6FB5 accents with gold trim. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_smile.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Isa, 24, tallest and sturdiest, dark navy short hair tucked behind the left ear, steel-blue sharp eyes, full heavy plate with a tower shield bearing a compass-and-chain crest, short red-lined cape, calm faint smile. Expression: smiling wide. bust from the chest up, facing the viewer. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Accent color: navy blue #3E6FB5 accents with gold trim. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_trouble.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Isa, 24, tallest and sturdiest, dark navy short hair tucked behind the left ear, steel-blue sharp eyes, full heavy plate with a tower shield bearing a compass-and-chain crest, short red-lined cape, calm faint smile. Expression: troubled, furrowed brow. bust from the chest up, facing the viewer. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Accent color: navy blue #3E6FB5 accents with gold trim. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Arthurs/arthur_portrait_guardian.png",
+      "size": "512x512",
+      "prompt": "Square portrait icon for CHAIN KNIGHTS, head and shoulders, centered. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Isa, 24, tallest and sturdiest, dark navy short hair tucked behind the left ear, steel-blue sharp eyes, full heavy plate with a tower shield bearing a compass-and-chain crest, short red-lined cape, calm faint smile. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Opaque simple backdrop in a darker tone of navy blue #3E6FB5 accents with gold trim."
+    },
+    {
+      "name": "Characters/arthur_full_mage.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lumiere, 21, slender, long black-violet wavy hair with one braid, amethyst eyes, off-shoulder black robe with violet lining, crystal-tipped staff, belt of potion vials, knowing smirk. Expression: neutral. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Accent color: violet #8A72C4 accents on black. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_mage_smile.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lumiere, 21, slender, long black-violet wavy hair with one braid, amethyst eyes, off-shoulder black robe with violet lining, crystal-tipped staff, belt of potion vials, knowing smirk. Expression: smiling wide. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Accent color: violet #8A72C4 accents on black. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_mage_trouble.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lumiere, 21, slender, long black-violet wavy hair with one braid, amethyst eyes, off-shoulder black robe with violet lining, crystal-tipped staff, belt of potion vials, knowing smirk. Expression: troubled, furrowed brow. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Accent color: violet #8A72C4 accents on black. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_mage.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lumiere, 21, slender, long black-violet wavy hair with one braid, amethyst eyes, off-shoulder black robe with violet lining, crystal-tipped staff, belt of potion vials, knowing smirk. Expression: neutral. bust from the chest up, facing the viewer. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Accent color: violet #8A72C4 accents on black. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_mage_smile.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lumiere, 21, slender, long black-violet wavy hair with one braid, amethyst eyes, off-shoulder black robe with violet lining, crystal-tipped staff, belt of potion vials, knowing smirk. Expression: smiling wide. bust from the chest up, facing the viewer. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Accent color: violet #8A72C4 accents on black. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_mage_trouble.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lumiere, 21, slender, long black-violet wavy hair with one braid, amethyst eyes, off-shoulder black robe with violet lining, crystal-tipped staff, belt of potion vials, knowing smirk. Expression: troubled, furrowed brow. bust from the chest up, facing the viewer. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Accent color: violet #8A72C4 accents on black. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Arthurs/arthur_portrait_mage.png",
+      "size": "512x512",
+      "prompt": "Square portrait icon for CHAIN KNIGHTS, head and shoulders, centered. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lumiere, 21, slender, long black-violet wavy hair with one braid, amethyst eyes, off-shoulder black robe with violet lining, crystal-tipped staff, belt of potion vials, knowing smirk. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Opaque simple backdrop in a darker tone of violet #8A72C4 accents on black."
+    },
+    {
+      "name": "Characters/arthur_full_priest.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Selin, 19, slim, golden mid-length hair tied with a small leaf, light green eyes, white monk robe with a green hooded cloak, a thick scripture book and a shoulder bag, bright open smile. Expression: neutral. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Accent color: mint green #6FC08A accents on white. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_priest_smile.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Selin, 19, slim, golden mid-length hair tied with a small leaf, light green eyes, white monk robe with a green hooded cloak, a thick scripture book and a shoulder bag, bright open smile. Expression: smiling wide. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Accent color: mint green #6FC08A accents on white. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_full_priest_trouble.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Selin, 19, slim, golden mid-length hair tied with a small leaf, light green eyes, white monk robe with a green hooded cloak, a thick scripture book and a shoulder bag, bright open smile. Expression: troubled, furrowed brow. full body standing, relaxed heroic pose, slight 3/4 turn toward the viewer's right. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Accent color: mint green #6FC08A accents on white. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_priest.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Selin, 19, slim, golden mid-length hair tied with a small leaf, light green eyes, white monk robe with a green hooded cloak, a thick scripture book and a shoulder bag, bright open smile. Expression: neutral. bust from the chest up, facing the viewer. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Accent color: mint green #6FC08A accents on white. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_priest_smile.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Selin, 19, slim, golden mid-length hair tied with a small leaf, light green eyes, white monk robe with a green hooded cloak, a thick scripture book and a shoulder bag, bright open smile. Expression: smiling wide. bust from the chest up, facing the viewer. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Accent color: mint green #6FC08A accents on white. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Characters/arthur_bust_priest_trouble.png",
+      "size": "1200x1200",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Selin, 19, slim, golden mid-length hair tied with a small leaf, light green eyes, white monk robe with a green hooded cloak, a thick scripture book and a shoulder bag, bright open smile. Expression: troubled, furrowed brow. bust from the chest up, facing the viewer. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Accent color: mint green #6FC08A accents on white. Transparent background, 6px white sticker outline around the whole figure."
+    },
+    {
+      "name": "Arthurs/arthur_portrait_priest.png",
+      "size": "512x512",
+      "prompt": "Square portrait icon for CHAIN KNIGHTS, head and shoulders, centered. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Selin, 19, slim, golden mid-length hair tied with a small leaf, light green eyes, white monk robe with a green hooded cloak, a thick scripture book and a shoulder bag, bright open smile. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Opaque simple backdrop in a darker tone of mint green #6FC08A accents on white."
+    },
+    {
+      "name": "Characters/npc_clerk_full.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Marguerite, 23, grey-brown hair in an updo with a quill tucked in, grey-green eyes behind round glasses, guild uniform of a dark navy vest over a white shirt with brass buttons, arm sleeves, holding a stack of papers and a wax-seal stamp. Expression: polite professional smile. Full body standing behind a guild counter implied off-frame, facing the viewer. Transparent background, 6px white sticker outline."
+    },
+    {
+      "name": "Characters/npc_clerk_bust.png",
+      "size": "1200x1200",
+      "prompt": "Bust render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Marguerite, 23, grey-brown hair in an updo with a quill tucked in, grey-green eyes behind round glasses, guild uniform of a dark navy vest over a white shirt with brass buttons, arm sleeves, holding a stack of papers and a wax-seal stamp. Expression: polite professional smile. Chest up, facing the viewer. Transparent background, 6px white sticker outline."
+    },
+    {
+      "name": "Characters/npc_clerk_full_smile.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Marguerite, 23, grey-brown hair in an updo with a quill tucked in, grey-green eyes behind round glasses, guild uniform of a dark navy vest over a white shirt with brass buttons, arm sleeves, holding a stack of papers and a wax-seal stamp. Expression: beaming, pushing up her glasses. Full body standing behind a guild counter implied off-frame, facing the viewer. Transparent background, 6px white sticker outline."
+    },
+    {
+      "name": "Characters/npc_clerk_bust_smile.png",
+      "size": "1200x1200",
+      "prompt": "Bust render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Marguerite, 23, grey-brown hair in an updo with a quill tucked in, grey-green eyes behind round glasses, guild uniform of a dark navy vest over a white shirt with brass buttons, arm sleeves, holding a stack of papers and a wax-seal stamp. Expression: beaming, pushing up her glasses. Chest up, facing the viewer. Transparent background, 6px white sticker outline."
+    },
+    {
+      "name": "Characters/npc_clerk_full_trouble.png",
+      "size": "1200x2000",
+      "prompt": "Character sheet render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Marguerite, 23, grey-brown hair in an updo with a quill tucked in, grey-green eyes behind round glasses, guild uniform of a dark navy vest over a white shirt with brass buttons, arm sleeves, holding a stack of papers and a wax-seal stamp. Expression: troubled, hiding half her face behind the papers. Full body standing behind a guild counter implied off-frame, facing the viewer. Transparent background, 6px white sticker outline."
+    },
+    {
+      "name": "Characters/npc_clerk_bust_trouble.png",
+      "size": "1200x1200",
+      "prompt": "Bust render for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Marguerite, 23, grey-brown hair in an updo with a quill tucked in, grey-green eyes behind round glasses, guild uniform of a dark navy vest over a white shirt with brass buttons, arm sleeves, holding a stack of papers and a wax-seal stamp. Expression: troubled, hiding half her face behind the papers. Chest up, facing the viewer. Transparent background, 6px white sticker outline."
+    },
+    {
+      "name": "Enemies/enemy_golem.png",
+      "size": "400x400",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. A round rock creature, 3 heads tall, one big glowing eye, short legs, oversized stone fists, a single glowing rune on its belly. Light grey stone so the game can tint it per element. Round simple outlines, cute but punchy. Transparent background."
+    },
+    {
+      "name": "Enemies/enemy_knight_bors.png",
+      "size": "600x600",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Bors: a burly middle-aged warrior adventurer with a scar across the nose, two-handed axe, burnt-orange accents, no helmet (face visible). Rough angular linework. Full body, battle stance. Transparent background."
+    },
+    {
+      "name": "Enemies/enemy_knight_nadezhda.png",
+      "size": "600x600",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Nadezhda: a cool woman knight with a long braid, spear and round shield, ice-blue accents, no helmet. Angular linework. Full body, guard stance. Transparent background."
+    },
+    {
+      "name": "Enemies/enemy_knight_lamorak.png",
+      "size": "600x600",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Lamorak: a lean dual-dagger assassin-knight with a green scarf and a crooked smile, wind-green accents. Angular linework. Full body, low crouch. Transparent background."
+    },
+    {
+      "name": "Enemies/boss_glacies_body.png",
+      "size": "800x600",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Glacies, the frost dragon: body only (no claws or wings), facing left, ice-crystal scales, white glowing eyes, a blue core in the chest. Outlines break into straight crystalline segments. Cel shading. Transparent background."
+    },
+    {
+      "name": "Enemies/boss_glacies_claw.png",
+      "size": "400x300",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Glacies' ice claw only, a forearm ending in three crystal talons, matching the body's crystalline linework. Transparent background."
+    },
+    {
+      "name": "Enemies/boss_glacies_wing.png",
+      "size": "400x300",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Glacies' frost wing only, membrane of ice sheets between crystal spars, matching the body's linework. Transparent background."
+    },
+    {
+      "name": "Enemies/enemy_chiari_fairy.png",
+      "size": "300x300",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. A tiny leaf fairy, 2.5 heads tall, holding a glowing seed, round soft outlines. Transparent background."
+    },
+    {
+      "name": "Enemies/enemy_gold_fairy.png",
+      "size": "300x300",
+      "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. A tiny bell-shaped gold fairy with coin-purse wings, round soft outlines. Transparent background."
+    },
+    {
+      "name": "Backgrounds/bg_guild_desk.png",
+      "size": "1920x1080",
+      "prompt": "Anime background: an adventurer guild reception counter seen from the lobby, the desk occupying the left third, quest board with pinned papers, warm lamp light, evening. No characters, no text. Painterly anime background, slightly blurred for UI overlay."
+    },
+    {
+      "name": "Backgrounds/bg_result.png",
+      "size": "1920x1080",
+      "prompt": "Anime background: the guild hall at night, long table with mugs, fireplace glow on the right, empty. No characters, no text."
+    },
+    {
+      "name": "Cards/card_frame_silver.png",
+      "size": "460x644",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Card frame only, portrait, transparent interior, slim silver rounded border with a top-left circular medal socket and a top-right COST plate socket, bottom 18% a dark number plate area. Flat, clean, no text."
+    },
+    {
+      "name": "Cards/card_frame_gold.png",
+      "size": "460x644",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Same card frame in warm gold."
+    },
+    {
+      "name": "Cards/card_frame_prism.png",
+      "size": "460x644",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Same card frame in white-gold with a faint prismatic sheen along the edges."
+    },
+    {
+      "name": "Icons/icon_kind_physical.png",
+      "size": "128x128",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white sword glyph on a burnt-orange disc with a thin dark rim. No text."
+    },
+    {
+      "name": "Icons/icon_kind_magic.png",
+      "size": "128x128",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white four-point star glyph on a violet disc."
+    },
+    {
+      "name": "Icons/icon_kind_heal.png",
+      "size": "128x128",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white cross glyph on a green disc."
+    },
+    {
+      "name": "Icons/icon_kind_support.png",
+      "size": "128x128",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white upward arrow glyph on a gold disc."
+    },
+    {
+      "name": "Icons/icon_kind_hinder.png",
+      "size": "128x128",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white downward arrow glyph on a magenta disc."
+    },
+    {
+      "name": "Icons/icon_kind_defense.png",
+      "size": "128x128",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white shield glyph on a blue disc."
+    },
+    {
+      "name": "UI/ui_cost_gem.png",
+      "size": "64x64",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A small faceted blue crystal gem, flat cel style, transparent background."
+    },
+    {
+      "name": "UI/ui_cost_gem_empty.png",
+      "size": "64x64",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. The same gem, dark grey and unlit."
+    },
+    {
+      "name": "UI/ui_round_button_red.png",
+      "size": "256x256",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round red game button with a dark rim and a soft top highlight, empty center for text, flat cel style."
+    },
+    {
+      "name": "UI/ui_round_button_blue.png",
+      "size": "256x256",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round blue game button, same style."
+    },
+    {
+      "name": "UI/ui_element_wheel.png",
+      "size": "160x160",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A thin dark ring with five evenly spaced small circular sockets, no glyphs (the game draws them)."
+    },
+    {
+      "name": "UI/ui_medal.png",
+      "size": "128x128",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round gold medallion rim with an empty dark center, flat cel style."
+    },
+    {
+      "name": "UI/ui_speech_bubble.png",
+      "size": "512x160",
+      "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A white rounded speech bubble with a small tail at the bottom-left, thin dark outline, 9-slice friendly straight edges."
+    },
+    {
+      "name": "Cards/card_1.png",
+      "size": "800x632",
+      "card": 1,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: young squire with a wooden training sword and a red headband. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop."
+    },
+    {
+      "name": "Cards/card_3.png",
+      "size": "800x632",
+      "card": 3,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: Gawain's younger brother, twin blades, sun-gold hair. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_7.png",
+      "size": "800x632",
+      "card": 7,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the hunter king, a hunting horn and a great boar-spear. a Round Table knight in full plate with a heraldic crest. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_11.png",
+      "size": "800x632",
+      "card": 11,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: an old-fashioned knight with a tabard of blue and white checks. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_14.png",
+      "size": "800x632",
+      "card": 14,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a storyteller knight with a scroll tucked in his belt. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_16.png",
+      "size": "800x632",
+      "card": 16,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a bold dual-wielding assassin-knight with a green scarf, rival of the party (same person as the enemy boss). a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_19.png",
+      "size": "800x632",
+      "card": 19,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a pale noblewoman with white gloves, silver hair, wistful. a court knight or noblewoman in light elegant gear. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_21.png",
+      "size": "800x632",
+      "card": 21,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a knight who turns into a wolf: wolf-fur cloak and amber eyes. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_25.png",
+      "size": "800x632",
+      "card": 25,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a stern ranger with a long bow and a hawk. a court knight or noblewoman in light elegant gear. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_28.png",
+      "size": "800x632",
+      "card": 28,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a dragon-slaying hero with a fire-scarred shield. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: a sly sideways glance, chains, poison vials, or a hex sigil in hand. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_31.png",
+      "size": "800x632",
+      "card": 31,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a bitter king in a dark cloak and iron crown. a Round Table knight in full plate with a heraldic crest. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_33.png",
+      "size": "800x632",
+      "card": 33,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a charming vagabond knight with a crooked grin. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_35.png",
+      "size": "800x632",
+      "card": 35,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a radiant priestess with a sun-disc staff. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_37.png",
+      "size": "800x632",
+      "card": 37,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a knight whose armor is cracked and leaking fire. a knight consumed by a black void. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_39.png",
+      "size": "800x632",
+      "card": 39,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a cunning Greek wanderer with a bronze helm pushed back and a coil of rope. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: bracing behind a raised shield or guard, feet planted. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop."
+    },
+    {
+      "name": "Cards/card_41.png",
+      "size": "800x632",
+      "card": 41,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a brash young knight with a dented helm under his arm. a Round Table knight in full plate with a heraldic crest. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_45.png",
+      "size": "800x632",
+      "card": 45,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the old king restored: white beard, dragon-crested crown. an ancient king restored to youth. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_49.png",
+      "size": "800x632",
+      "card": 49,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a towering knight in red iron armor with a tower shield. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: bracing behind a raised shield or guard, feet planted. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_51.png",
+      "size": "800x632",
+      "card": 51,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: Isolde's loyal handmaiden with a potion bottle. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_55.png",
+      "size": "800x632",
+      "card": 55,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a cool spear-wielding woman knight with a braid, rival of the party (same person as the enemy boss). a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_58.png",
+      "size": "800x632",
+      "card": 58,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a wise old enchantress with a lantern. a court knight or noblewoman in light elegant gear. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_61.png",
+      "size": "800x632",
+      "card": 61,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a protective lady knight with a crystal-blue pavise. a court knight or noblewoman in light elegant gear. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: bracing behind a raised shield or guard, feet planted. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_64.png",
+      "size": "800x632",
+      "card": 64,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a cruel castellan knight with a spiked gauntlet. a Round Table knight in full plate with a heraldic crest. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: bracing behind a raised shield or guard, feet planted. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_67.png",
+      "size": "800x632",
+      "card": 67,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the innocent grail knight, bright eyes, red tunic over mail. a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_69.png",
+      "size": "800x632",
+      "card": 69,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a lady whose steps leave frost flowers. a court knight or noblewoman in light elegant gear. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_71.png",
+      "size": "800x632",
+      "card": 71,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a hammer-wielding giant of a knight with a stormy beard. a Round Table knight in full plate with a heraldic crest. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_73.png",
+      "size": "800x632",
+      "card": 73,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the swan knight: white armor and a swan-prow boat. an armored enforcer knight. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: bracing behind a raised shield or guard, feet planted. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_75.png",
+      "size": "800x632",
+      "card": 75,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a valkyrie in winged helm with a frost spear. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_77.png",
+      "size": "800x632",
+      "card": 77,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: an elderly mentor knight with a cane-sword. a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop."
+    },
+    {
+      "name": "Cards/card_79.png",
+      "size": "800x632",
+      "card": 79,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a disgraced knight seeking redemption, torn green cloak. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_81.png",
+      "size": "800x632",
+      "card": 81,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the sharp-tongued seneschal with a whistle and a wooden lance. a drill instructor knight. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_84.png",
+      "size": "800x632",
+      "card": 84,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a burly middle-aged warrior with a two-handed axe and a scar, rival of the party (same person as the enemy boss). a foreign warlord in exotic armor. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_87.png",
+      "size": "800x632",
+      "card": 87,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a stout Cornish duke with a boar crest. a Round Table knight in full plate with a heraldic crest. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_91.png",
+      "size": "800x632",
+      "card": 91,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: Gawain's suspicious brother, narrow eyes, hooked dagger. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_95.png",
+      "size": "800x632",
+      "card": 95,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a sharp-witted damsel with a riding crop. a court knight or noblewoman in light elegant gear. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_99.png",
+      "size": "800x632",
+      "card": 99,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a patient lady knight with a lance and a horse-head shield. a court knight or noblewoman in light elegant gear. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_101.png",
+      "size": "800x632",
+      "card": 101,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a knight who proves himself to his wife: rose-crested shield. a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_103.png",
+      "size": "800x632",
+      "card": 103,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: Merlin's sister, star-charts and an astrolabe. a court knight or noblewoman in light elegant gear. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_106.png",
+      "size": "800x632",
+      "card": 106,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a wily baron with a ledger and poison rings. a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: a sly sideways glance, chains, poison vials, or a hex sigil in hand. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_109.png",
+      "size": "800x632",
+      "card": 109,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a joking knight with a jester's bell on his sword. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_111.png",
+      "size": "800x632",
+      "card": 111,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the innocent grail knight, bright eyes, red tunic over mail. an armored enforcer knight. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_113.png",
+      "size": "800x632",
+      "card": 113,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a knight of the storm with a lightning-split blade. a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_115.png",
+      "size": "800x632",
+      "card": 115,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a huge swamp knight with a club and a riddle. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_118.png",
+      "size": "800x632",
+      "card": 118,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a scheming count with a hooked smile and a hawk. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_121.png",
+      "size": "800x632",
+      "card": 121,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a short commander in a bicorne hat, hand in coat, sabre. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_125.png",
+      "size": "800x632",
+      "card": 125,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a dark sorceress-knight with raven feathers. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_129.png",
+      "size": "800x632",
+      "card": 129,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a gentle lady with a healing spring and water lilies. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_131.png",
+      "size": "800x632",
+      "card": 131,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the knight of the lion, a lion cub at his side. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_134.png",
+      "size": "800x632",
+      "card": 134,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the loyal marshal, one-handed, holding Excalibur's scabbard. a calm tactician knight. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_137.png",
+      "size": "800x632",
+      "card": 137,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a sun fairy with daisy petals for a skirt. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: full body floating. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_139.png",
+      "size": "800x632",
+      "card": 139,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the swan knight: white armor and a swan-prow boat. a Round Table knight in full plate with a heraldic crest. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_141.png",
+      "size": "800x632",
+      "card": 141,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a stern bishop-knight with a radiant mace. a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_145.png",
+      "size": "800x632",
+      "card": 145,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a patient lady knight with a lance and a horse-head shield. an armored enforcer knight. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_147.png",
+      "size": "800x632",
+      "card": 147,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the maiden in white armor with a banner, short hair. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_149.png",
+      "size": "800x632",
+      "card": 149,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a crusader duke with a golden cross and black cape. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_152.png",
+      "size": "800x632",
+      "card": 152,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a melancholy harpist knight with a dark cloak. a Round Table knight in full plate with a heraldic crest. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_155.png",
+      "size": "800x632",
+      "card": 155,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a pale lady knight with white flowers in her hair. a court knight or noblewoman in light elegant gear. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_158.png",
+      "size": "800x632",
+      "card": 158,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a lanky knight of the marsh with mud-streaked boots. a Round Table knight in full plate with a heraldic crest. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_161.png",
+      "size": "800x632",
+      "card": 161,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a Saxon princess with a chalice and a knife behind her back. a mysterious hooded knight. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop."
+    },
+    {
+      "name": "Cards/card_165.png",
+      "size": "800x632",
+      "card": 165,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the loathly lady, veiled, with an owl. a court knight or noblewoman in light elegant gear. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: a sly sideways glance, chains, poison vials, or a hex sigil in hand. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_168.png",
+      "size": "800x632",
+      "card": 168,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a kidnapper knight in black with a cage key. a Round Table knight in full plate with a heraldic crest. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: a sly sideways glance, chains, poison vials, or a hex sigil in hand. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_171.png",
+      "size": "800x632",
+      "card": 171,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the Greek hero with a bronze spear and an ankle guard. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands."
+    },
+    {
+      "name": "Cards/card_173.png",
+      "size": "800x632",
+      "card": 173,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a court of dark fairies, one sitting on a thorn throne. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: a sly sideways glance, chains, poison vials, or a hex sigil in hand. Framing: full body floating. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_175.png",
+      "size": "800x632",
+      "card": 175,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the wounded fisher king with a fishing rod and a grail glow. a knight whose reflection moves on its own. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_177.png",
+      "size": "800x632",
+      "card": 177,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a golden-haired queen with a love-potion vial. a court knight or noblewoman in light elegant gear. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: a sly sideways glance, chains, poison vials, or a hex sigil in hand. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_179.png",
+      "size": "800x632",
+      "card": 179,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a crusader duke with a golden cross and black cape. an armored enforcer knight. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_181.png",
+      "size": "800x632",
+      "card": 181,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a Japanese shaman queen with a bronze mirror and hemp robe. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_185.png",
+      "size": "800x632",
+      "card": 185,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the innocent grail knight, bright eyes, red tunic over mail. a crusading knight seeking the grail. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_216.png",
+      "size": "800x632",
+      "card": 216,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a lily maiden drifting on a barge. a court knight or noblewoman in light elegant gear. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_219.png",
+      "size": "800x632",
+      "card": 219,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a trio of tiny music fairies with instruments. a bard fairy knight. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_221.png",
+      "size": "800x632",
+      "card": 221,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a round rock creature with one big eye and oversized fists (the game's golem enemy), carrying a glowing rune on its belly. Costume accent color: stone grey with one glowing rune. Linework: round simple outlines. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop."
+    },
+    {
+      "name": "Cards/card_222.png",
+      "size": "800x632",
+      "card": 222,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a round rock creature with one big eye and oversized fists (the game's golem enemy), carrying a glowing rune on its belly. Costume accent color: stone grey with one glowing rune. Linework: round simple outlines. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop."
+    },
+    {
+      "name": "Cards/card_223.png",
+      "size": "800x632",
+      "card": 223,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a round rock creature with one big eye and oversized fists (the game's golem enemy), carrying a glowing rune on its belly. Costume accent color: stone grey with one glowing rune. Linework: round simple outlines. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop."
+    },
+    {
+      "name": "Cards/card_225.png",
+      "size": "800x632",
+      "card": 225,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a black dog fairy with glowing eyes. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: full body floating. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_227.png",
+      "size": "800x632",
+      "card": 227,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a water-horse fairy with kelp mane. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_229.png",
+      "size": "800x632",
+      "card": 229,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a river fairy with wet hair and a willow wreath. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: full body floating. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_231.png",
+      "size": "800x632",
+      "card": 231,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a forest guardian fairy made of leaves and moss. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_233.png",
+      "size": "800x632",
+      "card": 233,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a seductive dark fairy with hooves hidden under a long dress. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: full body floating. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_235.png",
+      "size": "800x632",
+      "card": 235,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a fiery housekeeper fairy with a broom of flame. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_237.png",
+      "size": "800x632",
+      "card": 237,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a swamp hag fairy with long green fingers. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: a sly sideways glance, chains, poison vials, or a hex sigil in hand. Framing: full body floating. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_239.png",
+      "size": "800x632",
+      "card": 239,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a tiny helper fairy with a wooden spoon. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_241.png",
+      "size": "800x632",
+      "card": 241,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a glowing pixie in a bell flower. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: full body floating. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle."
+    },
+    {
+      "name": "Cards/card_243.png",
+      "size": "800x632",
+      "card": 243,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a shadow-dancing fairy with silk ribbons. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: bracing behind a raised shield or guard, feet planted. Framing: full body floating. Element dark: violet mist and butterflies in #8A72C4, backdrop a darker #8A72C4 gradient with a faint inverted star motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    },
+    {
+      "name": "Cards/card_245.png",
+      "size": "800x632",
+      "card": 245,
+      "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a tin-mine fairy with a flickering lamp. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: full body floating. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines."
+    }
+  ]
+}
