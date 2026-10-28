@@ -4,12 +4,14 @@ using System.IO;
 using System.Linq;
 using ChainKnights.Core.Battle;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ChainKnights.Client.Battle
 {
     /// <summary>
     /// 화면 확인용. 명령줄에 -autoshot &lt;폴더&gt; 를 주면 메인 메뉴, 덱 편성, 준비 화면, 몇 턴의 선택과 공개 연출을 찍고 끝낸다.
     /// -raid를 같이 주면 글라키에스전 (-hard면 날개가 있는 상급)을 찍는다. 발표 자료용 스크린샷을 뽑을 때도 쓴다.
+    /// 숨김 창에서는 -render-shots로 카메라에 직접 렌더링한다.
     /// </summary>
     public sealed partial class BattleScreen
     {
@@ -105,7 +107,55 @@ namespace ChainKnights.Client.Battle
                 Application.Quit();
             }
 
-            private void Shot(string name) => ScreenCapture.CaptureScreenshot(Path.Combine(folder, name + ".png"));
+            private void Shot(string name)
+            {
+                string path = Path.Combine(folder, name + ".png");
+                if (!Environment.GetCommandLineArgs().Contains("-render-shots"))
+                {
+                    ScreenCapture.CaptureScreenshot(path);
+                    return;
+                }
+
+                // 숨김 창의 백 버퍼는 검게 나오거나 캡처를 지원하지 않을 수 있다.
+                // 검증용으로만 캔버스를 카메라에 연결해 별도 렌더 타깃에 그린다.
+                var canvas = screen.root.GetComponent<Canvas>();
+                var camera = Camera.main;
+                var mode = canvas.renderMode;
+                var worldCamera = canvas.worldCamera;
+                float distance = canvas.planeDistance;
+                var previousTarget = camera.targetTexture;
+                var previousActive = RenderTexture.active;
+                var target = RenderTexture.GetTemporary(1920, 1080, 24);
+                Texture2D texture = null;
+                try
+                {
+                    camera.targetTexture = target;
+                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                    canvas.worldCamera = camera;
+                    canvas.planeDistance = 1;
+                    Canvas.ForceUpdateCanvases();
+                    if (GraphicsSettings.currentRenderPipeline != null)
+                        RenderPipeline.SubmitRenderRequest(camera, new RenderPipeline.StandardRequest { destination = target });
+                    else
+                        camera.Render();
+                    RenderTexture.active = target;
+                    texture = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+                    texture.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+                    texture.Apply();
+                    File.WriteAllBytes(path, texture.EncodeToPNG());
+                }
+                finally
+                {
+                    camera.targetTexture = previousTarget;
+                    RenderTexture.active = previousActive;
+                    canvas.renderMode = mode;
+                    canvas.worldCamera = worldCamera;
+                    canvas.planeDistance = distance;
+                    RenderTexture.ReleaseTemporary(target);
+                    if (texture != null) Destroy(texture);
+                    Canvas.ForceUpdateCanvases();
+                }
+            }
         }
     }
 }

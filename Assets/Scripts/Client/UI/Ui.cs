@@ -37,13 +37,14 @@ namespace ChainKnights.Client.UI
         public static readonly Color HpLow = Hex("#C8553D");
         public static readonly Color Danger = Hex("#E2735A");
         /// <summary>1px 선. 플레이트와 홈의 테두리.</summary>
-        public static readonly Color Line = Hex("#8A6A3A").WithAlpha(0.62f);
+        public static readonly Color Line = Hex("#8A6A3A").WithAlpha(0.6f);
         /// <summary>글자 밑에 깔 잉크색 상자.</summary>
         public static readonly Color InkPlate = Hex("#14151B").WithAlpha(0.92f);
 
         // ───────────── 글꼴 ─────────────
 
         public const int Display = 56, H1 = 40, H2 = 28, H3 = 21, Body = 17, Small = 14, Caption = 12;
+        public const int Margin = 24, Padding = 16, Gap = 8;
 
         private static Font sans;
         private static Font serif;
@@ -102,8 +103,17 @@ namespace ChainKnights.Client.UI
             var scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
+            // 창 비율이 어떻든 1920×1080이 통째로 들어가게 (남는 쪽은 배경이 채운다). 화면 요소는 SafeArea 안에 둔다.
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             return canvas;
+        }
+
+        /// <summary>캔버스 가운데의 1920×1080 영역. 모든 화면 요소의 부모. 바탕 그림만 캔버스 전체를 채운다.</summary>
+        public static RectTransform SafeArea(Canvas canvas)
+        {
+            var safe = Rect(canvas.transform, "SafeArea");
+            safe.At(0.5f, 0.5f, 0, 0, 1920, 1080);
+            return safe;
         }
 
         public static void EnsureEventSystem()
@@ -226,9 +236,9 @@ namespace ChainKnights.Client.UI
         /// 황동 테두리 차콜 패널 (ui_panel). 화면의 큰 틀에만 쓴다. 안쪽 영역(내용을 넣는 곳)을 돌려준다.
         /// fill이나 border를 따로 주면 그림 대신 그 색의 도형으로 그린다.
         /// </summary>
-        public static Image Frame(Transform parent, string name, Color? fill = null, Color? border = null, int radius = 8, int borderWidth = 1)
+        public static Image Frame(Transform parent, string name, Color? fill = null, Color? border = null, int radius = 6, int borderWidth = 1)
         {
-            var outer = Box(parent, name, border ?? Gold, radius);
+            var outer = Box(parent, name, border ?? Line, radius);
             if (fill == null && border == null && Art.TryApply(outer, "UI/ui_panel", Color.white, 2f))
             {
                 var content = Rect(outer.transform, "Inner").gameObject.AddComponent<Image>();
@@ -267,7 +277,8 @@ namespace ChainKnights.Client.UI
         public static Image Backdrop(Transform parent, float alpha, bool blockClicks = false)
         {
             var dim = Box(parent, "Backdrop", Ink.WithAlpha(alpha), 1);
-            dim.rectTransform.Fill();
+            // 안전 영역 밖(16:10 창의 위아래 띠)까지 덮는다.
+            dim.rectTransform.Fill(inset: -600);
             dim.raycastTarget = blockClicks;
             return dim;
         }
@@ -484,6 +495,8 @@ namespace ChainKnights.Client.UI
             var header = Rect(layer, "Header");
             header.Fill(0, 1, 1, 1);
             header.offsetMin = new Vector2(0, -110);
+            var scrim = Scrim(header, "Scrim", Ink.WithAlpha(0.96f), Side.Top);
+            scrim.rectTransform.Fill();
             float x = 24;
             if (backText != null)
             {
@@ -509,25 +522,28 @@ namespace ChainKnights.Client.UI
         /// 누를 수 있게 한다. 호버하면 살짝 커지고(fx), 누르면 작아진다. 비활성은 흐려진다.
         /// glow를 주면 호버할 때 그 Graphic의 알파가 1로 올라간다 (테두리 밝히기, 플레이트 떠오르기).
         /// </summary>
-        public static Button MakeButton(Image target, Action onClick, Graphic glow = null, float hoverScale = 1.03f, bool sound = true)
+        public static Button MakeButton(Image target, Action onClick, Graphic glow = null, float hoverScale = 1.03f, bool sound = true, RectTransform feedbackTarget = null)
         {
             var button = target.gameObject.AddComponent<Button>();
             target.raycastTarget = true;
             button.targetGraphic = target;
             button.transition = Selectable.Transition.ColorTint;
             var colors = button.colors;
-            colors.normalColor = colors.highlightedColor = colors.pressedColor = colors.selectedColor = Color.white;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = colors.selectedColor = new Color(1.12f, 1.12f, 1.12f, 1);
+            colors.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1);
             colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 0.8f);
             colors.fadeDuration = 0.08f;
             button.colors = colors;
             var fx = target.gameObject.AddComponent<ButtonFx>();
             fx.Glow = glow;
             fx.HoverScale = hoverScale;
+            fx.FeedbackTarget = feedbackTarget;
             button.onClick.AddListener(() =>
             {
                 if (sound)
                     Sound.Play("sfx_button");
-                onClick();
+                onClick?.Invoke();
             });
             return button;
         }
@@ -596,7 +612,7 @@ namespace ChainKnights.Client.UI
                 subLabel.rectTransform.offsetMax = new Vector2(-16, 28);
                 subLabel.AddShadow(0.6f, 1);
             }
-            var button = MakeButton(root, onClick, null, 1f);
+            var button = MakeButton(root, onClick, null, 1.015f);
             var fx = root.GetComponent<ButtonFx>();
             fx.GlowGroup = plateGroup;
             fx.GlowExtra = markHi;
@@ -697,10 +713,12 @@ namespace ChainKnights.Client.UI
     /// 버튼 반응. 호버하면 살짝 커지고 glow가 밝아지며, 누르면 작아진다.
     /// 메뉴 버튼은 HoverShift만큼 밀리고 HoverTint 글자가 HoverTintColor로 바뀐다.
     /// </summary>
-    public sealed class ButtonFx : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
+    public sealed class ButtonFx : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler
     {
         public float HoverScale = 1.03f;
         public float PressScale = 0.97f;
+        public RectTransform FeedbackTarget;
+        public float GlowAlpha = 1f;
         public Graphic Glow;
         public Graphic GlowExtra;
         public CanvasGroup GlowGroup;
@@ -710,7 +728,7 @@ namespace ChainKnights.Client.UI
 
         private RectTransform rect;
         private Selectable selectable;
-        private bool hover, press, placed;
+        private bool hover, press, selected, placed;
         private Vector3 baseScale = Vector3.one;
         private Vector2 basePosition;
         private Color baseTint;
@@ -725,6 +743,8 @@ namespace ChainKnights.Client.UI
 
         private void Start()
         {
+            if (FeedbackTarget != null)
+                rect = FeedbackTarget;
             baseScale = rect.localScale;
             basePosition = rect.anchoredPosition;
             if (HoverTint != null)
@@ -744,11 +764,14 @@ namespace ChainKnights.Client.UI
         {
             if (!placed)
                 return;
-            bool enabled = selectable == null || selectable.interactable;
+            bool enabled = selectable == null || selectable.IsActive() && selectable.IsInteractable();
+            if (!enabled)
+                hover = press = selected = false;
+            bool highlighted = hover || selected;
             float k = 1 - Mathf.Exp(-16 * Time.unscaledDeltaTime);
             // HoverScale이 1이면 크기는 건드리지 않는다 (다른 연출이 크기를 움직이는 대상: 적 그림 등).
             bool scales = HoverScale != 1f || punchDuration > 0;
-            float scale = !enabled || HoverScale == 1f ? 1 : press ? PressScale : hover ? HoverScale : 1;
+            float scale = !enabled || HoverScale == 1f ? 1 : press ? PressScale : highlighted ? HoverScale : 1;
             if (punchDuration > 0)
             {
                 punchTime += Time.unscaledDeltaTime;
@@ -760,12 +783,12 @@ namespace ChainKnights.Client.UI
             if (scales)
                 rect.localScale = Vector3.Lerp(rect.localScale, baseScale * scale, k);
             if (HoverShift != Vector2.zero)
-                rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, basePosition + (hover && enabled ? HoverShift : Vector2.zero), k);
+                rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, basePosition + (highlighted && enabled ? HoverShift : Vector2.zero), k);
 
-            float target = hover && enabled ? 1 : 0;
+            float target = highlighted && enabled ? 1 : 0;
             glow = Mathf.Lerp(glow, target, k);
             if (Glow != null)
-                Glow.color = Glow.color.WithAlpha(glow);
+                Glow.color = Glow.color.WithAlpha(glow * GlowAlpha);
             if (GlowExtra != null)
                 GlowExtra.color = GlowExtra.color.WithAlpha(glow);
             if (GlowGroup != null)
@@ -782,9 +805,34 @@ namespace ChainKnights.Client.UI
             press = false;
         }
 
-        public void OnPointerDown(PointerEventData eventData) => press = true;
+        public void OnPointerDown(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left)
+                press = true;
+        }
 
         public void OnPointerUp(PointerEventData eventData) => press = false;
+
+        public void OnSelect(BaseEventData eventData) => selected = true;
+
+        public void OnDeselect(BaseEventData eventData) => selected = false;
+
+        private void OnDisable()
+        {
+            hover = press = selected = false;
+            glow = 0;
+            punchDuration = 0;
+            if (!placed)
+                return;
+            if (HoverScale != 1f)
+                rect.localScale = baseScale;
+            if (HoverShift != Vector2.zero)
+                rect.anchoredPosition = basePosition;
+            if (Glow != null) Glow.color = Glow.color.WithAlpha(0);
+            if (GlowExtra != null) GlowExtra.color = GlowExtra.color.WithAlpha(0);
+            if (GlowGroup != null) GlowGroup.alpha = 0;
+            if (HoverTint != null) HoverTint.color = baseTint;
+        }
     }
 
     /// <summary>HP 바의 잔상: 채움이 줄면 밝은 띠가 잠깐 남았다가 천천히 따라 줄어든다. 늘어나면 바로 맞춘다.</summary>

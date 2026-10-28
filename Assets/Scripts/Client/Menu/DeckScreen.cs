@@ -388,6 +388,20 @@ namespace ChainKnights.Client.Menu
             card.anchoredPosition = Vector2.zero;
             foreach (var graphic in card.GetComponentsInChildren<Graphic>())
                 graphic.raycastTarget = false;
+
+            // 카드 위에 효과 전문: 손패 카드는 숫자만 보여 주므로 여기서 글로 풀어 준다.
+            var detail = Ui.Plate(preview, "Detail", 0.92f, 4);
+            detail.rectTransform.At(0.5f, 1, 0, 96, 300, 176);
+            detail.raycastTarget = false;
+            bool awakened = def.IsAwakenedFor(job);
+            var title = Ui.Label(detail.transform, awakened ? $"{def.NameKo}  <color=#E6C98A>◆ 각성</color>" : def.NameKo, Ui.Body, Ui.Text, TextAnchor.UpperLeft, bold: true);
+            title.rectTransform.Inset(14, 0, 14, 12);
+            var meta = Ui.Label(detail.transform, $"{CardText.JobName(def.Job)} · {CardText.ElementName(def.Element)} · {CardFace.CategoryName(def.Category)} · 코스트 {def.Cost} · Lv {instance.Level} / {def.MaxLevel}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+            meta.rectTransform.Inset(14, 0, 14, 38);
+            var lines = string.Join("\n", CardText.DescribeSkill(def.SkillFor(job), instance.Level, def.MaxLevel));
+            var body = Ui.Label(detail.transform, lines, Ui.Small, Ui.Text, TextAnchor.UpperLeft);
+            body.rectTransform.Inset(14, 10, 14, 62);
+            body.lineSpacing = 1.3f;
         }
 
         // ───────────────────────── 조작 ─────────────────────────

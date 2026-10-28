@@ -51,6 +51,8 @@ namespace ChainKnights.Client.Battle
         // 전투 화면 조각
         private Text turnLabel, timerLabel, costLabel, deckLabel, logLabel, signalHeader, confirmLabel, toastLabel;
         private Image timerFill;
+        private Text handHint;
+        private CanvasGroup handHintGroup;
         private RectTransform handArea, enemyArea, coinRow;
         private CanvasGroup handGroup, controlsGroup;
         private Button confirmButton, passButton;
@@ -95,12 +97,17 @@ namespace ChainKnights.Client.Battle
 
             Ui.EnsureEventSystem();
             var canvas = Ui.CreateCanvas("BattleCanvas");
-            root = (RectTransform)canvas.transform;
+            var canvasRect = (RectTransform)canvas.transform;
 
-            background = Ui.Rect(root, "Background").gameObject.AddComponent<Image>();
-            background.rectTransform.Fill();
+            background = Ui.Rect(canvasRect, "Background").gameObject.AddComponent<Image>();
+            // 바탕 그림은 비율을 지키며 캔버스를 덮는다 (16:10 창이면 위아래가 조금 잘린다).
+            background.rectTransform.At(0.5f, 0.5f, 0, 0, 1920, 1080);
+            var cover = background.gameObject.AddComponent<AspectRatioFitter>();
+            cover.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            cover.aspectRatio = 16f / 9f;
             background.color = Ui.Ink;
             background.raycastTarget = false;
+            root = Ui.SafeArea(canvas);
 
             battleLayer = Ui.Rect(root, "Battle").Fill();
             fxLayer = Ui.Rect(root, "Fx").Fill();
@@ -205,7 +212,7 @@ namespace ChainKnights.Client.Battle
                 quest = Quest.Golems;
                 ShowSetup();
             });
-            golems.TopLeft(32, 72, 820, 250);
+            golems.TopLeft(16, 96, 852, 240);
             golems.Rotate(0.6f);
             var raid = QuestChoice(board.transform, $"레이드 · {RaidLevelName}", "빙결룡 글라키에스",
                 "발톱과 날개 부위 2개 · 부위를 부수면 패턴이 끊긴다\n전체 공격 예고는 봉랍 테두리 · 보수: 길드 증표", "금", Ui.Wax, quest == Quest.Glacies, () =>
@@ -213,15 +220,15 @@ namespace ChainKnights.Client.Battle
                 quest = Quest.Glacies;
                 ShowSetup();
             });
-            raid.TopLeft(32, 346, 820, 250);
+            raid.TopLeft(16, 352, 852, 240);
             raid.Rotate(-0.6f);
             var tip = Ui.Label(board.transform, "아군이 낸 카드는 공개 전까지 보이지 않는다. 신호로 의도를 전하고, 같은 속성을 맞추면 체인.", Ui.Small, Ui.Dim, TextAnchor.MiddleLeft);
             tip.rectTransform.TopLeft(36, 628, 820, 40);
 
             // 오른쪽: 파티 편성
             var partyPanel = Ui.Frame(overlayLayer, "Party");
-            ((RectTransform)partyPanel.transform.parent).TopRight(24, 124, 940, 700);
-            PanelTitle(partyPanel.transform, "파티 편성", "내가 맡을 직업을 고른다 · 나머지는 AI 동료", 924);
+            ((RectTransform)partyPanel.transform.parent).TopRight(24, 124, 948, 700);
+            PanelTitle(partyPanel.transform, "파티", "내가 맡을 직업을 고른다 · 나머지는 AI 동료", 932);
             for (int i = 0; i < Jobs.Length; i++)
             {
                 var job = Jobs[i];
@@ -232,7 +239,7 @@ namespace ChainKnights.Client.Battle
                     ProfileStore.Save(profile);
                     ShowSetup();
                 });
-                card.TopLeft(32 + (i % 2) * 446, 72 + (i / 2) * 266, 430, 250);
+                card.TopLeft(16 + (i % 2) * 454, 96 + (i / 2) * 258, 446, 250);
             }
             string problem = DeckRules.ValidateAll(profile);
             var deckNote = Ui.Label(partyPanel.transform, problem != null ? $"{problem} · 덱 편성에서 채워야 출격할 수 있다" : "네 직업 덱이 모두 준비됐다",
@@ -243,7 +250,7 @@ namespace ChainKnights.Client.Battle
             var deck = Ui.FrameButton(overlayLayer, "덱 편성", Ui.Body, ShowDeck, out _);
             ((RectTransform)deck.transform).BottomRight(214, 56, 160, 48);
             var go = Ui.SealButton(overlayLayer, "출격", 32, StartBattle, out _);
-            ((RectTransform)go.transform).BottomRight(44, 30, 132, 132);
+            ((RectTransform)go.transform).BottomRight(Ui.Margin, Ui.Margin, 132, 132);
             var summary = Ui.Label(overlayLayer,
                 $"{(quest == Quest.Glacies ? "레이드 · 빙결룡 글라키에스" : "노멀 퀘스트 · 구골 무리")}   ·   내 직업 {CardText.JobName(myJob)}",
                 Ui.Body, Ui.Text, TextAnchor.MiddleLeft, bold: true);
@@ -251,14 +258,14 @@ namespace ChainKnights.Client.Battle
             summary.AddShadow(0.6f, 1);
         }
 
-        /// <summary>패널 머리: 제목(H2)과 오른쪽 설명(Small), 아래 선.</summary>
+        /// <summary>패널 머리: 제목(H2), 한 줄 아래 설명(Small), 아래 선.</summary>
         private static void PanelTitle(Transform panel, string title, string caption, float width)
         {
-            var label = Ui.Heading(panel, title, Ui.H2 - 4, Ui.GoldHi, TextAnchor.MiddleLeft);
-            label.rectTransform.TopLeft(28, 16, 500, 32);
-            var hint = Ui.Label(panel, caption, Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
-            hint.rectTransform.TopRight(28, 20, 600, 24);
-            Ui.Rule(panel, 28, 56, width - 56);
+            var label = Ui.Heading(panel, title, Ui.H2, Ui.GoldHi, TextAnchor.MiddleLeft);
+            label.rectTransform.TopLeft(Ui.Padding, Ui.Padding, width - 32, 36);
+            var hint = Ui.Label(panel, caption, Ui.Small, Ui.Dim);
+            hint.rectTransform.TopLeft(Ui.Padding, 56, width - 32, 20);
+            Ui.Rule(panel, Ui.Padding, 84, width - 32);
         }
 
         /// <summary>직업 고르기: 모험가 등록증. 고른 것은 황동 선과 초록 봉랍.</summary>
@@ -452,7 +459,7 @@ namespace ChainKnights.Client.Battle
         {
             // 의뢰서: 압정에 꽂힌 양피지 + 랭크 도장
             var plate = Ui.Rect(battleLayer, "Quest");
-            plate.TopLeft(24, 18, 330, 74);
+            plate.TopLeft(Ui.Margin, Ui.Margin, 330, 74);
             plate.Rotate(-1f);
             var paper = Ui.GuildPaper(plate, "Paper", "ui_quest_paper", Ui.Paper);
             paper.rectTransform.Fill();
@@ -609,11 +616,20 @@ namespace ChainKnights.Client.Battle
             handArea.At(0.5f, 0, -80, 218, 1200, 340);
             handGroup = handArea.gameObject.AddComponent<CanvasGroup>();
 
+            // 손패 위 효과 설명: 카드에 마우스를 올리면 전문이 뜬다 (카드에는 숫자만 있으므로).
+            var hintPlate = Ui.Plate(battleLayer, "HandHint", 0.94f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.6f));
+            hintPlate.rectTransform.At(0.5f, 0, -80, 524, 720, 44);
+            hintPlate.raycastTarget = false;
+            handHint = Ui.Label(hintPlate.transform, "", Ui.Small, Ui.Text, TextAnchor.MiddleCenter, bold: true);
+            handHint.rectTransform.Fill(inset: 6);
+            handHintGroup = hintPlate.gameObject.AddComponent<CanvasGroup>();
+            handHintGroup.alpha = 0;
+
             var controls = Ui.Rect(battleLayer, "Controls").Fill();
             controlsGroup = controls.gameObject.AddComponent<CanvasGroup>();
 
             // 코스트: 황동 주화 (왼쪽 아래)
-            costLabel = Ui.Heading(controls, "", Ui.H3, Ui.GoldHi, TextAnchor.MiddleLeft);
+            costLabel = Ui.Number(controls, "", Ui.H3, Ui.GoldHi, TextAnchor.MiddleLeft);
             costLabel.rectTransform.BottomLeft(40, 206, 320, 30);
             coinRow = Ui.Rect(controls, "Coins");
             coinRow.anchorMin = coinRow.anchorMax = new Vector2(0, 0);
@@ -1172,7 +1188,17 @@ namespace ChainKnights.Client.Battle
 
                 float offset = i - mid;
                 var position = new Vector2(offset * 172, -Mathf.Abs(offset) * 12 + (selected ? 60 : 0));
-                rect.gameObject.AddComponent<HoverLift>().Place(position, selected ? 0 : -offset * 4, i, selected);
+                var lift = rect.gameObject.AddComponent<HoverLift>();
+                lift.Place(position, selected ? 0 : -offset * 4, i, selected);
+                string description = $"<color=#E6C98A>{card.Card.NameKo}</color>   " + string.Join("  ·  ", CardText.DescribeSkill(card.Card.SkillFor(me.Job), card.Level, card.Card.MaxLevel));
+                lift.Hovered = on =>
+                {
+                    if (handHint == null)
+                        return;
+                    if (on)
+                        handHint.text = description;
+                    handHintGroup.alpha = on ? 1 : 0;
+                };
 
                 if (selected)
                 {

@@ -30,14 +30,14 @@ namespace ChainKnights.Client.Menu
             public Action OnClick;
         }
 
-        private const float MenuX = 56, MenuY = 286, MenuWidth = 520, MenuHeight = 70, MenuGap = 4;
+        private const float MenuX = Ui.Margin, MenuY = 280, MenuWidth = 520, MenuHeight = 72, MenuGap = Ui.Gap;
 
         public static void Build(Transform layer, PlayerProfile profile, MonoBehaviour host, Actions actions)
         {
             // 왼쪽 스크림: 그림 위에 글을 올리기 위한 어둠. 아래쪽도 살짝.
             var scrim = Ui.Scrim(layer, "Scrim", Ui.Ink.WithAlpha(0.96f), Ui.Side.Left);
             scrim.rectTransform.Fill(0, 0, 0, 1);
-            scrim.rectTransform.offsetMax = new Vector2(920, 0);
+            scrim.rectTransform.offsetMax = new Vector2(640, 0);
             var floor = Ui.Scrim(layer, "Floor", Ui.Ink.WithAlpha(0.9f), Ui.Side.Bottom);
             floor.rectTransform.Fill(0, 0, 1, 0);
             floor.rectTransform.offsetMax = new Vector2(0, 300);
@@ -45,12 +45,12 @@ namespace ChainKnights.Client.Menu
             var logo = Ui.Icon(layer, "UI/logo_chain_knights", 520);
             if (logo != null)
             {
-                logo.rectTransform.TopLeft(60, 52, 520, 163);
+                logo.rectTransform.TopLeft(MenuX, 48, 520, 163);
                 logo.AddShadow(0.7f, 4);
             }
             else
             {
-                Ui.Heading(layer, "CHAIN KNIGHTS", Ui.Display, Ui.GoldHi).rectTransform.TopLeft(64, 80, 600, 70);
+                Ui.Heading(layer, "CHAIN KNIGHTS", Ui.Display, Ui.GoldHi).rectTransform.TopLeft(MenuX, 80, 600, 70);
             }
             Ui.Section(layer, "모험가 길드 접수대", MenuX + 14, 236, MenuWidth - 14);
 
@@ -153,7 +153,7 @@ namespace ChainKnights.Client.Menu
         private static void Registration(Transform layer, PlayerProfile profile)
         {
             var card = Ui.Plate(layer, "Registration", 0.9f, 6, null, Ui.Gold);
-            card.rectTransform.BottomLeft(56, 40, 440, 118);
+            card.rectTransform.BottomLeft(Ui.Margin, Ui.Margin, 440, 118);
             card.raycastTarget = false;
             var band = Ui.Box(card.transform, "Band", Ui.Gold, 1);
             band.rectTransform.Fill(0, 0, 0, 1, 1);
@@ -187,7 +187,7 @@ namespace ChainKnights.Client.Menu
                 ? $"{problem}.\n덱 편성에서 채워 주세요."
                 : "빙결룡 글라키에스 토벌 의뢰가 게시판에 붙었어요.\n혼자 출격으로 실력을 확인해 보세요.";
             var memo = Ui.Rect(layer, "Memo");
-            memo.BottomRight(28, 40, 470, 118);
+            memo.BottomRight(Ui.Margin, Ui.Margin, 470, 118);
             memo.Rotate(-1f);
             var paper = Ui.GuildPaper(memo, "Paper", "ui_quest_paper", Ui.Paper);
             paper.rectTransform.Fill();

@@ -10,225 +10,52 @@ using UnityEngine.UI;
 
 namespace ChainKnights.Client.Battle
 {
-    /// <summary>카드 한 장. 길드가 발급한 기술 증서: 황동 테두리 + 속성 띠 + 양피지 효과문.</summary>
+    /// <summary>카드 한 장 (앞면은 CardFace v2: 종류 메달 · COST · 얼굴 그림 · 속성 글자 · 큰 숫자 판).</summary>
     public static class CardWidget
     {
-        public const float Width = 230;
-        public const float Height = 322;
+        public const float Width = CardFace.BaseWidth;
+        public const float Height = CardFace.BaseHeight;
 
-        /// <summary>손패 카드.</summary>
+        /// <summary>손패 카드. 낼 수 없으면 「코스트 부족」 띠, 고르면 「선택 완료」 띠.</summary>
         public static RectTransform Build(Transform parent, CardInstance card, Job arthurJob, bool selected, bool usable, Action onClick)
         {
             var def = card.Card;
-            var lines = CardText.DescribeSkill(def.SkillFor(arthurJob), card.Level, def.MaxLevel).ToList();
-            var root = BuildFace(parent, def, string.Join("\n", lines), lines.Count > 2 ? 13 : 15,
-                $"{CardText.JobName(def.Job)} · Lv {card.Level}", def.IsAwakenedFor(arthurJob), selected);
-
+            var options = new CardFace.Options
+            {
+                Level = card.Level,
+                ViewerJob = arthurJob,
+                Selected = selected,
+                ShowLevel = false,
+                Strip = selected ? "선택 완료" : !usable ? "코스트 부족" : null,
+                StripColor = selected ? Ui.Hex("#2E7D5B").WithAlpha(0.9f) : Ui.Wax.WithAlpha(0.88f),
+            };
+            var root = CardFace.Build(parent, def, Width, Height, options);
             var body = root.Find("Body").GetComponent<Image>();
-            // 손패는 HoverLift가 카드 전체를 들어 올리므로 버튼 자체는 커지지 않는다.
-            Ui.MakeButton(body, onClick, null, 1f);
+            // HoverLift는 카드 전체를 들고, MakeButton은 안쪽 면의 호버·누름을 맡는다.
+            Ui.MakeButton(body, onClick);
             // 낼 수 없는 카드는 반투명 대신 어둡게 덮는다. 겹친 카드가 비쳐 보이지 않게.
             if (!usable && !selected)
             {
-                var shade = Ui.Box(root, "Shade", Ui.Ink.WithAlpha(0.55f), 14);
+                var shade = Ui.Box(root, "Shade", Ui.Ink.WithAlpha(0.5f), 10);
                 shade.rectTransform.Fill();
                 shade.raycastTarget = false;
+                shade.transform.SetSiblingIndex(root.Find("Strip") != null ? root.Find("Strip").GetSiblingIndex() : root.childCount - 1);
             }
             return root;
         }
 
-        /// <summary>공개 연출의 카드 앞면. 효과문 자리에 누가 냈는지 적는다. scale로 줄여 쓴다.</summary>
+        /// <summary>공개 연출의 카드 앞면. 숫자 판 자리에 누가 냈는지 적는다. scale로 줄여 쓴다.</summary>
         public static RectTransform BuildReveal(Transform parent, CardDefinition def, string owner, bool awakened, float scale)
         {
-            var root = BuildFace(parent, def, owner, 22, CardText.JobName(def.Job), awakened, false);
+            var options = new CardFace.Options { Owner = owner, ViewerJob = awakened ? def.Job : Job.None, ShowLevel = false };
+            var root = CardFace.Build(parent, def, Width, Height, options);
             root.localScale = Vector3.one * scale;
             return root;
         }
 
-        private static RectTransform BuildFace(Transform parent, CardDefinition def, string effect, int effectSize, string footer, bool awakened, bool selected)
-        {
-            var root = Ui.Rect(parent, def.NameKo);
-            root.sizeDelta = new Vector2(Width, Height);
-
-            if (selected)
-            {
-                var glow = Ui.Box(root, "Selected", Ui.GoldHi.WithAlpha(0.6f), 14);
-                glow.rectTransform.Fill(inset: -8);
-                glow.raycastTarget = false;
-                glow.gameObject.AddComponent<CardPulse>();
-            }
-
-            // 황동 테두리 그림이 없으면 금색 판을 깔고 그 위에 몸통을 얹는다.
-            var frameArt = Art.Get("Cards/card_frame");
-            var edge = Ui.Box(root, "Edge", frameArt != null ? Color.clear : (selected ? Ui.GoldHi : Ui.Gold), 10);
-            edge.rectTransform.Fill();
-            edge.raycastTarget = false;
-
-            var body = Ui.Box(root, "Body", Ui.Hex("#1B1C24"), 8);
-            body.rectTransform.Fill(inset: 3);
-
-            // 일러스트 창: 카드 위쪽 절반, 테두리 안쪽까지 꽉 채운다. 높은 성 카드는 빛이 한 번씩 훑고 지나간다.
-            const float artBottom = 182;
-            var window = Ui.Rect(body.transform, "Art");
-            window.Fill(0, 1, 1, 1);
-            window.offsetMin = new Vector2(9, -artBottom);
-            window.offsetMax = new Vector2(-9, -9);
-            window.gameObject.AddComponent<RectMask2D>();
-            BuildArt(window, def);
-            if (def.Rarity >= 4)
-                window.gameObject.AddComponent<CardSheen>();
-            // 그림 아래쪽을 살짝 어둡게 해서 이름 띠와 이어지게 한다.
-            var fade = Ui.Scrim(window, "Fade", Ui.Ink.WithAlpha(0.75f), Ui.Side.Bottom);
-            fade.rectTransform.Fill(0, 0, 1, 0.32f);
-
-            // 별 (그림 오른쪽 위, 상자 없이 글자만)
-            var stars = Ui.Label(body.transform, CardText.Stars(def.Rarity), 13, def.Rarity >= 4 ? Ui.GoldHi : Ui.Hex("#FFF8E6"), TextAnchor.UpperRight);
-            stars.rectTransform.Fill(0, 1, 1, 1);
-            stars.rectTransform.offsetMin = new Vector2(80, -36);
-            stars.rectTransform.offsetMax = new Vector2(-16, -14);
-            stars.AddOutline(0.9f, 1.5f);
-
-            // 속성 메달 (그림 오른쪽 아래, 이름 띠 바로 위)
-            var medal = Ui.Circle(body.transform, "Medal", Ui.Ink.WithAlpha(0.8f));
-            medal.rectTransform.At(1, 1, -30, -(artBottom - 22), 36, 36);
-            medal.raycastTarget = false;
-            var ring = Ui.Rect(medal.transform, "Ring").gameObject.AddComponent<Image>();
-            ring.sprite = UiSprites.Ring(7);
-            ring.color = Ui.ElementColor(def.Element);
-            ring.rectTransform.Fill(inset: -1);
-            ring.raycastTarget = false;
-            var elementIcon = Ui.Icon(medal.transform, $"Icons/icon_element_{Ui.ElementKey(def.Element)}", 24);
-            if (elementIcon != null)
-                elementIcon.rectTransform.At(0.5f, 0.5f, 0, 0, 24, 24);
-            else
-                Ui.Label(medal.transform, CardText.ElementName(def.Element), 14, Ui.Text, TextAnchor.MiddleCenter, bold: true);
-
-            // 이름 띠: 그림 아래 가장자리에 걸친 잉크색 띠. 아래에 속성 색 줄.
-            Ui.Pill(body.transform, def.NameKo, def.NameKo.Length > 9 ? 14 : 16, out var plate);
-            plate.rectTransform.Fill(0, 1, 1, 1);
-            plate.rectTransform.offsetMin = new Vector2(9, -(artBottom + 24));
-            plate.rectTransform.offsetMax = new Vector2(-9, -(artBottom - 4));
-            plate.raycastTarget = false;
-            var strip = Ui.Box(body.transform, "Element", Ui.ElementColor(def.Element), 1);
-            strip.rectTransform.Fill(0, 1, 1, 1);
-            strip.rectTransform.offsetMin = new Vector2(9, -(artBottom + 27));
-            strip.rectTransform.offsetMax = new Vector2(-9, -(artBottom + 24));
-            strip.raycastTarget = false;
-
-            // 효과문: 양피지 증서. 띠와 바닥 줄 사이를 꽉 채운다.
-            var paper = Ui.PaperBox(body.transform, "Effect", 3);
-            paper.rectTransform.Fill();
-            paper.rectTransform.offsetMin = new Vector2(12, 40);
-            paper.rectTransform.offsetMax = new Vector2(-12, -(artBottom + 34));
-            paper.raycastTarget = false;
-            var effectLabel = Ui.Label(paper.transform, effect, effectSize, Ui.PaperInk, TextAnchor.MiddleCenter, bold: effectSize > 18, serifFont: true);
-            effectLabel.rectTransform.Fill(inset: 6);
-            effectLabel.lineSpacing = 1.1f;
-
-            // 바닥 줄은 황동 테두리 장식에 가리지 않게 안쪽으로 들인다.
-            var foot = Ui.Label(body.transform, footer, Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
-            foot.rectTransform.Fill(0, 0, 1, 0);
-            foot.rectTransform.offsetMin = new Vector2(22, 14);
-            foot.rectTransform.offsetMax = new Vector2(-20, 36);
-            if (awakened)
-            {
-                var awake = Ui.Label(body.transform, "◆ 각성", Ui.Caption, Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
-                awake.rectTransform.Fill(0, 0, 1, 0);
-                awake.rectTransform.offsetMin = new Vector2(22, 14);
-                awake.rectTransform.offsetMax = new Vector2(-22, 36);
-            }
-
-            if (frameArt != null)
-            {
-                // 테두리 그림은 카드와 비율이 같아서 통째로 늘려 쓴다. 성이 높을수록 밝은 황동.
-                var frame = Ui.Rect(root, "Frame").gameObject.AddComponent<Image>();
-                frame.sprite = frameArt;
-                frame.type = Image.Type.Simple;
-                frame.rectTransform.Fill();
-                frame.raycastTarget = false;
-                frame.color = selected ? new Color(1f, 0.95f, 0.8f)
-                    : def.Rarity >= 4 ? Color.white
-                    : def.Rarity >= 3 ? new Color(0.9f, 0.88f, 0.84f)
-                    : new Color(0.78f, 0.76f, 0.72f);
-            }
-            if (awakened)
-            {
-                var glow = Ui.Rect(root, "Awaken").gameObject.AddComponent<Image>();
-                // 내 직업 카드는 대부분 각성이라 빛은 은은하게만.
-                if (Art.TryApply(glow, "Cards/card_awaken_glow", Color.white.WithAlpha(0.4f)))
-                {
-                    glow.type = Image.Type.Simple;
-                    glow.preserveAspect = false;
-                    glow.rectTransform.Fill(inset: -4);
-                    glow.raycastTarget = false;
-                }
-                else
-                {
-                    UnityEngine.Object.Destroy(glow.gameObject);
-                }
-            }
-
-            // 코스트 주화 (왼쪽 위 모서리)
-            var coin = Ui.Coin(root, 52);
-            coin.rectTransform.At(0, 1, 28, -28, 52, 52);
-            coin.AddShadow(0.6f, 3);
-            // 주화 그림에 각인이 있어서 숫자는 밝은 글씨 + 진한 테두리로 띄운다.
-            var cost = Ui.Number(coin.transform, def.Cost.ToString(), 26, Ui.Memo, TextAnchor.MiddleCenter);
-            cost.rectTransform.offsetMin = new Vector2(0, 1);
-            cost.AddOutline(0.95f, 2);
-            return root;
-        }
-
-        /// <summary>
-        /// 카드 일러스트. 찾는 순서: card_{번호} → card_art_{직업}_{속성} → card_art_{직업}.
-        /// 아무것도 없으면 속성 색 배경 + 큰 직업 문장으로 그린다. 공용(구골) 카드는 구골 그림을 쓴다.
-        /// </summary>
-        public static void BuildArt(RectTransform window, CardDefinition def)
-        {
-            string job = def.Job == Job.None ? "none" : Ui.JobKey(def.Job);
-            string element = Ui.ElementKey(def.Element);
-            foreach (var path in new[] { $"Cards/card_{def.Id}", $"Cards/card_art_{job}_{element}", $"Cards/card_art_{job}" })
-            {
-                var sprite = Art.Get(path);
-                if (sprite == null)
-                    continue;
-                var art = Ui.Rect(window, "Illustration").gameObject.AddComponent<Image>();
-                art.sprite = sprite;
-                art.rectTransform.Fill();
-                art.raycastTarget = false;
-                return;
-            }
-
-            var color = Ui.ElementColor(def.Element);
-            var back = Ui.Box(window, "Back", Color.Lerp(color, Ui.Ink, 0.55f), 2);
-            back.rectTransform.Fill();
-            back.raycastTarget = false;
-            var light = Ui.Circle(window, "Light", Color.Lerp(color, Color.white, 0.15f).WithAlpha(0.55f));
-            light.rectTransform.At(0.5f, 0.45f, 0, 0, 230, 230);
-            light.raycastTarget = false;
-            var watermark = Ui.Icon(window, $"Icons/icon_element_{element}", 150);
-            if (watermark != null)
-            {
-                watermark.rectTransform.At(1, 0, -30, 40, 150, 150).Rotate(-18);
-                watermark.color = Color.white.WithAlpha(0.16f);
-            }
-
-            Image figure = def.Job == Job.None
-                ? Ui.Icon(window, "Enemies/enemy_golem", 128)
-                : Ui.Icon(window, $"Icons/icon_job_{job}", 104);
-            if (figure != null)
-            {
-                float size = def.Job == Job.None ? 128 : 104;
-                figure.rectTransform.At(0.5f, 0.5f, 0, -4, size, size);
-                if (def.Job == Job.None)
-                    figure.color = Color.Lerp(Color.white, color, 0.45f);
-                figure.AddShadow();
-            }
-            else
-            {
-                Ui.Label(window, CardText.JobName(def.Job), 26, Ui.Text, TextAnchor.MiddleCenter, bold: true, serifFont: true);
-            }
-        }
+        /// <summary>카드 일러스트 (창을 꽉 채우고 위를 맞춰 자른다). 창 크기를 알려 줘야 한다.</summary>
+        public static void BuildArt(RectTransform window, CardDefinition def, float windowWidth, float windowHeight)
+            => CardFace.Illustration(window, def, windowWidth, windowHeight);
 
         /// <summary>뒷면 (길드 문장이 찍힌 봉투). 공개 연출에서 뒤집기 전.</summary>
         public static RectTransform BuildBack(Transform parent, float width, float height)
@@ -593,52 +420,6 @@ namespace ChainKnights.Client.Battle
         }
     }
 
-    /// <summary>높은 성 카드의 일러스트 위를 비스듬한 빛줄기가 몇 초마다 훑고 지나간다.</summary>
-    public sealed class CardSheen : MonoBehaviour
-    {
-        private const float Period = 3.2f;
-        private RectTransform beam;
-        private float offset;
-
-        private void Start()
-        {
-            var image = Ui.Rect(transform, "Sheen").gameObject.AddComponent<Image>();
-            image.color = new Color(1f, 0.97f, 0.88f, 0.28f);
-            image.raycastTarget = false;
-            beam = image.rectTransform;
-            beam.anchorMin = beam.anchorMax = new Vector2(0.5f, 0.5f);
-            beam.sizeDelta = new Vector2(36, 420);
-            beam.localEulerAngles = new Vector3(0, 0, -24);
-            offset = UnityEngine.Random.value * Period;
-        }
-
-        private void Update()
-        {
-            float t = (Time.time + offset) % Period / 0.9f;
-            beam.gameObject.SetActive(t <= 1f);
-            if (t <= 1f)
-                beam.anchoredPosition = new Vector2(Mathf.Lerp(-200f, 200f, t), 0);
-        }
-    }
-
-    /// <summary>고른 카드 뒤의 빛이 천천히 숨 쉬듯 밝아졌다 어두워진다.</summary>
-    public sealed class CardPulse : MonoBehaviour
-    {
-        private Image image;
-        private Color baseColor;
-
-        private void Start()
-        {
-            image = GetComponent<Image>();
-            baseColor = image.color;
-        }
-
-        private void Update()
-        {
-            image.color = baseColor.WithAlpha(0.35f + 0.3f * (0.5f + 0.5f * Mathf.Sin(Time.time * 4f)));
-        }
-    }
-
     /// <summary>손패 카드에 마우스를 올리면 살짝 들려서 똑바로 선다 (슬레이 더 스파이어 손패처럼).</summary>
     public sealed class HoverLift : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
@@ -648,6 +429,8 @@ namespace ChainKnights.Client.Battle
         private bool onTop;
 
         public bool KeepOnTop => onTop;
+        /// <summary>마우스가 올라오거나(true) 떠날 때(false) 알린다 (효과 설명 띄우기).</summary>
+        public Action<bool> Hovered;
         private bool hover;
         private RectTransform rect;
 
@@ -667,11 +450,13 @@ namespace ChainKnights.Client.Battle
         {
             hover = true;
             transform.SetAsLastSibling();
+            Hovered?.Invoke(true);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             hover = false;
+            Hovered?.Invoke(false);
             if (onTop)
                 transform.SetAsLastSibling();
             else
