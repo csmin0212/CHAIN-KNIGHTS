@@ -41,6 +41,29 @@ namespace ChainKnights.Core.Battle
             return new[] { Golem(Element.Fire), Golem(Element.Wind), Golem(Element.Fire) };
         }
 
+        /// <summary>지역 기사 보스. 매 턴 단일 강공, 3턴마다 전체 공격. HP 1만~1.5만, 공격 600~900.</summary>
+        public static EnemySetup Knight(string name, Element element, int maxHp, int power, string singleName, string allName)
+        {
+            var single = EnemyAction.Attack(singleName, StatType.Physical, power);
+            var all = EnemyAction.Attack(allName, StatType.Physical, power * 2 / 3, targetsAll: true);
+            return new EnemySetup
+            {
+                Name = $"기사 {name}",
+                Element = element,
+                MaxHp = maxHp,
+                PhysicalDefense = 50,
+                MagicDefense = 50,
+                Brain = new PatternBrain(turn => turn % 3 == 0 ? new[] { all } : new[] { single }),
+            };
+        }
+
+        /// <summary>재료 던전 요정. HP가 높고 공격이 약하다.</summary>
+        public static EnemySetup Fairy(string name, Element element, int maxHp, int power)
+        {
+            var tap = EnemyAction.Attack("요정의 장난", StatType.Magic, power);
+            return new EnemySetup { Name = name, Element = element, MaxHp = maxHp, Brain = new PatternBrain(_ => new[] { tap }) };
+        }
+
         /// <summary>
         /// 레이드 보스 빙결룡 글라키에스. 중급은 본체와 얼음 발톱, 상급부터 서리 날개가 붙는다.
         /// 발톱과 날개는 풍 150%, 화 25%, 빙·광·암 50%를 받는다.

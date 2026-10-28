@@ -27,6 +27,8 @@ namespace ChainKnights.Core.Battle
         PoisonTick,
         HealTick,
         BattleEnded,
+        /// <summary>적 무리를 다 쓰러뜨려 다음 무리가 나왔다. Value = 새 무리 번호(1부터).</summary>
+        WaveCleared,
     }
 
     /// <summary>

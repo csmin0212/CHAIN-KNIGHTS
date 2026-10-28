@@ -62,7 +62,7 @@ namespace ChainKnights.Client.Menu
             string deckProblem = DeckRules.ValidateAll(profile);
             var tiles = new[]
             {
-                new Tile { Eyebrow = "QUEST", Title = "혼자 출격", Status = deckProblem != null ? $"{deckProblem} · 덱 편성에서 채우기" : "AI 동료 셋과 의뢰 수행 · 노멀 퀘스트 · 레이드", Icon = "Icons/icon_signal_attack", Primary = true, OnClick = actions.Solo },
+                new Tile { Eyebrow = "QUEST", Title = "혼자 출격", Status = deckProblem != null ? $"{deckProblem} · 덱 편성에서 채우기" : NextQuestStatus(profile), Icon = "Icons/icon_signal_attack", Primary = true, OnClick = actions.Solo },
                 new Tile { Eyebrow = "PLAZA", Title = "광장", Status = "준비 중 · 다른 모험가와 파티 모집", Icon = "Lobby/lobby_quest_board", OnClick = () => actions.Toast("광장(멀티플레이)은 준비 중입니다") },
                 new Tile { Eyebrow = "DECK", Title = "덱 편성", Status = $"직업마다 10장 · {CardText.JobName(profile.MainJob)} 조작", Icon = "Cards/card_back", OnClick = actions.Deck },
                 new Tile { Eyebrow = "SUPPLY", Title = "길드 보급", Status = $"카드 뽑기 · 길드 증표 {profile.Tokens}", Icon = "Gacha/gacha_chest", OnClick = actions.Gacha },
@@ -89,6 +89,13 @@ namespace ChainKnights.Client.Menu
             version.rectTransform.BottomRight(Ui.Margin, 10, 400, 18);
         }
 
+        private static string NextQuestStatus(PlayerProfile profile)
+        {
+            var next = ChainKnights.Core.Battle.QuestCatalog.NextNormal(profile.ClearedQuests);
+            int total = ChainKnights.Core.Battle.QuestCatalog.All.Count;
+            return next != null ? $"다음 의뢰 · {next.Name}  ·  깬 의뢰 {profile.ClearedQuests.Count} / {total}" : $"모든 지역 완료 · 레이드와 재료 던전  ·  깬 의뢰 {profile.ClearedQuests.Count} / {total}";
+        }
+
         /// <summary>
         /// 왼쪽 캐릭터와 말풍선. 전신 그림(Characters/arthur_full_{job})이 있으면 그것을, 없으면 카드 공용 그림을 크게 세운다.
         /// 말풍선은 "접수원의 메모": 지금 할 일을 한두 줄로.
@@ -103,7 +110,7 @@ namespace ChainKnights.Client.Menu
             string problem = DeckRules.ValidateAll(profile);
             string text = problem != null
                 ? $"{problem}. 덱 편성에서 채워 주세요."
-                : "빙결룡 글라키에스 토벌 의뢰가 게시판에 붙었어요. 혼자 출격으로 실력을 확인해 보세요.";
+                : NextMemo(profile);
             var bubble = Ui.Bubble(layer, "Speech");
             bubble.rectTransform.TopLeft(470, 150, 380, 128);
             bubble.AddShadow(0.5f, 4);
@@ -112,6 +119,16 @@ namespace ChainKnights.Client.Menu
             var body = Ui.Label(bubble.transform, text, Ui.Small, problem != null ? Ui.Wax : Ui.Hex("#2B2A30"), TextAnchor.UpperLeft);
             body.rectTransform.Inset(22, 24, 18, 34);
             body.lineSpacing = 1.3f;
+        }
+
+        private static string NextMemo(PlayerProfile profile)
+        {
+            var next = ChainKnights.Core.Battle.QuestCatalog.NextNormal(profile.ClearedQuests);
+            if (next == null)
+                return "지역 의뢰를 모두 끝냈어요. 레이드와 재료 던전이 기다리고 있어요.";
+            if (profile.ClearedQuests.Count == 0)
+                return $"어서 오세요. 첫 의뢰 「{next.Name}」가 게시판에 붙어 있어요. 혼자 출격으로 시작해 보세요.";
+            return next.IsBoss ? $"「{next.Name}」 의뢰예요. 기사를 처음 쓰러뜨리면 전리품 카드를 받아요." : $"다음 의뢰는 「{next.Name}」예요. 보수로 강화 재료를 받아요.";
         }
 
         /// <summary>천천히 숨 쉬듯 위아래로 2px.</summary>

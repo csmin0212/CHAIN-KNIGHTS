@@ -1,0 +1,97 @@
+using System.Linq;
+using ChainKnights.Core.Battle;
+using ChainKnights.Core.Cards;
+using ChainKnights.Core.Profile;
+using NUnit.Framework;
+
+namespace ChainKnights.Tests
+{
+    public class QuestTests
+    {
+        [Test]
+        public void Catalog_HasThreeRegionsOfThreeQuests_AndEveryQuestBuildsWaves()
+        {
+            Assert.AreEqual(3, QuestCatalog.Regions.Count);
+            foreach (var region in QuestCatalog.Regions)
+            {
+                Assert.AreEqual(3, region.Quests.Count, region.Name);
+                Assert.IsTrue(region.Quests[2].IsBoss, region.Name);
+            }
+            foreach (var quest in QuestCatalog.All)
+            {
+                var waves = quest.Waves();
+                Assert.IsTrue(waves.Count >= 1, quest.Id);
+                Assert.IsTrue(waves.All(w => w.Count >= 1), quest.Id);
+                Assert.IsNotNull(quest.Reward, quest.Id);
+                if (quest.Requires != null)
+                    Assert.IsNotNull(QuestCatalog.Get(quest.Requires), quest.Id + " requires " + quest.Requires);
+            }
+            Assert.AreEqual(QuestCatalog.All.Count, QuestCatalog.All.Select(q => q.Id).Distinct().Count());
+        }
+
+        [Test]
+        public void Unlocking_FollowsTheChain()
+        {
+            var cleared = new System.Collections.Generic.List<string>();
+            Assert.AreEqual("start-1", QuestCatalog.NextNormal(cleared).Id);
+            Assert.IsFalse(QuestCatalog.IsUnlocked(QuestCatalog.Get("start-2"), cleared));
+            cleared.Add("start-1");
+            Assert.AreEqual("start-2", QuestCatalog.NextNormal(cleared).Id);
+            cleared.Add("start-2");
+            cleared.Add("start-3");
+            Assert.AreEqual("coast-1", QuestCatalog.NextNormal(cleared).Id);
+            Assert.IsTrue(QuestCatalog.IsUnlocked(QuestCatalog.Get("raid-medium"), cleared));
+            Assert.IsFalse(QuestCatalog.IsUnlocked(QuestCatalog.Get("raid-hard"), cleared));
+        }
+
+        [Test]
+        public void Reward_GivesBossCardOnce_ThenRenown()
+        {
+            var profile = PlayerProfile.CreateNew();
+            var boss = QuestCatalog.Get("start-3");
+            Assert.IsFalse(profile.Owns(boss.Reward.DropCardId));
+            int gold = profile.Gold;
+            var lines = profile.ApplyReward(boss);
+            Assert.IsTrue(profile.Owns(boss.Reward.DropCardId));
+            Assert.AreEqual(gold + boss.Reward.Gold, profile.Gold);
+            Assert.IsTrue(profile.HasCleared(boss.Id));
+            Assert.IsTrue(lines.Any(l => l.amount == "카드 획득"));
+
+            int renown = profile.Renown;
+            profile.ApplyReward(boss);
+            Assert.AreEqual(1, profile.Find(boss.Reward.DropCardId).Copies, "second clear must not drop the card again");
+            Assert.AreEqual(renown + boss.Reward.Renown / 2, profile.Renown, "repeat clears give half renown");
+        }
+
+        [Test]
+        public void Waves_ContinueAfterTheFirstGroupFalls()
+        {
+            var jobs = new[] { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
+            var waves = QuestCatalog.Get("start-1").Waves();
+            var session = new BattleSession(new BattleSetup
+            {
+                Arthurs = jobs.Select(job => new ArthurSetup { Name = job.ToString(), Job = job, MaxHp = 6000, Deck = StarterDecks.For(job, maxLevel: true) }).ToList(),
+                Enemies = waves[0],
+                NextWaves = waves.Skip(1).ToList(),
+                Random = new SeededBattleRandom(7),
+            });
+            Assert.AreEqual(2, session.WaveCount);
+            bool sawWave = false;
+            for (int turn = 0; turn < 30 && session.Outcome == BattleOutcome.Ongoing; turn++)
+            {
+                session.StartTurn();
+                for (int i = 0; i < 4; i++)
+                    session.Submit(i, BattleAI.ChoosePlays(session, i));
+                var events = session.ResolveTurn();
+                if (events.Any(e => e.Type == BattleEventType.WaveCleared))
+                {
+                    sawWave = true;
+                    Assert.AreEqual(2, session.Wave);
+                    Assert.IsTrue(session.Enemies.All(e => e.IsAlive), "new wave must be fresh");
+                }
+            }
+            Assert.IsTrue(sawWave, "second wave should have appeared");
+            Assert.AreEqual(BattleOutcome.Victory, session.Outcome);
+        }
+    }
+}

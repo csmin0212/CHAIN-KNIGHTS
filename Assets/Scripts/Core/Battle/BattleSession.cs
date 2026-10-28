@@ -28,6 +28,11 @@ namespace ChainKnights.Core.Battle
         private readonly List<Enemy> enemies = new List<Enemy>();
         private readonly Dictionary<int, IReadOnlyList<CardPlay>> submissions = new Dictionary<int, IReadOnlyList<CardPlay>>();
         private readonly List<BattleSignal> signals = new List<BattleSignal>();
+        private readonly Queue<IReadOnlyList<EnemySetup>> nextWaves = new Queue<IReadOnlyList<EnemySetup>>();
+
+        /// <summary>지금 무리 번호 (1부터). 전체 무리 수는 WaveCount.</summary>
+        public int Wave { get; private set; } = 1;
+        public int WaveCount { get; }
 
         public int Turn { get; private set; }
         public int Cost => BattleRules.CostForTurn(Turn);
@@ -70,6 +75,11 @@ namespace ChainKnights.Core.Battle
             }
             for (int i = 0; i < setup.Enemies.Count; i++)
                 enemies.Add(new Enemy(i, setup.Enemies[i]));
+            if (setup.NextWaves != null)
+                foreach (var wave in setup.NextWaves)
+                    if (wave != null && wave.Count > 0)
+                        nextWaves.Enqueue(wave);
+            WaveCount = 1 + nextWaves.Count;
         }
 
         private static List<CardInstance> BuildDeck(ArthurSetup arthur, ref int nextInstanceId)
@@ -651,6 +661,17 @@ namespace ChainKnights.Core.Battle
         {
             if (Outcome == BattleOutcome.Ongoing)
             {
+                if (enemies.All(e => !e.IsAlive) && nextWaves.Count > 0 && arthurs.Any(a => a.IsAlive))
+                {
+                    // 다음 무리: 새 전열. 아서의 HP·손패·상태는 그대로 이어진다.
+                    var wave = nextWaves.Dequeue();
+                    enemies.Clear();
+                    for (int i = 0; i < wave.Count; i++)
+                        enemies.Add(new Enemy(i, wave[i]));
+                    Wave++;
+                    events.Add(new BattleEvent { Type = BattleEventType.WaveCleared, Value = Wave, Message = $"{Wave}번째 무리가 나타났다!" });
+                    return false;
+                }
                 if (enemies.All(e => !e.IsAlive))
                     Outcome = BattleOutcome.Victory;
                 else if (arthurs.All(a => !a.IsAlive))

@@ -24,8 +24,8 @@ namespace ChainKnights.Client.Battle
             // 창이 뒤로 가도 멈추지 않게 한다 (기본값이면 포커스를 잃는 순간 멈춘다).
             Application.runInBackground = true;
             var runner = new GameObject("AutoShot").AddComponent<AutoShotRunner>();
-            if (args.Contains("-hard"))
-                raidLevel = RaidDifficulty.Hard;
+            if (args.Contains("-raid"))
+                quest = QuestCatalog.Get(args.Contains("-hard") ? "raid-hard" : "raid-medium");
             runner.Begin(this, args[index + 1], args.Contains("-raid"));
         }
 
@@ -71,8 +71,6 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.8f);
                 Shot("00_collection");
                 yield return null;
-                if (raid)
-                    screen.quest = Quest.Glacies;
                 screen.ShowSetup();
                 yield return new WaitForSeconds(0.6f);
                 Shot("01_setup");

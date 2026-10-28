@@ -20,14 +20,14 @@ namespace ChainKnights.Client.UI
         public static readonly Color Ink = Hex("#15161B");
         public static readonly Color PanelColor = Hex("#202127");
         public static readonly Color Panel2 = Hex("#2B2C34");
-        public static readonly Color Gold = Hex("#D4B257");
-        public static readonly Color GoldHi = Hex("#EFD27C");
+        public static readonly Color Gold = Hex("#E0B64A");
+        public static readonly Color GoldHi = Hex("#F4D67B");
         public static readonly Color GoldDark = Hex("#8A6A3A");
         public static readonly Color Paper = Hex("#EFE3C8");
         public static readonly Color Memo = Hex("#F4EAD2");
         public static readonly Color PaperInk = Hex("#3B3226");
         public static readonly Color PaperFaint = Hex("#7A6A50");
-        public static readonly Color Wax = Hex("#C0362C");
+        public static readonly Color Wax = Hex("#C8352B");
         public static readonly Color WaxDark = Hex("#6D1F18");
         public static readonly Color Text = Hex("#F2EFE8");
         public static readonly Color Dim = Hex("#9A9AA6");
@@ -50,9 +50,27 @@ namespace ChainKnights.Client.UI
 
         private static Font sans;
         private static Font serif;
+        private static Font strong;
+        private static Font banner;
 
         /// <summary>본문·수치·버튼 글꼴. Noto Sans KR이 OS에 있으면 그것, 없으면 맑은 고딕.</summary>
-        public static Font Sans => sans != null ? sans : sans = Font.CreateDynamicFontFromOSFont(new[] { "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Arial" }, 32);
+        public static Font Sans => sans != null ? sans : sans = Resources.Load<Font>("Fonts/Pretendard-Medium") ?? Font.CreateDynamicFontFromOSFont(new[] { "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Arial" }, 32);
+
+        public static Font Strong => strong != null ? strong : strong = Resources.Load<Font>("Fonts/Pretendard-Black") ?? Resources.Load<Font>("Fonts/Pretendard-ExtraBold") ?? Sans;
+
+        public static Font BannerFont => banner != null ? banner : banner = Resources.Load<Font>("Fonts/Cinzel-Bold") ?? Serif;
+
+        public static string CharacterName(Job job)
+        {
+            switch (job)
+            {
+                case Job.Warrior: return "가렌";
+                case Job.Guardian: return "이사";
+                case Job.Mage: return "뤼미에르";
+                case Job.Priest: return "셀린";
+                default: return "마르그리트";
+            }
+        }
 
         /// <summary>제목·카드 이름·양피지 글꼴. Noto Serif KR이 OS에 있으면 그것, 없으면 바탕.</summary>
         public static Font Serif => serif != null ? serif : serif = Font.CreateDynamicFontFromOSFont(new[] { "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", "AppleMyungjo", "Malgun Gothic" }, 32);
@@ -212,7 +230,7 @@ namespace ChainKnights.Client.UI
 
         // ───────────── 상자, 플레이트, 종이 ─────────────
 
-        public static Image Box(Transform parent, string name, Color color, int radius = 6)
+        public static Image Box(Transform parent, string name, Color color, int radius = 12)
         {
             var image = Rect(parent, name).gameObject.AddComponent<Image>();
             image.sprite = UiSprites.Rounded(radius);
@@ -225,7 +243,7 @@ namespace ChainKnights.Client.UI
         /// 플레이트: 차콜 + 1px 황동 어둠 선. 목록 행, 작은 패널, 버튼 바탕.
         /// 돌려주는 Image(테두리)에 내용을 바로 붙이면 된다. 채움은 "Fill" 자식.
         /// </summary>
-        public static Image Plate(Transform parent, string name, float alpha = 0.92f, int radius = 6, Color? fill = null, Color? line = null)
+        public static Image Plate(Transform parent, string name, float alpha = 0.92f, int radius = 12, Color? fill = null, Color? line = null)
         {
             var outer = Box(parent, name, line ?? Line, radius);
             var inner = Box(outer.transform, "Fill", (fill ?? PanelColor).WithAlpha(alpha), Mathf.Max(1, radius - 1));
@@ -238,18 +256,10 @@ namespace ChainKnights.Client.UI
         /// 황동 테두리 차콜 패널 (ui_panel). 화면의 큰 틀에만 쓴다. 안쪽 영역(내용을 넣는 곳)을 돌려준다.
         /// fill이나 border를 따로 주면 그림 대신 그 색의 도형으로 그린다.
         /// </summary>
-        public static Image Frame(Transform parent, string name, Color? fill = null, Color? border = null, int radius = 6, int borderWidth = 1)
+        public static Image Frame(Transform parent, string name, Color? fill = null, Color? border = null, int radius = 12, int borderWidth = 1)
         {
             var outer = Box(parent, name, border ?? Line, radius);
-            if (fill == null && border == null && Art.TryApply(outer, "UI/ui_panel", Color.white, 2f))
-            {
-                var content = Rect(outer.transform, "Inner").gameObject.AddComponent<Image>();
-                content.rectTransform.Fill(inset: 8);
-                content.color = Color.clear;
-                content.raycastTarget = false;
-                return content;
-            }
-            var inner = Box(outer.transform, "Inner", fill ?? PanelColor, Mathf.Max(1, radius - borderWidth));
+            var inner = Box(outer.transform, "Inner", fill ?? PanelColor.WithAlpha(0.92f), Mathf.Max(1, radius - borderWidth));
             inner.rectTransform.Fill(inset: borderWidth);
             inner.raycastTarget = false;
             return inner;
@@ -425,12 +435,14 @@ namespace ChainKnights.Client.UI
         /// 없으면 카드 공용 그림을 금선 액자 안에 크게 넣는다 (얼굴이 위에 오게 위를 맞춰 자른다).
         /// 돌려주는 Rect는 창 전체. 숨 쉬는 움직임은 호출한 쪽에서 붙인다.
         /// </summary>
-        public static RectTransform Figure(Transform parent, Job job, float w, float h, out Image image)
+        public static RectTransform Figure(Transform parent, Job job, float w, float h, out Image image, bool bust = false, string expression = "", bool clerk = false)
         {
             string key = JobKey(job);
             var window = Rect(parent, "Figure");
             window.sizeDelta = new Vector2(w, h);
-            var full = Art.Get($"Characters/arthur_full_{key}");
+            string stem = clerk ? $"Characters/npc_clerk_{(bust ? "bust" : "full")}" : $"Characters/arthur_{(bust ? "bust" : "full")}_{key}";
+            string suffix = string.IsNullOrEmpty(expression) ? "" : "_" + expression;
+            var full = Art.Get(stem + suffix) ?? Art.Get(stem);
             image = Rect(window, "Image").gameObject.AddComponent<Image>();
             image.raycastTarget = false;
             if (full != null)
@@ -472,10 +484,10 @@ namespace ChainKnights.Client.UI
         public static Text Label(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft, bool bold = false, bool serifFont = false)
         {
             var label = Rect(parent, "Label").gameObject.AddComponent<Text>();
-            label.font = serifFont ? Serif : Sans;
+            label.font = serifFont ? Serif : bold ? Strong : Sans;
             label.text = text;
             label.fontSize = size;
-            label.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
+            label.fontStyle = bold && (serifFont || Strong == Sans) ? FontStyle.Bold : FontStyle.Normal;
             label.color = color;
             label.alignment = anchor;
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -486,9 +498,17 @@ namespace ChainKnights.Client.UI
             return label;
         }
 
-        /// <summary>제목 (Serif Bold).</summary>
+        /// <summary>화면 제목·카드 이름: 굵은 고딕. 세리프는 문서와 영문 배너에만 쓴다.</summary>
         public static Text Heading(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
-            => Label(parent, text, size, color, anchor, bold: true, serifFont: true);
+            => Label(parent, text, size, color, anchor, bold: true);
+
+        public static Text Banner(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
+        {
+            var label = Label(parent, text, size, color, anchor);
+            label.font = BannerFont;
+            label.fontStyle = FontStyle.Bold;
+            return label;
+        }
 
         /// <summary>수치 (Sans Bold).</summary>
         public static Text Number(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
@@ -674,13 +694,14 @@ namespace ChainKnights.Client.UI
         /// <summary>칩 / 탭: 각진 플레이트. 선택은 황동 채움에 잉크 글씨.</summary>
         public static Button Chip(Transform parent, string text, bool selected, Action onClick, float width, float height = 32)
         {
-            var outer = Box(parent, text, selected ? Gold : Line, 4);
+            int radius = Mathf.CeilToInt(height / 2);
+            var outer = Box(parent, text, selected ? Gold : Line, radius);
             outer.rectTransform.sizeDelta = new Vector2(width, height);
-            var glow = Box(outer.transform, "Glow", GoldHi, 4);
+            var glow = Box(outer.transform, "Glow", GoldHi, radius);
             glow.rectTransform.Fill();
             glow.raycastTarget = false;
             glow.color = GoldHi.WithAlpha(0);
-            var inner = Box(outer.transform, "Fill", selected ? Gold : PanelColor.WithAlpha(0.96f), 3);
+            var inner = Box(outer.transform, "Fill", selected ? Gold : PanelColor.WithAlpha(0.96f), radius - 1);
             inner.rectTransform.Fill(inset: 1);
             inner.raycastTarget = false;
             Label(outer.transform, text, Small, selected ? Hex("#2B2114") : Text, TextAnchor.MiddleCenter, bold: true);
@@ -693,25 +714,7 @@ namespace ChainKnights.Client.UI
         /// </summary>
         public static Button SealButton(Transform parent, string text, int size, Action onClick, out Text label)
         {
-            var seal = Rect(parent, text).gameObject.AddComponent<Image>();
-            if (!Art.TryApply(seal, "UI/ui_wax_seal", Color.white))
-            {
-                seal.sprite = UiSprites.Circle;
-                seal.color = WaxDark;
-                var face = Circle(seal.transform, "Face", Wax);
-                face.rectTransform.Fill(inset: 6);
-                face.raycastTarget = false;
-                var rim = Rect(face.transform, "Rim").gameObject.AddComponent<Image>();
-                rim.sprite = UiSprites.Ring(5);
-                rim.color = Memo.WithAlpha(0.22f);
-                rim.rectTransform.Fill(inset: 10);
-                rim.raycastTarget = false;
-            }
-            seal.preserveAspect = true;
-            var shadow = seal.AddShadow(0.5f, 6);
-            label = Heading(seal.transform, text, size, Memo, TextAnchor.MiddleCenter);
-            label.AddOutline(0.35f, 1);
-            return MakeButton(seal, onClick, null, 1.06f);
+            return RoundButton(parent, text, size, Wax, onClick, out label);
         }
 
         /// <summary>
@@ -737,7 +740,6 @@ namespace ChainKnights.Client.UI
                 ring.raycastTarget = false;
             }
             rim.preserveAspect = true;
-            rim.AddShadow(0.55f, 5);
             label = Label(rim.transform, text, size, Color.white, TextAnchor.MiddleCenter, bold: true);
             label.AddOutline(0.6f, 1.5f);
             return MakeButton(rim, onClick, null, 1.06f);

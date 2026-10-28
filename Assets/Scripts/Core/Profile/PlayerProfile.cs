@@ -46,6 +46,55 @@ namespace ChainKnights.Core.Profile
         public int Materials;
         public List<OwnedCard> Cards = new List<OwnedCard>();
         public List<JobDeck> Decks = new List<JobDeck>();
+        /// <summary>깬 퀘스트 번호 (QuestCatalog의 Id).</summary>
+        public List<string> ClearedQuests = new List<string>();
+
+        public bool HasCleared(string questId) => ClearedQuests.Contains(questId);
+
+        /// <summary>카드를 얻는다. 이미 가졌으면 장수만 늘고 false.</summary>
+        public bool AddCard(int cardId)
+        {
+            var owned = Find(cardId);
+            if (owned != null)
+            {
+                owned.Copies++;
+                return false;
+            }
+            Cards.Add(new OwnedCard { CardId = cardId });
+            return true;
+        }
+
+        /// <summary>
+        /// 퀘스트를 깬 보상을 넣는다. 보스 카드는 처음 깰 때만, 이미 가졌으면 명성으로.
+        /// 결과 화면이 보여줄 (이름, 양) 목록을 돌려준다.
+        /// </summary>
+        public List<(string name, string amount)> ApplyReward(QuestDef quest)
+        {
+            var lines = new List<(string, string)>();
+            var reward = quest.Reward;
+            bool first = !HasCleared(quest.Id);
+            if (reward.Gold > 0) { Gold += reward.Gold; lines.Add(("골드", $"+{reward.Gold:N0}")); }
+            if (reward.Materials > 0) { Materials += reward.Materials; lines.Add(("강화 재료", $"+{reward.Materials}")); }
+            if (reward.Tokens > 0) { Tokens += reward.Tokens; lines.Add(("길드 증표", $"+{reward.Tokens}")); }
+            int renown = first ? reward.Renown : reward.Renown / 2;
+            if (renown > 0) { Renown += renown; lines.Add(("명성", $"+{renown}")); }
+            if (reward.DropCardId > 0 && first)
+            {
+                var card = CardCatalog.Get(reward.DropCardId);
+                if (AddCard(reward.DropCardId))
+                    lines.Add((card.NameKo, "카드 획득"));
+                else
+                {
+                    int bonus = GuildSupply.RenownFor(card.Rarity);
+                    Renown += bonus;
+                    lines.Add((card.NameKo, $"중복 · 명성 +{bonus}"));
+                }
+            }
+            if (first)
+                ClearedQuests.Add(quest.Id);
+            AdventurerLevel = 1 + Renown / 500;
+            return lines;
+        }
 
         /// <summary>
         /// 처음 시작하는 플레이어: 스타터 카드 전부와 직업별 시작 덱.
@@ -100,6 +149,7 @@ namespace ChainKnights.Core.Profile
                 deck.CardIds = deck.CardIds.Where(Owns).Distinct().Take(BattleRules.DeckSize).ToList();
             }
             Decks.RemoveAll(d => !Jobs.Contains(d.Job));
+            ClearedQuests = ClearedQuests.Where(id => QuestCatalog.Get(id) != null).Distinct().ToList();
             if (!Jobs.Contains(MainJob))
                 MainJob = Job.Warrior;
             SaveVersion = Version;

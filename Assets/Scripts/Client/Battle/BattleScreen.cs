@@ -29,20 +29,15 @@ namespace ChainKnights.Client.Battle
         private static readonly Key[] CardKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5 };
         private static readonly Color Bronze = Ui.Hex("#8A5A1A");
 
-        private enum Quest
-        {
-            Golems,
-            Glacies,
-        }
-
         // 출격 준비에서 고른 것
         private Job myJob = Job.Warrior;
         private PlayerProfile profile;
         private GachaScreen gacha;
-        private Quest quest = Quest.Golems;
-        private RaidDifficulty raidLevel = RaidDifficulty.Medium;
+        private QuestDef quest;
+        private string setupRegion;
+        private List<(string name, string amount)> lastReward;
 
-        private string RaidLevelName => raidLevel == RaidDifficulty.Extreme ? "최상급" : raidLevel == RaidDifficulty.Hard ? "상급" : "중급";
+        private QuestDef CurrentQuest => quest ?? (quest = QuestCatalog.NextNormal(profile.ClearedQuests) ?? QuestCatalog.Regions[0].Quests[0]);
 
         // 층: 배경 → 전투 → 연출 → 덮개(준비, 결과)
         private RectTransform root, battleLayer, fxLayer, overlayLayer;
@@ -54,6 +49,7 @@ namespace ChainKnights.Client.Battle
         private Text handHint;
         private CanvasGroup handHintGroup;
         private Text myHpLabel;
+        private Text waveLabel;
         private Image myHpFill;
         private RectTransform elementWheel;
         private readonly Dictionary<Element, RectTransform> wheelGlyphs = new Dictionary<Element, RectTransform>();
@@ -209,26 +205,54 @@ namespace ChainKnights.Client.Battle
             Ui.Backdrop(overlayLayer, 0.6f);
             Ui.Header(overlayLayer, "출격 준비", "의뢰를 고르고 내가 맡을 직업을 정한다 · 남은 세 직업은 AI 동료가 내 덱으로 싸운다", "◀ 접수대", ShowHome);
 
-            // 왼쪽: 의뢰 정보 (갈바테인 양식)
+            // 왼쪽: 의뢰 정보 (갈바테인 양식). 위에 지역 탭, 아래 그 지역의 의뢰 목록, 그 아래 고른 의뢰의 양식.
             var board = Ui.Frame(overlayLayer, "Board");
             ((RectTransform)board.transform.parent).TopLeft(24, 124, 600, 860);
-            PanelTitle(board.transform, "의뢰 정보", "", 584);
-            var quests = new[]
+            PanelTitle(board.transform, "의뢰 정보", $"깬 의뢰 {profile.ClearedQuests.Count} / {QuestCatalog.All.Count}", 584);
+            var current = CurrentQuest;
+            if (setupRegion == null)
+                setupRegion = current.Kind == QuestKind.Normal ? current.RegionId : current.Kind == QuestKind.Dungeon ? "dungeon" : "raid";
+
+            var tabs = new List<(string id, string label)>();
+            foreach (var region in QuestCatalog.Regions)
+                tabs.Add((region.Id, region.Name.Split(' ')[0]));
+            tabs.Add(("dungeon", "재료 던전"));
+            tabs.Add(("raid", "레이드"));
+            float tabX = 16;
+            foreach (var (id, label) in tabs)
             {
-                (Quest.Golems, "노멀 퀘스트", "시작의 대지 · 구골 무리", "동", Bronze),
-                (Quest.Glacies, $"레이드 · {RaidLevelName}", "빙결룡 글라키에스", "금", Ui.Wax),
-            };
-            for (int i = 0; i < quests.Length; i++)
-            {
-                var (value, kind, name, rank, color) = quests[i];
-                var row = QuestRow(board.transform, kind, name, rank, color, quest == value, () =>
+                string captured = id;
+                float width = label.Length * 13 + 26;
+                var tab = Ui.Chip(board.transform, label, setupRegion == id, () =>
                 {
-                    quest = value;
+                    setupRegion = captured;
+                    ShowSetup();
+                }, width, 34);
+                ((RectTransform)tab.transform).TopLeft(tabX, 68, width, 34);
+                tabX += width + 6;
+            }
+
+            IReadOnlyList<QuestDef> list = setupRegion == "dungeon" ? QuestCatalog.Dungeons
+                : setupRegion == "raid" ? QuestCatalog.Raids
+                : QuestCatalog.Regions.First(r => r.Id == setupRegion).Quests;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var q = list[i];
+                bool unlocked = QuestCatalog.IsUnlocked(q, profile.ClearedQuests);
+                var row = QuestRow(board.transform, q, unlocked, quest == q, () =>
+                {
+                    if (!unlocked)
+                    {
+                        var need = QuestCatalog.Get(q.Requires);
+                        Toast($"먼저 「{need?.Name}」을 깨야 열린다");
+                        return;
+                    }
+                    quest = q;
                     ShowSetup();
                 });
-                row.TopLeft(16, 72 + i * 76, 552, 68);
+                row.TopLeft(16, 114 + i * 68, 552, 60);
             }
-            QuestForm(board.transform, 16, 236, 552);
+            QuestForm(board.transform, 16, 120 + list.Count * 68 + 8, 552, current);
 
             // 가운데: 내 아서 (직업을 바꾸면 사람이 바뀐다)
             var figure = Ui.Figure(overlayLayer, myJob, 560, 700, out var figureImage);
@@ -267,62 +291,73 @@ namespace ChainKnights.Client.Battle
             ((RectTransform)go.transform).At(0.5f, 0, 222, 118, 150, 150);
         }
 
-        /// <summary>의뢰 목록 한 줄: 랭크 메달 + 종류 + 이름. 고른 것은 금선.</summary>
-        private RectTransform QuestRow(Transform parent, string kind, string name, string rank, Color rankColor, bool selected, Action onClick)
+        /// <summary>의뢰 목록 한 줄: 랭크 메달 + 종류 + 이름 + 깼음/잠김. 고른 것은 금선.</summary>
+        private RectTransform QuestRow(Transform parent, QuestDef q, bool unlocked, bool selected, Action onClick)
         {
-            var row = Ui.Plate(parent, name, selected ? 0.98f : 0.8f, 5, selected ? Ui.Panel2 : (Color?)null, selected ? Ui.Gold : (Color?)null);
+            var rankColor = q.Kind == QuestKind.Raid ? Ui.Wax : q.IsBoss ? Ui.Hex("#B8C4D6") : Bronze;
+            var row = Ui.Plate(parent, q.Name, selected ? 0.98f : unlocked ? 0.8f : 0.5f, 5, selected ? Ui.Panel2 : (Color?)null, selected ? Ui.Gold : (Color?)null);
             var glow = Ui.Box(row.transform, "Glow", Ui.GoldHi, 5);
             glow.rectTransform.Fill();
             glow.raycastTarget = false;
             glow.color = Ui.GoldHi.WithAlpha(0);
             glow.transform.SetSiblingIndex(0);
             var medal = Ui.Circle(row.transform, "Rank", Ui.Hex("#15161B"));
-            medal.rectTransform.At(0, 0.5f, 36, 0, 44, 44);
+            medal.rectTransform.At(0, 0.5f, 32, 0, 38, 38);
             medal.raycastTarget = false;
             var rim = Ui.Rect(medal.transform, "Rim").gameObject.AddComponent<Image>();
             rim.sprite = UiSprites.Ring(7);
-            rim.color = rankColor;
+            rim.color = unlocked ? rankColor : Ui.Dim.WithAlpha(0.5f);
             rim.rectTransform.Fill();
             rim.raycastTarget = false;
-            Ui.Heading(medal.transform, rank, Ui.Body, rankColor, TextAnchor.MiddleCenter);
-            var kindLabel = Ui.Label(row.transform, kind, Ui.Caption, rankColor, TextAnchor.UpperLeft, bold: true);
-            kindLabel.rectTransform.TopLeft(72, 12, 400, 16);
-            var nameLabel = Ui.Label(row.transform, name, Ui.Body, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft, bold: true);
-            nameLabel.rectTransform.TopLeft(72, 30, 440, 24);
-            if (selected)
-            {
-                var mark = Ui.Label(row.transform, "▶", Ui.Small, Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
-                mark.rectTransform.Inset(0, 0, 16, 0);
-            }
-            Ui.MakeButton(row, onClick, glow, 1.01f);
+            Ui.Heading(medal.transform, unlocked ? q.Rank : "🔒".Length > 0 ? "—" : q.Rank, Ui.Small, unlocked ? rankColor : Ui.Dim, TextAnchor.MiddleCenter);
+            string kind = q.Kind == QuestKind.Raid ? "레이드" : q.Kind == QuestKind.Dungeon ? "재료 던전" : q.IsBoss ? "기사 보스" : "노멀 퀘스트";
+            var kindLabel = Ui.Label(row.transform, kind, Ui.Caption, unlocked ? rankColor : Ui.Dim, TextAnchor.UpperLeft, bold: true);
+            kindLabel.rectTransform.TopLeft(64, 9, 400, 16);
+            var nameLabel = Ui.Label(row.transform, q.Name, Ui.Body, selected ? Ui.GoldHi : unlocked ? Ui.Text : Ui.Dim, TextAnchor.UpperLeft, bold: true);
+            nameLabel.rectTransform.TopLeft(64, 26, 400, 24);
+            string state = !unlocked ? "잠김" : profile.HasCleared(q.Id) ? "완료" : selected ? "▶" : "";
+            var mark = Ui.Label(row.transform, state, Ui.Small, state == "완료" ? Ui.Good : Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
+            mark.rectTransform.Inset(0, 0, 16, 0);
+            Ui.MakeButton(row, onClick, unlocked ? glow : null, 1.01f);
             return row.rectTransform;
         }
 
-        /// <summary>고른 의뢰의 양식: 제목, 조건 글머리, 보수, 의뢰 지역, 마감. 갈바테인의 의뢰 정보 패널.</summary>
-        private void QuestForm(Transform parent, float x, float y, float width)
+        /// <summary>고른 의뢰의 양식: 제목, 설명, 적 무리, 보수, 의뢰 지역. 갈바테인의 의뢰 정보 패널.</summary>
+        private void QuestForm(Transform parent, float x, float y, float width, QuestDef q)
         {
-            bool raid = quest == Quest.Glacies;
             Ui.Rule(parent, x, y, width);
-            string title = raid ? "빙결룡 글라키에스를 토벌해 주십시오." : "시작의 대지에 구골 무리가 나타났습니다.";
-            var titleLabel = Ui.Label(parent, "▶ " + title, Ui.Body, Ui.Text, TextAnchor.UpperLeft, bold: true);
-            titleLabel.rectTransform.TopLeft(x + 4, y + 18, width - 8, 48);
-            string[] lines = raid
-                ? new[] { "얼음 발톱과 서리 날개, 부위 2개를 가진 보스 1마리.", "부위를 부수면 그 부위의 패턴이 끊긴다.", "전체 공격 예고는 붉은 테두리로 표시된다.", $"난이도 {RaidLevelName} · 본체 HP 100,000" }
-                : new[] { "화·풍·화 속성 구골 3마리.", "속성이 제각각이라 체인 연습에 알맞다.", "부위 없음 · 본체만 노린다.", "각 3,000 HP · 물리 400 공격" };
-            for (int i = 0; i < lines.Length; i++)
+            var titleLabel = Ui.Label(parent, "▶ " + q.Name, Ui.Body, Ui.Text, TextAnchor.UpperLeft, bold: true);
+            titleLabel.rectTransform.TopLeft(x + 4, y + 16, width - 8, 26);
+            var desc = Ui.Label(parent, q.Description, Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
+            desc.rectTransform.TopLeft(x + 8, y + 46, width - 16, 60);
+            desc.lineSpacing = 1.3f;
+
+            var waves = q.Waves();
+            float ly = y + 112;
+            for (int i = 0; i < waves.Count && i < 4; i++)
             {
-                var line = Ui.Label(parent, "- " + lines[i], Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
-                line.rectTransform.TopLeft(x + 8, y + 70 + i * 26, width - 16, 24);
+                var names = waves[i].GroupBy(e => e.Name).Select(g => g.Count() > 1 ? $"{g.Key} ×{g.Count()}" : g.Key);
+                int hp = waves[i].Sum(e => e.MaxHp);
+                var line = Ui.Label(parent, $"- {i + 1}무리: {string.Join(", ", names)}  <color=#9A9AA6>HP {hp:N0}</color>", Ui.Small, Ui.Text, TextAnchor.UpperLeft);
+                line.rectTransform.TopLeft(x + 8, ly, width - 16, 22);
+                ly += 24;
             }
-            var reward = Ui.Label(parent, raid ? "보수: 길드 증표 · 명성" : "보수: 골드 · 강화 재료", Ui.Small, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
-            reward.rectTransform.TopLeft(x + 4, y + 190, width - 8, 24);
-            var region = Ui.Label(parent, raid ? "의뢰지역 : 얼음 동굴" : "의뢰지역 : 시작의 대지", Ui.Caption, Ui.Dim, TextAnchor.LowerLeft);
-            region.rectTransform.TopLeft(x + 4, y + 230, 300, 20);
-            var due = Ui.Label(parent, "마감일 : 이번 턴", Ui.Caption, Ui.Dim, TextAnchor.LowerRight);
-            due.rectTransform.TopLeft(x + width - 300, y + 230, 296, 20);
-            var tip = Ui.Label(parent, "아군이 낸 카드는 공개 전까지 보이지 않는다. 신호로 의도를 전하고, 같은 속성을 맞추면 체인이 걸린다.", Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.UpperLeft);
-            tip.rectTransform.TopLeft(x + 4, y + 268, width - 8, 48);
-            tip.lineSpacing = 1.3f;
+
+            var r = q.Reward;
+            var parts = new List<string>();
+            if (r.Gold > 0) parts.Add($"골드 {r.Gold:N0}");
+            if (r.Materials > 0) parts.Add($"강화 재료 {r.Materials}");
+            if (r.Tokens > 0) parts.Add($"길드 증표 {r.Tokens}");
+            if (r.Renown > 0) parts.Add($"명성 {r.Renown}");
+            if (r.DropCardId > 0) parts.Add($"카드 「{CardCatalog.Get(r.DropCardId).NameKo}」 (처음 깰 때)");
+            var reward = Ui.Label(parent, "보수: " + string.Join(" · ", parts), Ui.Small, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
+            reward.rectTransform.TopLeft(x + 4, ly + 10, width - 8, 44);
+            reward.lineSpacing = 1.25f;
+            string regionName = QuestCatalog.RegionOf(q)?.Name ?? (q.Kind == QuestKind.Raid ? "얼음 동굴" : "요정의 숲");
+            var region = Ui.Label(parent, $"의뢰지역 : {regionName}", Ui.Caption, Ui.Dim, TextAnchor.LowerLeft);
+            region.rectTransform.TopLeft(x + 4, ly + 60, 300, 20);
+            var due = Ui.Label(parent, profile.HasCleared(q.Id) ? "상태 : 완료 (다시 받을 수 있음)" : "상태 : 접수 가능", Ui.Caption, Ui.Dim, TextAnchor.LowerRight);
+            due.rectTransform.TopLeft(x + width - 300, ly + 60, 296, 20);
         }
 
         /// <summary>패널 머리: 제목(H2), 오른쪽 설명(Small), 아래 선.</summary>
@@ -398,7 +433,7 @@ namespace ChainKnights.Client.Battle
 
         private void ApplyBackground(string path = null)
         {
-            path = path ?? (quest == Quest.Glacies ? "Backgrounds/bg_raid_ice_cave" : "Backgrounds/bg_field_start");
+            path = path ?? CurrentQuest.Background;
             if (Art.TryApply(background, path, Color.white))
             {
                 background.preserveAspect = false;
@@ -423,7 +458,8 @@ namespace ChainKnights.Client.Battle
             }
             ClearScreens();
             ApplyBackground();
-            Sound.Music(quest == Quest.Glacies ? "bgm_boss" : "bgm_battle");
+            var q = CurrentQuest;
+            Sound.Music(q.Music);
             battleLayer.anchoredPosition = Vector2.zero;
             shaking = false;
             resolving = false;
@@ -445,19 +481,17 @@ namespace ChainKnights.Client.Battle
                 Deck = profile.BattleDeck(job),
             }).ToList();
 
-            var enemies = quest == Quest.Glacies
-                ? new List<EnemySetup> { Encounters.Glacies(raidLevel) }
-                : Encounters.GolemPack().ToList();
-
+            var waves = q.Waves();
             session = new BattleSession(new BattleSetup
             {
                 Arthurs = arthurs,
-                Enemies = enemies,
+                Enemies = waves[0],
+                NextWaves = waves.Skip(1).ToList(),
                 Random = new SeededBattleRandom(Environment.TickCount),
             });
 
             BuildBattleView();
-            Log(quest == Quest.Glacies ? "<b>레이드 의뢰: 빙결룡 글라키에스</b>" : "<b>노멀 퀘스트: 구골 무리</b>");
+            Log($"<b>{q.Name}</b>");
             BeginTurn();
         }
 
@@ -503,12 +537,17 @@ namespace ChainKnights.Client.Battle
             paper.rectTransform.Fill();
             paper.raycastTarget = false;
             paper.AddShadow(0.5f, 4);
-            bool raid = quest == Quest.Glacies;
-            var kind = Ui.Label(paper.transform, raid ? $"레이드 의뢰 · {RaidLevelName}" : "노멀 퀘스트", Ui.Caption, raid ? Ui.Wax : Bronze, TextAnchor.UpperLeft, bold: true);
+            var q = CurrentQuest;
+            bool raid = q.Kind == QuestKind.Raid;
+            string kindText = raid ? "레이드 의뢰" : q.Kind == QuestKind.Dungeon ? "재료 던전" : q.IsBoss ? "기사 보스" : "노멀 퀘스트";
+            var kind = Ui.Label(paper.transform, kindText, Ui.Caption, raid ? Ui.Wax : Bronze, TextAnchor.UpperLeft, bold: true);
             kind.rectTransform.TopLeft(22, 12, 220, 16);
-            var name = Ui.Heading(paper.transform, raid ? "빙결룡 글라키에스" : "시작의 대지 · 구골 무리", Ui.H3, Ui.PaperInk, TextAnchor.UpperLeft);
+            waveLabel = Ui.Label(paper.transform, "", Ui.Caption, Ui.PaperFaint, TextAnchor.UpperRight, bold: true);
+            waveLabel.rectTransform.TopRight(70, 12, 120, 16);
+            string shortName = q.Name.Contains(" · ") ? q.Name.Substring(q.Name.IndexOf(" · ", StringComparison.Ordinal) + 3) : q.Name;
+            var name = Ui.Heading(paper.transform, shortName, Ui.H3, Ui.PaperInk, TextAnchor.UpperLeft);
             name.rectTransform.TopLeft(22, 32, 240, 28);
-            var stamp = Ui.Stamp(paper.transform, raid ? "금" : "동", raid ? Ui.Wax : Bronze, 50, 20);
+            var stamp = Ui.Stamp(paper.transform, q.Rank, raid ? Ui.Wax : Bronze, 50, 20);
             stamp.At(1, 0.5f, -36, 0, 50, 50).Rotate(12);
             Ui.Pin(plate, 0, -2, 18);
 
@@ -1223,6 +1262,8 @@ namespace ChainKnights.Client.Battle
             }
 
             turnLabel.text = $"TURN {session.Turn}";
+            if (waveLabel != null)
+                waveLabel.text = session.WaveCount > 1 ? $"무리 {session.Wave} / {session.WaveCount}" : "";
             int remaining = session.Cost - PickedCost;
             costLabel.text = $"COST  {remaining} / {session.Cost}";
             RebuildCoins(remaining, session.Cost);
@@ -1530,7 +1571,8 @@ namespace ChainKnights.Client.Battle
         private static bool IsAfterPlayerPhase(BattleEventType type)
         {
             return type == BattleEventType.EnemyAction || type == BattleEventType.EnemyActionCanceled
-                || type == BattleEventType.PoisonTick || type == BattleEventType.HealTick || type == BattleEventType.BattleEnded;
+                || type == BattleEventType.PoisonTick || type == BattleEventType.HealTick || type == BattleEventType.BattleEnded
+                || type == BattleEventType.WaveCleared;
         }
 
         private IEnumerator ShowEvent(BattleEvent e)
@@ -1708,6 +1750,31 @@ namespace ChainKnights.Client.Battle
                 case BattleEventType.BattleEnded:
                     Log($"<b>{e.Message}</b>");
                     break;
+
+                case BattleEventType.WaveCleared:
+                {
+                    // 전열 교체: 적 그림을 지우고 새 무리를 세운다. 아서는 그대로.
+                    Log($"<color=#8A5A1A><b>{e.Message}</b></color>");
+                    // 쓰러진 적과 도장(연출층)을 치우고 새 무리를 세운다
+                    foreach (var piece in pieces.Values)
+                        piece.ClearTokens();
+                    pieces.Clear();
+                    telegraphed.Clear();
+                    yield return FadeOutAndDestroy(enemyArea);
+                    foreach (Transform child in fxLayer)
+                        if (child.name == "StampAt")
+                            Destroy(child.gameObject);
+                    yield return Banner($"WAVE {e.Value}", Ui.Gold, 0.5f, e.Message, small: true);
+                    BuildEnemies();
+                    enemyTarget = TargetRef.None;
+                    FixTargets();
+                    SyncShown();
+                    foreach (var piece in pieces.Values)
+                        StartCoroutine(Pop(piece.Root));
+                    RefreshView();
+                    yield return new WaitForSeconds(0.3f);
+                    break;
+                }
             }
         }
 
@@ -1732,11 +1799,15 @@ namespace ChainKnights.Client.Battle
             bool victory = session.Outcome == BattleOutcome.Victory;
             resolving = false;
             Sound.Play(victory ? "sfx_victory" : "sfx_defeat");
+            var q = CurrentQuest;
+            lastReward = victory ? profile.ApplyReward(q) : new List<(string, string)>();
+            if (victory)
+                ProfileStore.Save(profile);
             var dim = Ui.Box(overlayLayer, "Dim", Ui.Ink.WithAlpha(0.7f), 1);
             dim.rectTransform.Fill();
 
             var sheet = Ui.Rect(overlayLayer, "Settlement");
-            sheet.At(0.5f, 0.5f, 0, 40, 620, 470).Rotate(-1f);
+            sheet.At(0.5f, 0.5f, 0, 40, 640, 560).Rotate(-1f);
             var paper = Ui.GuildPaper(sheet, "Paper", "ui_quest_paper", Ui.Paper);
             paper.rectTransform.Fill();
             paper.raycastTarget = false;
@@ -1744,7 +1815,7 @@ namespace ChainKnights.Client.Battle
             Ui.Pin(sheet, 0, -4, 26);
 
             var verdict = Ui.Heading(overlayLayer, victory ? "QUEST COMPLETE" : "QUEST FAILED", Ui.H2, victory ? Ui.GoldHi : Ui.Danger, TextAnchor.MiddleCenter);
-            verdict.rectTransform.At(0.5f, 0.5f, 0, 322, 800, 40);
+            verdict.rectTransform.At(0.5f, 0.5f, 0, 364, 800, 40);
             verdict.AddShadow(0.7f, 2);
 
             var title = Ui.Heading(paper.transform, "보수 정산서", Ui.H1 - 4, Ui.PaperInk, TextAnchor.UpperCenter);
@@ -1755,32 +1826,46 @@ namespace ChainKnights.Client.Battle
             rule.rectTransform.offsetMax = new Vector2(-48, -96);
 
             int alive = session.Arthurs.Count(a => a.IsAlive);
-            var lines = new[]
+            var lines = new List<(string, string)>
             {
-                ("의뢰", quest == Quest.Glacies ? $"빙결룡 글라키에스 ({RaidLevelName})" : "시작의 대지 · 구골 무리"),
+                ("의뢰", q.Name),
                 ("결과", victory ? "토벌 완료" : "토벌 실패"),
-                ("걸린 턴", $"{session.Turn}턴"),
-                ("생존", $"{alive} / {session.Arthurs.Count}"),
-                ("준 피해", damageDealt.ToString("N0")),
+                ("걸린 턴", $"{session.Turn}턴 · 생존 {alive} / {session.Arthurs.Count} · 피해 {damageDealt:N0}"),
             };
-            for (int i = 0; i < lines.Length; i++)
+            for (int i = 0; i < lines.Count; i++)
             {
-                var key = Ui.Label(paper.transform, lines[i].Item1, Ui.Body, Ui.PaperFaint, TextAnchor.MiddleLeft);
-                key.rectTransform.At(0, 1, 150, -136 - i * 44, 200, 34);
-                var value = Ui.Heading(paper.transform, lines[i].Item2, Ui.H3, Ui.PaperInk, TextAnchor.MiddleLeft);
-                value.rectTransform.At(0, 1, 360, -136 - i * 44, 320, 34);
+                var key = Ui.Label(paper.transform, lines[i].Item1, Ui.Small, Ui.PaperFaint, TextAnchor.MiddleLeft);
+                key.rectTransform.At(0, 1, 130, -128 - i * 36, 160, 30);
+                var value = Ui.Label(paper.transform, lines[i].Item2, Ui.Body, Ui.PaperInk, TextAnchor.MiddleLeft, bold: true);
+                value.rectTransform.At(0, 1, 380, -128 - i * 36, 400, 30);
+            }
+            Ui.Rule(paper.transform, 48, 248, 544, Ui.Hex("#C9B48A"));
+            var rewardTitle = Ui.Label(paper.transform, victory ? "보수" : "보수 없음 · 다시 도전하세요", Ui.Small, Ui.PaperFaint, TextAnchor.MiddleLeft, bold: true);
+            rewardTitle.rectTransform.TopLeft(50, 258, 300, 24);
+            for (int i = 0; i < lastReward.Count && i < 6; i++)
+            {
+                var (rname, amount) = lastReward[i];
+                bool isCard = amount.Contains("카드") || amount.Contains("중복");
+                var key = Ui.Label(paper.transform, rname, Ui.Body, isCard ? Ui.Wax : Ui.PaperInk, TextAnchor.MiddleLeft, bold: isCard);
+                key.rectTransform.TopLeft(70, 286 + i * 30, 300, 26);
+                var value = Ui.Number(paper.transform, amount, Ui.Body, isCard ? Ui.Wax : Ui.PaperInk, TextAnchor.MiddleRight);
+                value.rectTransform.TopLeft(300, 286 + i * 30, 180, 26);
             }
 
             var stampAt = Ui.Rect(paper.transform, "StampAt");
-            stampAt.At(1, 0, -120, 110, 10, 10);
+            stampAt.At(1, 0, -110, 90, 10, 10);
             StartCoroutine(SlamStamp(stampAt, victory ? "완료" : "재도전", victory ? Ui.Wax : Bronze, 170, victory ? 46 : 34, -14, 0.45f));
 
-            var again = Ui.PrimaryButton(overlayLayer, "다시 하기", Ui.Body, StartBattle, out _);
-            ((RectTransform)again.transform).At(0.5f, 0.5f, -236, -250, 200, 52);
+            // 이겼으면 다음 의뢰로, 졌으면 다시 하기가 주요 버튼
+            var next = victory ? QuestCatalog.NextNormal(profile.ClearedQuests) : null;
+            bool hasNext = next != null && next != q && QuestCatalog.IsUnlocked(next, profile.ClearedQuests);
+            var primary = Ui.PrimaryButton(overlayLayer, hasNext ? $"다음 의뢰 · {next.Name.Split('·').Last().Trim()}" : "다시 하기", Ui.Body,
+                hasNext ? (Action)(() => { quest = next; setupRegion = null; ShowSetup(); }) : StartBattle, out _);
+            ((RectTransform)primary.transform).At(0.5f, 0.5f, -236, -300, hasNext ? 320 : 200, 52);
             var back = Ui.FrameButton(overlayLayer, "출격 준비", Ui.Body, ShowSetup, out _);
-            ((RectTransform)back.transform).At(0.5f, 0.5f, 0, -250, 200, 52);
+            ((RectTransform)back.transform).At(0.5f, 0.5f, hasNext ? 60 : 0, -300, 200, 52);
             var home = Ui.FrameButton(overlayLayer, "접수대로", Ui.Body, ShowHome, out _);
-            ((RectTransform)home.transform).At(0.5f, 0.5f, 236, -250, 200, 52);
+            ((RectTransform)home.transform).At(0.5f, 0.5f, hasNext ? 296 : 236, -300, 200, 52);
 
             StartCoroutine(Pop(sheet));
         }

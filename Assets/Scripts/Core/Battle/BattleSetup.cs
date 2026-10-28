@@ -53,6 +53,9 @@ namespace ChainKnights.Core.Battle
         public IReadOnlyList<ArthurSetup> Arthurs { get; set; }
         public IReadOnlyList<EnemySetup> Enemies { get; set; }
 
+        /// <summary>첫 무리를 다 쓰러뜨린 뒤 이어서 나오는 적 무리들 (없으면 null). 각 무리는 새 전열로 등장한다.</summary>
+        public IReadOnlyList<IReadOnlyList<EnemySetup>> NextWaves { get; set; }
+
         /// <summary>서버가 정하는 무작위 원천. 테스트에서는 결과가 정해진 값을 넣는다.</summary>
         public IBattleRandom Random { get; set; }
 
