@@ -82,11 +82,14 @@ namespace ChainKnights.Core.Battle
                 ((QuestDef)regions[i].Quests[0]).Requires = regions[i - 1].Quests[2].Id;
             Regions = regions;
 
-            Dungeons = new List<QuestDef>
+            // 재료 던전: 초급은 바로, 중급은 첫 지역 보스, 상급은 둘째 지역 보스를 깬 뒤.
+            var dungeons = new List<QuestDef>();
+            foreach (var (tier, label, requires, scale) in new[] { (1, "초급", (string)null, 1), (2, "중급", "start-3", 2), (3, "상급", "coast-3", 4) })
             {
-                Dungeon("exp", "경험치 던전", "치아리 요정", "Enemies/enemy_chiari_fairy", Element.Wind, materials: true),
-                Dungeon("gold", "골드 던전", "환금 요정", "Enemies/enemy_gold_fairy", Element.Light, materials: false),
-            };
+                dungeons.Add(Dungeon("exp", tier, label, requires, scale, "경험치 던전", "치아리 요정", Element.Wind, materials: true));
+                dungeons.Add(Dungeon("gold", tier, label, requires, scale, "골드 던전", "환금 요정", Element.Light, materials: false));
+            }
+            Dungeons = dungeons;
 
             Raids = new List<QuestDef>
             {
@@ -160,16 +163,18 @@ namespace ChainKnights.Core.Battle
             return new Region { Id = id, Name = name, Background = background, Quests = quests };
         }
 
-        private static QuestDef Dungeon(string id, string name, string enemyName, string art, Element element, bool materials)
+        private static QuestDef Dungeon(string id, int tier, string label, string requires, int scale, string name, string enemyName, Element element, bool materials)
         {
-            // 재료 던전: HP가 높고 공격이 약하다. 난이도는 출격 준비에서 고르고, 퀘스트는 하나로 둔다 (Waves가 난이도를 받는다).
+            // 재료 던전: HP가 높고 공격이 약하다. 빨리 잡는 것이 목표. 난이도가 오르면 HP와 보상이 함께 오른다.
+            int hp = 5000 * scale, power = 120 + 60 * tier;
+            int count = tier >= 3 ? 3 : 2;
             return new QuestDef
             {
-                Id = $"dungeon-{id}", Kind = QuestKind.Dungeon, Name = name, Rank = "동",
-                Description = materials ? "치아리 요정을 잡으면 강화 재료를 떨군다. 요정은 공격이 약하니 빨리 잡는 것이 목표." : "환금 요정은 골드를 떨군다. 요정은 도망가지 않지만 HP가 많다.",
+                Id = $"dungeon-{id}-{tier}", Kind = QuestKind.Dungeon, Name = $"{name} · {label}", Rank = tier >= 3 ? "은" : "동", Requires = requires,
+                Description = (materials ? "치아리 요정을 잡으면 강화 재료를 떨군다." : "환금 요정은 골드를 떨군다.") + $" 요정은 공격이 약하지만 HP가 많다 ({hp:N0}). 빨리 잡을수록 좋다.",
                 Background = "Backgrounds/bg_field_forest", Music = "bgm_battle",
-                Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Fairy(enemyName, element, 6000, 150), Encounters.Fairy(enemyName, element, 6000, 150) } },
-                Reward = materials ? new QuestReward { Materials = 6, Renown = 10 } : new QuestReward { Gold = 1200, Renown = 10 },
+                Waves = () => new[] { (IReadOnlyList<EnemySetup>)Enumerable.Range(0, count).Select(_ => Encounters.Fairy(enemyName, element, hp, power)).ToList() },
+                Reward = materials ? new QuestReward { Materials = 4 * scale + 2, Renown = 10 * tier } : new QuestReward { Gold = 800 * scale + 400, Renown = 10 * tier },
             };
         }
 

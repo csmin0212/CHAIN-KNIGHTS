@@ -22,8 +22,6 @@ namespace ChainKnights.Client.Battle
     {
         private float PlanSeconds => GameSettings.PlanSeconds;
         private const int Me = 0;
-        private const int ArthurHp = 6000; // 임시 수치. 직업 기본 능력치가 정해지면 바꾼다.
-        private const int ArthurDefense = 100;
         private const float RevealWidth = 150, RevealHeight = 210;
         private static readonly Job[] Jobs = { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
         private static readonly Key[] CardKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5 };
@@ -510,7 +508,9 @@ namespace ChainKnights.Client.Battle
             var id = Ui.Label(card.transform, $"ED : {1000 + (int)job * 137:0000}  ·  {JobRole(job)}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
             id.rectTransform.TopLeft(156, 92, 380, 18);
             Ui.Rule(card.transform, 156, 116, 380);
-            var deckLine = Ui.Label(card.transform, problem != null ? problem : $"덱 {deck.CardIds.Count} / {BattleRules.DeckSize}  ·  평균 코스트 {average:0.0}  ·  각성 {awakened}장",
+            var battleDeck = profile.BattleDeck(job);
+            string stats = problem == null ? $"HP {ArthurStats.MaxHp(job, battleDeck):N0} · 방어 {ArthurStats.Defense(job, battleDeck)}  ·  " : "";
+            var deckLine = Ui.Label(card.transform, problem != null ? problem : $"{stats}평균 코스트 {average:0.0}  ·  각성 {awakened}장",
                 Ui.Caption, problem != null ? Ui.Danger : Ui.Text, TextAnchor.UpperLeft, bold: problem != null);
             deckLine.rectTransform.TopLeft(156, 126, 380, 20);
 
@@ -579,9 +579,9 @@ namespace ChainKnights.Client.Battle
             {
                 Name = i == Me ? $"나 · {CardText.JobName(job)}" : CardText.JobName(job),
                 Job = job,
-                MaxHp = ArthurHp,
-                PhysicalDefense = ArthurDefense,
-                MagicDefense = ArthurDefense,
+                MaxHp = ArthurStats.MaxHp(job, profile.BattleDeck(job)),
+                PhysicalDefense = ArthurStats.Defense(job, profile.BattleDeck(job)),
+                MagicDefense = ArthurStats.Defense(job, profile.BattleDeck(job)),
                 Deck = profile.BattleDeck(job),
             }).ToList();
 
@@ -1964,14 +1964,18 @@ namespace ChainKnights.Client.Battle
             Ui.Rule(paper.transform, 48, 248, 544, Ui.Hex("#C9B48A"));
             var rewardTitle = Ui.Label(paper.transform, victory ? "보수" : "보수 없음 · 다시 도전하세요", Ui.Small, Ui.PaperFaint, TextAnchor.MiddleLeft, bold: true);
             rewardTitle.rectTransform.TopLeft(50, 258, 300, 24);
-            for (int i = 0; i < lastReward.Count && i < 6; i++)
+            if (!victory)
             {
-                var (rname, amount) = lastReward[i];
-                bool isCard = amount.Contains("카드") || amount.Contains("중복");
-                var key = Ui.Label(paper.transform, rname, Ui.Body, isCard ? Ui.Wax : Ui.PaperInk, TextAnchor.MiddleLeft, bold: isCard);
-                key.rectTransform.TopLeft(70, 286 + i * 30, 300, 26);
-                var value = Ui.Number(paper.transform, amount, Ui.Body, isCard ? Ui.Wax : Ui.PaperInk, TextAnchor.MiddleRight);
-                value.rectTransform.TopLeft(300, 286 + i * 30, 180, 26);
+                var hint = Ui.Label(paper.transform, DefeatHint(), Ui.Small, Ui.Wax, TextAnchor.UpperLeft);
+                hint.rectTransform.TopLeft(70, 290, 500, 120);
+                hint.lineSpacing = 1.3f;
+            }
+            // 보상 항목은 오른쪽 타일(BuildResultCharacters)이 보여 준다. 정산서에는 합계 한 줄만.
+            if (victory && lastReward.Count > 0)
+            {
+                var summary = Ui.Label(paper.transform, string.Join("  ·  ", lastReward.Select(r => $"{r.name} {r.amount}")), Ui.Small, Ui.PaperInk, TextAnchor.UpperLeft);
+                summary.rectTransform.TopLeft(70, 290, 500, 60);
+                summary.lineSpacing = 1.3f;
             }
 
             var stampAt = Ui.Rect(paper.transform, "StampAt");
@@ -1990,6 +1994,25 @@ namespace ChainKnights.Client.Battle
             ((RectTransform)home.transform).At(0.5f, 0.5f, hasNext ? 296 : 236, -300, 200, 52);
 
             StartCoroutine(Pop(sheet));
+        }
+
+        /// <summary>왜 졌는지 한두 줄: 적 속성과 내 덱 속성, 턴 수, 체인 횟수로 짚어 준다.</summary>
+        private string DefeatHint()
+        {
+            var q = CurrentQuest;
+            var enemyElements = q.Waves().SelectMany(w => w).Select(e => e.Element).Distinct().ToList();
+            var myDeck = profile.BattleDeck(myJob).Select(d => CardCatalog.Get(d.CardId)).ToList();
+            var strong = enemyElements.Select(StrongAgainst).Distinct().ToList();
+            int strongCards = myDeck.Count(c => strong.Contains(c.Element));
+            var lines = new List<string>();
+            if (strongCards <= 2)
+                lines.Add($"- 적은 {string.Join("·", enemyElements.Select(CardText.ElementName))} 속성. 내 덱에 유리한 속성({string.Join("·", strong.Select(CardText.ElementName))}) 카드가 {strongCards}장뿐이에요.");
+            if (session.Turn <= 3)
+                lines.Add("- 3턴 안에 무너졌어요. 수호자 덱에 방어 카드를, 사제 덱에 회복 카드를 더 넣어 보세요.");
+            else
+                lines.Add("- 오래 버텼지만 화력이 모자랐어요. 같은 속성을 몰아 체인을 노리고, 도감에서 카드를 강화해 보세요.");
+            lines.Add("- 재료 던전은 언제든 열려 있어요. 강화 재료를 모아 덱을 키운 뒤 다시 도전하세요.");
+            return string.Join("\n", lines);
         }
 
         // ───────────────────────── 연출 도구 ─────────────────────────

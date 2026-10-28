@@ -64,6 +64,19 @@ namespace ChainKnights.Tests
         }
 
         [Test]
+        public void ArthurStats_GrowWithDeckRarityAndLevel()
+        {
+            var starter = StarterDecks.For(Job.Warrior, maxLevel: true);
+            int hp = ArthurStats.MaxHp(Job.Warrior, starter);
+            Assert.IsTrue(hp >= 5000 && hp <= 8000, "starter warrior HP should be around 6000: " + hp);
+            Assert.IsTrue(ArthurStats.MaxHp(Job.Guardian, starter) > hp, "guardian is sturdier");
+            var weak = starter.Select(d => new DeckCard(d.CardId, 1)).ToList();
+            Assert.IsTrue(ArthurStats.MaxHp(Job.Warrior, weak) < hp, "level 1 cards give less HP");
+            Assert.AreEqual(6, QuestCatalog.Dungeons.Count);
+            Assert.IsTrue(QuestCatalog.Dungeons.Count(d => d.Requires == null) == 2, "two beginner dungeons open at start");
+        }
+
+        [Test]
         public void Waves_ContinueAfterTheFirstGroupFalls()
         {
             var jobs = new[] { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
