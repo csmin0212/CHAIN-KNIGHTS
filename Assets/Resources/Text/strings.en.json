@@ -19,5 +19,17 @@
   "settings.speed.normal": "Normal", "settings.speed.fast": "Fast", "settings.speed.faster": "Fastest",
   "settings.save": "Save data", "settings.resetNote": "Deletes cards, decks and quest progress and starts over.", "settings.reset": "Reset save",
   "settings.resetConfirm": "Really delete", "settings.cancel": "Cancel", "settings.hint": "Settings apply at once and are saved when you close.",
-  "settings.language": "Language"
+  "settings.language": "Language",
+  "deck.title": "Deck", "deck.subtitle": "Solo quests use all four job decks · you control only your own job",
+  "deck.previewHint": "Hover a card\nto see it large here", "deck.auto": "Auto build", "deck.chain": "Chain build", "deck.clear": "Clear", "deck.save": "Save",
+  "deck.owned": "Owned cards", "deck.ownedHint": "Click to add · cards in the deck are removed",
+  "deck.tabInfo": "{0}/{1} · avg cost {2:0.0}", "deck.needFill": "Fill to deploy", "deck.mine": "You control", "deck.ai": "AI ally",
+  "deck.section": "{0} deck · {1} / {2}", "deck.rule": "One copy per name · {0} awakened", "deck.empty": "Empty",
+  "deck.curve": "Cost curve · avg {0:0.0}", "deck.elements": "Elements · chain readiness", "deck.noCards": "The deck is empty.",
+  "deck.adviceMany": "{1} {0} cards: easy to answer an ally's {0} chain signal.", "deck.adviceFew": "Three or more cards of one element make chains easy.",
+  "deck.adviceSingles": "\nOnly one {0} card, so that chain is hard to match.",
+  "deck.filterAll": "All", "deck.filterHigh": "★4+", "deck.inDeck": "IN", "deck.noMatch": "No cards match",
+  "deck.awakened": "◆ Awakened", "deck.meta": "{0} · {1} · {2} · cost {3} · Lv {4} / {5}",
+  "deck.chainDone": "{0} deck built around {1} · easy chains", "deck.autoDone": "{0} deck filled automatically",
+  "deck.saved": "Saved", "deck.savedWith": "Saved · {0}"
 }

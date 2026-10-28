@@ -6,6 +6,7 @@ using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -59,13 +60,13 @@ namespace ChainKnights.Client.Menu
         public void Build(Transform layer)
         {
             Ui.Backdrop(layer, 0.82f);
-            Ui.Header(layer, "덱 편성", "혼자 출격하면 네 직업 덱을 모두 쓴다 · 내가 고른 직업만 직접 조작", "◀ 접수대", Leave);
+            Ui.Header(layer, L.T("deck.title"), L.T("deck.subtitle"), L.T("ui.back"), Leave);
 
             // 왼쪽: 직업 탭 + 미리보기
             jobsColumn = Ui.Rect(layer, "Jobs").Fill();
             preview = Ui.Rect(layer, "Preview");
             preview.At(0, 0, LeftX + LeftWidth / 2, 40 + CardWidget.Height / 2, CardWidget.Width, CardWidget.Height);
-            var hint = Ui.Label(preview, "카드에 마우스를 올리면\n여기에 크게 보인다", Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
+            var hint = Ui.Label(preview, L.T("deck.previewHint"), Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
             hint.lineSpacing = 1.2f;
 
             // 가운데: 덱 10칸 + 분석
@@ -73,18 +74,18 @@ namespace ChainKnights.Client.Menu
             deckGrid = Ui.Rect(layer, "Deck").Fill();
             statsRow = Ui.Rect(layer, "Stats").Fill();
 
-            var auto = Ui.FrameButton(layer, "자동 편성", Ui.Body, AutoBuild, out _);
+            var auto = Ui.FrameButton(layer, L.T("deck.auto"), Ui.Body, AutoBuild, out _);
             ((RectTransform)auto.transform).At(0, 0, CenterX + 75, 40 + 22, 150, 44);
-            var chain = Ui.FrameButton(layer, "체인 편성", Ui.Body, ChainBuild, out _);
+            var chain = Ui.FrameButton(layer, L.T("deck.chain"), Ui.Body, ChainBuild, out _);
             ((RectTransform)chain.transform).At(0, 0, CenterX + 166 + 75, 40 + 22, 150, 44);
-            var clear = Ui.FrameButton(layer, "비우기", Ui.Body, ClearDeck, out _);
+            var clear = Ui.FrameButton(layer, L.T("deck.clear"), Ui.Body, ClearDeck, out _);
             ((RectTransform)clear.transform).At(0, 0, CenterX + 332 + 65, 40 + 22, 130, 44);
 
             // 오른쪽: 보유 카드
             BuildOwnedPanel(layer);
 
             // 저장 봉랍: 패널 오른쪽 아래 모서리에 걸쳐 찍힌다.
-            var save = Ui.SealButton(layer, "저장", 26, Save, out _);
+            var save = Ui.SealButton(layer, L.T("deck.save"), 26, Save, out _);
             ((RectTransform)save.transform).At(1, 0, -(40 + 58), 28 + 58, 116, 116);
 
             Refresh();
@@ -94,9 +95,9 @@ namespace ChainKnights.Client.Menu
         {
             var panel = Ui.Frame(layer, "Owned");
             ((RectTransform)panel.transform.parent).TopRight(Margin, ColumnTop, PanelWidth, 1080 - ColumnTop - 40);
-            var title = Ui.Heading(panel.transform, "보유 카드", Ui.H2, Ui.Text);
+            var title = Ui.Heading(panel.transform, L.T("deck.owned"), Ui.H2, Ui.Text);
             title.rectTransform.TopLeft(12, 6, 300, 36);
-            var hint = Ui.Label(panel.transform, "누르면 넣기 · 덱에 든 카드는 빼기", Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
+            var hint = Ui.Label(panel.transform, L.T("deck.ownedHint"), Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
             hint.rectTransform.TopRight(12, 14, 260, 20);
 
             filterRow = Ui.Rect(panel.transform, "Filters");
@@ -183,9 +184,9 @@ namespace ChainKnights.Client.Menu
                 var name = Ui.Heading(plate.transform, CardText.JobName(tabJob), Ui.H3, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
                 name.rectTransform.TopLeft(84, 10, 206, 26);
                 double average = deck.CardIds.Count > 0 ? deck.CardIds.Average(id => CardCatalog.Get(id).Cost) : 0;
-                var info = Ui.Label(plate.transform, $"{deck.CardIds.Count}/{BattleRules.DeckSize} · 평균 코스트 {average:0.0}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+                var info = Ui.Label(plate.transform, L.F("deck.tabInfo", deck.CardIds.Count, BattleRules.DeckSize, average), Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
                 info.rectTransform.TopLeft(84, 38, 206, 18);
-                string role = problem != null ? "채워야 출격 가능" : tabJob == profile.MainJob ? "내가 조작" : "AI 동료";
+                string role = problem != null ? L.T("deck.needFill") : tabJob == profile.MainJob ? L.T("deck.mine") : L.T("deck.ai");
                 var roleColor = problem != null ? Ui.Danger : tabJob == profile.MainJob ? Ui.Good : Ui.Dim;
                 var roleLabel = Ui.Label(plate.transform, role, Ui.Caption, roleColor, TextAnchor.UpperLeft, bold: true);
                 roleLabel.rectTransform.TopLeft(84, 58, 206, 18);
@@ -207,8 +208,8 @@ namespace ChainKnights.Client.Menu
             int awakened = deck.CardIds.Count(id => CardCatalog.Get(id).IsAwakenedFor(job));
 
             const float captionWidth = 310;
-            Ui.Section(sectionRow, $"{CardText.JobName(job)} 덱 · {deck.CardIds.Count} / {BattleRules.DeckSize}", CenterX, 128, CenterWidth - captionWidth - 8, Ui.H3);
-            var rule = Ui.Label(sectionRow, $"같은 이름은 1장 · 각성 카드 {awakened}장", Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
+            Ui.Section(sectionRow, L.F("deck.section", CardText.JobName(job), deck.CardIds.Count, BattleRules.DeckSize), CenterX, 128, CenterWidth - captionWidth - 8, Ui.H3);
+            var rule = Ui.Label(sectionRow, L.F("deck.rule", awakened), Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
             rule.rectTransform.TopLeft(CenterX + CenterWidth - captionWidth, 128, captionWidth, 22);
 
             for (int i = 0; i < BattleRules.DeckSize; i++)
@@ -223,7 +224,7 @@ namespace ChainKnights.Client.Menu
                     var hole = Ui.Box(empty.transform, "Hole", Ui.Ink.WithAlpha(0.55f), 5);
                     hole.rectTransform.Fill(inset: 1);
                     hole.raycastTarget = false;
-                    Ui.Label(empty.transform, "빈 칸", Ui.Caption, Ui.GoldDark, TextAnchor.MiddleCenter);
+                    Ui.Label(empty.transform, L.T("deck.empty"), Ui.Caption, Ui.GoldDark, TextAnchor.MiddleCenter);
                     continue;
                 }
 
@@ -252,7 +253,7 @@ namespace ChainKnights.Client.Menu
             Place(curve.rectTransform, CenterX, StatsTop, plateWidth, StatsHeight);
             curve.raycastTarget = false;
             double average = defs.Count > 0 ? defs.Average(d => d.Cost) : 0;
-            var curveTitle = Ui.Label(curve.transform, $"코스트 곡선 · 평균 {average:0.0}", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
+            var curveTitle = Ui.Label(curve.transform, L.F("deck.curve", average), Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
             curveTitle.rectTransform.TopLeft(16, 12, plateWidth - 32, 20);
             int maxCount = Math.Max(1, Enumerable.Range(1, 5).Max(c => defs.Count(d => Math.Min(d.Cost, 5) == c)));
             for (int cost = 1; cost <= 5; cost++)
@@ -272,7 +273,7 @@ namespace ChainKnights.Client.Menu
             var elements = Ui.Plate(statsRow, "Elements", 0.92f, 6);
             Place(elements.rectTransform, CenterX + plateWidth + Gutter, StatsTop, plateWidth, StatsHeight);
             elements.raycastTarget = false;
-            var elementTitle = Ui.Label(elements.transform, "속성 · 체인 준비", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
+            var elementTitle = Ui.Label(elements.transform, L.T("deck.elements"), Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
             elementTitle.rectTransform.TopLeft(16, 12, plateWidth - 32, 20);
             var counts = Enum.GetValues(typeof(Element)).Cast<Element>()
                 .Select(e => (element: e, n: defs.Count(d => d.Element == e)))
@@ -299,20 +300,20 @@ namespace ChainKnights.Client.Menu
         private static string ChainAdvice(List<(Element element, int n)> counts)
         {
             if (counts.Count == 0)
-                return "덱이 비었습니다.";
+                return L.T("deck.noCards");
             var (top, n) = counts[0];
             var singles = counts.Where(c => c.n == 1).Select(c => CardText.ElementName(c.element)).ToList();
             string first = n >= 3
-                ? $"{CardText.ElementName(top)} {n}장: 동료가 {CardText.ElementName(top)} 체인 신호를 보내면 맞추기 쉽다."
-                : "한 속성이 3장 이상이면 체인을 맞추기 쉬워진다.";
-            string second = singles.Count > 0 ? $"\n{string.Join("·", singles)}은 1장뿐이라 체인을 맞추기 어렵다." : "";
+                ? L.F("deck.adviceMany", CardText.ElementName(top), n)
+                : L.T("deck.adviceFew");
+            string second = singles.Count > 0 ? L.F("deck.adviceSingles", string.Join("·", singles)) : "";
             return first + second;
         }
 
         private void RefreshFilters()
         {
             Ui.Clear(filterRow);
-            var labels = new[] { "전체", "화", "빙", "풍", "광", "암", "★4 이상" };
+            var labels = new[] { L.T("deck.filterAll"), L.T("element.fire"), L.T("element.ice"), L.T("element.wind"), L.T("element.light"), L.T("element.dark"), L.T("deck.filterHigh") };
             for (int i = 0; i < labels.Length; i++)
             {
                 var value = (Filter)i;
@@ -361,7 +362,7 @@ namespace ChainKnights.Client.Menu
                 if (inDeck)
                 {
                     MiniCard.Shade(mini);
-                    MiniCard.Badge(mini, "덱");
+                    MiniCard.Badge(mini, L.T("deck.inDeck"));
                 }
                 if (card.Copies > 1)
                 {
@@ -374,7 +375,7 @@ namespace ChainKnights.Client.Menu
             }
             if (shown == 0)
             {
-                var none = Ui.Label(ownedContent, "조건에 맞는 카드가 없습니다", Ui.Small, Ui.Dim, TextAnchor.UpperCenter);
+                var none = Ui.Label(ownedContent, L.T("deck.noMatch"), Ui.Small, Ui.Dim, TextAnchor.UpperCenter);
                 none.rectTransform.sizeDelta = new Vector2(OwnedWidth * 4 + 36, 40);
             }
         }
@@ -396,9 +397,9 @@ namespace ChainKnights.Client.Menu
             detail.rectTransform.At(0.5f, 1, 0, 96, 300, 176);
             detail.raycastTarget = false;
             bool awakened = def.IsAwakenedFor(job);
-            var title = Ui.Label(detail.transform, awakened ? $"{def.NameKo}  <color=#E6C98A>◆ 각성</color>" : def.NameKo, Ui.Body, Ui.Text, TextAnchor.UpperLeft, bold: true);
+            var title = Ui.Label(detail.transform, awakened ? $"{def.NameKo}  <color=#E6C98A>{L.T("deck.awakened")}</color>" : def.NameKo, Ui.Body, Ui.Text, TextAnchor.UpperLeft, bold: true);
             title.rectTransform.Inset(14, 0, 14, 12);
-            var meta = Ui.Label(detail.transform, $"{CardText.JobName(def.Job)} · {CardText.ElementName(def.Element)} · {CardFace.CategoryName(def.Category)} · 코스트 {def.Cost} · Lv {instance.Level} / {def.MaxLevel}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+            var meta = Ui.Label(detail.transform, L.F("deck.meta", CardText.JobName(def.Job), CardText.ElementName(def.Element), CardFace.CategoryName(def.Category), def.Cost, instance.Level, def.MaxLevel), Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
             meta.rectTransform.Inset(14, 0, 14, 38);
             var lines = string.Join("\n", CardText.DescribeSkill(def.SkillFor(job), instance.Level, def.MaxLevel));
             var body = Ui.Label(detail.transform, lines, Ui.Small, Ui.Text, TextAnchor.UpperLeft);
@@ -436,14 +437,14 @@ namespace ChainKnights.Client.Menu
         {
             var (deck, focus) = DeckRules.AutoBuildForChain(profile, job);
             Deck.CardIds = deck;
-            toast($"{CardText.JobName(job)} 덱을 {CardText.ElementName(focus)} 속성 위주로 짰습니다 · 체인 맞추기 쉬움");
+            toast(L.F("deck.chainDone", CardText.JobName(job), CardText.ElementName(focus)));
             Refresh();
         }
 
         private void AutoBuild()
         {
             Deck.CardIds = DeckRules.AutoBuild(profile, job);
-            toast($"{CardText.JobName(job)} 덱을 자동으로 채웠습니다");
+            toast(L.F("deck.autoDone", CardText.JobName(job)));
             Refresh();
         }
 
@@ -458,7 +459,7 @@ namespace ChainKnights.Client.Menu
             ProfileStore.Save(profile);
             Sound.Play("sfx_stamp", "sfx_card_play");
             string problem = DeckRules.ValidateAll(profile);
-            toast(problem == null ? "저장했습니다" : $"저장했습니다 · {problem}");
+            toast(problem == null ? L.T("deck.saved") : L.F("deck.savedWith", problem));
         }
 
         private void Leave()

@@ -416,7 +416,7 @@ namespace ChainKnights.Client.Menu
             var t = plate.transform;
             var title = Ui.Label(t, "필요한 것", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
             title.rectTransform.TopLeft(16, 8, 200, 22);
-            var source = Ui.Label(t, "재료 던전·환금 요정은 준비 중 · 지금은 시작 재화로", Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
+            var source = Ui.Label(t, "재료는 경험치 던전, 골드는 골드 던전에서 · 출격 준비 → 재료 던전", Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
             source.rectTransform.TopRight(16, 8, 330, 22);
 
             bool canLevel = owned != null && owned.Level < def.MaxLevel;

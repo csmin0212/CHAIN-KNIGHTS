@@ -73,6 +73,19 @@ namespace ChainKnights.Core.Text
             ["settings.save"] = "저장", ["settings.resetNote"] = "카드, 덱, 깬 의뢰가 모두 지워지고 처음부터 시작합니다.", ["settings.reset"] = "저장 초기화",
             ["settings.resetConfirm"] = "정말 지우기", ["settings.cancel"] = "취소", ["settings.hint"] = "설정은 바꾸는 즉시 적용되고 닫을 때 저장됩니다.",
             ["settings.language"] = "언어",
+            // 덱 편성
+            ["deck.title"] = "덱 편성", ["deck.subtitle"] = "혼자 출격하면 네 직업 덱을 모두 쓴다 · 내가 고른 직업만 직접 조작",
+            ["deck.previewHint"] = "카드에 마우스를 올리면\n여기에 크게 보인다", ["deck.auto"] = "자동 편성", ["deck.chain"] = "체인 편성", ["deck.clear"] = "비우기", ["deck.save"] = "저장",
+            ["deck.owned"] = "보유 카드", ["deck.ownedHint"] = "누르면 넣기 · 덱에 든 카드는 빼기",
+            ["deck.tabInfo"] = "{0}/{1} · 평균 코스트 {2:0.0}", ["deck.needFill"] = "채워야 출격 가능", ["deck.mine"] = "내가 조작", ["deck.ai"] = "AI 동료",
+            ["deck.section"] = "{0} 덱 · {1} / {2}", ["deck.rule"] = "같은 이름은 1장 · 각성 카드 {0}장", ["deck.empty"] = "빈 칸",
+            ["deck.curve"] = "코스트 곡선 · 평균 {0:0.0}", ["deck.elements"] = "속성 · 체인 준비", ["deck.noCards"] = "덱이 비었습니다.",
+            ["deck.adviceMany"] = "{0} {1}장: 동료가 {0} 체인 신호를 보내면 맞추기 쉽다.", ["deck.adviceFew"] = "한 속성이 3장 이상이면 체인을 맞추기 쉬워진다.",
+            ["deck.adviceSingles"] = "\n{0}은 1장뿐이라 체인을 맞추기 어렵다.",
+            ["deck.filterAll"] = "전체", ["deck.filterHigh"] = "★4 이상", ["deck.inDeck"] = "덱", ["deck.noMatch"] = "조건에 맞는 카드가 없습니다",
+            ["deck.awakened"] = "◆ 각성", ["deck.meta"] = "{0} · {1} · {2} · 코스트 {3} · Lv {4} / {5}",
+            ["deck.chainDone"] = "{0} 덱을 {1} 속성 위주로 짰습니다 · 체인 맞추기 쉬움", ["deck.autoDone"] = "{0} 덱을 자동으로 채웠습니다",
+            ["deck.saved"] = "저장했습니다", ["deck.savedWith"] = "저장했습니다 · {0}",
         };
     }
 }

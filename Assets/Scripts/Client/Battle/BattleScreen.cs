@@ -925,8 +925,8 @@ namespace ChainKnights.Client.Battle
             myHpFill = Ui.Bar(myBar, Ui.HpGreen);
             deckLabel = Ui.Label(controls, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
             deckLabel.rectTransform.BottomLeft(24, 44, 280, 18);
-            var keyHint = Ui.Label(controls, "1~5 카드 · Enter 확정", Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
-            keyHint.rectTransform.BottomLeft(40, 28, 320, 18);
+            var keyHint = Ui.Label(controls, "1~5 카드 · ◀▶ 커서 · Space 고르기 · Enter 확정 · 패드 A 고르기 · Start 확정", Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
+            keyHint.rectTransform.BottomLeft(40, 28, 520, 18);
 
             // 아래 가운데: COST n / m + 주화 열
             costLabel = Ui.Number(controls, "", Ui.H3, Ui.GoldHi, TextAnchor.MiddleLeft);
@@ -1055,6 +1055,7 @@ namespace ChainKnights.Client.Battle
             timerLabel.color = timeLeft < 5 ? Ui.Danger : Ui.Memo;
 
             HandleKeys();
+            HandleGamepad();
 
             bool everyoneReady = session.Arthurs.Where(a => a.IsAlive).All(a => session.HasSubmitted(a.Index));
             if (everyoneReady || timeLeft <= 0)
@@ -1072,7 +1073,7 @@ namespace ChainKnights.Client.Battle
                 if (keyboard[CardKeys[i]].wasPressedThisFrame)
                     ToggleCard(hand[i].InstanceId);
             }
-            if (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame)
+            if (keyboard.enterKey.wasPressedThisFrame || (keyboard.spaceKey.wasPressedThisFrame && padCursor < 0))
                 Confirm();
         }
 
@@ -1539,6 +1540,10 @@ namespace ChainKnights.Client.Battle
 
             if (hand.Count == 0)
                 Ui.Label(handArea, "손패 없음", 22, Ui.Dim, TextAnchor.MiddleCenter);
+            if (padCursor >= hand.Count)
+                padCursor = hand.Count - 1;
+            if (padCursor >= 0)
+                ShowPadMark(hand.Count);
         }
 
         private void Log(string line)
