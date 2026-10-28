@@ -52,6 +52,23 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.8f);
                 Shot("00_deck");
                 yield return null;
+                screen.ShowGacha();
+                yield return new WaitForSeconds(0.6f);
+                Shot("00_gacha_a");
+                yield return null;
+                screen.gacha.Pull(10);
+                for (int i = 0; i < 12; i++)
+                {
+                    yield return new WaitForSeconds(0.45f);
+                    Shot($"00_gacha_b{i:00}");
+                }
+                yield return new WaitForSeconds(1.5f);
+                Shot("00_gacha_c");
+                yield return null;
+                screen.ShowCollection();
+                yield return new WaitForSeconds(0.8f);
+                Shot("00_collection");
+                yield return null;
                 if (raid)
                     screen.quest = Quest.Glacies;
                 screen.ShowSetup();

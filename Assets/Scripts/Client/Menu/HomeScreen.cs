@@ -9,8 +9,8 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 메인 메뉴: 길드 접수대. 왼쪽에 압정으로 꽂힌 의뢰서 메뉴, 오른쪽 아래에 내 등록증.
-    /// 화면 설계는 아트 컨셉 캔버스의 "S1 메인 메뉴".
+    /// 메인 메뉴: 길드 접수대. 왼쪽 스크림 위에 로고와 메뉴 목록, 오른쪽 위 재화, 왼쪽 아래 내 등록증, 오른쪽 아래 접수원 메모.
+    /// PC 게임 타이틀 메뉴 문법 (글자 메뉴 + 호버 반응). 규칙은 Docs/UI_스타일.md.
     /// </summary>
     public static class HomeScreen
     {
@@ -18,116 +18,100 @@ namespace ChainKnights.Client.Menu
         {
             public Action Solo;
             public Action Deck;
+            public Action Gacha;
+            public Action Collection;
             public Action<string> Toast;
         }
 
         private sealed class Entry
         {
-            public string Title, Sub, Icon;
+            public string Title, Sub;
             public bool Recommended;
             public Action OnClick;
         }
 
+        private const float MenuX = 56, MenuY = 286, MenuWidth = 520, MenuHeight = 70, MenuGap = 4;
+
         public static void Build(Transform layer, PlayerProfile profile, MonoBehaviour host, Actions actions)
         {
-            // 왼쪽 접수대 기둥
-            var column = Ui.Box(layer, "Desk", Ui.Ink.WithAlpha(0.74f), 1);
-            column.rectTransform.Fill(0, 0, 0, 1);
-            column.rectTransform.offsetMax = new Vector2(720, 0);
-            column.raycastTarget = false;
-            var rule = Ui.Box(layer, "DeskEdge", Ui.GoldDark, 1);
-            rule.rectTransform.Fill(0, 0, 0, 1);
-            rule.rectTransform.offsetMin = new Vector2(720, 0);
-            rule.rectTransform.offsetMax = new Vector2(723, 0);
-            rule.raycastTarget = false;
+            // 왼쪽 스크림: 그림 위에 글을 올리기 위한 어둠. 아래쪽도 살짝.
+            var scrim = Ui.Scrim(layer, "Scrim", Ui.Ink.WithAlpha(0.96f), Ui.Side.Left);
+            scrim.rectTransform.Fill(0, 0, 0, 1);
+            scrim.rectTransform.offsetMax = new Vector2(920, 0);
+            var floor = Ui.Scrim(layer, "Floor", Ui.Ink.WithAlpha(0.9f), Ui.Side.Bottom);
+            floor.rectTransform.Fill(0, 0, 1, 0);
+            floor.rectTransform.offsetMax = new Vector2(0, 300);
 
-            var logo = Ui.Icon(layer, "UI/logo_chain_knights", 540);
+            var logo = Ui.Icon(layer, "UI/logo_chain_knights", 520);
             if (logo != null)
-                logo.rectTransform.At(0, 1, 360, -118, 540, 169);
+            {
+                logo.rectTransform.TopLeft(60, 52, 520, 163);
+                logo.AddShadow(0.7f, 4);
+            }
             else
-                Ui.Label(layer, "CHAIN KNIGHTS", 54, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true, serifFont: true).rectTransform.At(0, 1, 360, -118, 600, 80);
-            var subtitle = Ui.Label(layer, "모험가 길드 접수대", 21, Ui.Gold, TextAnchor.MiddleCenter, serifFont: true);
-            subtitle.rectTransform.At(0, 1, 360, -222, 520, 30);
-            subtitle.AddOutline(0.9f, 1.5f);
+            {
+                Ui.Heading(layer, "CHAIN KNIGHTS", Ui.Display, Ui.GoldHi).rectTransform.TopLeft(64, 80, 600, 70);
+            }
+            Ui.Section(layer, "모험가 길드 접수대", MenuX + 14, 236, MenuWidth - 14);
 
             string lobbyHint = "준비 중 · 다른 모험가와 파티 모집";
             var entries = new[]
             {
-                new Entry { Title = "광장으로", Sub = lobbyHint, Icon = "Lobby/lobby_quest_board", OnClick = () => actions.Toast("광장(멀티플레이)은 준비 중입니다") },
-                new Entry { Title = "혼자 출격", Sub = "AI 동료 셋과 의뢰 수행", Icon = $"Icons/icon_job_{Ui.JobKey(profile.MainJob)}", Recommended = true, OnClick = actions.Solo },
-                new Entry { Title = "덱 편성", Sub = "직업마다 덱 10장", Icon = "Cards/card_back", OnClick = actions.Deck },
-                new Entry { Title = "길드 보급", Sub = "카드 뽑기 · 준비 중", Icon = "Gacha/gacha_chest", OnClick = () => actions.Toast("카드 뽑기는 준비 중입니다") },
-                new Entry { Title = "카드 도감", Sub = $"수집 {profile.Cards.Count} / {CardCatalog.All.Count} · 강화", Icon = "Icons/icon_signal_chain", OnClick = () => actions.Toast("카드 도감은 준비 중입니다") },
-                new Entry { Title = "설정", Sub = "소리 · 화면 · 준비 중", Icon = "UI/ui_cost_coin", OnClick = () => actions.Toast("설정은 준비 중입니다") },
+                new Entry { Title = "혼자 출격", Sub = "AI 동료 셋과 의뢰 수행", Recommended = true, OnClick = actions.Solo },
+                new Entry { Title = "광장으로", Sub = lobbyHint, OnClick = () => actions.Toast("광장(멀티플레이)은 준비 중입니다") },
+                new Entry { Title = "덱 편성", Sub = "직업마다 덱 10장", OnClick = actions.Deck },
+                new Entry { Title = "길드 보급", Sub = $"카드 뽑기 · 증표 {profile.Tokens}", OnClick = actions.Gacha },
+                new Entry { Title = "카드 도감", Sub = $"수집 {profile.Cards.Count} / {CardCatalog.All.Count} · 강화", OnClick = actions.Collection },
+                new Entry { Title = "설정", Sub = "소리 · 화면 · 준비 중", OnClick = () => actions.Toast("설정은 준비 중입니다") },
             };
             for (int i = 0; i < entries.Length; i++)
             {
-                var slip = MenuSlip(layer, entries[i], i);
-                host.StartCoroutine(SlideIn(slip, 0.08f * i));
+                var slot = MenuRow(layer, entries[i], i);
+                host.StartCoroutine(SlideIn(slot, 0.05f * i));
             }
 
             Wallet(layer, profile);
             Registration(layer, profile);
             Memo(layer, profile);
+
+            var version = Ui.Label(layer, "CHAIN KNIGHTS · 기획 단계 빌드", Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.MiddleCenter);
+            version.rectTransform.BottomLeft(760, 14, 400, 18);
         }
 
-        /// <summary>메뉴 한 줄: 압정에 꽂힌 의뢰서. 추천 메뉴는 황동 테두리와 "추천" 도장.</summary>
-        private static RectTransform MenuSlip(Transform layer, Entry entry, int index)
+        /// <summary>메뉴 한 줄. 추천 메뉴에는 봉랍색 "추천" 도장.</summary>
+        private static RectTransform MenuRow(Transform layer, Entry entry, int index)
         {
-            var slip = Ui.Rect(layer, entry.Title);
-            slip.At(0, 1, 360, -300 - index * 112, 540, 90).Rotate(index % 2 == 0 ? -0.8f : 0.8f);
+            var slot = Ui.Rect(layer, "Slot");
+            slot.TopLeft(MenuX, MenuY + index * (MenuHeight + MenuGap), MenuWidth, MenuHeight);
+            var button = Ui.MenuButton(slot, entry.Title, entry.Sub, entry.OnClick, out var title);
+            ((RectTransform)button.transform).Fill();
             if (entry.Recommended)
             {
-                var glow = Ui.Box(slip, "Glow", Ui.GoldHi, 8);
-                glow.rectTransform.Fill(inset: -4);
-                glow.raycastTarget = false;
+                title.color = Ui.GoldHi;
+                var stamp = Ui.Stamp(button.transform, "추천", Ui.Wax, 52, 15);
+                stamp.At(0, 0.5f, 52 + entry.Title.Length * Ui.H2 + 44, 4, 52, 52).Rotate(12);
             }
-            var paper = Ui.GuildPaper(slip, "Paper", "ui_quest_paper", Ui.Paper);
-            paper.rectTransform.Fill();
-            if (!entry.Recommended)
-                paper.color = new Color(0.9f, 0.88f, 0.84f);
-
-            var icon = Ui.Icon(paper.transform, entry.Icon, 56);
-            if (icon != null)
-                icon.rectTransform.At(0, 0.5f, 52, 0, 56, 56);
-            var title = Ui.Label(paper.transform, entry.Title, 28, Ui.PaperInk, TextAnchor.UpperLeft, bold: true, serifFont: true);
-            title.rectTransform.offsetMin = new Vector2(98, 0);
-            title.rectTransform.offsetMax = new Vector2(-100, -14);
-            var sub = Ui.Label(paper.transform, entry.Sub, 16, Ui.PaperFaint, TextAnchor.LowerLeft);
-            sub.rectTransform.offsetMin = new Vector2(100, 14);
-            sub.rectTransform.offsetMax = new Vector2(-100, 0);
-            if (entry.Recommended)
-            {
-                var stamp = Ui.Stamp(paper.transform, "추천", Ui.Wax, 66, 18);
-                stamp.At(1, 0.5f, -52, 0, 66, 66).Rotate(12);
-            }
-            Ui.Pin(slip, 0, -2, 20);
-
-            Ui.MakeButton(paper, entry.OnClick);
-            var hover = paper.gameObject.AddComponent<HoverNotify>();
-            hover.Target = slip;
-            hover.Scale = 1.03f;
-            return slip;
+            return slot;
         }
 
-        private static IEnumerator SlideIn(RectTransform slip, float delay)
+        private static IEnumerator SlideIn(RectTransform slot, float delay)
         {
-            var group = slip.gameObject.AddComponent<CanvasGroup>();
+            var group = slot.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0;
-            var end = slip.anchoredPosition;
+            var end = slot.anchoredPosition;
             yield return new WaitForSeconds(delay);
-            for (float t = 0; t < 0.28f; t += Time.deltaTime)
+            for (float t = 0; t < 0.26f; t += Time.deltaTime)
             {
-                float k = 1 - Mathf.Pow(1 - t / 0.28f, 3);
+                float k = 1 - Mathf.Pow(1 - t / 0.26f, 3);
                 group.alpha = k;
-                slip.anchoredPosition = end + new Vector2(-80 * (1 - k), 0);
+                slot.anchoredPosition = end + new Vector2(-40 * (1 - k), 0);
                 yield return null;
             }
             group.alpha = 1;
-            slip.anchoredPosition = end;
+            slot.anchoredPosition = end;
         }
 
-        /// <summary>오른쪽 위 재화: 골드, 길드 증표, 강화 재료.</summary>
+        /// <summary>오른쪽 위 재화 한 줄: 골드 · 길드 증표 · 강화 재료.</summary>
         private static void Wallet(Transform layer, PlayerProfile profile)
         {
             var items = new[]
@@ -136,65 +120,66 @@ namespace ChainKnights.Client.Menu
                 ("길드 증표", profile.Tokens.ToString("N0"), "UI/ui_wax_seal", Ui.Wax),
                 ("강화 재료", profile.Materials.ToString("N0"), "Icons/icon_skill_support", Ui.ElementColor(Element.Ice)),
             };
+            const float itemWidth = 200;
+            var plate = Ui.Plate(layer, "Wallet", 0.88f, 5);
+            plate.rectTransform.TopRight(24, 24, itemWidth * items.Length + 8, 46);
+            plate.raycastTarget = false;
             for (int i = 0; i < items.Length; i++)
             {
                 var (name, value, icon, color) = items[i];
-                var chip = Ui.Box(layer, name, Ui.GoldDark, 24);
-                chip.rectTransform.At(1, 1, -140 - (items.Length - 1 - i) * 236, -44, 220, 50);
-                chip.raycastTarget = false;
-                var inner = Ui.Box(chip.transform, "Inner", Ui.Ink.WithAlpha(0.92f), 22);
-                inner.rectTransform.Fill(inset: 1);
-                inner.raycastTarget = false;
-                var mark = Ui.Icon(inner.transform, icon, 34);
+                var cell = Ui.Rect(plate.transform, name);
+                cell.TopLeft(4 + i * itemWidth, 0, itemWidth, 46);
+                if (i > 0)
+                {
+                    var divider = Ui.Box(cell, "Divider", Ui.Line, 1);
+                    divider.rectTransform.At(0, 0.5f, 0, 0, 1, 26);
+                    divider.raycastTarget = false;
+                }
+                var mark = Ui.Icon(cell, icon, 26);
                 if (mark == null)
                 {
-                    mark = Ui.Circle(inner.transform, "Mark", color);
+                    mark = Ui.Circle(cell, "Mark", color);
                     mark.raycastTarget = false;
                 }
-                mark.rectTransform.At(0, 0.5f, 26, 0, 34, 34);
-                var label = Ui.Label(inner.transform, name, 14, Ui.Dim, TextAnchor.MiddleLeft);
-                label.rectTransform.offsetMin = new Vector2(52, 0);
-                var amount = Ui.Label(inner.transform, value, 21, Ui.Paper, TextAnchor.MiddleRight, bold: true);
-                amount.rectTransform.offsetMax = new Vector2(-18, 0);
+                mark.rectTransform.At(0, 0.5f, 26, 0, 26, 26);
+                var label = Ui.Label(cell, name, Ui.Caption, Ui.Dim);
+                label.rectTransform.Inset(46, 0, 0, 0);
+                var amount = Ui.Number(cell, value, Ui.Body, Ui.Paper, TextAnchor.MiddleRight);
+                amount.rectTransform.Inset(46, 0, 16, 0);
             }
         }
 
-        /// <summary>오른쪽 아래 내 등록증.</summary>
+        /// <summary>왼쪽 아래 내 등록증.</summary>
         private static void Registration(Transform layer, PlayerProfile profile)
         {
-            var card = Ui.Frame(layer, "Registration");
-            ((RectTransform)card.transform.parent).At(1, 0, -290, 110, 500, 160);
+            var card = Ui.Plate(layer, "Registration", 0.9f, 6, null, Ui.Gold);
+            card.rectTransform.BottomLeft(56, 40, 440, 118);
+            card.raycastTarget = false;
+            var band = Ui.Box(card.transform, "Band", Ui.Gold, 1);
+            band.rectTransform.Fill(0, 0, 0, 1, 1);
+            band.rectTransform.offsetMax = new Vector2(4, -1);
+            band.raycastTarget = false;
 
-            var edge = Ui.Box(card.transform, "PortraitEdge", Ui.GoldDark, 8);
-            edge.rectTransform.At(0, 0.5f, 66, 0, 112, 112);
-            edge.raycastTarget = false;
-            var portrait = Ui.Box(edge.transform, "Portrait", Ui.JobColor(profile.MainJob), 6);
-            portrait.rectTransform.Fill(inset: 2);
-            portrait.raycastTarget = false;
-            if (Art.TryApply(portrait, $"Arthurs/arthur_portrait_{Ui.JobKey(profile.MainJob)}", Color.white))
-                portrait.preserveAspect = false;
+            var portrait = Ui.Portrait(card.transform, profile.MainJob, 88, 4);
+            portrait.rectTransform.At(0, 0.5f, 60, 0, 88, 88);
 
-            var kind = Ui.Label(card.transform, "모험가 등록증", 15, Ui.Gold, TextAnchor.UpperLeft, bold: true);
-            kind.rectTransform.offsetMin = new Vector2(138, 0);
-            kind.rectTransform.offsetMax = new Vector2(-90, -14);
-            var name = Ui.Label(card.transform, $"{profile.Name} · {CardText.JobName(profile.MainJob)}", 26, Ui.Paper, TextAnchor.UpperLeft, bold: true, serifFont: true);
-            name.rectTransform.offsetMin = new Vector2(138, 0);
-            name.rectTransform.offsetMax = new Vector2(-90, -38);
-            var info = Ui.Label(card.transform, $"모험가 Lv {profile.AdventurerLevel} · 명성 {profile.Renown:N0}", 16, Ui.Text, TextAnchor.LowerLeft);
-            info.rectTransform.offsetMin = new Vector2(138, 38);
+            var kind = Ui.Label(card.transform, "모험가 등록증", Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
+            kind.rectTransform.TopLeft(120, 14, 280, 16);
+            var name = Ui.Heading(card.transform, $"{profile.Name} · {CardText.JobName(profile.MainJob)}", Ui.H3 + 1, Ui.GoldHi, TextAnchor.UpperLeft);
+            name.rectTransform.TopLeft(120, 32, 280, 28);
+            var info = Ui.Label(card.transform, $"모험가 Lv {profile.AdventurerLevel} · 명성 {profile.Renown:N0}", Ui.Small, Ui.Text, TextAnchor.UpperLeft);
+            info.rectTransform.TopLeft(120, 64, 280, 18);
 
             var barRect = Ui.Rect(card.transform, "Progress");
-            barRect.Fill(0, 0, 1, 0);
-            barRect.offsetMin = new Vector2(138, 18);
-            barRect.offsetMax = new Vector2(-24, 28);
+            barRect.TopLeft(120, 92, 290, 8);
             var fill = Ui.Bar(barRect, Ui.Gold);
             fill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01((profile.Renown % 1000) / 1000f), 1);
 
-            var stamp = Ui.Stamp(card.transform, "동", Ui.Hex("#8A5A1A"), 62, 24);
-            stamp.At(1, 1, -46, -42, 62, 62).Rotate(10);
+            var stamp = Ui.Stamp(card.transform, "동", Ui.Hex("#8A5A1A"), 48, 18);
+            stamp.At(1, 1, -34, -30, 48, 48).Rotate(10);
         }
 
-        /// <summary>가운데 아래 접수원의 메모: 지금 해야 할 일을 한두 줄로.</summary>
+        /// <summary>오른쪽 아래 접수원의 메모: 지금 해야 할 일을 한두 줄로.</summary>
         private static void Memo(Transform layer, PlayerProfile profile)
         {
             string problem = DeckRules.ValidateAll(profile);
@@ -202,17 +187,17 @@ namespace ChainKnights.Client.Menu
                 ? $"{problem}.\n덱 편성에서 채워 주세요."
                 : "빙결룡 글라키에스 토벌 의뢰가 게시판에 붙었어요.\n혼자 출격으로 실력을 확인해 보세요.";
             var memo = Ui.Rect(layer, "Memo");
-            memo.At(0, 0, 1050, 116, 560, 132).Rotate(-1f);
+            memo.BottomRight(28, 40, 470, 118);
+            memo.Rotate(-1f);
             var paper = Ui.GuildPaper(memo, "Paper", "ui_quest_paper", Ui.Paper);
             paper.rectTransform.Fill();
             paper.raycastTarget = false;
-            var title = Ui.Label(paper.transform, "접수원의 메모", 19, Ui.PaperInk, TextAnchor.UpperLeft, bold: true, serifFont: true);
-            title.rectTransform.offsetMin = new Vector2(26, 0);
-            title.rectTransform.offsetMax = new Vector2(-20, -16);
-            var body = Ui.Label(paper.transform, text, 16, problem != null ? Ui.Wax : Ui.PaperInk, TextAnchor.UpperLeft, serifFont: true);
-            body.rectTransform.offsetMin = new Vector2(26, 14);
-            body.rectTransform.offsetMax = new Vector2(-20, -48);
-            body.lineSpacing = 1.2f;
+            paper.AddShadow(0.5f, 5);
+            var title = Ui.Heading(paper.transform, "접수원의 메모", Ui.Body, Ui.PaperInk, TextAnchor.UpperLeft);
+            title.rectTransform.TopLeft(26, 14, 400, 22);
+            var body = Ui.Label(paper.transform, text, Ui.Small, problem != null ? Ui.Wax : Ui.PaperInk, TextAnchor.UpperLeft);
+            body.rectTransform.TopLeft(26, 44, 420, 60);
+            body.lineSpacing = 1.25f;
             Ui.Pin(memo, 0, -2, 18);
         }
     }

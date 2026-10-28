@@ -25,7 +25,8 @@ namespace ChainKnights.Client.Battle
                 $"{CardText.JobName(def.Job)} · Lv {card.Level}", def.IsAwakenedFor(arthurJob), selected);
 
             var body = root.Find("Body").GetComponent<Image>();
-            Ui.MakeButton(body, onClick);
+            // 손패는 HoverLift가 카드 전체를 들어 올리므로 버튼 자체는 커지지 않는다.
+            Ui.MakeButton(body, onClick, null, 1f);
             // 낼 수 없는 카드는 반투명 대신 어둡게 덮는다. 겹친 카드가 비쳐 보이지 않게.
             if (!usable && !selected)
             {
@@ -51,81 +52,90 @@ namespace ChainKnights.Client.Battle
 
             if (selected)
             {
-                var glow = Ui.Box(root, "Selected", Ui.GoldHi.WithAlpha(0.6f), 20);
-                glow.rectTransform.Fill(inset: -9);
+                var glow = Ui.Box(root, "Selected", Ui.GoldHi.WithAlpha(0.6f), 14);
+                glow.rectTransform.Fill(inset: -8);
                 glow.raycastTarget = false;
                 glow.gameObject.AddComponent<CardPulse>();
             }
 
             // 황동 테두리 그림이 없으면 금색 판을 깔고 그 위에 몸통을 얹는다.
             var frameArt = Art.Get("Cards/card_frame");
-            var edge = Ui.Box(root, "Edge", frameArt != null ? Color.clear : (selected ? Ui.GoldHi : Ui.Gold), 14);
+            var edge = Ui.Box(root, "Edge", frameArt != null ? Color.clear : (selected ? Ui.GoldHi : Ui.Gold), 10);
             edge.rectTransform.Fill();
             edge.raycastTarget = false;
 
-            var body = Ui.Box(root, "Body", Ui.PanelColor, 12);
+            var body = Ui.Box(root, "Body", Ui.Hex("#1B1C24"), 8);
             body.rectTransform.Fill(inset: 3);
 
-            // 일러스트 창: 카드 위쪽 절반. 높은 성 카드는 빛이 한 번씩 훑고 지나간다.
+            // 일러스트 창: 카드 위쪽 절반, 테두리 안쪽까지 꽉 채운다. 높은 성 카드는 빛이 한 번씩 훑고 지나간다.
+            const float artBottom = 182;
             var window = Ui.Rect(body.transform, "Art");
             window.Fill(0, 1, 1, 1);
-            window.offsetMin = new Vector2(12, -170);
-            window.offsetMax = new Vector2(-12, -12);
+            window.offsetMin = new Vector2(9, -artBottom);
+            window.offsetMax = new Vector2(-9, -9);
             window.gameObject.AddComponent<RectMask2D>();
             BuildArt(window, def);
             if (def.Rarity >= 4)
                 window.gameObject.AddComponent<CardSheen>();
+            // 그림 아래쪽을 살짝 어둡게 해서 이름 띠와 이어지게 한다.
+            var fade = Ui.Scrim(window, "Fade", Ui.Ink.WithAlpha(0.75f), Ui.Side.Bottom);
+            fade.rectTransform.Fill(0, 0, 1, 0.32f);
 
-            var strip = Ui.Box(body.transform, "Element", Ui.ElementColor(def.Element), 2);
-            strip.rectTransform.Fill(0, 1, 1, 1);
-            strip.rectTransform.offsetMin = new Vector2(12, -176);
-            strip.rectTransform.offsetMax = new Vector2(-12, -170);
-            strip.raycastTarget = false;
+            // 별 (그림 오른쪽 위, 상자 없이 글자만)
+            var stars = Ui.Label(body.transform, CardText.Stars(def.Rarity), 13, def.Rarity >= 4 ? Ui.GoldHi : Ui.Hex("#FFF8E6"), TextAnchor.UpperRight);
+            stars.rectTransform.Fill(0, 1, 1, 1);
+            stars.rectTransform.offsetMin = new Vector2(80, -36);
+            stars.rectTransform.offsetMax = new Vector2(-16, -14);
+            stars.AddOutline(0.9f, 1.5f);
 
-            // 별 (오른쪽 위 리본)
-            var ribbon = Ui.Box(body.transform, "Stars", Ui.Ink.WithAlpha(0.65f), 6);
-            ribbon.rectTransform.At(1, 1, -50, -27, 76, 24);
-            ribbon.raycastTarget = false;
-            Ui.Label(ribbon.transform, CardText.Stars(def.Rarity), 14, def.Rarity >= 4 ? Ui.GoldHi : Ui.Hex("#FFF8E6"), TextAnchor.MiddleCenter);
-
-            // 속성 메달 (일러스트 오른쪽 아래)
-            var medal = Ui.Circle(body.transform, "Medal", Ui.Ink.WithAlpha(0.75f));
-            medal.rectTransform.At(1, 1, -34, -146, 40, 40);
+            // 속성 메달 (그림 오른쪽 아래, 이름 띠 바로 위)
+            var medal = Ui.Circle(body.transform, "Medal", Ui.Ink.WithAlpha(0.8f));
+            medal.rectTransform.At(1, 1, -30, -(artBottom - 22), 36, 36);
             medal.raycastTarget = false;
             var ring = Ui.Rect(medal.transform, "Ring").gameObject.AddComponent<Image>();
-            ring.sprite = UiSprites.Ring(6);
+            ring.sprite = UiSprites.Ring(7);
             ring.color = Ui.ElementColor(def.Element);
-            ring.rectTransform.Fill(inset: -2);
+            ring.rectTransform.Fill(inset: -1);
             ring.raycastTarget = false;
-            var elementIcon = Ui.Icon(medal.transform, $"Icons/icon_element_{Ui.ElementKey(def.Element)}", 28);
+            var elementIcon = Ui.Icon(medal.transform, $"Icons/icon_element_{Ui.ElementKey(def.Element)}", 24);
             if (elementIcon != null)
-                elementIcon.rectTransform.At(0.5f, 0.5f, 0, 0, 28, 28);
+                elementIcon.rectTransform.At(0.5f, 0.5f, 0, 0, 24, 24);
             else
-                Ui.Label(medal.transform, CardText.ElementName(def.Element), 16, Ui.Text, TextAnchor.MiddleCenter, bold: true);
+                Ui.Label(medal.transform, CardText.ElementName(def.Element), 14, Ui.Text, TextAnchor.MiddleCenter, bold: true);
 
+            // 이름 띠: 그림 아래 가장자리에 걸친 잉크색 띠. 아래에 속성 색 줄.
             Ui.Pill(body.transform, def.NameKo, def.NameKo.Length > 9 ? 14 : 16, out var plate);
-            plate.rectTransform.At(0.5f, 1, 0, -176, Width - 34, 30);
+            plate.rectTransform.Fill(0, 1, 1, 1);
+            plate.rectTransform.offsetMin = new Vector2(9, -(artBottom + 24));
+            plate.rectTransform.offsetMax = new Vector2(-9, -(artBottom - 4));
             plate.raycastTarget = false;
+            var strip = Ui.Box(body.transform, "Element", Ui.ElementColor(def.Element), 1);
+            strip.rectTransform.Fill(0, 1, 1, 1);
+            strip.rectTransform.offsetMin = new Vector2(9, -(artBottom + 27));
+            strip.rectTransform.offsetMax = new Vector2(-9, -(artBottom + 24));
+            strip.raycastTarget = false;
 
-            var paper = Ui.PaperBox(body.transform, "Effect", 6);
+            // 효과문: 양피지 증서. 띠와 바닥 줄 사이를 꽉 채운다.
+            var paper = Ui.PaperBox(body.transform, "Effect", 3);
             paper.rectTransform.Fill();
-            paper.rectTransform.offsetMin = new Vector2(16, 46);
-            paper.rectTransform.offsetMax = new Vector2(-16, -196);
+            paper.rectTransform.offsetMin = new Vector2(12, 40);
+            paper.rectTransform.offsetMax = new Vector2(-12, -(artBottom + 34));
             paper.raycastTarget = false;
             var effectLabel = Ui.Label(paper.transform, effect, effectSize, Ui.PaperInk, TextAnchor.MiddleCenter, bold: effectSize > 18, serifFont: true);
             effectLabel.rectTransform.Fill(inset: 6);
+            effectLabel.lineSpacing = 1.1f;
 
             // 바닥 줄은 황동 테두리 장식에 가리지 않게 안쪽으로 들인다.
-            var foot = Ui.Label(body.transform, footer, 14, Ui.Dim, TextAnchor.MiddleLeft);
+            var foot = Ui.Label(body.transform, footer, Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
             foot.rectTransform.Fill(0, 0, 1, 0);
-            foot.rectTransform.offsetMin = new Vector2(24, 16);
-            foot.rectTransform.offsetMax = new Vector2(-20, 42);
+            foot.rectTransform.offsetMin = new Vector2(22, 14);
+            foot.rectTransform.offsetMax = new Vector2(-20, 36);
             if (awakened)
             {
-                var awake = Ui.Label(body.transform, "◆ 각성", 15, Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
+                var awake = Ui.Label(body.transform, "◆ 각성", Ui.Caption, Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
                 awake.rectTransform.Fill(0, 0, 1, 0);
-                awake.rectTransform.offsetMin = new Vector2(24, 16);
-                awake.rectTransform.offsetMax = new Vector2(-24, 42);
+                awake.rectTransform.offsetMin = new Vector2(22, 14);
+                awake.rectTransform.offsetMax = new Vector2(-22, 36);
             }
 
             if (frameArt != null)
@@ -159,12 +169,13 @@ namespace ChainKnights.Client.Battle
             }
 
             // 코스트 주화 (왼쪽 위 모서리)
-            var coin = Ui.Coin(root, 56);
-            coin.rectTransform.At(0, 1, 30, -30, 56, 56);
+            var coin = Ui.Coin(root, 52);
+            coin.rectTransform.At(0, 1, 28, -28, 52, 52);
+            coin.AddShadow(0.6f, 3);
             // 주화 그림에 각인이 있어서 숫자는 밝은 글씨 + 진한 테두리로 띄운다.
-            var cost = Ui.Label(coin.transform, def.Cost.ToString(), 28, Ui.Memo, TextAnchor.MiddleCenter, bold: true, serifFont: true);
-            cost.rectTransform.offsetMin = new Vector2(0, 2);
-            cost.AddOutline(0.9f, 2);
+            var cost = Ui.Number(coin.transform, def.Cost.ToString(), 26, Ui.Memo, TextAnchor.MiddleCenter);
+            cost.rectTransform.offsetMin = new Vector2(0, 1);
+            cost.AddOutline(0.95f, 2);
             return root;
         }
 
@@ -253,65 +264,63 @@ namespace ChainKnights.Client.Battle
             w.Root = Ui.Rect(parent, arthur.Name);
             w.group = w.Root.gameObject.AddComponent<CanvasGroup>();
 
-            w.highlight = Ui.Box(w.Root, "Target", Ui.GoldHi.WithAlpha(0.55f), 18);
-            w.highlight.rectTransform.Fill(inset: -6);
+            // 아군 대상 표시: 바깥쪽 황동 고리
+            w.highlight = Ui.Box(w.Root, "Target", Ui.GoldHi.WithAlpha(0.6f), 8);
+            w.highlight.rectTransform.Fill(inset: -4);
             w.highlight.raycastTarget = false;
 
-            var outer = Ui.Box(w.Root, "Card", isPlayer ? Ui.GoldHi : Ui.Gold, 14);
+            // 등록증: 플레이트. 내 것만 황동 선.
+            var outer = Ui.Plate(w.Root, "Card", 0.9f, 6, null, isPlayer ? Ui.Gold : null);
             outer.rectTransform.Fill();
             w.border = outer;
-            if (!Art.TryApply(outer, "UI/ui_panel", Color.white, 2f))
+            var glow = Ui.Box(outer.transform, "Glow", Ui.GoldHi, 6);
+            glow.rectTransform.Fill();
+            glow.raycastTarget = false;
+            glow.color = Ui.GoldHi.WithAlpha(0);
+            glow.transform.SetSiblingIndex(0);
+            // 내 등록증은 왼쪽에 황동 띠
+            if (isPlayer)
             {
-                var inner = Ui.Box(outer.transform, "Inner", Ui.PanelColor, 12);
-                inner.rectTransform.Fill(inset: 2);
-                inner.raycastTarget = false;
+                var band = Ui.Box(outer.transform, "Band", Ui.Gold, 1);
+                band.rectTransform.Fill(0, 0, 0, 1, 1);
+                band.rectTransform.offsetMax = new Vector2(4, -1);
+                band.raycastTarget = false;
             }
 
-            var edge = Ui.Box(outer.transform, "PortraitEdge", Ui.GoldDark, 8);
-            edge.rectTransform.At(0, 0.5f, 52, 0, 78, 78);
-            edge.raycastTarget = false;
-            var portrait = Ui.Box(edge.transform, "Portrait", Ui.JobColor(arthur.Job), 6);
-            portrait.rectTransform.Fill(inset: 2);
-            portrait.raycastTarget = false;
-            if (Art.TryApply(portrait, $"Arthurs/arthur_portrait_{Ui.JobKey(arthur.Job)}", Color.white))
-                portrait.preserveAspect = false;
-            else
-                Ui.Label(portrait.transform, CardText.JobName(arthur.Job).Substring(0, 1), 30, Ui.Ink, TextAnchor.MiddleCenter, bold: true);
+            var portrait = Ui.Portrait(outer.transform, arthur.Job, 66, 4);
+            portrait.rectTransform.At(0, 0.5f, 46, 0, 66, 66);
 
-            w.nameLabel = Ui.Label(outer.transform, arthur.Name, 20, isPlayer ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft, bold: true, serifFont: true);
-            w.nameLabel.rectTransform.offsetMin = new Vector2(104, 0);
-            w.nameLabel.rectTransform.offsetMax = new Vector2(-10, -14);
+            w.nameLabel = Ui.Heading(outer.transform, arthur.Name, Ui.H3 - 2, isPlayer ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
+            w.nameLabel.rectTransform.Inset(92, 0, 10, 9);
 
-            w.readyLabel = Ui.Label(outer.transform, "", 14, Ui.Dim, TextAnchor.UpperRight, bold: true);
-            w.readyLabel.rectTransform.offsetMin = new Vector2(104, 0);
-            w.readyLabel.rectTransform.offsetMax = new Vector2(-16, -16);
+            w.readyLabel = Ui.Label(outer.transform, "", Ui.Caption, Ui.Dim, TextAnchor.UpperRight, bold: true);
+            w.readyLabel.rectTransform.Inset(92, 0, 14, 13);
 
             var barRect = Ui.Rect(outer.transform, "HpBar");
             barRect.Fill(0, 0.5f, 1, 0.5f);
-            barRect.offsetMin = new Vector2(104, -9);
-            barRect.offsetMax = new Vector2(-16, 5);
+            barRect.offsetMin = new Vector2(92, -10);
+            barRect.offsetMax = new Vector2(-14, 2);
             w.hpFill = Ui.Bar(barRect, Ui.HpGreen);
 
-            w.hpLabel = Ui.Label(outer.transform, "", 13, Ui.Dim, TextAnchor.LowerLeft);
-            w.hpLabel.rectTransform.offsetMin = new Vector2(104, 12);
+            w.hpLabel = Ui.Number(outer.transform, "", Ui.Caption, Ui.Dim, TextAnchor.LowerLeft);
+            w.hpLabel.rectTransform.Inset(92, 9, 10, 0);
 
             w.statusRow = Ui.Rect(outer.transform, "Status");
             w.statusRow.anchorMin = w.statusRow.anchorMax = new Vector2(1, 0);
             w.statusRow.pivot = new Vector2(1, 0);
-            w.statusRow.anchoredPosition = new Vector2(-14, 9);
-            w.statusRow.sizeDelta = new Vector2(150, 22);
+            w.statusRow.anchoredPosition = new Vector2(-12, 8);
+            w.statusRow.sizeDelta = new Vector2(150, 20);
             var row = w.statusRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.childAlignment = TextAnchor.MiddleRight;
             row.spacing = 2;
             row.childControlWidth = row.childControlHeight = false;
             row.childForceExpandWidth = row.childForceExpandHeight = false;
-            w.statusLabel = Ui.Label(outer.transform, "", 13, Ui.GoldHi, TextAnchor.LowerRight);
-            w.statusLabel.rectTransform.offsetMin = new Vector2(104, 10);
-            w.statusLabel.rectTransform.offsetMax = new Vector2(-14, 0);
+            w.statusLabel = Ui.Label(outer.transform, "", Ui.Caption, Ui.GoldHi, TextAnchor.LowerRight);
+            w.statusLabel.rectTransform.Inset(92, 9, 12, 0);
 
             // 선택 완료 봉랍: 카드 오른쪽 위 모서리에 걸쳐 찍힌다.
             w.readySeal = Ui.Rect(w.Root, "Ready").gameObject.AddComponent<Image>();
-            w.readySeal.rectTransform.At(1, 1, -4, -2, 46, 46);
+            w.readySeal.rectTransform.At(1, 1, -2, 2, 40, 40);
             w.readySeal.raycastTarget = false;
             if (!Art.TryApply(w.readySeal, "UI/ui_ready_check", Color.white))
             {
@@ -320,7 +329,7 @@ namespace ChainKnights.Client.Battle
                 Ui.Label(w.readySeal.transform, "◆", 18, Ui.Memo, TextAnchor.MiddleCenter, bold: true);
             }
 
-            Ui.MakeButton(outer, onClick);
+            Ui.MakeButton(outer, onClick, glow, 1.02f);
             return w;
         }
 
@@ -342,7 +351,7 @@ namespace ChainKnights.Client.Battle
             }
             else
             {
-                readyLabel.text = planning && !submitted ? "선택 중…" : "";
+                readyLabel.text = planning && !submitted ? "선택 중" : "";
                 readyLabel.color = Ui.Dim;
             }
         }
@@ -417,7 +426,7 @@ namespace ChainKnights.Client.Battle
         public Transform Tokens;
         private Image hpFill;
         private Text hpLabel, nameLabel, targetMark;
-        private RectTransform bar;
+        private RectTransform bar, namePlate;
 
         /// <summary>HP가 0일 때 보여줄 말. 부위는 "파괴됨", 본체는 "쓰러짐".</summary>
         public string DestroyedText = "파괴됨";
@@ -478,26 +487,38 @@ namespace ChainKnights.Client.Battle
                 piece.ArtTint = color;
             }
             piece.ArtImage.color = piece.ArtTint;
-            Ui.MakeButton(shape, onClick);
+            // 적 그림은 맞을 때 흔들리고 밀리므로 버튼 크기 반응은 끈다.
+            Ui.MakeButton(shape, onClick, null, 1f);
 
             // 위: 그림 위 가운데. 옆: 그림 가운데 높이에서 왼쪽이나 오른쪽 바깥.
+            // 이름표: 잉크색 플레이트 위에 이름, 그 아래 HP 바와 수치.
             bool beside = side != LabelSide.Above;
             float x = side == LabelSide.Left ? -(w / 2 + 100) : side == LabelSide.Right ? w / 2 + 100 : 0;
-            float top = beside ? h / 2 + 30 : h + 52;
-            float labelWidth = beside ? 190 : Mathf.Max(w, 240);
-            piece.nameLabel = Ui.Label(piece.Root, name, beside ? 18 : 20, Ui.Text, TextAnchor.MiddleCenter, bold: true, serifFont: true);
-            piece.nameLabel.rectTransform.At(0.5f, 0, x, top, labelWidth, 28);
-            piece.nameLabel.AddOutline(0.8f);
+            float top = beside ? h / 2 + 30 : h + 56;
+            float plateWidth = beside ? 190 : Mathf.Clamp(w, 220, 260);
+            var plate = Ui.Box(piece.Root, "NamePlate", Color.clear, 4);
+            plate.rectTransform.At(0.5f, 0, x, top - 18, plateWidth, 62);
+            plate.raycastTarget = false;
+            piece.namePlate = plate.rectTransform;
+            var line = Ui.Box(plate.transform, "Line", Ui.Line, 4);
+            line.rectTransform.Fill();
+            line.raycastTarget = false;
+            var fill = Ui.Box(plate.transform, "Fill", Ui.InkPlate.WithAlpha(0.8f), 3);
+            fill.rectTransform.Fill(inset: 1);
+            fill.raycastTarget = false;
+            piece.nameLabel = Ui.Heading(piece.Root, name, beside ? Ui.H3 - 3 : Ui.H3, Ui.Text, TextAnchor.MiddleCenter);
+            piece.nameLabel.rectTransform.At(0.5f, 0, x, top, plateWidth, 26);
+            piece.nameLabel.AddOutline(0.6f, 1);
             piece.bar = Ui.Rect(piece.Root, "Bar");
-            piece.bar.At(0.5f, 0, x, top - 22, beside ? 170 : Mathf.Clamp(w, 160, 260), beside ? 12 : 14);
+            piece.bar.At(0.5f, 0, x, top - 22, plateWidth - 24, beside ? 9 : 10);
             piece.hpFill = Ui.Bar(piece.bar, Ui.HpGreen);
-            piece.hpLabel = Ui.Label(piece.Root, "", 14, Ui.Text, TextAnchor.MiddleCenter);
-            piece.hpLabel.rectTransform.At(0.5f, 0, x, top - 40, 260, 20);
-            piece.hpLabel.AddOutline(0.8f, 1);
+            piece.hpLabel = Ui.Number(piece.Root, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleCenter);
+            piece.hpLabel.rectTransform.At(0.5f, 0, x, top - 38, 260, 18);
 
-            piece.targetMark = Ui.Label(piece.Root, "▼ 대상", 18, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
-            piece.targetMark.rectTransform.At(0.5f, 0, x, top + 30, 200, 26);
+            piece.targetMark = Ui.Label(piece.Root, "▼ 대상", Ui.Small, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+            piece.targetMark.rectTransform.At(0.5f, 0, x, top + 28, 200, 22);
             piece.targetMark.AddOutline(0.8f);
+            piece.targetMark.gameObject.AddComponent<Bob>();
 
             var tokens = Ui.Rect(piece.Root, "Tokens");
             tokens.At(0.5f, 0, 0, h * tokensAt, 270, 10);
@@ -525,18 +546,19 @@ namespace ChainKnights.Client.Battle
         public void AddToken(string text, bool strong)
         {
             var tag = Ui.Rect(Tokens, "Tag");
-            tag.sizeDelta = new Vector2(250, 40);
+            tag.sizeDelta = new Vector2(236, 36);
             if (strong)
             {
-                var wax = Ui.Box(tag, "Wax", Ui.Wax, 6);
-                wax.rectTransform.Fill(inset: -3);
+                var wax = Ui.Box(tag, "Wax", Ui.Wax, 4);
+                wax.rectTransform.Fill(inset: -2);
                 wax.raycastTarget = false;
             }
             var paper = Ui.GuildPaper(tag, "Paper", "ui_tag_paper", Ui.Paper);
             paper.rectTransform.Fill();
             paper.raycastTarget = false;
-            Ui.Label(paper.transform, text, 16, strong ? Ui.Wax : Ui.PaperInk, TextAnchor.MiddleCenter, bold: true, serifFont: true);
-            Ui.Pin(tag, -112, 0, 16);
+            paper.AddShadow(0.45f, 3);
+            Ui.Label(paper.transform, text, Ui.Small, strong ? Ui.Wax : Ui.PaperInk, TextAnchor.MiddleCenter, bold: true);
+            Ui.Pin(tag, -106, 0, 14);
         }
 
         public void ClearTokens() => Ui.Clear(Tokens);
@@ -547,8 +569,27 @@ namespace ChainKnights.Client.Battle
         /// </summary>
         public void LiftLabels(Transform layer)
         {
-            foreach (var rect in new[] { nameLabel.rectTransform, bar, hpLabel.rectTransform, targetMark.rectTransform, (RectTransform)Tokens })
+            foreach (var rect in new[] { namePlate, nameLabel.rectTransform, bar, hpLabel.rectTransform, targetMark.rectTransform, (RectTransform)Tokens })
                 rect.SetParent(layer, true);
+        }
+    }
+
+    /// <summary>위아래로 천천히 까딱인다 (대상 표시 화살표).</summary>
+    public sealed class Bob : MonoBehaviour
+    {
+        private RectTransform rect;
+        private Vector2 home;
+
+        private void Start()
+        {
+            rect = (RectTransform)transform;
+            home = rect.anchoredPosition;
+        }
+
+        private void Update()
+        {
+            if (rect != null)
+                rect.anchoredPosition = home + new Vector2(0, 4 * Mathf.Sin(Time.time * 5f));
         }
     }
 

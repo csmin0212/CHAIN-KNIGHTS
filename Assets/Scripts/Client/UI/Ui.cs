@@ -9,12 +9,14 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.UI
 {
     /// <summary>
-    /// 코드로 uGUI를 만드는 도우미. 톤은 Docs/아트_컨셉.md "모험가 길드의 서류"를 따른다:
-    /// 차콜 패널 + 황동 테두리, 양피지에 잉크 글씨, 결정의 순간은 봉랍과 도장.
+    /// 코드로 uGUI를 만드는 도우미이자 UI 스타일 시스템. 규칙은 Docs/UI_스타일.md.
+    /// 톤은 Docs/아트_컨셉.md "모험가 길드의 서류": 차콜 바탕에 황동 선, 양피지에 잉크 글씨, 결정의 순간은 봉랍과 도장.
     /// 그림 에셋(Assets/Resources/Art)이 있으면 그림을 쓰고, 없으면 도형으로 대신한다.
     /// </summary>
     public static class Ui
     {
+        // ───────────── 색 ─────────────
+
         public static readonly Color Ink = Hex("#17181F");
         public static readonly Color PanelColor = Hex("#1F2129");
         public static readonly Color Panel2 = Hex("#2A2C36");
@@ -34,15 +36,23 @@ namespace ChainKnights.Client.UI
         public static readonly Color HpWarn = Hex("#E0A93B");
         public static readonly Color HpLow = Hex("#C8553D");
         public static readonly Color Danger = Hex("#E2735A");
+        /// <summary>1px 선. 플레이트와 홈의 테두리.</summary>
+        public static readonly Color Line = Hex("#8A6A3A").WithAlpha(0.62f);
+        /// <summary>글자 밑에 깔 잉크색 상자.</summary>
+        public static readonly Color InkPlate = Hex("#14151B").WithAlpha(0.92f);
+
+        // ───────────── 글꼴 ─────────────
+
+        public const int Display = 56, H1 = 40, H2 = 28, H3 = 21, Body = 17, Small = 14, Caption = 12;
 
         private static Font sans;
         private static Font serif;
 
-        /// <summary>본문과 UI 글꼴. 정식 폰트(Noto Sans KR)가 들어오기 전까지 OS 글꼴(맑은 고딕)을 쓴다.</summary>
-        public static Font Sans => sans != null ? sans : sans = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Arial" }, 32);
+        /// <summary>본문·수치·버튼 글꼴. Noto Sans KR이 OS에 있으면 그것, 없으면 맑은 고딕.</summary>
+        public static Font Sans => sans != null ? sans : sans = Font.CreateDynamicFontFromOSFont(new[] { "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Arial" }, 32);
 
-        /// <summary>양피지 글꼴. 정식 폰트(고운바탕)가 들어오기 전까지 바탕을 쓴다.</summary>
-        public static Font Serif => serif != null ? serif : serif = Font.CreateDynamicFontFromOSFont(new[] { "Batang", "바탕", "AppleMyungjo", "Malgun Gothic" }, 32);
+        /// <summary>제목·카드 이름·양피지 글꼴. Noto Serif KR이 OS에 있으면 그것, 없으면 바탕.</summary>
+        public static Font Serif => serif != null ? serif : serif = Font.CreateDynamicFontFromOSFont(new[] { "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", "AppleMyungjo", "Malgun Gothic" }, 32);
 
         public static Color ElementColor(Element element)
         {
@@ -122,6 +132,16 @@ namespace ChainKnights.Client.UI
             return rect;
         }
 
+        /// <summary>부모를 채우되 네 변을 따로 들인다 (왼쪽, 아래, 오른쪽, 위).</summary>
+        public static RectTransform Inset(this RectTransform rect, float left, float bottom, float right, float top)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(left, bottom);
+            rect.offsetMax = new Vector2(-right, -top);
+            return rect;
+        }
+
         /// <summary>부모의 기준점(anchor, 0~1)에서 (x, y)만큼 떨어진 곳에 w×h 크기로 놓는다. 중심 기준.</summary>
         public static RectTransform At(this RectTransform rect, float anchorX, float anchorY, float x, float y, float w, float h)
         {
@@ -132,15 +152,55 @@ namespace ChainKnights.Client.UI
             return rect;
         }
 
+        /// <summary>왼쪽 위 모서리 기준으로 놓는다 (x는 오른쪽으로, y는 아래로 양수). 줄 맞추기에 쓴다.</summary>
+        public static RectTransform TopLeft(this RectTransform rect, float x, float y, float w, float h)
+        {
+            rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
+            rect.pivot = new Vector2(0, 1);
+            rect.anchoredPosition = new Vector2(x, -y);
+            rect.sizeDelta = new Vector2(w, h);
+            return rect;
+        }
+
+        /// <summary>오른쪽 위 모서리 기준으로 놓는다 (x는 왼쪽으로, y는 아래로 양수).</summary>
+        public static RectTransform TopRight(this RectTransform rect, float x, float y, float w, float h)
+        {
+            rect.anchorMin = rect.anchorMax = new Vector2(1, 1);
+            rect.pivot = new Vector2(1, 1);
+            rect.anchoredPosition = new Vector2(-x, -y);
+            rect.sizeDelta = new Vector2(w, h);
+            return rect;
+        }
+
+        /// <summary>왼쪽 아래 모서리 기준 (x는 오른쪽으로, y는 위로 양수).</summary>
+        public static RectTransform BottomLeft(this RectTransform rect, float x, float y, float w, float h)
+        {
+            rect.anchorMin = rect.anchorMax = new Vector2(0, 0);
+            rect.pivot = new Vector2(0, 0);
+            rect.anchoredPosition = new Vector2(x, y);
+            rect.sizeDelta = new Vector2(w, h);
+            return rect;
+        }
+
+        /// <summary>오른쪽 아래 모서리 기준 (x는 왼쪽으로, y는 위로 양수).</summary>
+        public static RectTransform BottomRight(this RectTransform rect, float x, float y, float w, float h)
+        {
+            rect.anchorMin = rect.anchorMax = new Vector2(1, 0);
+            rect.pivot = new Vector2(1, 0);
+            rect.anchoredPosition = new Vector2(-x, y);
+            rect.sizeDelta = new Vector2(w, h);
+            return rect;
+        }
+
         public static RectTransform Rotate(this RectTransform rect, float degrees)
         {
             rect.localEulerAngles = new Vector3(0, 0, degrees);
             return rect;
         }
 
-        // ───────────── 패널과 종이 ─────────────
+        // ───────────── 상자, 플레이트, 종이 ─────────────
 
-        public static Image Box(Transform parent, string name, Color color, int radius = 14)
+        public static Image Box(Transform parent, string name, Color color, int radius = 6)
         {
             var image = Rect(parent, name).gameObject.AddComponent<Image>();
             image.sprite = UiSprites.Rounded(radius);
@@ -150,10 +210,23 @@ namespace ChainKnights.Client.UI
         }
 
         /// <summary>
-        /// 황동 테두리 차콜 패널 (ui_panel). 안쪽 영역(내용을 넣는 곳)을 돌려준다.
+        /// 플레이트: 차콜 + 1px 황동 어둠 선. 목록 행, 작은 패널, 버튼 바탕.
+        /// 돌려주는 Image(테두리)에 내용을 바로 붙이면 된다. 채움은 "Fill" 자식.
+        /// </summary>
+        public static Image Plate(Transform parent, string name, float alpha = 0.92f, int radius = 6, Color? fill = null, Color? line = null)
+        {
+            var outer = Box(parent, name, line ?? Line, radius);
+            var inner = Box(outer.transform, "Fill", (fill ?? PanelColor).WithAlpha(alpha), Mathf.Max(1, radius - 1));
+            inner.rectTransform.Fill(inset: 1);
+            inner.raycastTarget = false;
+            return outer;
+        }
+
+        /// <summary>
+        /// 황동 테두리 차콜 패널 (ui_panel). 화면의 큰 틀에만 쓴다. 안쪽 영역(내용을 넣는 곳)을 돌려준다.
         /// fill이나 border를 따로 주면 그림 대신 그 색의 도형으로 그린다.
         /// </summary>
-        public static Image Frame(Transform parent, string name, Color? fill = null, Color? border = null, int radius = 14, int borderWidth = 2)
+        public static Image Frame(Transform parent, string name, Color? fill = null, Color? border = null, int radius = 8, int borderWidth = 1)
         {
             var outer = Box(parent, name, border ?? Gold, radius);
             if (fill == null && border == null && Art.TryApply(outer, "UI/ui_panel", Color.white, 2f))
@@ -171,7 +244,7 @@ namespace ChainKnights.Client.UI
         }
 
         /// <summary>양피지 (ui_panel_paper). 글을 적는 종이.</summary>
-        public static Image PaperBox(Transform parent, string name, int radius = 12)
+        public static Image PaperBox(Transform parent, string name, int radius = 4)
         {
             var image = Box(parent, name, Paper, radius);
             Art.TryApply(image, "UI/ui_panel_paper", Color.white, 2f);
@@ -188,6 +261,51 @@ namespace ChainKnights.Client.UI
             if (!Art.TryApply(image, "UI/" + artName, Color.white, 2f) && fallback == Paper)
                 Art.TryApply(image, "UI/ui_panel_paper", Color.white, 3f);
             return image;
+        }
+
+        /// <summary>어두운 덮개. 화면 전환, 모달 뒤.</summary>
+        public static Image Backdrop(Transform parent, float alpha, bool blockClicks = false)
+        {
+            var dim = Box(parent, "Backdrop", Ink.WithAlpha(alpha), 1);
+            dim.rectTransform.Fill();
+            dim.raycastTarget = blockClicks;
+            return dim;
+        }
+
+        public enum Side
+        {
+            Top,
+            Bottom,
+            Left,
+            Right,
+        }
+
+        /// <summary>
+        /// 스크림: 한쪽 변에서 color로 시작해 반대쪽으로 투명해지는 그라데이션. 그림 위에 글을 올릴 때 깐다.
+        /// side는 진한 쪽. 크기는 호출한 쪽에서 잡는다.
+        /// </summary>
+        public static Image Scrim(Transform parent, string name, Color color, Side side)
+        {
+            var image = Rect(parent, name).gameObject.AddComponent<Image>();
+            bool horizontal = side == Side.Left || side == Side.Right;
+            image.sprite = UiSprites.Gradient(horizontal);
+            image.type = Image.Type.Simple;
+            image.color = color;
+            image.raycastTarget = false;
+            if (side == Side.Top)
+                image.rectTransform.localScale = new Vector3(1, -1, 1);
+            else if (side == Side.Right)
+                image.rectTransform.localScale = new Vector3(-1, 1, 1);
+            return image;
+        }
+
+        /// <summary>1px 가로줄.</summary>
+        public static Image Rule(Transform parent, float x, float y, float width, Color? color = null)
+        {
+            var rule = Box(parent, "Rule", color ?? Line, 1);
+            rule.rectTransform.TopLeft(x, y, width, 1);
+            rule.raycastTarget = false;
+            return rule;
         }
 
         /// <summary>황동 압정 (ui_pin). 종이 위에 꽂는다.</summary>
@@ -234,6 +352,16 @@ namespace ChainKnights.Client.UI
             return image;
         }
 
+        /// <summary>45도 돌린 작은 네모. 메뉴 표시, 구분점.</summary>
+        public static Image Diamond(Transform parent, Color color, float size)
+        {
+            var mark = Box(parent, "Diamond", color, 1);
+            mark.rectTransform.sizeDelta = new Vector2(size, size);
+            mark.rectTransform.Rotate(45);
+            mark.raycastTarget = false;
+            return mark;
+        }
+
         /// <summary>아이콘 그림. 없으면 null (호출한 쪽에서 글자로 대신한다).</summary>
         public static Image Icon(Transform parent, string path, float size)
         {
@@ -263,6 +391,22 @@ namespace ChainKnights.Client.UI
             return coin;
         }
 
+        /// <summary>초상화: 1px 선 안에 직업 색 바탕, 그림이 있으면 그림. 등록증과 파티 칸이 같이 쓴다.</summary>
+        public static Image Portrait(Transform parent, Job job, float size, int radius = 4)
+        {
+            var edge = Box(parent, "PortraitEdge", GoldDark, radius);
+            edge.rectTransform.sizeDelta = new Vector2(size, size);
+            edge.raycastTarget = false;
+            var portrait = Box(edge.transform, "Portrait", JobColor(job), Mathf.Max(1, radius - 1));
+            portrait.rectTransform.Fill(inset: 1);
+            portrait.raycastTarget = false;
+            if (Art.TryApply(portrait, $"Arthurs/arthur_portrait_{JobKey(job)}", Color.white))
+                portrait.preserveAspect = false;
+            else
+                Label(portrait.transform, CardText.JobName(job).Substring(0, 1), (int)(size * 0.4f), Ink, TextAnchor.MiddleCenter, bold: true);
+            return edge;
+        }
+
         // ───────────── 글자 ─────────────
 
         public static Text Label(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft, bool bold = false, bool serifFont = false)
@@ -282,11 +426,23 @@ namespace ChainKnights.Client.UI
             return label;
         }
 
-        /// <summary>황동 이름표 (카드 이름, 작은 머리표).</summary>
+        /// <summary>제목 (Serif Bold).</summary>
+        public static Text Heading(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
+            => Label(parent, text, size, color, anchor, bold: true, serifFont: true);
+
+        /// <summary>수치 (Sans Bold).</summary>
+        public static Text Number(Transform parent, string text, int size, Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
+            => Label(parent, text, size, color, anchor, bold: true);
+
+        /// <summary>이름 띠: 잉크색 바탕에 황동 세리프 글씨 (카드 이름).</summary>
         public static Text Pill(Transform parent, string text, int size, out Image background)
         {
-            background = Box(parent, "Plate", GoldHi, 5);
-            var label = Label(background.transform, text, size, Hex("#2B2114"), TextAnchor.MiddleCenter, bold: true, serifFont: true);
+            background = Box(parent, "Plate", InkPlate, 3);
+            var line = Box(background.transform, "Line", GoldDark.WithAlpha(0.8f), 1);
+            line.rectTransform.Fill(0, 0, 1, 0);
+            line.rectTransform.offsetMax = new Vector2(0, 1);
+            line.raycastTarget = false;
+            var label = Heading(background.transform, text, size, GoldHi, TextAnchor.MiddleCenter);
             label.rectTransform.Fill(inset: 2);
             return label;
         }
@@ -307,51 +463,167 @@ namespace ChainKnights.Client.UI
             return shadow;
         }
 
+        /// <summary>섹션 제목: 황동 글씨 + 오른쪽으로 이어지는 선. size가 Small보다 크면 세리프 제목.</summary>
+        public static Text Section(Transform parent, string text, float x, float y, float width, int size = Small)
+        {
+            bool heading = size > Small;
+            var label = heading ? Heading(parent, text, size, GoldHi) : Label(parent, text, size, Gold, TextAnchor.MiddleLeft, bold: true);
+            float height = size + 10;
+            label.rectTransform.TopLeft(x, y, width, height);
+            float textWidth = text.Length * size * (heading ? 0.92f : 1.02f) + 14;
+            Rule(parent, x + textWidth, y + height / 2, Mathf.Max(0, width - textWidth));
+            return label;
+        }
+
+        /// <summary>
+        /// 화면 머리: 왼쪽 위 뒤로 버튼, 제목(H1), 부제(Small). 높이 110.
+        /// backText가 null이면 뒤로 버튼을 만들지 않는다.
+        /// </summary>
+        public static RectTransform Header(Transform layer, string title, string subtitle, string backText, Action onBack)
+        {
+            var header = Rect(layer, "Header");
+            header.Fill(0, 1, 1, 1);
+            header.offsetMin = new Vector2(0, -110);
+            float x = 24;
+            if (backText != null)
+            {
+                var back = FrameButton(header, backText, Body, onBack, out _);
+                ((RectTransform)back.transform).TopLeft(24, 26, 150, 44);
+                x = 198;
+            }
+            var titleLabel = Heading(header, title, H1, GoldHi);
+            titleLabel.rectTransform.TopLeft(x, 18, 900, 56);
+            titleLabel.AddShadow(0.7f, 2);
+            if (!string.IsNullOrEmpty(subtitle))
+            {
+                var sub = Label(header, subtitle, Small, Dim);
+                sub.rectTransform.TopLeft(x + 2, 76, 1200, 22);
+                sub.AddShadow(0.6f, 1);
+            }
+            return header;
+        }
+
         // ───────────── 버튼 ─────────────
 
-        public static Button MakeButton(Image target, Action onClick)
+        /// <summary>
+        /// 누를 수 있게 한다. 호버하면 살짝 커지고(fx), 누르면 작아진다. 비활성은 흐려진다.
+        /// glow를 주면 호버할 때 그 Graphic의 알파가 1로 올라간다 (테두리 밝히기, 플레이트 떠오르기).
+        /// </summary>
+        public static Button MakeButton(Image target, Action onClick, Graphic glow = null, float hoverScale = 1.03f, bool sound = true)
         {
             var button = target.gameObject.AddComponent<Button>();
             target.raycastTarget = true;
             button.targetGraphic = target;
+            button.transition = Selectable.Transition.ColorTint;
             var colors = button.colors;
-            colors.highlightedColor = new Color(1.12f, 1.12f, 1.12f);
-            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f);
-            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f);
+            colors.normalColor = colors.highlightedColor = colors.pressedColor = colors.selectedColor = Color.white;
+            colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 0.8f);
+            colors.fadeDuration = 0.08f;
             button.colors = colors;
+            var fx = target.gameObject.AddComponent<ButtonFx>();
+            fx.Glow = glow;
+            fx.HoverScale = hoverScale;
             button.onClick.AddListener(() =>
             {
-                Sound.Play("sfx_button");
+                if (sound)
+                    Sound.Play("sfx_button");
                 onClick();
             });
             return button;
         }
 
-        /// <summary>황동 테두리 버튼 (ui_button_normal / pressed / disabled).</summary>
+        /// <summary>고스트 버튼: 플레이트 + 글자. 호버하면 테두리가 황동으로 밝아진다. 보통 버튼은 전부 이것.</summary>
         public static Button FrameButton(Transform parent, string text, int size, Action onClick, out Text label)
         {
-            var outer = Box(parent, text, Gold, 12);
-            Image inner = null;
-            if (!Art.TryApply(outer, "UI/ui_button_normal", Color.white, 1.5f))
-            {
-                inner = Box(outer.transform, "Inner", PanelColor, 10);
-                inner.rectTransform.Fill(inset: 2);
-                inner.raycastTarget = false;
-            }
+            var outer = Box(parent, text, Line, 5);
+            var glow = Box(outer.transform, "Glow", GoldHi, 5);
+            glow.rectTransform.Fill();
+            glow.raycastTarget = false;
+            glow.color = GoldHi.WithAlpha(0);
+            var inner = Box(outer.transform, "Fill", PanelColor.WithAlpha(0.96f), 4);
+            inner.rectTransform.Fill(inset: 1);
+            inner.raycastTarget = false;
             label = Label(outer.transform, text, size, Text, TextAnchor.MiddleCenter, bold: true);
-            var button = MakeButton(outer, onClick);
-            var pressed = Art.Get("UI/ui_button_pressed");
-            var disabled = Art.Get("UI/ui_button_disabled");
-            if (inner == null && pressed != null && disabled != null)
-            {
-                button.transition = Selectable.Transition.SpriteSwap;
-                button.spriteState = new SpriteState { pressedSprite = pressed, disabledSprite = disabled, highlightedSprite = outer.sprite, selectedSprite = outer.sprite };
-            }
-            return button;
+            label.rectTransform.Fill(inset: 4);
+            return MakeButton(outer, onClick, glow);
+        }
+
+        /// <summary>주요 버튼: 황동 채움에 잉크 글씨. 결정은 아니지만 가장 먼저 누를 버튼 (다시 하기, 뽑기).</summary>
+        public static Button PrimaryButton(Transform parent, string text, int size, Action onClick, out Text label)
+        {
+            var fill = Box(parent, text, Gold, 5);
+            var glow = Box(fill.transform, "Glow", GoldHi, 5);
+            glow.rectTransform.Fill();
+            glow.raycastTarget = false;
+            glow.color = GoldHi.WithAlpha(0);
+            var edge = Box(fill.transform, "Edge", Hex("#2B2114").WithAlpha(0.35f), 5);
+            edge.rectTransform.Fill(0, 0, 1, 0);
+            edge.rectTransform.offsetMax = new Vector2(0, 2);
+            edge.raycastTarget = false;
+            label = Label(fill.transform, text, size, Hex("#2B2114"), TextAnchor.MiddleCenter, bold: true);
+            label.rectTransform.Fill(inset: 4);
+            return MakeButton(fill, onClick, glow);
         }
 
         /// <summary>
-        /// 봉랍 도장 버튼 (ui_wax_seal). 확정, 출격처럼 결정을 내리는 버튼에만 쓴다.
+        /// 메뉴 버튼: 글자만 있고 왼쪽에 황동 마름모. 호버하면 플레이트가 떠오르며 오른쪽으로 8px 밀린다.
+        /// 메인 메뉴 같은 세로 목록에 쓴다. sub는 제목 아래 작은 설명 (null이면 한 줄).
+        /// </summary>
+        public static Button MenuButton(Transform parent, string title, string sub, Action onClick, out Text titleLabel)
+        {
+            var root = Rect(parent, title).gameObject.AddComponent<Image>();
+            root.color = Color.clear;
+            var plate = Plate(root.transform, "Hover", 0.9f, 4);
+            plate.rectTransform.Fill();
+            plate.raycastTarget = false;
+            var plateGroup = plate.gameObject.AddComponent<CanvasGroup>();
+            plateGroup.alpha = 0;
+            plateGroup.blocksRaycasts = false;
+            var mark = Diamond(root.transform, GoldDark, 9);
+            mark.rectTransform.At(0, 0.5f, 26, sub != null ? 6 : 0, 9, 9).Rotate(45);
+            var markHi = Diamond(mark.transform, GoldHi, 9);
+            markHi.rectTransform.Fill();
+            markHi.rectTransform.localEulerAngles = Vector3.zero;
+            markHi.color = GoldHi.WithAlpha(0);
+            titleLabel = Heading(root.transform, title, H2, Text);
+            titleLabel.rectTransform.Inset(52, sub != null ? 30 : 0, 16, 2);
+            titleLabel.AddShadow(0.6f, 2);
+            if (sub != null)
+            {
+                var subLabel = Label(root.transform, sub, Small, Dim);
+                subLabel.rectTransform.Inset(54, 6, 16, 0);
+                subLabel.rectTransform.anchorMax = new Vector2(1, 0);
+                subLabel.rectTransform.offsetMax = new Vector2(-16, 28);
+                subLabel.AddShadow(0.6f, 1);
+            }
+            var button = MakeButton(root, onClick, null, 1f);
+            var fx = root.GetComponent<ButtonFx>();
+            fx.GlowGroup = plateGroup;
+            fx.GlowExtra = markHi;
+            fx.HoverShift = new Vector2(8, 0);
+            fx.HoverTint = titleLabel;
+            fx.HoverTintColor = GoldHi;
+            return button;
+        }
+
+        /// <summary>칩 / 탭: 각진 플레이트. 선택은 황동 채움에 잉크 글씨.</summary>
+        public static Button Chip(Transform parent, string text, bool selected, Action onClick, float width, float height = 32)
+        {
+            var outer = Box(parent, text, selected ? Gold : Line, 4);
+            outer.rectTransform.sizeDelta = new Vector2(width, height);
+            var glow = Box(outer.transform, "Glow", GoldHi, 4);
+            glow.rectTransform.Fill();
+            glow.raycastTarget = false;
+            glow.color = GoldHi.WithAlpha(0);
+            var inner = Box(outer.transform, "Fill", selected ? Gold : PanelColor.WithAlpha(0.96f), 3);
+            inner.rectTransform.Fill(inset: 1);
+            inner.raycastTarget = false;
+            Label(outer.transform, text, Small, selected ? Hex("#2B2114") : Text, TextAnchor.MiddleCenter, bold: true);
+            return MakeButton(outer, onClick, selected ? null : glow, 1.02f);
+        }
+
+        /// <summary>
+        /// 봉랍 도장 버튼 (ui_wax_seal). 확정, 출격, 저장처럼 결정을 내리는 버튼에만 쓴다.
         /// 그림이 없으면 빨간 원 두 겹으로 그린다.
         /// </summary>
         public static Button SealButton(Transform parent, string text, int size, Action onClick, out Text label)
@@ -371,27 +643,38 @@ namespace ChainKnights.Client.UI
                 rim.raycastTarget = false;
             }
             seal.preserveAspect = true;
-            label = Label(seal.transform, text, size, Memo, TextAnchor.MiddleCenter, bold: true, serifFont: true);
+            var shadow = seal.AddShadow(0.5f, 6);
+            label = Heading(seal.transform, text, size, Memo, TextAnchor.MiddleCenter);
             label.AddOutline(0.35f, 1);
-            return MakeButton(seal, onClick);
+            return MakeButton(seal, onClick, null, 1.06f);
         }
 
         // ───────────── HP 바 ─────────────
 
         /// <summary>
-        /// HP 바: 황동 테두리 + 어두운 홈 + 채움. 채움 Image를 돌려준다.
-        /// (ui_hp_frame / ui_hp_fill 그림은 위아래 여백이 커서 얇은 바에서는 선처럼 보여 도형으로 그린다.)
+        /// HP 바: 1px 선 + 어두운 홈 + 채움. 깎인 만큼 밝은 잔상이 천천히 따라온다 (피해가 눈에 남게).
+        /// 채움 Image를 돌려준다. SetBar로 비율을 바꾼다.
         /// </summary>
         public static Image Bar(Transform parent, Color fill)
         {
-            var rim = Box(parent, "Bar", GoldDark, 6);
+            var rim = Box(parent, "Bar", GoldDark.WithAlpha(0.75f), 3);
             rim.rectTransform.Fill();
-            var back = Box(rim.transform, "Groove", Hex("#0C0D12"), 5);
-            back.rectTransform.Fill(inset: 1);
-            back.raycastTarget = false;
-            var fillImage = Box(back.transform, "Fill", fill, 5);
+            rim.raycastTarget = false;
+            var groove = Box(rim.transform, "Groove", Hex("#0B0C10"), 2);
+            groove.rectTransform.Fill(inset: 1);
+            groove.raycastTarget = false;
+            var ghost = Box(groove.transform, "Ghost", Paper.WithAlpha(0.7f), 2);
+            ghost.rectTransform.Fill(inset: 1);
+            ghost.raycastTarget = false;
+            var fillImage = Box(groove.transform, "Fill", fill, 2);
             fillImage.rectTransform.Fill(inset: 1);
             fillImage.raycastTarget = false;
+            var sheen = Box(fillImage.transform, "Sheen", Color.white.WithAlpha(0.14f), 1);
+            sheen.rectTransform.Fill(0, 0.55f, 1, 1, 1);
+            sheen.raycastTarget = false;
+            var trail = groove.gameObject.AddComponent<BarGhost>();
+            trail.Fill = fillImage.rectTransform;
+            trail.Ghost = ghost.rectTransform;
             return fillImage;
         }
 
@@ -407,6 +690,126 @@ namespace ChainKnights.Client.UI
         {
             for (int i = parent.childCount - 1; i >= 0; i--)
                 UnityEngine.Object.Destroy(parent.GetChild(i).gameObject);
+        }
+    }
+
+    /// <summary>
+    /// 버튼 반응. 호버하면 살짝 커지고 glow가 밝아지며, 누르면 작아진다.
+    /// 메뉴 버튼은 HoverShift만큼 밀리고 HoverTint 글자가 HoverTintColor로 바뀐다.
+    /// </summary>
+    public sealed class ButtonFx : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
+    {
+        public float HoverScale = 1.03f;
+        public float PressScale = 0.97f;
+        public Graphic Glow;
+        public Graphic GlowExtra;
+        public CanvasGroup GlowGroup;
+        public Vector2 HoverShift;
+        public Text HoverTint;
+        public Color HoverTintColor;
+
+        private RectTransform rect;
+        private Selectable selectable;
+        private bool hover, press, placed;
+        private Vector3 baseScale = Vector3.one;
+        private Vector2 basePosition;
+        private Color baseTint;
+        private float glow;
+        private float punch, punchTime, punchDuration;
+
+        private void Awake()
+        {
+            rect = (RectTransform)transform;
+            selectable = GetComponent<Selectable>();
+        }
+
+        private void Start()
+        {
+            baseScale = rect.localScale;
+            basePosition = rect.anchoredPosition;
+            if (HoverTint != null)
+                baseTint = HoverTint.color;
+            placed = true;
+        }
+
+        /// <summary>잠깐 튕긴다 (확정 소리와 함께). amount가 음수면 눌리는 쪽.</summary>
+        public void Punch(float amount, float duration)
+        {
+            punch = amount;
+            punchTime = 0;
+            punchDuration = duration;
+        }
+
+        private void Update()
+        {
+            if (!placed)
+                return;
+            bool enabled = selectable == null || selectable.interactable;
+            float k = 1 - Mathf.Exp(-16 * Time.unscaledDeltaTime);
+            // HoverScale이 1이면 크기는 건드리지 않는다 (다른 연출이 크기를 움직이는 대상: 적 그림 등).
+            bool scales = HoverScale != 1f || punchDuration > 0;
+            float scale = !enabled || HoverScale == 1f ? 1 : press ? PressScale : hover ? HoverScale : 1;
+            if (punchDuration > 0)
+            {
+                punchTime += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(punchTime / punchDuration);
+                scale += punch * Mathf.Sin(t * Mathf.PI);
+                if (t >= 1)
+                    punchDuration = 0;
+            }
+            if (scales)
+                rect.localScale = Vector3.Lerp(rect.localScale, baseScale * scale, k);
+            if (HoverShift != Vector2.zero)
+                rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, basePosition + (hover && enabled ? HoverShift : Vector2.zero), k);
+
+            float target = hover && enabled ? 1 : 0;
+            glow = Mathf.Lerp(glow, target, k);
+            if (Glow != null)
+                Glow.color = Glow.color.WithAlpha(glow);
+            if (GlowExtra != null)
+                GlowExtra.color = GlowExtra.color.WithAlpha(glow);
+            if (GlowGroup != null)
+                GlowGroup.alpha = glow;
+            if (HoverTint != null)
+                HoverTint.color = Color.Lerp(baseTint, HoverTintColor, glow);
+        }
+
+        public void OnPointerEnter(PointerEventData eventData) => hover = true;
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            hover = false;
+            press = false;
+        }
+
+        public void OnPointerDown(PointerEventData eventData) => press = true;
+
+        public void OnPointerUp(PointerEventData eventData) => press = false;
+    }
+
+    /// <summary>HP 바의 잔상: 채움이 줄면 밝은 띠가 잠깐 남았다가 천천히 따라 줄어든다. 늘어나면 바로 맞춘다.</summary>
+    public sealed class BarGhost : MonoBehaviour
+    {
+        public RectTransform Fill;
+        public RectTransform Ghost;
+        private float wait;
+
+        private void Update()
+        {
+            if (Fill == null || Ghost == null)
+                return;
+            float target = Fill.anchorMax.x;
+            float current = Ghost.anchorMax.x;
+            if (target >= current)
+            {
+                Ghost.anchorMax = new Vector2(target, 1);
+                wait = 0.35f;
+                return;
+            }
+            wait -= Time.deltaTime;
+            if (wait > 0)
+                return;
+            Ghost.anchorMax = new Vector2(Mathf.MoveTowards(current, target, Time.deltaTime * 0.9f), 1);
         }
     }
 

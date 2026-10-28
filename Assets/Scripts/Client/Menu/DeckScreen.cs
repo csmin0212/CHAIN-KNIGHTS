@@ -12,13 +12,20 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 덱 편성. 왼쪽 직업 탭 4개(혼자 출격하면 넷 다 쓴다), 가운데 덱 10칸과 코스트·속성 분석, 오른쪽 보유 카드.
-    /// 카드를 누르면 넣고 빼고, 마우스를 올리면 왼쪽 아래에 크게 보인다. 화면 설계는 캔버스의 "S3 덱 편성".
+    /// 덱 편성. 왼쪽 직업 탭 4개(혼자 출격하면 넷 다 쓴다)와 미리보기, 가운데 덱 10칸과 코스트·속성 분석, 오른쪽 보유 카드.
+    /// 카드를 누르면 넣고 빼고, 마우스를 올리면 왼쪽 아래에 크게 보인다. 모양 규칙은 Docs/UI_스타일.md.
     /// </summary>
     public sealed class DeckScreen
     {
-        private const float SlotWidth = 158, SlotHeight = 224;
-        private const float OwnedWidth = 120, OwnedHeight = 170;
+        // 화면 자리 (1920×1080 기준, 왼쪽 위에서 잰다)
+        private const float Margin = 24, Gutter = 16;
+        private const float LeftX = Margin, LeftWidth = 300, ColumnTop = 124;
+        private const float CenterX = LeftX + LeftWidth + Margin, CenterWidth = 940;
+        private const float TabHeight = 84, TabGap = 8;
+        private const float SlotWidth = 168, SlotHeight = 236, GridTop = 164;
+        private const float StatsTop = GridTop + 2 * SlotHeight + Gutter + Gutter, StatsHeight = 180;
+        private const float OwnedWidth = 124, OwnedHeight = 176;
+        private const float PanelWidth = 584;
 
         private enum Filter
         {
@@ -37,8 +44,7 @@ namespace ChainKnights.Client.Menu
         private Job job;
         private Filter filter = Filter.All;
 
-        private RectTransform jobsColumn, deckGrid, statsRow, ownedContent, preview, filterRow;
-        private Text deckTitle, deckRule;
+        private RectTransform jobsColumn, sectionRow, deckGrid, statsRow, ownedContent, preview, filterRow;
 
         public DeckScreen(PlayerProfile profile, Action<string> toast, Action onBack)
         {
@@ -52,42 +58,32 @@ namespace ChainKnights.Client.Menu
 
         public void Build(Transform layer)
         {
-            var dim = Ui.Box(layer, "Dim", Ui.Ink.WithAlpha(0.8f), 1);
-            dim.rectTransform.Fill();
-            dim.raycastTarget = false;
+            Ui.Backdrop(layer, 0.82f);
+            Ui.Header(layer, "덱 편성", "혼자 출격하면 네 직업 덱을 모두 쓴다 · 내가 고른 직업만 직접 조작", "◀ 접수대", Leave);
 
-            var back = Ui.FrameButton(layer, "◀ 접수대", 17, Leave, out _);
-            ((RectTransform)back.transform).At(0, 1, 110, -52, 160, 46);
-            var title = Ui.Label(layer, "덱 편성", 40, Ui.Paper, TextAnchor.MiddleLeft, bold: true, serifFont: true);
-            title.rectTransform.At(0, 1, 340, -52, 220, 56);
-            var desc = Ui.Label(layer, "혼자 출격하면 네 직업 덱을 모두 쓴다 · 내가 고른 직업만 직접 조작", 17, Ui.Dim, TextAnchor.MiddleLeft);
-            desc.rectTransform.At(0, 1, 830, -54, 760, 30);
-
-            jobsColumn = Ui.Rect(layer, "Jobs");
-            jobsColumn.At(0, 1, 214, -340, 348, 470);
-
+            // 왼쪽: 직업 탭 + 미리보기
+            jobsColumn = Ui.Rect(layer, "Jobs").Fill();
             preview = Ui.Rect(layer, "Preview");
-            preview.At(0, 0, 214, 200, CardWidget.Width, CardWidget.Height);
-            var hint = Ui.Label(preview, "카드에 마우스를 올리면\n여기에 크게 보인다", 16, Ui.Dim, TextAnchor.MiddleCenter, serifFont: true);
+            preview.At(0, 0, LeftX + LeftWidth / 2, 40 + CardWidget.Height / 2, CardWidget.Width, CardWidget.Height);
+            var hint = Ui.Label(preview, "카드에 마우스를 올리면\n여기에 크게 보인다", Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
             hint.lineSpacing = 1.2f;
 
-            deckTitle = Ui.Label(layer, "", 30, Ui.GoldHi, TextAnchor.MiddleLeft, bold: true, serifFont: true);
-            deckTitle.rectTransform.At(0, 1, 855, -130, 870, 40);
-            deckRule = Ui.Label(layer, "", 16, Ui.Dim, TextAnchor.MiddleRight);
-            deckRule.rectTransform.At(0, 1, 855, -130, 870, 40);
-            deckGrid = Ui.Rect(layer, "Deck");
-            deckGrid.At(0, 1, 855, -400, 870, 480);
-            statsRow = Ui.Rect(layer, "Stats");
-            statsRow.At(0, 1, 855, -760, 870, 200);
+            // 가운데: 덱 10칸 + 분석
+            sectionRow = Ui.Rect(layer, "Section").Fill();
+            deckGrid = Ui.Rect(layer, "Deck").Fill();
+            statsRow = Ui.Rect(layer, "Stats").Fill();
 
+            var auto = Ui.FrameButton(layer, "자동 편성", Ui.Body, AutoBuild, out _);
+            ((RectTransform)auto.transform).At(0, 0, CenterX + 75, 40 + 22, 150, 44);
+            var clear = Ui.FrameButton(layer, "비우기", Ui.Body, ClearDeck, out _);
+            ((RectTransform)clear.transform).At(0, 0, CenterX + 166 + 65, 40 + 22, 130, 44);
+
+            // 오른쪽: 보유 카드
             BuildOwnedPanel(layer);
 
-            var auto = Ui.FrameButton(layer, "자동 편성", 18, AutoBuild, out _);
-            ((RectTransform)auto.transform).At(0, 0, 520, 72, 180, 54);
-            var clear = Ui.FrameButton(layer, "비우기", 18, ClearDeck, out _);
-            ((RectTransform)clear.transform).At(0, 0, 716, 72, 150, 54);
-            var save = Ui.SealButton(layer, "저장", 28, Save, out _);
-            ((RectTransform)save.transform).At(1, 0, -110, 92, 132, 132);
+            // 저장 봉랍: 패널 오른쪽 아래 모서리에 걸쳐 찍힌다.
+            var save = Ui.SealButton(layer, "저장", 26, Save, out _);
+            ((RectTransform)save.transform).At(1, 0, -(40 + 58), 28 + 58, 116, 116);
 
             Refresh();
         }
@@ -95,17 +91,14 @@ namespace ChainKnights.Client.Menu
         private void BuildOwnedPanel(Transform layer)
         {
             var panel = Ui.Frame(layer, "Owned");
-            ((RectTransform)panel.transform.parent).At(1, 1, -324, -520, 600, 800);
-            var title = Ui.Label(panel.transform, "보유 카드", 24, Ui.Paper, TextAnchor.UpperLeft, bold: true, serifFont: true);
-            title.rectTransform.offsetMin = new Vector2(16, 0);
-            title.rectTransform.offsetMax = new Vector2(-16, -14);
-            var hint = Ui.Label(panel.transform, "누르면 넣기 · 덱에 든 카드는 빼기", 14, Ui.Dim, TextAnchor.UpperRight);
-            hint.rectTransform.offsetMax = new Vector2(-18, -22);
+            ((RectTransform)panel.transform.parent).TopRight(Margin, ColumnTop, PanelWidth, 1080 - ColumnTop - 40);
+            var title = Ui.Heading(panel.transform, "보유 카드", Ui.H2, Ui.Text);
+            title.rectTransform.TopLeft(12, 6, 300, 36);
+            var hint = Ui.Label(panel.transform, "누르면 넣기 · 덱에 든 카드는 빼기", Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
+            hint.rectTransform.TopRight(12, 14, 260, 20);
 
             filterRow = Ui.Rect(panel.transform, "Filters");
-            filterRow.Fill(0, 1, 1, 1);
-            filterRow.offsetMin = new Vector2(14, -98);
-            filterRow.offsetMax = new Vector2(-14, -58);
+            filterRow.TopLeft(12, 56, PanelWidth - 40, 32);
             var row = filterRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.spacing = 6;
             row.childControlWidth = row.childControlHeight = false;
@@ -114,9 +107,7 @@ namespace ChainKnights.Client.Menu
 
             // 스크롤 목록: 보이는 창(가림) 안에서 카드 격자가 위아래로 움직인다.
             var viewport = Ui.Rect(panel.transform, "Viewport");
-            viewport.Fill();
-            viewport.offsetMin = new Vector2(10, 10);
-            viewport.offsetMax = new Vector2(-10, -108);
+            viewport.Inset(8, 12, 8, 100);
             var hit = viewport.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -128,7 +119,7 @@ namespace ChainKnights.Client.Menu
             ownedContent.offsetMin = ownedContent.offsetMax = Vector2.zero;
             var grid = ownedContent.gameObject.AddComponent<GridLayoutGroup>();
             grid.cellSize = new Vector2(OwnedWidth, OwnedHeight);
-            grid.spacing = new Vector2(16, 16);
+            grid.spacing = new Vector2(12, 12);
             grid.padding = new RectOffset(8, 8, 8, 8);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 4;
@@ -143,6 +134,10 @@ namespace ChainKnights.Client.Menu
             scroll.scrollSensitivity = 40;
         }
 
+        /// <summary>왼쪽 위 기준 (x, y)에 w×h를 놓되, 중심 기준점을 유지한다 (호버로 커질 때 가운데에서 커지게).</summary>
+        private static RectTransform Place(RectTransform rect, float x, float y, float w, float h)
+            => rect.At(0, 1, x + w / 2, -(y + h / 2), w, h);
+
         // ───────────────────────── 다시 그리기 ─────────────────────────
 
         private void Refresh()
@@ -154,6 +149,7 @@ namespace ChainKnights.Client.Menu
             RefreshOwned();
         }
 
+        /// <summary>직업 탭: 플레이트 한 줄씩. 고른 탭은 황동 선과 왼쪽 띠.</summary>
         private void RefreshJobs()
         {
             Ui.Clear(jobsColumn);
@@ -164,71 +160,68 @@ namespace ChainKnights.Client.Menu
                 var deck = profile.DeckFor(tabJob);
                 string problem = DeckRules.Validate(profile, deck);
 
-                var tab = Ui.Rect(jobsColumn, CardText.JobName(tabJob));
-                tab.At(0.5f, 1, 0, -54 - i * 120, 348, 108);
+                var plate = Ui.Plate(jobsColumn, CardText.JobName(tabJob), 0.92f, 6, null, selected ? Ui.Gold : (Color?)null);
+                Place(plate.rectTransform, LeftX, ColumnTop + i * (TabHeight + TabGap), LeftWidth, TabHeight);
+                var glow = Ui.Box(plate.transform, "Glow", Ui.GoldHi, 6);
+                glow.rectTransform.Fill();
+                glow.raycastTarget = false;
+                glow.color = Ui.GoldHi.WithAlpha(0);
+                glow.transform.SetSiblingIndex(0);
                 if (selected)
                 {
-                    var glow = Ui.Box(tab, "Glow", Ui.GoldHi.WithAlpha(0.55f), 16);
-                    glow.rectTransform.Fill(inset: -5);
-                    glow.raycastTarget = false;
+                    var band = Ui.Box(plate.transform, "Band", Ui.Gold, 1);
+                    band.rectTransform.Fill(0, 0, 0, 1, 1);
+                    band.rectTransform.offsetMax = new Vector2(4, -1);
+                    band.raycastTarget = false;
                 }
-                var card = Ui.Box(tab, "Card", Ui.PanelColor, 12);
-                card.rectTransform.Fill();
-                if (!Art.TryApply(card, "UI/ui_panel", selected ? Color.white : new Color(0.75f, 0.75f, 0.75f), 2f))
-                    card.color = selected ? Ui.Panel2 : Ui.PanelColor;
 
-                var edge = Ui.Box(card.transform, "PortraitEdge", Ui.GoldDark, 8);
-                edge.rectTransform.At(0, 0.5f, 52, 0, 80, 80);
-                edge.raycastTarget = false;
-                var portrait = Ui.Box(edge.transform, "Portrait", Ui.JobColor(tabJob), 6);
-                portrait.rectTransform.Fill(inset: 2);
-                portrait.raycastTarget = false;
-                if (Art.TryApply(portrait, $"Arthurs/arthur_portrait_{Ui.JobKey(tabJob)}", Color.white))
-                    portrait.preserveAspect = false;
+                var portrait = Ui.Portrait(plate.transform, tabJob, 56, 4);
+                portrait.rectTransform.At(0, 0.5f, 14 + 28, 0, 56, 56);
 
-                var name = Ui.Label(card.transform, CardText.JobName(tabJob), 23, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft, bold: true, serifFont: true);
-                name.rectTransform.offsetMin = new Vector2(106, 0);
-                name.rectTransform.offsetMax = new Vector2(-10, -14);
+                var name = Ui.Heading(plate.transform, CardText.JobName(tabJob), Ui.H3, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
+                name.rectTransform.TopLeft(84, 10, 206, 26);
                 double average = deck.CardIds.Count > 0 ? deck.CardIds.Average(id => CardCatalog.Get(id).Cost) : 0;
-                var info = Ui.Label(card.transform, $"{deck.CardIds.Count}/{BattleRules.DeckSize} · 평균 코스트 {average:0.0}", 15, Ui.Dim, TextAnchor.MiddleLeft);
-                info.rectTransform.offsetMin = new Vector2(106, 0);
-                info.rectTransform.offsetMax = new Vector2(-10, -4);
+                var info = Ui.Label(plate.transform, $"{deck.CardIds.Count}/{BattleRules.DeckSize} · 평균 코스트 {average:0.0}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+                info.rectTransform.TopLeft(84, 38, 206, 18);
                 string role = problem != null ? "채워야 출격 가능" : tabJob == profile.MainJob ? "내가 조작" : "AI 동료";
                 var roleColor = problem != null ? Ui.Danger : tabJob == profile.MainJob ? Ui.Good : Ui.Dim;
-                var roleLabel = Ui.Label(card.transform, role, 14, roleColor, TextAnchor.LowerLeft, bold: true);
-                roleLabel.rectTransform.offsetMin = new Vector2(106, 14);
+                var roleLabel = Ui.Label(plate.transform, role, Ui.Caption, roleColor, TextAnchor.UpperLeft, bold: true);
+                roleLabel.rectTransform.TopLeft(84, 58, 206, 18);
 
                 var captured = tabJob;
-                Ui.MakeButton(card, () =>
+                Ui.MakeButton(plate, () =>
                 {
                     job = captured;
                     Refresh();
-                });
+                }, glow);
             }
         }
 
         private void RefreshDeck()
         {
+            Ui.Clear(sectionRow);
             Ui.Clear(deckGrid);
             var deck = Deck;
             int awakened = deck.CardIds.Count(id => CardCatalog.Get(id).IsAwakenedFor(job));
-            deckTitle.text = $"{CardText.JobName(job)} 덱 · {deck.CardIds.Count} / {BattleRules.DeckSize}";
-            deckRule.text = $"같은 이름은 1장 · 각성 카드 {awakened}장";
+
+            const float captionWidth = 310;
+            Ui.Section(sectionRow, $"{CardText.JobName(job)} 덱 · {deck.CardIds.Count} / {BattleRules.DeckSize}", CenterX, 128, CenterWidth - captionWidth - 8, Ui.H3);
+            var rule = Ui.Label(sectionRow, $"같은 이름은 1장 · 각성 카드 {awakened}장", Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
+            rule.rectTransform.TopLeft(CenterX + CenterWidth - captionWidth, 128, captionWidth, 22);
 
             for (int i = 0; i < BattleRules.DeckSize; i++)
             {
-                float x = -348 + (i % 5) * 174;
-                float y = 120 - (i / 5) * 240;
+                float x = CenterX + (i % 5) * (SlotWidth + Gutter);
+                float y = GridTop + (i / 5) * (SlotHeight + Gutter);
                 if (i >= deck.CardIds.Count)
                 {
-                    var empty = Ui.Box(deckGrid, "Empty", Ui.Ink.WithAlpha(0.6f), 10);
-                    empty.rectTransform.At(0.5f, 0.5f, x, y, SlotWidth, SlotHeight);
+                    var empty = Ui.Box(deckGrid, "Empty", Ui.Line, 6);
+                    Place(empty.rectTransform, x, y, SlotWidth, SlotHeight);
                     empty.raycastTarget = false;
-                    var ring = Ui.Box(empty.transform, "Line", Ui.GoldDark.WithAlpha(0.6f), 10);
-                    ring.rectTransform.Fill(inset: 1);
-                    var hole = Ui.Box(ring.transform, "Hole", Ui.Ink, 9);
-                    hole.rectTransform.Fill(inset: 2);
-                    Ui.Label(empty.transform, "빈 칸", 16, Ui.GoldDark, TextAnchor.MiddleCenter);
+                    var hole = Ui.Box(empty.transform, "Hole", Ui.Ink.WithAlpha(0.55f), 5);
+                    hole.rectTransform.Fill(inset: 1);
+                    hole.raycastTarget = false;
+                    Ui.Label(empty.transform, "빈 칸", Ui.Caption, Ui.GoldDark, TextAnchor.MiddleCenter);
                     continue;
                 }
 
@@ -236,7 +229,7 @@ namespace ChainKnights.Client.Menu
                 var def = CardCatalog.Get(id);
                 int level = profile.Find(id)?.Level ?? 1;
                 var card = MiniCard.Build(deckGrid, def, level, job, SlotWidth, SlotHeight, EffectLine(def, level));
-                card.At(0.5f, 0.5f, x, y, SlotWidth, SlotHeight);
+                Place(card, x, y, SlotWidth, SlotHeight);
                 MiniCard.MakeInteractive(card, () => Remove(id), () => ShowPreview(id));
             }
         }
@@ -246,45 +239,39 @@ namespace ChainKnights.Client.Menu
             return string.Join("\n", CardText.DescribeSkill(def.SkillFor(job), level, def.MaxLevel).Take(2));
         }
 
-        /// <summary>코스트 곡선과 속성 분포. 속성은 체인을 맞추기 쉬운지 한 줄로 알려 준다.</summary>
+        /// <summary>코스트 곡선과 속성 분포. 분석이므로 종이가 아니라 플레이트에 적는다. 속성은 체인을 맞추기 쉬운지 한 줄로 알려 준다.</summary>
         private void RefreshStats()
         {
             Ui.Clear(statsRow);
             var defs = Deck.CardIds.Select(CardCatalog.Get).ToList();
+            float plateWidth = (CenterWidth - Gutter) / 2;
 
-            var curve = Ui.PaperBox(statsRow, "Curve", 6);
-            curve.rectTransform.Fill(0, 0, 0.5f, 1);
-            curve.rectTransform.offsetMax = new Vector2(-8, 0);
+            var curve = Ui.Plate(statsRow, "Curve", 0.92f, 6);
+            Place(curve.rectTransform, CenterX, StatsTop, plateWidth, StatsHeight);
             curve.raycastTarget = false;
             double average = defs.Count > 0 ? defs.Average(d => d.Cost) : 0;
-            var curveTitle = Ui.Label(curve.transform, $"코스트 곡선 · 평균 {average:0.0}", 19, Ui.PaperInk, TextAnchor.UpperLeft, bold: true, serifFont: true);
-            curveTitle.rectTransform.offsetMin = new Vector2(20, 0);
-            curveTitle.rectTransform.offsetMax = new Vector2(-16, -14);
+            var curveTitle = Ui.Label(curve.transform, $"코스트 곡선 · 평균 {average:0.0}", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
+            curveTitle.rectTransform.TopLeft(16, 12, plateWidth - 32, 20);
             int maxCount = Math.Max(1, Enumerable.Range(1, 5).Max(c => defs.Count(d => Math.Min(d.Cost, 5) == c)));
             for (int cost = 1; cost <= 5; cost++)
             {
                 int n = defs.Count(d => Math.Min(d.Cost, 5) == cost);
-                float x = 54 + (cost - 1) * 76;
-                float h = 96f * n / maxCount;
-                var bar = Ui.Box(curve.transform, "Bar", Ui.GoldDark, 3);
-                bar.rectTransform.anchorMin = bar.rectTransform.anchorMax = new Vector2(0, 0);
-                bar.rectTransform.pivot = new Vector2(0.5f, 0);
-                bar.rectTransform.anchoredPosition = new Vector2(x, 36);
-                bar.rectTransform.sizeDelta = new Vector2(44, Math.Max(2, h));
+                float x = 40 + (cost - 1) * 72;
+                float h = 90f * n / maxCount;
+                var bar = Ui.Box(curve.transform, "Bar", n > 0 ? Ui.Gold : Ui.GoldDark.WithAlpha(0.5f), 2);
+                bar.rectTransform.BottomLeft(x - 20, 34, 40, Math.Max(2, h));
                 bar.raycastTarget = false;
-                var count = Ui.Label(curve.transform, n.ToString(), 15, Ui.PaperInk, TextAnchor.MiddleCenter, bold: true);
-                count.rectTransform.At(0, 0, x, 48 + h, 44, 22);
-                var label = Ui.Label(curve.transform, cost == 5 ? "5+" : cost.ToString(), 14, Ui.PaperFaint, TextAnchor.MiddleCenter);
-                label.rectTransform.At(0, 0, x, 20, 44, 22);
+                var count = Ui.Number(curve.transform, n.ToString(), Ui.Small, Ui.Text, TextAnchor.MiddleCenter);
+                count.rectTransform.BottomLeft(x - 20, 36 + h, 40, 18);
+                var label = Ui.Label(curve.transform, cost == 5 ? "5+" : cost.ToString(), Ui.Caption, Ui.Dim, TextAnchor.MiddleCenter);
+                label.rectTransform.BottomLeft(x - 20, 14, 40, 18);
             }
 
-            var elements = Ui.PaperBox(statsRow, "Elements", 6);
-            elements.rectTransform.Fill(0.5f, 0, 1, 1);
-            elements.rectTransform.offsetMin = new Vector2(8, 0);
+            var elements = Ui.Plate(statsRow, "Elements", 0.92f, 6);
+            Place(elements.rectTransform, CenterX + plateWidth + Gutter, StatsTop, plateWidth, StatsHeight);
             elements.raycastTarget = false;
-            var elementTitle = Ui.Label(elements.transform, "속성 · 체인 준비", 19, Ui.PaperInk, TextAnchor.UpperLeft, bold: true, serifFont: true);
-            elementTitle.rectTransform.offsetMin = new Vector2(20, 0);
-            elementTitle.rectTransform.offsetMax = new Vector2(-16, -14);
+            var elementTitle = Ui.Label(elements.transform, "속성 · 체인 준비", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
+            elementTitle.rectTransform.TopLeft(16, 12, plateWidth - 32, 20);
             var counts = Enum.GetValues(typeof(Element)).Cast<Element>()
                 .Select(e => (element: e, n: defs.Count(d => d.Element == e)))
                 .Where(x => x.n > 0)
@@ -293,18 +280,17 @@ namespace ChainKnights.Client.Menu
             for (int i = 0; i < counts.Count; i++)
             {
                 var (element, n) = counts[i];
-                var pill = Ui.Box(elements.transform, element.ToString(), Ui.ElementColor(element), 14);
-                pill.rectTransform.At(0, 1, 56 + i * 78, -78, 72, 30);
-                pill.raycastTarget = false;
-                var icon = Ui.Icon(pill.transform, $"Icons/icon_element_{Ui.ElementKey(element)}", 24);
+                var chip = Ui.Box(elements.transform, element.ToString(), Ui.ElementColor(element), 3);
+                chip.rectTransform.TopLeft(16 + i * 80, 44, 72, 28);
+                chip.raycastTarget = false;
+                var icon = Ui.Icon(chip.transform, $"Icons/icon_element_{Ui.ElementKey(element)}", 20);
                 if (icon != null)
-                    icon.rectTransform.At(0, 0.5f, 16, 0, 24, 24);
-                var text = Ui.Label(pill.transform, $"{CardText.ElementName(element)} {n}", 15, Ui.Memo, TextAnchor.MiddleRight, bold: true);
-                text.rectTransform.offsetMax = new Vector2(-10, 0);
+                    icon.rectTransform.At(0, 0.5f, 14, 0, 20, 20);
+                var text = Ui.Label(chip.transform, $"{CardText.ElementName(element)} {n}", Ui.Small, Ui.Memo, TextAnchor.MiddleRight, bold: true);
+                text.rectTransform.offsetMax = new Vector2(-8, 0);
             }
-            var advice = Ui.Label(elements.transform, ChainAdvice(counts), 14, Ui.PaperFaint, TextAnchor.LowerLeft, serifFont: true);
-            advice.rectTransform.offsetMin = new Vector2(20, 16);
-            advice.rectTransform.offsetMax = new Vector2(-16, 0);
+            var advice = Ui.Label(elements.transform, ChainAdvice(counts), Ui.Small, Ui.Dim, TextAnchor.LowerLeft);
+            advice.rectTransform.Inset(16, 12, 16, 84);
             advice.lineSpacing = 1.15f;
         }
 
@@ -328,19 +314,13 @@ namespace ChainKnights.Client.Menu
             for (int i = 0; i < labels.Length; i++)
             {
                 var value = (Filter)i;
-                bool on = value == filter;
-                var chip = Ui.Box(filterRow, labels[i], on ? Ui.Gold : Ui.GoldDark, 16);
-                chip.rectTransform.sizeDelta = new Vector2(i == labels.Length - 1 ? 92 : 62, 36);
-                var inner = Ui.Box(chip.transform, "Inner", on ? Ui.Gold : Ui.PanelColor, 15);
-                inner.rectTransform.Fill(inset: 1);
-                inner.raycastTarget = false;
-                Ui.Label(chip.transform, labels[i], 15, on ? Ui.Hex("#2B2114") : Ui.Text, TextAnchor.MiddleCenter, bold: true);
-                Ui.MakeButton(chip, () =>
+                float width = i == 0 ? 60 : i == labels.Length - 1 ? 84 : 54;
+                Ui.Chip(filterRow, labels[i], value == filter, () =>
                 {
                     filter = value;
                     RefreshFilters();
                     RefreshOwned();
-                });
+                }, width);
             }
         }
 
@@ -383,7 +363,7 @@ namespace ChainKnights.Client.Menu
                 }
                 if (card.Copies > 1)
                 {
-                    var copies = Ui.Label(mini, $"×{card.Copies}", 13, Ui.GoldHi, TextAnchor.LowerRight, bold: true);
+                    var copies = Ui.Label(mini, $"×{card.Copies}", Ui.Caption, Ui.GoldHi, TextAnchor.LowerRight, bold: true);
                     copies.rectTransform.offsetMin = new Vector2(0, 26);
                     copies.rectTransform.offsetMax = new Vector2(-8, 0);
                 }
@@ -391,7 +371,10 @@ namespace ChainKnights.Client.Menu
                 shown++;
             }
             if (shown == 0)
-                Ui.Label(ownedContent, "조건에 맞는 카드가 없습니다", 16, Ui.Dim, TextAnchor.UpperCenter);
+            {
+                var none = Ui.Label(ownedContent, "조건에 맞는 카드가 없습니다", Ui.Small, Ui.Dim, TextAnchor.UpperCenter);
+                none.rectTransform.sizeDelta = new Vector2(OwnedWidth * 4 + 36, 40);
+            }
         }
 
         /// <summary>왼쪽 아래 미리보기: 이 직업이 쓸 때의 실제 카드 (각성 여부와 레벨 수치 그대로).</summary>

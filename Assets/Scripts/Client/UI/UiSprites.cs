@@ -44,6 +44,42 @@ namespace ChainKnights.Client.UI
             return sprite;
         }
 
+
+        private static Sprite gradientV, gradientH;
+
+        /// <summary>
+        /// 스크림용 그라데이션. 세로는 아래가 불투명하고 위로 갈수록 투명, 가로는 왼쪽이 불투명하다.
+        /// 반대 방향은 RectTransform을 뒤집어서 쓴다. 부드러운 ease-in 곡선이라 끝이 뚝 끊기지 않는다.
+        /// </summary>
+        public static Sprite Gradient(bool horizontal)
+        {
+            var cached = horizontal ? gradientH : gradientV;
+            if (cached != null)
+                return cached;
+            const int length = 128;
+            int w = horizontal ? length : 4, h = horizontal ? 4 : length;
+            var texture = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var pixels = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    float t = (horizontal ? x : y) / (float)(length - 1);
+                    float alpha = 1 - t;
+                    alpha = alpha * alpha * (3 - 2 * alpha);
+                    pixels[y * w + x] = new Color32(255, 255, 255, (byte)(alpha * 255));
+                }
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            var sprite = Sprite.Create(texture, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect);
+            if (horizontal)
+                gradientH = sprite;
+            else
+                gradientV = sprite;
+            return sprite;
+        }
+
         private static readonly Dictionary<int, Sprite> rings = new Dictionary<int, Sprite>();
 
         /// <summary>
