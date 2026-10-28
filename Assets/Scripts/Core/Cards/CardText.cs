@@ -1,34 +1,17 @@
 using System.Collections.Generic;
 using System.Linq;
+using ChainKnights.Core.Text;
 
 namespace ChainKnights.Core.Cards
 {
     /// <summary>카드와 효과를 화면에 보여줄 한국어 문구.</summary>
     public static class CardText
     {
-        public static string JobName(Job job)
-        {
-            switch (job)
-            {
-                case Job.Warrior: return "전사";
-                case Job.Guardian: return "수호자";
-                case Job.Mage: return "마법사";
-                case Job.Priest: return "사제";
-                default: return "공용";
-            }
-        }
+        public static string JobName(Job job) => L.T("job." + job.ToString().ToLowerInvariant());
 
-        public static string ElementName(Element element)
-        {
-            switch (element)
-            {
-                case Element.Fire: return "화";
-                case Element.Ice: return "빙";
-                case Element.Wind: return "풍";
-                case Element.Light: return "광";
-                default: return "암";
-            }
-        }
+        public static string ElementName(Element element) => L.T("element." + element.ToString().ToLowerInvariant());
+
+        public static string CategoryName(SkillCategory category) => L.T("category." + category.ToString().ToLowerInvariant());
 
         public static string Stars(int rarity) => new string('★', rarity);
 
@@ -36,24 +19,21 @@ namespace ChainKnights.Core.Cards
         {
             string target = TargetName(effect.Target);
             string stat = StatName(effect.Stat);
-            string turns = effect.Turns > 0 ? $"{effect.Turns}턴 " : "";
+            string turns = effect.Turns > 0 ? L.F("effect.turns", effect.Turns) : "";
+            string key = "effect." + char.ToLowerInvariant(effect.Kind.ToString()[0]) + effect.Kind.ToString().Substring(1);
+            object amount = value;
             switch (effect.Kind)
             {
-                case EffectKind.Damage: return $"{target} {stat} {value}";
-                case EffectKind.Heal: return $"{target} 회복 {value}";
-                case EffectKind.HealOverTime: return $"{target} {turns}매 턴 회복 {value}";
-                case EffectKind.DamageUp: return $"{target} {turns}{stat} 피해 +{value}";
-                case EffectKind.DefenseUp: return $"{target} {turns}{stat} 방어 +{value}";
-                case EffectKind.DamageDown: return $"{target} {turns}{stat} 피해 −{value}";
-                case EffectKind.DefenseDown: return $"{target} {turns}{stat} 방어 −{value}";
-                case EffectKind.Poison: return $"{target} {turns}독 {value}";
-                case EffectKind.Draw: return $"드로우 +{effect.BaseValue}";
-                case EffectKind.CritRateUp: return $"크리티컬 {effect.Chance:P0}";
-                case EffectKind.Stun: return $"{effect.Chance:P0} 행동 정지";
-                case EffectKind.Lifesteal: return $"흡혈 {effect.Chance:P0}";
-                case EffectKind.HealBoost: return $"{turns}회복량 +{effect.Chance:P0}";
-                default: return effect.Kind.ToString();
+                case EffectKind.Draw: amount = effect.BaseValue; break;
+                case EffectKind.CritRateUp:
+                case EffectKind.Stun:
+                case EffectKind.Lifesteal:
+                case EffectKind.HealBoost: amount = effect.Chance.ToString("P0"); break;
             }
+            if (!L.Has(key))
+                return effect.Kind.ToString();
+            // {0} 대상 {1} 수치 종류 {2} 수치 {3} 지속
+            return L.F(key, target, stat, amount, turns).Replace("  ", " ").Trim();
         }
 
         public static IEnumerable<string> DescribeSkill(CardSkill skill, int level, int maxLevel)
@@ -65,11 +45,11 @@ namespace ChainKnights.Core.Cards
         {
             switch (target)
             {
-                case EffectTarget.Self: return "자신";
-                case EffectTarget.AllySingle: return "아군 1명";
-                case EffectTarget.AllAllies: return "아군 전원";
-                case EffectTarget.EnemySingle: return "적 단일";
-                default: return "적 전체";
+                case EffectTarget.Self: return L.T("target.self");
+                case EffectTarget.AllySingle: return L.T("target.ally");
+                case EffectTarget.AllAllies: return L.T("target.allies");
+                case EffectTarget.EnemySingle: return L.T("target.enemy");
+                default: return L.T("target.enemies");
             }
         }
 
@@ -77,9 +57,9 @@ namespace ChainKnights.Core.Cards
         {
             switch (stat)
             {
-                case StatType.Physical: return "물리";
-                case StatType.Magic: return "마법";
-                case StatType.All: return "전체";
+                case StatType.Physical: return L.T("stat.physical");
+                case StatType.Magic: return L.T("stat.magic");
+                case StatType.All: return L.T("stat.all");
                 default: return "";
             }
         }

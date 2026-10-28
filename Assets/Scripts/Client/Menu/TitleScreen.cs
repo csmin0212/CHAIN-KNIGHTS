@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using ChainKnights.Client.UI;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -8,7 +9,7 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 타이틀: 로고가 떠오르고 "아무 키나 누르세요"가 깜빡인다. 누르면 접수대로.
+    /// 타이틀: 로고가 떠오르고 L.T("title.press")가 깜빡인다. 누르면 접수대로.
     /// 저장이 있으면 "이어서" 한 줄을 보여 준다.
     /// </summary>
     public static class TitleScreen
@@ -33,7 +34,7 @@ namespace ChainKnights.Client.Menu
             {
                 Ui.Heading(logoRect, "CHAIN KNIGHTS", 96, Ui.GoldHi, TextAnchor.MiddleCenter);
             }
-            var tagline = Ui.Label(root, "보이지 않는 협동 · 4인 체인 카드 배틀", Ui.H3, Ui.Text, TextAnchor.MiddleCenter);
+            var tagline = Ui.Label(root, L.T("title.tagline"), Ui.H3, Ui.Text, TextAnchor.MiddleCenter);
             tagline.rectTransform.At(0.5f, 0.5f, 0, -60, 900, 36);
             tagline.AddShadow(0.7f, 2);
 
@@ -45,10 +46,10 @@ namespace ChainKnights.Client.Menu
                 var save = Ui.Label(root, saveSummary, Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
                 save.rectTransform.At(0.5f, 0, 0, 196, 800, 24);
             }
-            var version = Ui.Label(root, $"v{Application.version} · 기획 단계 빌드", Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.LowerRight);
+            var version = Ui.Label(root, L.F("title.version", Application.version), Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.LowerRight);
             version.rectTransform.BottomRight(Ui.Margin, 12, 400, 18);
 
-            var quit = Ui.FrameButton(root, "게임 종료", Ui.Small, () => Application.Quit(), out _);
+            var quit = Ui.FrameButton(root, L.T("ui.quit"), Ui.Small, () => Application.Quit(), out _);
             ((RectTransform)quit.transform).BottomLeft(Ui.Margin, 16, 120, 36);
 
             var hit = Ui.Box(root, "Hit", Color.clear, 1);

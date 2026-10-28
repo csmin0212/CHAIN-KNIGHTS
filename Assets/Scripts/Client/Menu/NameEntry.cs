@@ -1,5 +1,6 @@
 using System;
 using ChainKnights.Client.UI;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +12,7 @@ namespace ChainKnights.Client.Menu
     /// </summary>
     public static class NameEntry
     {
-        public const string DefaultName = "모험가";
+        public static string DefaultName => L.T("name.default");
 
         public static void Build(Transform layer, string currentName, Action<string> onDone)
         {
@@ -20,18 +21,18 @@ namespace ChainKnights.Client.Menu
             var panel = Ui.Frame(root, "Panel");
             ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 640, 360);
 
-            var who = Ui.Label(panel.transform, "마르그리트 · 길드 접수원", Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
+            var who = Ui.Label(panel.transform, L.T("name.clerk"), Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
             who.rectTransform.TopLeft(28, 22, 400, 16);
-            var line = Ui.Label(panel.transform, "길드에 처음 오셨네요. 등록증에 적을 이름을 알려 주세요.", Ui.Body, Ui.Text, TextAnchor.UpperLeft);
+            var line = Ui.Label(panel.transform, L.T("name.ask"), Ui.Body, Ui.Text, TextAnchor.UpperLeft);
             line.rectTransform.TopLeft(28, 44, 580, 28);
 
             // 등록증 모양의 입력 칸
             var paper = Ui.PaperBox(panel.transform, "Card", 6);
             paper.rectTransform.TopLeft(28, 96, 584, 150);
             paper.raycastTarget = false;
-            var kind = Ui.Label(paper.transform, "모험가 등록증", Ui.Caption, Ui.PaperFaint, TextAnchor.UpperLeft, bold: true);
+            var kind = Ui.Label(paper.transform, L.T("name.card"), Ui.Caption, Ui.PaperFaint, TextAnchor.UpperLeft, bold: true);
             kind.rectTransform.TopLeft(24, 16, 300, 16);
-            var label = Ui.Label(paper.transform, "이름", Ui.Small, Ui.PaperFaint, TextAnchor.UpperLeft);
+            var label = Ui.Label(paper.transform, L.T("name.label"), Ui.Small, Ui.PaperFaint, TextAnchor.UpperLeft);
             label.rectTransform.TopLeft(24, 48, 100, 22);
 
             var fieldBox = Ui.Box(paper.transform, "Field", Ui.Hex("#FFFFFF").WithAlpha(0.55f), 4);
@@ -52,7 +53,7 @@ namespace ChainKnights.Client.Menu
             input.text = currentName == DefaultName ? "" : currentName;
             input.caretColor = Ui.PaperInk;
             input.selectionColor = Ui.Gold.WithAlpha(0.5f);
-            var rule = Ui.Label(paper.transform, "2~8글자 · 비우면 「모험가」", Ui.Caption, Ui.PaperFaint, TextAnchor.LowerLeft);
+            var rule = Ui.Label(paper.transform, L.T("name.rule"), Ui.Caption, Ui.PaperFaint, TextAnchor.LowerLeft);
             rule.rectTransform.TopLeft(24, 124, 400, 18);
 
             var error = Ui.Label(panel.transform, "", Ui.Small, Ui.Danger, TextAnchor.MiddleLeft);
@@ -65,14 +66,14 @@ namespace ChainKnights.Client.Menu
                     name = DefaultName;
                 if (name.Length < 2)
                 {
-                    error.text = "이름은 2글자 이상이어야 해요.";
+                    error.text = L.T("name.tooShort");
                     return;
                 }
                 Sound.Play("sfx_stamp", "sfx_button");
                 UnityEngine.Object.Destroy(root.gameObject);
                 onDone(name);
             }
-            var ok = Ui.PrimaryButton(panel.transform, "등록", Ui.Body, Submit, out _);
+            var ok = Ui.PrimaryButton(panel.transform, L.T("ui.register"), Ui.Body, Submit, out _);
             ((RectTransform)ok.transform).BottomRight(28, 24, 160, 46);
             input.onSubmit.AddListener(_ => Submit());
             input.Select();

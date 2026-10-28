@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using ChainKnights.Client.UI;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +20,9 @@ namespace ChainKnights.Client.Menu
         /// <summary>연출 속도 배율 (1 = 보통, 1.5 = 빠름).</summary>
         public static float BattleSpeed { get => PlayerPrefs.GetFloat("battle.speed", 1f); set => PlayerPrefs.SetFloat("battle.speed", value); }
         /// <summary>처음 전투에서 안내를 보여줬는지.</summary>
+        /// <summary>언어 코드 (ko, en). 바꾸면 화면을 다시 그려야 한다.</summary>
+        public static string Language { get => PlayerPrefs.GetString("language", "ko"); set => PlayerPrefs.SetString("language", value); }
+
         public static bool TutorialDone { get => PlayerPrefs.GetInt("tutorial.done", 0) == 1; set => PlayerPrefs.SetInt("tutorial.done", value ? 1 : 0); }
 
         public static readonly (int w, int h)[] Resolutions = { (1280, 720), (1600, 900), (1920, 1080), (2560, 1440), (3840, 2160) };
@@ -28,6 +32,29 @@ namespace ChainKnights.Client.Menu
         {
             Sound.ApplyVolumes(MasterVolume, MusicVolume, SfxVolume);
             ApplyScreen();
+            ApplyLanguage();
+        }
+
+        /// <summary>Assets/Resources/Text/strings.{lang}.json 을 읽어 문자열 테이블에 얹는다. ko는 코드의 기본표.</summary>
+        public static void ApplyLanguage()
+        {
+            string lang = Language;
+            if (lang == "ko")
+            {
+                L.Use("ko", null);
+                return;
+            }
+            var asset = Resources.Load<TextAsset>($"Text/strings.{lang}");
+            if (asset == null)
+            {
+                L.Use("ko", null);
+                return;
+            }
+            var table = new System.Collections.Generic.Dictionary<string, string>();
+            // JSON은 평평한 {"key": "value"} 만 쓴다. 의존성 없이 직접 읽는다.
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(asset.text, "\"((?:[^\"\\\\]|\\\\.)*)\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""))
+                table[m.Groups[1].Value] = System.Text.RegularExpressions.Regex.Unescape(m.Groups[2].Value);
+            L.Use(lang, table);
         }
 
         public static void ApplyScreen()
@@ -73,22 +100,22 @@ namespace ChainKnights.Client.Menu
             Ui.Backdrop(root, 0.72f, blockClicks: true);
             var panel = Ui.Frame(root, "Panel");
             ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 760, 760);
-            var title = Ui.Heading(panel.transform, "설정", Ui.H2, Ui.GoldHi);
+            var title = Ui.Heading(panel.transform, L.T("settings.title"), Ui.H2, Ui.GoldHi);
             title.rectTransform.TopLeft(28, 18, 300, 36);
-            var close = Ui.FrameButton(panel.transform, "닫기  Esc", Ui.Small, Close, out _);
+            var close = Ui.FrameButton(panel.transform, L.T("settings.closeEsc"), Ui.Small, Close, out _);
             ((RectTransform)close.transform).TopRight(24, 22, 120, 36);
             Ui.Rule(panel.transform, 28, 66, 688);
 
             float y = 84;
-            Ui.Section(panel.transform, "소리", 28, y, 688); y += 34;
-            Slider(panel.transform, "전체", y, GameSettings.MasterVolume, v => { GameSettings.MasterVolume = v; ApplyVolumes(); }); y += 46;
-            Slider(panel.transform, "음악", y, GameSettings.MusicVolume, v => { GameSettings.MusicVolume = v; ApplyVolumes(); }); y += 46;
-            Slider(panel.transform, "효과음", y, GameSettings.SfxVolume, v => { GameSettings.SfxVolume = v; ApplyVolumes(); Sound.Play("sfx_button"); }); y += 56;
+            Ui.Section(panel.transform, L.T("settings.sound"), 28, y, 688); y += 34;
+            Slider(panel.transform, L.T("settings.master"), y, GameSettings.MasterVolume, v => { GameSettings.MasterVolume = v; ApplyVolumes(); }); y += 46;
+            Slider(panel.transform, L.T("settings.music"), y, GameSettings.MusicVolume, v => { GameSettings.MusicVolume = v; ApplyVolumes(); }); y += 46;
+            Slider(panel.transform, L.T("settings.sfx"), y, GameSettings.SfxVolume, v => { GameSettings.SfxVolume = v; ApplyVolumes(); Sound.Play("sfx_button"); }); y += 56;
 
-            Ui.Section(panel.transform, "화면", 28, y, 688); y += 34;
-            Row(panel.transform, "전체 화면", y, () =>
+            Ui.Section(panel.transform, L.T("settings.screen"), 28, y, 688); y += 34;
+            Row(panel.transform, L.T("settings.fullscreen"), y, () =>
             {
-                var toggle = Ui.Chip(panel.transform, GameSettings.Fullscreen ? "켜짐" : "꺼짐", GameSettings.Fullscreen, () =>
+                var toggle = Ui.Chip(panel.transform, GameSettings.Fullscreen ? L.T("settings.on") : L.T("settings.off"), GameSettings.Fullscreen, () =>
                 {
                     GameSettings.Fullscreen = !GameSettings.Fullscreen;
                     GameSettings.ApplyScreen();
@@ -97,7 +124,7 @@ namespace ChainKnights.Client.Menu
                 return (RectTransform)toggle.transform;
             });
             y += 46;
-            var resLabel = Ui.Label(panel.transform, "해상도", Ui.Body, Ui.Text);
+            var resLabel = Ui.Label(panel.transform, L.T("settings.resolution"), Ui.Body, Ui.Text);
             resLabel.rectTransform.TopLeft(40, y + 4, 160, 30);
             float rx = 220;
             for (int i = 0; i < GameSettings.Resolutions.Length; i++)
@@ -116,41 +143,58 @@ namespace ChainKnights.Client.Menu
             }
             y += 56;
 
-            Ui.Section(panel.transform, "전투", 28, y, 688); y += 34;
-            var timeLabel = Ui.Label(panel.transform, "카드 고르는 시간", Ui.Body, Ui.Text);
+            Ui.Section(panel.transform, L.T("settings.battle"), 28, y, 688); y += 34;
+            var timeLabel = Ui.Label(panel.transform, L.T("settings.planTime"), Ui.Body, Ui.Text);
             timeLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
             rx = 220;
             foreach (int seconds in new[] { 20, 30, 45, 90 })
             {
                 int captured = seconds;
-                var chip = Ui.Chip(panel.transform, $"{seconds}초", GameSettings.PlanSeconds == seconds, () => { GameSettings.PlanSeconds = captured; Rebuild(); }, 80, 34);
+                var chip = Ui.Chip(panel.transform, L.F("settings.seconds", seconds), GameSettings.PlanSeconds == seconds, () => { GameSettings.PlanSeconds = captured; Rebuild(); }, 80, 34);
                 ((RectTransform)chip.transform).TopLeft(rx, y, 80, 34);
                 rx += 86;
             }
             y += 46;
-            var speedLabel = Ui.Label(panel.transform, "연출 속도", Ui.Body, Ui.Text);
+            var speedLabel = Ui.Label(panel.transform, L.T("settings.speed"), Ui.Body, Ui.Text);
             speedLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
             rx = 220;
-            foreach (var (name, speed) in new[] { ("보통", 1f), ("빠름", 1.5f), ("매우 빠름", 2f) })
+            foreach (var (name, speed) in new[] { (L.T("settings.speed.normal"), 1f), (L.T("settings.speed.fast"), 1.5f), (L.T("settings.speed.faster"), 2f) })
             {
                 float captured = speed;
                 var chip = Ui.Chip(panel.transform, name, Mathf.Approximately(GameSettings.BattleSpeed, speed), () => { GameSettings.BattleSpeed = captured; Rebuild(); }, 100, 34);
                 ((RectTransform)chip.transform).TopLeft(rx, y, 100, 34);
                 rx += 106;
             }
+            y += 46;
+            var langLabel = Ui.Label(panel.transform, L.T("settings.language"), Ui.Body, Ui.Text);
+            langLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
+            rx = 220;
+            foreach (var (code, name) in new[] { ("ko", "한국어"), ("en", "English") })
+            {
+                string captured = code;
+                var chip = Ui.Chip(panel.transform, name, GameSettings.Language == code, () =>
+                {
+                    GameSettings.Language = captured;
+                    GameSettings.ApplyLanguage();
+                    Rebuild();
+                    toast?.Invoke(captured == "ko" ? "한국어로 바꿨습니다. 다른 화면은 다시 열면 적용됩니다." : "Switched to English. Other screens update when reopened.");
+                }, 110, 34);
+                ((RectTransform)chip.transform).TopLeft(rx, y, 110, 34);
+                rx += 116;
+            }
             y += 56;
 
-            Ui.Section(panel.transform, "저장", 28, y, 688); y += 34;
-            var saveNote = Ui.Label(panel.transform, "카드, 덱, 깬 의뢰가 모두 지워지고 처음부터 시작합니다.", Ui.Small, Ui.Dim);
+            Ui.Section(panel.transform, L.T("settings.save"), 28, y, 688); y += 34;
+            var saveNote = Ui.Label(panel.transform, L.T("settings.resetNote"), Ui.Small, Ui.Dim);
             saveNote.rectTransform.TopLeft(40, y + 6, 420, 24);
             resetRow = Ui.Rect(panel.transform, "ResetRow");
             ((RectTransform)resetRow).TopRight(28, y, 260, 40);
             BuildResetButton();
             y += 52;
-            var quit = Ui.FrameButton(panel.transform, "게임 종료", Ui.Small, () => { GameSettings.Save(); Application.Quit(); }, out var quitLabel);
+            var quit = Ui.FrameButton(panel.transform, L.T("ui.quit"), Ui.Small, () => { GameSettings.Save(); Application.Quit(); }, out var quitLabel);
             quitLabel.color = Ui.Danger;
             ((RectTransform)quit.transform).BottomRight(28, 34, 120, 36);
-            var hint = Ui.Label(panel.transform, "설정은 바꾸는 즉시 적용되고 닫을 때 저장됩니다.", Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.LowerLeft);
+            var hint = Ui.Label(panel.transform, L.T("settings.hint"), Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.LowerLeft);
             hint.rectTransform.Inset(28, 18, 28, 0);
             hint.rectTransform.anchorMax = new Vector2(1, 0);
             hint.rectTransform.offsetMax = new Vector2(-28, 40);
@@ -164,16 +208,16 @@ namespace ChainKnights.Client.Menu
             Ui.Clear(resetRow);
             if (!confirmingReset)
             {
-                var reset = Ui.FrameButton(resetRow, "저장 초기화", Ui.Small, () => { confirmingReset = true; BuildResetButton(); }, out _);
+                var reset = Ui.FrameButton(resetRow, L.T("settings.reset"), Ui.Small, () => { confirmingReset = true; BuildResetButton(); }, out _);
                 ((RectTransform)reset.transform).Fill();
                 reset.interactable = onResetSave != null;
                 return;
             }
-            var yes = Ui.PrimaryButton(resetRow, "정말 지우기", Ui.Small, () => { onResetSave?.Invoke(); }, out var yesLabel);
+            var yes = Ui.PrimaryButton(resetRow, L.T("settings.resetConfirm"), Ui.Small, () => { onResetSave?.Invoke(); }, out var yesLabel);
             yesLabel.color = Ui.Memo;
             yes.GetComponent<Image>().color = Ui.Wax;
             ((RectTransform)yes.transform).Fill(0, 0, 0.52f, 1);
-            var no = Ui.FrameButton(resetRow, "취소", Ui.Small, () => { confirmingReset = false; BuildResetButton(); }, out _);
+            var no = Ui.FrameButton(resetRow, L.T("settings.cancel"), Ui.Small, () => { confirmingReset = false; BuildResetButton(); }, out _);
             ((RectTransform)no.transform).Fill(0.56f, 0, 1, 1);
         }
 

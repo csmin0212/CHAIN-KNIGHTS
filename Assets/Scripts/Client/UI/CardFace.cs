@@ -71,20 +71,13 @@ namespace ChainKnights.Client.UI
             }
         }
 
-        public static string CategoryName(SkillCategory category)
-        {
-            switch (category)
-            {
-                case SkillCategory.Physical: return "물리";
-                case SkillCategory.Magic: return "마법";
-                case SkillCategory.Support: return "지원";
-                case SkillCategory.Defense: return "방어";
-                case SkillCategory.Heal: return "회복";
-                default: return "방해";
-            }
-        }
+        public static string CategoryName(SkillCategory category) => CardText.CategoryName(category);
 
-        public static string CategoryIcon(SkillCategory category) => $"Icons/icon_skill_{category.ToString().ToLowerInvariant()}";
+        public static string CategoryIcon(SkillCategory category)
+        {
+            string kind = $"Icons/icon_kind_{category.ToString().ToLowerInvariant()}";
+            return Art.Get(kind) != null ? kind : $"Icons/icon_skill_{category.ToString().ToLowerInvariant()}";
+        }
 
         /// <summary>스킬을 큰 숫자 하나와 칩 몇 개로 줄인다. 첫 번째 수치 효과가 숫자, 나머지는 칩.</summary>
         public static CardSummary Summarize(CardSkill skill, int level, int maxLevel)
@@ -264,6 +257,18 @@ namespace ChainKnights.Client.UI
             Illustration(window, def, windowWidth, windowHeight);
             var fade = Ui.Scrim(window, "Fade", Ui.Ink.WithAlpha(0.85f), Ui.Side.Bottom);
             fade.rectTransform.Fill(0, 0, 1, 0.34f);
+
+            // The authored frame sits above the illustration and below live medals, COST and numbers.
+            string frameName = def.Rarity >= 5 ? "prism" : def.Rarity >= 3 ? "gold" : "silver";
+            var frame = Ui.Icon(body.transform, $"Cards/card_frame_{frameName}", w);
+            if (frame != null)
+            {
+                frame.rectTransform.Fill(inset: -3 * s);
+                var tint = def.Rarity == 4 ? new Color(1.15f, 1.12f, 1.04f, 1) : Color.white;
+                Art.TryApply(frame, $"Cards/card_frame_{frameName}", tint, 2f / s);
+                frame.preserveAspect = false;
+                edge.color = Color.clear;
+            }
 
             // 왼쪽 위: 종류 메달
             float medalSize = 46 * s;
