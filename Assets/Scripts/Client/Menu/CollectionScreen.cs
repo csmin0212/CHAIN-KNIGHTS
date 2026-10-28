@@ -446,6 +446,18 @@ namespace ChainKnights.Client.Menu
             haveLabel.rectTransform.TopRight(16, y, 100, 22);
         }
 
+        private static System.Collections.IEnumerator FloatUp(RectTransform rect)
+        {
+            var start = rect.anchoredPosition;
+            var group = rect.gameObject.AddComponent<CanvasGroup>();
+            yield return Anim.Tween(1.1f, t =>
+            {
+                rect.anchoredPosition = start + new Vector2(0, 120 * t);
+                group.alpha = t < 0.6f ? 1 : 1 - (t - 0.6f) / 0.4f;
+            });
+            UnityEngine.Object.Destroy(rect.gameObject);
+        }
+
         private void Upgrade(int times)
         {
             string problem = CardUpgrade.CanUpgrade(profile, selectedId);
@@ -471,6 +483,13 @@ namespace ChainKnights.Client.Menu
                     burst.rectTransform.position = holder.position;
                     host.StartCoroutine(Anim.Burst(burst, Ui.GoldHi, 0.5f));
                 }
+                // "Lv 19 → 24" 가 위로 떠오른다
+                int after = profile.Find(selectedId).Level;
+                var rise = Ui.Number(detail, $"Lv {before} → {after}", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
+                rise.rectTransform.sizeDelta = new Vector2(400, 48);
+                rise.rectTransform.position = holder.position;
+                rise.AddOutline(0.9f, 2);
+                host.StartCoroutine(FloatUp(rise.rectTransform));
             }
             toast(gained < times ? $"Lv {before} → {before + gained} · 재화가 모자라 여기까지" : $"Lv {before} → {before + gained}");
         }

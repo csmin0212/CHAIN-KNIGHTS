@@ -75,8 +75,10 @@ namespace ChainKnights.Client.Menu
 
             var auto = Ui.FrameButton(layer, "자동 편성", Ui.Body, AutoBuild, out _);
             ((RectTransform)auto.transform).At(0, 0, CenterX + 75, 40 + 22, 150, 44);
+            var chain = Ui.FrameButton(layer, "체인 편성", Ui.Body, ChainBuild, out _);
+            ((RectTransform)chain.transform).At(0, 0, CenterX + 166 + 75, 40 + 22, 150, 44);
             var clear = Ui.FrameButton(layer, "비우기", Ui.Body, ClearDeck, out _);
-            ((RectTransform)clear.transform).At(0, 0, CenterX + 166 + 65, 40 + 22, 130, 44);
+            ((RectTransform)clear.transform).At(0, 0, CenterX + 332 + 65, 40 + 22, 130, 44);
 
             // 오른쪽: 보유 카드
             BuildOwnedPanel(layer);
@@ -427,6 +429,14 @@ namespace ChainKnights.Client.Menu
         private void Remove(int id)
         {
             Deck.CardIds.Remove(id);
+            Refresh();
+        }
+
+        private void ChainBuild()
+        {
+            var (deck, focus) = DeckRules.AutoBuildForChain(profile, job);
+            Deck.CardIds = deck;
+            toast($"{CardText.JobName(job)} 덱을 {CardText.ElementName(focus)} 속성 위주로 짰습니다 · 체인 맞추기 쉬움");
             Refresh();
         }
 

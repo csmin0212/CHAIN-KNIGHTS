@@ -486,7 +486,7 @@ namespace ChainKnights.Client.Battle
         {
             if (rect == null)
                 return;
-            float k = 1 - Mathf.Exp(-18 * Time.deltaTime);
+            float k = 1 - Mathf.Exp(-18 * Time.unscaledDeltaTime);
             var position = hover ? basePosition + new Vector2(0, 34) : basePosition;
             rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, position, k);
             float rotation = Mathf.LerpAngle(rect.localEulerAngles.z, hover ? 0 : baseRotation, k);

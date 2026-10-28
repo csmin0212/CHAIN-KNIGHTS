@@ -51,6 +51,50 @@ namespace ChainKnights.Core.Profile
 
         public bool HasCleared(string questId) => ClearedQuests.Contains(questId);
 
+        // 기록 (접수대 등록증과 타이틀에 보여준다)
+        public int BattlesWon;
+        public int BattlesLost;
+        public int BestChain;
+        public long TotalDamage;
+        /// <summary>가장 빨리 깬 턴 수 (퀘스트 번호별). 0이면 기록 없음.</summary>
+        public List<string> FastestQuestIds = new List<string>();
+        public List<int> FastestTurns = new List<int>();
+
+        /// <summary>전투가 끝났을 때 기록을 갱신한다. 신기록이면 (항목, 값) 목록을 돌려준다.</summary>
+        public List<(string name, string value)> RecordBattle(string questId, bool victory, int turns, int bestChain, long damage)
+        {
+            var news = new List<(string, string)>();
+            if (victory) BattlesWon++; else BattlesLost++;
+            TotalDamage += damage;
+            if (bestChain > BestChain)
+            {
+                BestChain = bestChain;
+                if (bestChain >= 2)
+                    news.Add(("최대 체인", $"{bestChain} CHAIN"));
+            }
+            if (victory)
+            {
+                int index = FastestQuestIds.IndexOf(questId);
+                if (index < 0)
+                {
+                    FastestQuestIds.Add(questId);
+                    FastestTurns.Add(turns);
+                }
+                else if (turns < FastestTurns[index])
+                {
+                    FastestTurns[index] = turns;
+                    news.Add(("최단 턴", $"{turns}턴"));
+                }
+            }
+            return news;
+        }
+
+        public int FastestFor(string questId)
+        {
+            int index = FastestQuestIds.IndexOf(questId);
+            return index < 0 ? 0 : FastestTurns[index];
+        }
+
         /// <summary>카드를 얻는다. 이미 가졌으면 장수만 늘고 false.</summary>
         public bool AddCard(int cardId)
         {
@@ -196,13 +240,14 @@ namespace ChainKnights.Core.Profile
         /// 자동 편성: 그 직업 카드(각성)를 먼저, 높은 성과 레벨, 높은 코스트 순으로 10장.
         /// 남으면 다른 직업 카드로 채운다.
         /// </summary>
-        public static List<int> AutoBuild(PlayerProfile profile, Job job)
+        public static List<int> AutoBuild(PlayerProfile profile, Job job, Element? focus = null)
         {
             var picked = new List<int>();
             var names = new HashSet<string>();
             var ordered = profile.Cards
                 .Select(c => (owned: c, def: CardCatalog.Get(c.CardId)))
-                .OrderByDescending(x => x.def.IsAwakenedFor(job))
+                .OrderByDescending(x => focus.HasValue && x.def.Element == focus.Value)
+                .ThenByDescending(x => x.def.IsAwakenedFor(job))
                 .ThenByDescending(x => x.def.Rarity)
                 .ThenByDescending(x => x.owned.Level)
                 .ThenByDescending(x => x.def.Cost);
@@ -214,6 +259,18 @@ namespace ChainKnights.Core.Profile
                     picked.Add(owned.CardId);
             }
             return picked;
+        }
+
+        /// <summary>체인 편성: 그 직업이 가장 많이 가진 속성으로 몰아서 10장. 동료가 그 속성 신호를 보내면 맞추기 쉽다.</summary>
+        public static (List<int> deck, Element focus) AutoBuildForChain(PlayerProfile profile, Job job)
+        {
+            var best = profile.Cards
+                .Select(c => CardCatalog.Get(c.CardId))
+                .GroupBy(d => d.Element)
+                .OrderByDescending(g => g.Count(d => d.IsAwakenedFor(job)) * 2 + g.Count())
+                .ThenByDescending(g => g.Sum(d => d.Rarity))
+                .First().Key;
+            return (AutoBuild(profile, job, best), best);
         }
     }
 }

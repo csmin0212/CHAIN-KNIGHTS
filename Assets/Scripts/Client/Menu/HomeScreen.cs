@@ -148,7 +148,7 @@ namespace ChainKnights.Client.Menu
         {
             var slot = Ui.Rect(layer, tile.Title);
             slot.TopLeft(x, y, w, h);
-            var plate = Ui.Plate(slot, "Plate", tile.Primary ? 0.94f : 0.88f, 8, tile.Primary ? Ui.Hex("#2A2416") : (Color?)null, tile.Primary ? Ui.Gold : (Color?)null);
+            var plate = Ui.Plate(slot, "Plate", 0.96f, 12, Ui.PanelColor, tile.Primary ? Ui.Gold : (Color?)null);
             plate.rectTransform.Fill();
             var glow = Ui.Box(plate.transform, "Glow", Ui.GoldHi, 8);
             glow.rectTransform.Fill();
@@ -172,6 +172,7 @@ namespace ChainKnights.Client.Menu
             var rim = Ui.Rect(ring.transform, "Rim").gameObject.AddComponent<Image>();
             rim.sprite = UiSprites.Ring(7);
             rim.color = tile.Primary ? Ui.GoldHi : Ui.Gold.WithAlpha(0.8f);
+            Art.TryApply(rim, "UI/ui_medal", Color.white);
             rim.rectTransform.Fill();
             rim.raycastTarget = false;
             var icon = Ui.Icon(ring.transform, tile.Icon, medal * 0.6f);
@@ -255,7 +256,8 @@ namespace ChainKnights.Client.Menu
             kind.rectTransform.TopLeft(96, 12, 280, 16);
             var name = Ui.Label(card.transform, $"{profile.Name} · {CardText.JobName(profile.MainJob)}", Ui.Body, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
             name.rectTransform.TopLeft(96, 30, 280, 24);
-            var info = Ui.Label(card.transform, $"Lv {profile.AdventurerLevel} · 명성 {profile.Renown:N0}", Ui.Caption, Ui.Text, TextAnchor.UpperLeft);
+            string record = profile.BattlesWon + profile.BattlesLost > 0 ? $" · 토벌 {profile.BattlesWon}승 {profile.BattlesLost}패" + (profile.BestChain >= 2 ? $" · 최대 {profile.BestChain}체인" : "") : "";
+            var info = Ui.Label(card.transform, $"Lv {profile.AdventurerLevel} · 명성 {profile.Renown:N0}{record}", Ui.Caption, Ui.Text, TextAnchor.UpperLeft);
             info.rectTransform.TopLeft(96, 56, 280, 16);
             var barRect = Ui.Rect(card.transform, "Progress");
             barRect.TopLeft(96, 76, 260, 6);

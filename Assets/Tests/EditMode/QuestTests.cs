@@ -77,6 +77,36 @@ namespace ChainKnights.Tests
         }
 
         [Test]
+        public void Records_TrackWinsChainsAndFastestClears()
+        {
+            var profile = PlayerProfile.CreateNew();
+            var news = profile.RecordBattle("start-1", true, 5, 3, 10000);
+            Assert.AreEqual(1, profile.BattlesWon);
+            Assert.AreEqual(3, profile.BestChain);
+            Assert.AreEqual(5, profile.FastestFor("start-1"));
+            Assert.IsTrue(news.Any(n => n.name == "최대 체인"));
+            news = profile.RecordBattle("start-1", true, 3, 2, 5000);
+            Assert.AreEqual(3, profile.FastestFor("start-1"));
+            Assert.IsTrue(news.Any(n => n.name == "최단 턴"));
+            Assert.AreEqual(3, profile.BestChain, "a lower chain is not a record");
+            profile.RecordBattle("start-1", false, 9, 0, 100);
+            Assert.AreEqual(1, profile.BattlesLost);
+            Assert.AreEqual(15100, profile.TotalDamage);
+        }
+
+        [Test]
+        public void ChainBuild_FocusesOnOneElement()
+        {
+            var profile = PlayerProfile.CreateNew();
+            var (deck, focus) = DeckRules.AutoBuildForChain(profile, Job.Warrior);
+            Assert.AreEqual(BattleRules.DeckSize, deck.Count);
+            int focused = deck.Count(id => CardCatalog.Get(id).Element == focus);
+            int plain = DeckRules.AutoBuild(profile, Job.Warrior).Count(id => CardCatalog.Get(id).Element == focus);
+            Assert.IsTrue(focused >= plain, "chain build should hold at least as many focus-element cards");
+            Assert.IsNull(DeckRules.Validate(profile, new JobDeck { Job = Job.Warrior, CardIds = deck }));
+        }
+
+        [Test]
         public void Waves_ContinueAfterTheFirstGroupFalls()
         {
             var jobs = new[] { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };

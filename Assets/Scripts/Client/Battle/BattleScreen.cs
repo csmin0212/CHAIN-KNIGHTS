@@ -81,6 +81,7 @@ namespace ChainKnights.Client.Battle
         private CanvasGroup toastGroup;
         private bool shaking;
         private int damageDealt;
+        private int bestChainThisBattle;
         private RectTransform currentSlot; // 지금 효과를 처리 중인 공개 카드 (투사체 출발점)
 
         // 연출 중에 화면에 보이는 HP. 이벤트를 하나씩 보여주면서 실제 값까지 따라간다.
@@ -581,6 +582,7 @@ namespace ChainKnights.Client.Battle
             shaking = false;
             resolving = false;
             damageDealt = 0;
+            bestChainThisBattle = 0;
             log.Clear();
             picked.Clear();
             enemyTarget = TargetRef.None;
@@ -1643,6 +1645,7 @@ namespace ChainKnights.Client.Battle
                         StartCoroutine(SlamStamp(slots[i], "연계", Ui.Wax, 104, 28, UnityEngine.Random.Range(-14f, 14f)));
                         yield return new WaitForSeconds(0.12f);
                     }
+                    bestChainThisBattle = Mathf.Max(bestChainThisBattle, chain.Chain);
                     Log($"<color=#8A5A1A><b>{CardText.ElementName(chain.Element)} {chain.Chain}체인 ×{BattleRules.ChainMultiplier(chain.Chain):0.0}</b></color>");
                     yield return Banner($"{CardText.ElementName(chain.Element)}속성  {chain.Chain} CHAIN", Ui.ElementColor(chain.Element), 0.75f,
                         $"피해·회복 ×{BattleRules.ChainMultiplier(chain.Chain):0.0}", fx: "Effects/fx_chain");
@@ -1935,8 +1938,10 @@ namespace ChainKnights.Client.Battle
             resolving = false;
             var q = CurrentQuest;
             lastReward = victory ? profile.ApplyReward(q) : new List<(string, string)>();
-            if (victory)
-                ProfileStore.Save(profile);
+            var records = profile.RecordBattle(q.Id, victory, session.Turn, bestChainThisBattle, damageDealt);
+            foreach (var (rname, rvalue) in records)
+                lastReward.Add(($"신기록 · {rname}", rvalue));
+            ProfileStore.Save(profile);
             var dim = Ui.Box(overlayLayer, "Dim", Ui.Ink.WithAlpha(0.7f), 1);
             dim.rectTransform.Fill();
 
