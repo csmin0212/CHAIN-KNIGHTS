@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 
 namespace ChainKnights.Core.Battle
 {
@@ -25,10 +26,10 @@ namespace ChainKnights.Core.Battle
         /// <summary>노멀 퀘스트 잡몹. HP 2,000~4,000, 단일 공격 300~500.</summary>
         public static EnemySetup Golem(Element element, int maxHp = 3000, int power = 400)
         {
-            var bite = EnemyAction.Attack("구골 내려찍기", StatType.Physical, power);
+            var bite = EnemyAction.Attack(L.T("enemy.golemHit"), StatType.Physical, power);
             return new EnemySetup
             {
-                Name = $"{ElementNames[element]}형 구골",
+                Name = L.F("enemy.golem", CardText.ElementName(element)),
                 Element = element,
                 MaxHp = maxHp,
                 Brain = new PatternBrain(_ => new[] { bite }),
@@ -48,7 +49,7 @@ namespace ChainKnights.Core.Battle
             var all = EnemyAction.Attack(allName, StatType.Physical, power * 2 / 3, targetsAll: true);
             return new EnemySetup
             {
-                Name = $"기사 {name}",
+                Name = L.F("enemy.knight", name),
                 Element = element,
                 MaxHp = maxHp,
                 PhysicalDefense = 50,
@@ -60,7 +61,7 @@ namespace ChainKnights.Core.Battle
         /// <summary>재료 던전 요정. HP가 높고 공격이 약하다.</summary>
         public static EnemySetup Fairy(string name, Element element, int maxHp, int power)
         {
-            var tap = EnemyAction.Attack("요정의 장난", StatType.Magic, power);
+            var tap = EnemyAction.Attack(L.T("enemy.fairyHit"), StatType.Magic, power);
             return new EnemySetup { Name = name, Element = element, MaxHp = maxHp, Brain = new PatternBrain(_ => new[] { tap }) };
         }
 
@@ -92,16 +93,16 @@ namespace ChainKnights.Core.Battle
                 { Element.Light, 0.5 },
                 { Element.Dark, 0.5 },
             };
-            var parts = new List<PartSetup> { new PartSetup { Name = "얼음 발톱", MaxHp = clawHp, ElementMultipliers = partMultipliers } };
+            var parts = new List<PartSetup> { new PartSetup { Name = L.T("enemy.claw"), MaxHp = clawHp, ElementMultipliers = partMultipliers } };
             bool hasWing = wingHp > 0;
             if (hasWing)
-                parts.Add(new PartSetup { Name = "서리 날개", MaxHp = wingHp, ElementMultipliers = partMultipliers });
+                parts.Add(new PartSetup { Name = L.T("enemy.wing"), MaxHp = wingHp, ElementMultipliers = partMultipliers });
 
-            var frostBoltAction = EnemyAction.Attack("냉기탄", StatType.Magic, frostBolt);
-            var breathAction = EnemyAction.Attack("빙결 브레스", StatType.Magic, breath, targetsAll: true);
-            var clawAction = EnemyAction.Attack("발톱 찍기", StatType.Physical, claw, sourcePart: 0);
+            var frostBoltAction = EnemyAction.Attack(L.T("enemy.frostBolt"), StatType.Magic, frostBolt);
+            var breathAction = EnemyAction.Attack(L.T("enemy.breath"), StatType.Magic, breath, targetsAll: true);
+            var clawAction = EnemyAction.Attack(L.T("enemy.clawStrike"), StatType.Physical, claw, sourcePart: 0);
             // 날개의 강화는 다음 턴까지 남아서 발톱 찍기가 2배가 된다.
-            var wingAction = EnemyAction.PowerUp("서리 날갯짓", StatType.Physical, claw, turns: 2, sourcePart: 1);
+            var wingAction = EnemyAction.PowerUp(L.T("enemy.wingBeat"), StatType.Physical, claw, turns: 2, sourcePart: 1);
 
             var brain = new PatternBrain(turn =>
             {
@@ -116,7 +117,7 @@ namespace ChainKnights.Core.Battle
 
             return new EnemySetup
             {
-                Name = "빙결룡 글라키에스",
+                Name = L.T("enemy.glacies"),
                 Element = Element.Ice,
                 MaxHp = bodyHp,
                 Parts = parts,

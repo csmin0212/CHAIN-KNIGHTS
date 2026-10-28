@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 
 namespace ChainKnights.Core.Battle
 {
@@ -30,7 +31,9 @@ namespace ChainKnights.Core.Battle
     public sealed class Region
     {
         public string Id;
-        public string Name;
+        /// <summary>문자열 테이블 키 (region.*). 언어를 바꾸면 Name이 따라 바뀐다.</summary>
+        public string NameKey;
+        public string Name => L.T(NameKey);
         public string Background;
         public IReadOnlyList<QuestDef> Quests;
     }
@@ -41,12 +44,16 @@ namespace ChainKnights.Core.Battle
         public string Id;
         public QuestKind Kind;
         public string RegionId;
-        public string Name;
-        public string Description;
+        /// <summary>이름과 설명은 보여줄 때 문자열 테이블에서 만든다 (언어 전환).</summary>
+        public Func<string> NameFn;
+        public Func<string> DescriptionFn;
+        public string Name => NameFn();
+        public string Description => DescriptionFn();
         public string Background;
         public string Music;
-        /// <summary>랭크 글자 (동·은·금). 도장에 쓴다.</summary>
-        public string Rank;
+        /// <summary>랭크 키 (rank.bronze / silver / gold). 도장에 쓴다.</summary>
+        public string RankKey;
+        public string Rank => L.T(RankKey);
         public Func<IReadOnlyList<IReadOnlyList<EnemySetup>>> Waves;
         public QuestReward Reward;
         /// <summary>먼저 깨야 하는 퀘스트 번호 (null이면 바로 열림).</summary>
@@ -70,12 +77,12 @@ namespace ChainKnights.Core.Battle
         {
             var regions = new List<Region>
             {
-                MakeRegion("start", "시작의 대지", "Backgrounds/bg_field_start", Element.Fire, Element.Wind,
-                    hpBase: 2000, powerBase: 300, boss: ("보어스", 25, Element.Fire, 10000, 600, "보어스의 도끼", "불꽃 선풍")),
-                MakeRegion("coast", "꿈과 현실의 해안", "Backgrounds/bg_field_forest", Element.Ice, Element.Light,
-                    hpBase: 3000, powerBase: 400, boss: ("나제즈다", 67, Element.Ice, 12500, 750, "서리 창", "얼음 파도")),
-                MakeRegion("peak", "산 너머의 시련", "Backgrounds/bg_field_ruins", Element.Wind, Element.Dark,
-                    hpBase: 4000, powerBase: 500, boss: ("라모락", 101, Element.Wind, 15000, 900, "쌍검 난무", "바람 가르기")),
+                MakeRegion("start", "Backgrounds/bg_field_start", Element.Fire, Element.Wind,
+                    hpBase: 2000, powerBase: 300, boss: ("bors", 25, Element.Fire, 10000, 600)),
+                MakeRegion("coast", "Backgrounds/bg_field_forest", Element.Ice, Element.Light,
+                    hpBase: 3000, powerBase: 400, boss: ("nadezhda", 67, Element.Ice, 12500, 750)),
+                MakeRegion("peak", "Backgrounds/bg_field_ruins", Element.Wind, Element.Dark,
+                    hpBase: 4000, powerBase: 500, boss: ("lamorak", 101, Element.Wind, 15000, 900)),
             };
             // 지역은 앞 지역의 보스를 깨야 열린다.
             for (int i = 1; i < regions.Count; i++)
@@ -84,18 +91,18 @@ namespace ChainKnights.Core.Battle
 
             // 재료 던전: 초급은 바로, 중급은 첫 지역 보스, 상급은 둘째 지역 보스를 깬 뒤.
             var dungeons = new List<QuestDef>();
-            foreach (var (tier, label, requires, scale) in new[] { (1, "초급", (string)null, 1), (2, "중급", "start-3", 2), (3, "상급", "coast-3", 4) })
+            foreach (var (tier, requires, scale) in new[] { (1, (string)null, 1), (2, "start-3", 2), (3, "coast-3", 4) })
             {
-                dungeons.Add(Dungeon("exp", tier, label, requires, scale, "경험치 던전", "치아리 요정", Element.Wind, materials: true));
-                dungeons.Add(Dungeon("gold", tier, label, requires, scale, "골드 던전", "환금 요정", Element.Light, materials: false));
+                dungeons.Add(Dungeon("exp", tier, requires, scale, Element.Wind, materials: true));
+                dungeons.Add(Dungeon("gold", tier, requires, scale, Element.Light, materials: false));
             }
             Dungeons = dungeons;
 
             Raids = new List<QuestDef>
             {
-                Raid(RaidDifficulty.Medium, "중급", 2, 30),
-                Raid(RaidDifficulty.Hard, "상급", 5, 80),
-                Raid(RaidDifficulty.Extreme, "최상급", 10, 200),
+                Raid(RaidDifficulty.Medium, "quest.tier2", 2, 30),
+                Raid(RaidDifficulty.Hard, "quest.tier3", 5, 80),
+                Raid(RaidDifficulty.Extreme, "quest.tierExtreme", 10, 200),
             };
 
             All = Regions.SelectMany(r => r.Quests).Concat(Dungeons).Concat(Raids).ToList();
@@ -117,16 +124,19 @@ namespace ChainKnights.Core.Battle
             return Regions.SelectMany(r => r.Quests).FirstOrDefault(q => IsUnlocked(q, cleared) && !cleared.Contains(q.Id));
         }
 
-        private static Region MakeRegion(string id, string name, string background, Element a, Element b, int hpBase, int powerBase,
-            (string name, int cardId, Element element, int hp, int power, string single, string all) boss)
+        private static Region MakeRegion(string id, string background, Element a, Element b, int hpBase, int powerBase,
+            (string key, int cardId, Element element, int hp, int power) boss)
         {
             var quests = new List<QuestDef>();
             string Id(int n) => $"{id}-{n}";
+            string Name() => L.T("region." + id);
+            string BossName() => L.T("boss." + boss.key);
+            string bossSingle = "boss." + boss.key + "Single", bossAll = "boss." + boss.key + "All";
             // 1: 작은 무리 2웨이브, 2: 3웨이브, 3: 잡몹 1웨이브 + 기사 보스
             quests.Add(new QuestDef
             {
-                Id = Id(1), Kind = QuestKind.Normal, RegionId = id, Name = $"{name} · 구골 정찰", Rank = "동",
-                Description = $"{ElementName(a)}·{ElementName(b)} 구골이 길목에 나타났다. 2웨이브. 체인 연습에 알맞다.",
+                Id = Id(1), Kind = QuestKind.Normal, RegionId = id, NameFn = () => L.F("quest.scout", Name()), RankKey = "rank.bronze",
+                DescriptionFn = () => L.F("quest.scoutDesc", ElementName(a), ElementName(b)),
                 Background = background, Music = "bgm_battle",
                 Waves = () => new[]
                 {
@@ -137,8 +147,8 @@ namespace ChainKnights.Core.Battle
             });
             quests.Add(new QuestDef
             {
-                Id = Id(2), Kind = QuestKind.Normal, RegionId = id, Name = $"{name} · 구골 소탕", Rank = "동",
-                Description = "구골 무리의 본진. 3웨이브, 마지막 웨이브는 단단하다.",
+                Id = Id(2), Kind = QuestKind.Normal, RegionId = id, NameFn = () => L.F("quest.sweep", Name()), RankKey = "rank.bronze",
+                DescriptionFn = () => L.T("quest.sweepDesc"),
                 Background = background, Music = "bgm_battle", Requires = Id(1),
                 Waves = () => new[]
                 {
@@ -150,42 +160,43 @@ namespace ChainKnights.Core.Battle
             });
             quests.Add(new QuestDef
             {
-                Id = Id(3), Kind = QuestKind.Normal, RegionId = id, Name = $"{name} · 기사 {boss.name}", Rank = "은", IsBoss = true,
-                Description = $"구골을 거느린 기사 {boss.name}. 3턴마다 전체 공격 「{boss.all}」. 처음 쓰러뜨리면 전리품 카드를 얻는다.",
+                Id = Id(3), Kind = QuestKind.Normal, RegionId = id, NameFn = () => L.F("quest.boss", Name(), BossName()), RankKey = "rank.silver", IsBoss = true,
+                DescriptionFn = () => L.F("quest.bossDesc", BossName(), L.T(bossAll)),
                 Background = background, Music = "bgm_boss", Requires = Id(2),
                 Waves = () => new[]
                 {
                     (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase) },
-                    new[] { Encounters.Knight(boss.name, boss.element, boss.hp, boss.power, boss.single, boss.all) },
+                    new[] { Encounters.Knight(BossName(), boss.element, boss.hp, boss.power, L.T(bossSingle), L.T(bossAll)) },
                 },
                 Reward = new QuestReward { Gold = 1500, Materials = 5, Tokens = 3, Renown = 100, DropCardId = boss.cardId },
             });
-            return new Region { Id = id, Name = name, Background = background, Quests = quests };
+            return new Region { Id = id, NameKey = "region." + id, Background = background, Quests = quests };
         }
 
-        private static QuestDef Dungeon(string id, int tier, string label, string requires, int scale, string name, string enemyName, Element element, bool materials)
+        private static QuestDef Dungeon(string id, int tier, string requires, int scale, Element element, bool materials)
         {
+            string nameKey = materials ? "quest.expDungeon" : "quest.goldDungeon";
+            string enemyKey = materials ? "enemy.chiari" : "enemy.goldFairy";
+            string tierKey = "quest.tier" + tier;
             // 재료 던전: HP가 높고 공격이 약하다. 빨리 잡는 것이 목표. 난이도가 오르면 HP와 보상이 함께 오른다.
             int hp = 5000 * scale, power = 120 + 60 * tier;
             int count = tier >= 3 ? 3 : 2;
             return new QuestDef
             {
-                Id = $"dungeon-{id}-{tier}", Kind = QuestKind.Dungeon, Name = $"{name} · {label}", Rank = tier >= 3 ? "은" : "동", Requires = requires,
-                Description = (materials ? "치아리 요정을 잡으면 강화 재료를 떨군다." : "환금 요정은 골드를 떨군다.") + $" 요정은 공격이 약하지만 HP가 많다 ({hp:N0}). 빨리 잡을수록 좋다.",
+                Id = $"dungeon-{id}-{tier}", Kind = QuestKind.Dungeon, NameFn = () => L.F("quest.dungeonName", L.T(nameKey), L.T(tierKey)), RankKey = tier >= 3 ? "rank.silver" : "rank.bronze", Requires = requires,
+                DescriptionFn = () => L.T(materials ? "quest.expDesc" : "quest.goldDesc") + L.F("quest.dungeonTail", hp),
                 Background = "Backgrounds/bg_field_forest", Music = "bgm_battle",
-                Waves = () => new[] { (IReadOnlyList<EnemySetup>)Enumerable.Range(0, count).Select(_ => Encounters.Fairy(enemyName, element, hp, power)).ToList() },
+                Waves = () => new[] { (IReadOnlyList<EnemySetup>)Enumerable.Range(0, count).Select(_ => Encounters.Fairy(L.T(enemyKey), element, hp, power)).ToList() },
                 Reward = materials ? new QuestReward { Materials = 4 * scale + 2, Renown = 10 * tier } : new QuestReward { Gold = 800 * scale + 400, Renown = 10 * tier },
             };
         }
 
-        private static QuestDef Raid(RaidDifficulty difficulty, string label, int tokens, int renown)
+        private static QuestDef Raid(RaidDifficulty difficulty, string tierKey, int tokens, int renown)
         {
             return new QuestDef
             {
-                Id = $"raid-{difficulty.ToString().ToLowerInvariant()}", Kind = QuestKind.Raid, Name = $"빙결룡 글라키에스 · {label}", Rank = "금",
-                Description = difficulty == RaidDifficulty.Medium
-                    ? "본체와 얼음 발톱. 3턴 안에 발톱을 부수면 편하다. 전체 공격 「빙결 브레스」는 3의 배수 턴."
-                    : "발톱과 서리 날개. 짝수 턴에 날개가 발톱을 강화한다. 날개를 먼저 부수면 패턴이 끊긴다.",
+                Id = $"raid-{difficulty.ToString().ToLowerInvariant()}", Kind = QuestKind.Raid, NameFn = () => L.F("quest.raid", L.T(tierKey)), RankKey = "rank.gold",
+                DescriptionFn = () => L.T(difficulty == RaidDifficulty.Medium ? "quest.raidMediumDesc" : "quest.raidHardDesc"),
                 Background = "Backgrounds/bg_raid_ice_cave", Music = "bgm_boss",
                 Requires = difficulty == RaidDifficulty.Medium ? "start-3" : difficulty == RaidDifficulty.Hard ? "raid-medium" : "raid-hard",
                 Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Glacies(difficulty) } },
