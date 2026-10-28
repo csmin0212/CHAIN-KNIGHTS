@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -102,45 +103,45 @@ namespace ChainKnights.Client.UI
                 case EffectKind.HealOverTime:
                     summary.Number = $"+{value:N0}";
                     summary.NumberColor = Good;
-                    summary.Chips.Add($"매턴 {primary.Turns}T");
+                    summary.Chips.Add(L.F("card.everyTurn", primary.Turns));
                     break;
                 case EffectKind.DamageUp:
                     summary.Number = $"+{value:N0}";
                     summary.NumberColor = Buff;
-                    summary.Chips.Add("피해↑");
+                    summary.Chips.Add(L.T("card.dmgUp"));
                     break;
                 case EffectKind.DefenseUp:
                     summary.Number = $"+{value:N0}";
                     summary.NumberColor = Guard;
-                    summary.Chips.Add("방어↑");
+                    summary.Chips.Add(L.T("card.defUp"));
                     break;
                 case EffectKind.DamageDown:
                     summary.Number = $"−{value:N0}";
                     summary.NumberColor = Bad;
-                    summary.Chips.Add("피해↓");
+                    summary.Chips.Add(L.T("card.dmgDown"));
                     break;
                 case EffectKind.DefenseDown:
                     summary.Number = $"−{value:N0}";
                     summary.NumberColor = Bad;
-                    summary.Chips.Add("방어↓");
+                    summary.Chips.Add(L.T("card.defDown"));
                     break;
                 case EffectKind.Poison:
                     summary.Number = value.ToString("N0");
                     summary.NumberColor = Bad;
-                    summary.Chips.Add("독");
+                    summary.Chips.Add(L.T("card.poison"));
                     break;
                 case EffectKind.Draw:
                     summary.Number = $"+{primary.BaseValue}";
-                    summary.Chips.Add("드로우");
+                    summary.Chips.Add(L.T("card.draw"));
                     break;
                 case EffectKind.Stun:
                     summary.Number = primary.Chance.ToString("P0");
-                    summary.Chips.Add("정지");
+                    summary.Chips.Add(L.T("card.stun"));
                     break;
                 case EffectKind.HealBoost:
                     summary.Number = $"+{primary.Chance:P0}";
                     summary.NumberColor = Good;
-                    summary.Chips.Add("회복↑");
+                    summary.Chips.Add(L.T("card.healUp"));
                     break;
                 default:
                     summary.Number = primary.Chance > 0 ? primary.Chance.ToString("P0") : value.ToString("N0");
@@ -176,10 +177,10 @@ namespace ChainKnights.Client.UI
         {
             switch (target)
             {
-                case EffectTarget.AllEnemies: return "전체";
-                case EffectTarget.AllAllies: return "전원";
-                case EffectTarget.AllySingle: return "아군";
-                case EffectTarget.Self: return kind == EffectKind.Draw ? "" : "자신";
+                case EffectTarget.AllEnemies: return L.T("card.all");
+                case EffectTarget.AllAllies: return L.T("card.allies");
+                case EffectTarget.AllySingle: return L.T("card.ally");
+                case EffectTarget.Self: return kind == EffectKind.Draw ? "" : L.T("card.self");
                 default: return "";
             }
         }
@@ -190,18 +191,18 @@ namespace ChainKnights.Client.UI
             switch (effect.Kind)
             {
                 case EffectKind.Damage: return $"{TargetWord(effect.Target, effect.Kind)}{value:N0}".Trim();
-                case EffectKind.Heal: return $"회복 +{value:N0}";
-                case EffectKind.HealOverTime: return $"재생 +{value:N0}";
-                case EffectKind.DamageUp: return $"피해 +{value}{turns}";
-                case EffectKind.DefenseUp: return $"방어 +{value}{turns}";
-                case EffectKind.DamageDown: return $"피해 −{value}{turns}";
-                case EffectKind.DefenseDown: return $"방어 −{value}{turns}";
-                case EffectKind.Poison: return $"독 {value}{turns}";
-                case EffectKind.Draw: return $"드로우 +{effect.BaseValue}";
-                case EffectKind.CritRateUp: return $"크리 {effect.Chance:P0}";
-                case EffectKind.Stun: return $"정지 {effect.Chance:P0}";
-                case EffectKind.Lifesteal: return $"흡혈 {effect.Chance:P0}";
-                case EffectKind.HealBoost: return $"회복↑{turns}";
+                case EffectKind.Heal: return L.F("chip.heal", value);
+                case EffectKind.HealOverTime: return L.F("chip.regen", value);
+                case EffectKind.DamageUp: return L.F("chip.dmgUp", value, turns);
+                case EffectKind.DefenseUp: return L.F("chip.defUp", value, turns);
+                case EffectKind.DamageDown: return L.F("chip.dmgDown", value, turns);
+                case EffectKind.DefenseDown: return L.F("chip.defDown", value, turns);
+                case EffectKind.Poison: return L.F("chip.poison", value, turns);
+                case EffectKind.Draw: return L.F("chip.draw", effect.BaseValue);
+                case EffectKind.CritRateUp: return L.F("chip.crit", effect.Chance.ToString("P0"));
+                case EffectKind.Stun: return L.F("chip.stun", effect.Chance.ToString("P0"));
+                case EffectKind.Lifesteal: return L.F("chip.lifesteal", effect.Chance.ToString("P0"));
+                case EffectKind.HealBoost: return L.F("chip.healUp", turns);
                 default: return effect.Kind.ToString();
             }
         }

@@ -3,6 +3,7 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -38,13 +39,13 @@ namespace ChainKnights.Client.Battle
             name.rectTransform.TopLeft(x, 24, 480, 36);
             bool awakened = def.IsAwakenedFor(me.Job);
             var meta = Ui.Label(panel.transform,
-                $"{CardText.Stars(def.Rarity)}  ·  {CardText.JobName(def.Job)}  ·  {CardText.ElementName(def.Element)} 속성  ·  {CardFace.CategoryName(def.Category)}  ·  코스트 {def.Cost}  ·  Lv {card.Level} / {def.MaxLevel}",
+                L.F("detail.meta", CardText.Stars(def.Rarity), CardText.JobName(def.Job), CardText.ElementName(def.Element), CardFace.CategoryName(def.Category), def.Cost, card.Level, def.MaxLevel),
                 Ui.Small, Ui.Dim);
             meta.rectTransform.TopLeft(x, 64, 480, 22);
             Ui.Rule(panel.transform, x, 94, 480);
 
             float y = 106;
-            foreach (var (title, skill, active) in new[] { ("통상 스킬", def.Normal, !awakened), ("각성 스킬 · " + CardText.JobName(def.Job) + "가 쓸 때", def.Awakened, awakened) })
+            foreach (var (title, skill, active) in new[] { (L.T("detail.normal"), def.Normal, !awakened), (L.F("detail.awakened", CardText.JobName(def.Job)), def.Awakened, awakened) })
             {
                 if (skill == null)
                     continue;
@@ -62,13 +63,13 @@ namespace ChainKnights.Client.Battle
             if (enemy != null && def.Category != SkillCategory.Heal && def.Category != SkillCategory.Support && def.Category != SkillCategory.Defense)
             {
                 double multiplier = ElementChart.Multiplier(def.Element, enemy.Element);
-                string verdict = multiplier > 1 ? $"유리 · 피해 {multiplier:P0}" : multiplier < 1 ? $"불리 · 피해 {multiplier:P0}" : "보통 · 피해 100%";
+                string verdict = multiplier > 1 ? L.F("detail.good", multiplier) : multiplier < 1 ? L.F("detail.bad", multiplier) : L.T("detail.even");
                 var color = multiplier > 1 ? Ui.Good : multiplier < 1 ? Ui.Danger : Ui.Dim;
-                var vs = Ui.Label(panel.transform, $"지금 대상 {enemy.Name} ({CardText.ElementName(enemy.Element)}) 에게  {verdict}", Ui.Small, color, TextAnchor.UpperLeft, bold: true);
+                var vs = Ui.Label(panel.transform, L.F("detail.vs", enemy.Name, CardText.ElementName(enemy.Element), verdict), Ui.Small, color, TextAnchor.UpperLeft, bold: true);
                 vs.rectTransform.TopLeft(x, y + 4, 480, 22);
             }
 
-            var hint = Ui.Label(panel.transform, "바깥을 누르거나 Esc로 닫기 · 왼쪽 버튼은 고르기, 오른쪽 버튼은 상세", Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.LowerRight);
+            var hint = Ui.Label(panel.transform, L.T("detail.hint"), Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.LowerRight);
             hint.rectTransform.Inset(0, 14, 24, 0);
             hint.rectTransform.anchorMax = new Vector2(1, 0);
             hint.rectTransform.offsetMax = new Vector2(-24, 36);

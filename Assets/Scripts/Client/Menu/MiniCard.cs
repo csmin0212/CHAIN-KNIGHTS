@@ -2,6 +2,7 @@ using System;
 using ChainKnights.Client.Battle;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -47,7 +48,7 @@ namespace ChainKnights.Client.Menu
             plate.raycastTarget = false;
             Ui.Label(plate.transform, "? ? ?", 12, Ui.Hex("#B9AE96"), TextAnchor.MiddleCenter, bold: true);
 
-            var line = Ui.Label(body.transform, $"{CardText.Stars(def.Rarity)} · 미발견", 11, Ui.Dim, TextAnchor.MiddleCenter);
+            var line = Ui.Label(body.transform, L.F("mini.unknownLine", CardText.Stars(def.Rarity)), 11, Ui.Dim, TextAnchor.MiddleCenter);
             line.rectTransform.Fill(0, 0, 1, 0);
             line.rectTransform.offsetMin = new Vector2(2, 4);
             line.rectTransform.offsetMax = new Vector2(-2, 22);

@@ -6,6 +6,7 @@ using ChainKnights.Client.Battle;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 using ChainKnights.Core.Profile;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,6 +37,7 @@ namespace ChainKnights.Client.Menu
         private Text pullHint, receipt;
         private Text hint;
         private bool busy;
+        public bool IsBusy => busy;
 
         public GachaScreen(PlayerProfile profile, MonoBehaviour host, Action<string> toast, Action onBack)
         {
@@ -48,32 +50,38 @@ namespace ChainKnights.Client.Menu
         public void Build(Transform layer)
         {
             Ui.Backdrop(layer, 0.7f);
-            Ui.Header(layer, "길드 보급", "길드 증표로 보급 상자를 연다 · 10회는 ★4 이상 1장 확정 · 이미 가진 카드는 명성으로",
-                "◀ 접수대", () => { if (!busy) onBack(); });
+            Ui.Header(layer, L.T("supply.title"), L.T("supply.subtitle"),
+                L.T("ui.back"), () => { if (!busy) onBack(); });
 
             // 오른쪽 위 재화 한 줄
             var wallet = Ui.Plate(layer, "Wallet", 0.92f, 4);
             wallet.rectTransform.TopRight(24, 30, 380, 44);
             wallet.raycastTarget = false;
-            tokensLabel = WalletItem(wallet.transform, "길드 증표", "UI/ui_wax_seal", Ui.Wax, 0, 190);
+            tokensLabel = WalletItem(wallet.transform, L.T("supply.tokens"), "UI/ui_wax_seal", Ui.Wax, 0, 190);
             var divider = Ui.Box(wallet.transform, "Divider", Ui.Line, 1);
             divider.rectTransform.At(0, 0.5f, 190, 0, 1, 26);
             divider.raycastTarget = false;
-            renownLabel = WalletItem(wallet.transform, "명성", "UI/ui_stamp_ring", Ui.Gold, 190, 190);
+            renownLabel = WalletItem(wallet.transform, L.T("supply.renown"), "UI/ui_stamp_ring", Ui.Gold, 190, 190);
 
             // 무대: 아래쪽이 어두워지는 스크림. 상자와 카드가 그 위에 놓인다.
             var stage = Ui.Scrim(layer, "Stage", Ui.Ink.WithAlpha(0.85f), Ui.Side.Bottom);
             stage.rectTransform.Fill(0, 0, 1, 0);
             stage.rectTransform.offsetMax = new Vector2(0, 680);
 
-            Ui.Section(layer, "보급 신청", 24, 124, 240);
+            Ui.Section(layer, L.T("supply.request"), 24, 124, 240);
             tabs = Ui.Rect(layer, "SupplyTabs");
             tabs.TopLeft(24, 160, 240, 112);
             RefreshTabs();
-            var instructions = Ui.Label(layer, "보급 수량을 고르고\n오른쪽 아래 봉랍으로 확정하세요.\n\n이미 가진 카드는\n명성으로 정산합니다.", Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
+            var instructions = Ui.Label(layer, L.T("supply.instructions"), Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
             instructions.rectTransform.TopLeft(24, 296, 240, 160);
             instructions.lineSpacing = 1.3f;
-            Ui.Section(layer, "보급 상자", 288, 124, 1184);
+            var clerk = Ui.Figure(layer, Job.None, 240, 240, out _, bust: true, clerk: true);
+            clerk.TopLeft(24, 500, 240, 240);
+            var advice = Ui.Bubble(layer, "ClerkAdvice");
+            advice.rectTransform.TopLeft(24, 756, 240, 104);
+            Ui.Label(advice.transform, "마르그리트", Ui.Caption, Ui.PaperInk, bold: true).rectTransform.TopLeft(16, 12, 208, 20);
+            Ui.Label(advice.transform, L.T("supply.tenNote"), Ui.Small, Ui.PaperInk).rectTransform.Inset(16, 16, 16, 36);
+            Ui.Section(layer, L.T("supply.chest"), 288, 124, 1184);
 
             // 가운데: 보급 상자와 뒤의 빛
             glow = Ui.Rect(layer, "Glow");
@@ -101,7 +109,7 @@ namespace ChainKnights.Client.Menu
 
             table = Ui.Rect(layer, "Table");
             table.TopLeft(288, 200, 1184, 640);
-            hint = Ui.Heading(table, "증표를 써서 보급 상자를 열어 보세요", Ui.H3, Ui.Dim, TextAnchor.MiddleCenter);
+            hint = Ui.Heading(table, L.T("supply.hint"), Ui.H3, Ui.Dim, TextAnchor.MiddleCenter);
             hint.rectTransform.Fill(0, 0, 1, 0);
             hint.rectTransform.offsetMin = new Vector2(0, -72);
             hint.rectTransform.offsetMax = new Vector2(0, -32);
@@ -111,7 +119,7 @@ namespace ChainKnights.Client.Menu
             var row = Ui.Rect(layer, "Buttons");
             row.BottomRight(24, 24, 132, 132);
             buttons = row.gameObject.AddComponent<CanvasGroup>();
-            pullButton = Ui.SealButton(row, "보급\n확정", Ui.H3, () => Pull(pullCount), out _);
+            pullButton = Ui.SealButton(row, L.T("supply.confirm"), Ui.H3, () => Pull(pullCount), out _);
             ((RectTransform)pullButton.transform).Fill();
             pullHint = Ui.Label(layer, "", Ui.Body, Ui.Text, TextAnchor.MiddleRight, bold: true);
             pullHint.rectTransform.BottomRight(172, 64, 600, 64);
@@ -126,7 +134,7 @@ namespace ChainKnights.Client.Menu
             foreach (int count in new[] { 1, GuildSupply.TenPull })
             {
                 int value = count;
-                var tab = Ui.Chip(tabs, $"{count}장 보급", pullCount == count, () =>
+                var tab = Ui.Chip(tabs, L.F("supply.count", count), pullCount == count, () =>
                 {
                     if (busy) return;
                     pullCount = value;
@@ -167,8 +175,8 @@ namespace ChainKnights.Client.Menu
             renownLabel.text = profile.Renown.ToString("N0");
             int cost = pullCount * GuildSupply.TokensPerPull;
             pullButton.interactable = !busy && profile.Tokens >= cost;
-            pullHint.text = $"{pullCount}장 보급 · 길드 증표 {cost}\n" +
-                (profile.Tokens < cost ? "길드 증표가 모자랍니다" : pullCount == GuildSupply.TenPull ? "★4 이상 1장 보장" : "보급 상자에서 카드 1장 지급");
+            pullHint.text = L.F("supply.pullLine", pullCount, cost) +
+                (profile.Tokens < cost ? L.T("supply.short") : pullCount == GuildSupply.TenPull ? L.T("supply.guarantee") : L.T("supply.single"));
             pullHint.color = profile.Tokens < cost ? Ui.Danger : Ui.Text;
         }
 
@@ -178,9 +186,9 @@ namespace ChainKnights.Client.Menu
             var plate = Ui.Frame(layer, "SupplyLedger");
             ((RectTransform)plate.transform.parent).TopRight(24, 124, 400, 776);
             plate.raycastTarget = false;
-            var title = Ui.Heading(plate.transform, "보급 안내", Ui.H2, Ui.GoldHi);
+            var title = Ui.Heading(plate.transform, L.T("supply.guide"), Ui.H2, Ui.GoldHi);
             title.rectTransform.TopLeft(16, 16, 352, 40);
-            Ui.Section(plate.transform, "보급 확률 (초안)", 16, 72, 352);
+            Ui.Section(plate.transform, L.T("supply.rates"), 16, 72, 352);
             var rows = new[]
             {
                 ("★★★★★", $"{GuildSupply.FiveStarRate:P0}", Ui.GoldHi),
@@ -195,10 +203,10 @@ namespace ChainKnights.Client.Menu
                 rate.rectTransform.TopRight(16, 104 + i * 32, 100, 24);
             }
             int pool = GuildSupply.Pool.Count;
-            var rule = Ui.Label(plate.transform, $"보급 카드 {pool}종 · 가진 카드는 명성으로", Ui.Caption, Ui.Dim);
+            var rule = Ui.Label(plate.transform, L.F("supply.pool", pool), Ui.Caption, Ui.Dim);
             rule.rectTransform.TopLeft(16, 208, 352, 24);
-            Ui.Section(plate.transform, "이번 보급 정산", 16, 256, 352);
-            receipt = Ui.Label(plate.transform, "보급을 받으면 지급 내역이 표시됩니다.", Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
+            Ui.Section(plate.transform, L.T("supply.receipt"), 16, 256, 352);
+            receipt = Ui.Label(plate.transform, L.T("supply.receiptEmpty"), Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
             receipt.rectTransform.TopLeft(16, 296, 352, 432);
             receipt.lineSpacing = 1.4f;
         }
@@ -213,7 +221,7 @@ namespace ChainKnights.Client.Menu
             var results = GuildSupply.Pull(profile, count, random);
             if (results == null)
             {
-                toast($"길드 증표가 모자랍니다 ({profile.Tokens} / {count * GuildSupply.TokensPerPull})");
+                toast(L.F("supply.shortDetail", profile.Tokens, count * GuildSupply.TokensPerPull));
                 return;
             }
             ProfileStore.Save(profile);
@@ -296,7 +304,7 @@ namespace ChainKnights.Client.Menu
 
             int newCount = results.Count(r => r.IsNew);
             int renown = results.Sum(r => r.Renown);
-            toast(renown > 0 ? $"새 카드 {newCount}장 · 명성 +{renown}" : $"새 카드 {newCount}장");
+            toast(renown > 0 ? L.F("supply.summaryBoth", newCount, renown) : L.F("supply.summaryNew", newCount));
             glow.localScale = Vector3.one;
             glowImage.color = Color.white.WithAlpha(0.55f);
             buttons.interactable = true;
@@ -304,7 +312,7 @@ namespace ChainKnights.Client.Menu
             busy = false;
             RefreshTabs();
             receipt.text = string.Join("\n", results.Select(r =>
-                $"{CardCatalog.Get(r.CardId).NameKo}  ·  {(r.IsNew ? "신규" : $"명성 +{r.Renown}")}"));
+                $"{CardCatalog.Get(r.CardId).NameKo}  ·  {(r.IsNew ? L.T("supply.newCard") : L.F("supply.dup", r.Renown))}"));
             receipt.color = Ui.Text;
             RefreshWallet();
         }
@@ -333,7 +341,7 @@ namespace ChainKnights.Client.Menu
             card.At(0.5f, 0.5f, 0, 0, CardWidth, CardHeight);
             if (result.IsNew)
                 MiniCard.Badge(card, "NEW");
-            var note = Ui.Label(slot, result.IsNew ? $"{CardText.JobName(def.Job)} · {CardText.ElementName(def.Element)}" : $"명성 +{result.Renown}", Ui.Small,
+            var note = Ui.Label(slot, result.IsNew ? $"{CardText.JobName(def.Job)} · {CardText.ElementName(def.Element)}" : L.F("supply.dup", result.Renown), Ui.Small,
                 result.IsNew ? Ui.GoldHi : Ui.Dim, TextAnchor.MiddleCenter, bold: true);
             note.rectTransform.At(0.5f, 0, 0, -18, 200, 24);
             note.AddOutline(0.8f, 1);

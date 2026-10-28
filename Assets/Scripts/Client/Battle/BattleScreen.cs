@@ -6,6 +6,7 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 using ChainKnights.Core.Profile;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -187,7 +188,7 @@ namespace ChainKnights.Client.Battle
             ApplyBackground("Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
             string summary = profile.ClearedQuests.Count > 0 || profile.Renown > 0
-                ? $"이어서 · {profile.Name} ({CardText.JobName(profile.MainJob)}) · 깬 의뢰 {profile.ClearedQuests.Count} / {QuestCatalog.All.Count} · 명성 {profile.Renown:N0}"
+                ? L.F("title.continue", profile.Name, CardText.JobName(profile.MainJob), profile.ClearedQuests.Count, QuestCatalog.All.Count, profile.Renown)
                 : null;
             TitleScreen.Build(overlayLayer, this, summary, () =>
             {
@@ -247,7 +248,7 @@ namespace ChainKnights.Client.Battle
             quest = null;
             setupRegion = null;
             GameSettings.TutorialDone = false;
-            Toast("저장을 지우고 처음부터 시작합니다");
+            Toast(L.T("pause.resetDone"));
             ShowTitle();
         }
 
@@ -262,7 +263,7 @@ namespace ChainKnights.Client.Battle
             Ui.Backdrop(pause, 0.7f, blockClicks: true);
             var panel = Ui.Frame(pause, "Panel");
             ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 420, 330);
-            var title = Ui.Heading(panel.transform, "일시정지", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
+            var title = Ui.Heading(panel.transform, L.T("pause.title"), Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
             title.rectTransform.TopLeft(0, 20, 404, 40);
             void Close()
             {
@@ -270,16 +271,16 @@ namespace ChainKnights.Client.Battle
                 Time.timeScale = 1f;
                 Destroy(pause.gameObject);
             }
-            var resume = Ui.PrimaryButton(panel.transform, "계속하기  Esc", Ui.Body, Close, out _);
+            var resume = Ui.PrimaryButton(panel.transform, L.T("pause.resume"), Ui.Body, Close, out _);
             ((RectTransform)resume.transform).TopLeft(32, 84, 340, 48);
-            var settings = Ui.FrameButton(panel.transform, "설정", Ui.Body, () =>
+            var settings = Ui.FrameButton(panel.transform, L.T("pause.settings"), Ui.Body, () =>
             {
                 Destroy(pause.gameObject);
                 settingsOpen = false;
                 OpenSettings(OpenPause);
             }, out _);
             ((RectTransform)settings.transform).TopLeft(32, 144, 340, 48);
-            var giveUp = Ui.FrameButton(panel.transform, "의뢰 포기 · 출격 준비로", Ui.Body, () => { Close(); ShowSetup(); }, out var giveUpLabel);
+            var giveUp = Ui.FrameButton(panel.transform, L.T("pause.giveUp"), Ui.Body, () => { Close(); ShowSetup(); }, out var giveUpLabel);
             giveUpLabel.color = Ui.Danger;
             ((RectTransform)giveUp.transform).TopLeft(32, 204, 340, 48);
             pause.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;
@@ -319,12 +320,12 @@ namespace ChainKnights.Client.Battle
             Sound.Music("bgm_lobby");
 
             Ui.Backdrop(overlayLayer, 0.6f);
-            Ui.Header(overlayLayer, "출격 준비", "의뢰를 고르고 내가 맡을 직업을 정한다 · 남은 세 직업은 AI 동료가 내 덱으로 싸운다", "◀ 접수대", ShowHome);
+            Ui.Header(overlayLayer, L.T("battle.quest.title"), L.T("battle.quest.subtitle"), L.T("ui.back"), ShowHome);
 
             // 왼쪽: 의뢰 정보 (갈바테인 양식). 위에 지역 탭, 아래 그 지역의 의뢰 목록, 그 아래 고른 의뢰의 양식.
             var board = Ui.Frame(overlayLayer, "Board");
             ((RectTransform)board.transform.parent).TopLeft(24, 124, 600, 860);
-            PanelTitle(board.transform, "의뢰 정보", $"깬 의뢰 {profile.ClearedQuests.Count} / {QuestCatalog.All.Count}", 584);
+            PanelTitle(board.transform, L.T("battle.quest.info"), L.F("battle.quest.cleared", profile.ClearedQuests.Count, QuestCatalog.All.Count), 584);
             var current = CurrentQuest;
             if (setupRegion == null)
                 setupRegion = current.Kind == QuestKind.Normal ? current.RegionId : current.Kind == QuestKind.Dungeon ? "dungeon" : "raid";
@@ -332,8 +333,8 @@ namespace ChainKnights.Client.Battle
             var tabs = new List<(string id, string label)>();
             foreach (var region in QuestCatalog.Regions)
                 tabs.Add((region.Id, region.Name.Split(' ')[0]));
-            tabs.Add(("dungeon", "재료 던전"));
-            tabs.Add(("raid", "레이드"));
+            tabs.Add(("dungeon", L.T("battle.quest.dungeons")));
+            tabs.Add(("raid", L.T("battle.quest.raids")));
             float tabX = 16;
             foreach (var (id, label) in tabs)
             {
@@ -360,7 +361,7 @@ namespace ChainKnights.Client.Battle
                     if (!unlocked)
                     {
                         var need = QuestCatalog.Get(q.Requires);
-                        Toast($"먼저 「{need?.Name}」을 깨야 열린다");
+                        Toast(L.F("battle.quest.needFirst", need?.Name));
                         return;
                     }
                     quest = q;
@@ -377,12 +378,12 @@ namespace ChainKnights.Client.Battle
             var myTag = Ui.Plate(overlayLayer, "MyTag", 0.92f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.8f));
             myTag.rectTransform.At(0.5f, 0, -110, 62, 280, 44);
             myTag.raycastTarget = false;
-            Ui.Label(myTag.transform, $"내가 맡음 · {CardText.JobName(myJob)}", Ui.Body, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+            Ui.Label(myTag.transform, L.F("battle.myJob", CardText.JobName(myJob)), Ui.Body, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
 
             // 오른쪽: 모험가 등록증 4장
             var partyPanel = Ui.Frame(overlayLayer, "Party");
             ((RectTransform)partyPanel.transform.parent).TopRight(24, 124, 600, 860);
-            PanelTitle(partyPanel.transform, "모험가 등록증", "내가 맡을 직업을 고른다", 584);
+            PanelTitle(partyPanel.transform, L.T("battle.party.title"), L.T("battle.party.subtitle"), 584);
             for (int i = 0; i < Jobs.Length; i++)
             {
                 var job = Jobs[i];
@@ -396,14 +397,14 @@ namespace ChainKnights.Client.Battle
                 card.TopLeft(16, 72 + i * 174, 552, 166);
             }
             string problem = DeckRules.ValidateAll(profile);
-            var deckNote = Ui.Label(partyPanel.transform, problem != null ? $"{problem} · 덱 편성에서 채워야 출격할 수 있다" : "네 직업 덱이 모두 준비됐다",
+            var deckNote = Ui.Label(partyPanel.transform, problem != null ? L.F("battle.party.problem", problem) : L.T("battle.party.ready"),
                 Ui.Small, problem != null ? Ui.Danger : Ui.Good, TextAnchor.MiddleLeft, bold: true);
             deckNote.rectTransform.TopLeft(20, 776, 540, 24);
-            var deck = Ui.FrameButton(partyPanel.transform, "덱 편성", Ui.Small, ShowDeck, out _);
+            var deck = Ui.FrameButton(partyPanel.transform, L.T("battle.party.deck"), Ui.Small, ShowDeck, out _);
             ((RectTransform)deck.transform).TopRight(16, 770, 120, 36);
 
             // 출격: 큰 둥근 빨간 버튼 (갈바테인의 Approve 자리)
-            var go = Ui.RoundButton(overlayLayer, "출격", 36, Ui.Wax, StartBattle, out _);
+            var go = Ui.RoundButton(overlayLayer, L.T("battle.go"), 36, Ui.Wax, StartBattle, out _);
             ((RectTransform)go.transform).At(0.5f, 0, 222, 118, 150, 150);
         }
 
@@ -426,13 +427,13 @@ namespace ChainKnights.Client.Battle
             rim.rectTransform.Fill();
             rim.raycastTarget = false;
             Ui.Heading(medal.transform, unlocked ? q.Rank : "🔒".Length > 0 ? "—" : q.Rank, Ui.Small, unlocked ? rankColor : Ui.Dim, TextAnchor.MiddleCenter);
-            string kind = q.Kind == QuestKind.Raid ? "레이드" : q.Kind == QuestKind.Dungeon ? "재료 던전" : q.IsBoss ? "기사 보스" : "노멀 퀘스트";
+            string kind = q.Kind == QuestKind.Raid ? L.T("battle.kind.raid") : q.Kind == QuestKind.Dungeon ? L.T("battle.kind.dungeon") : q.IsBoss ? L.T("battle.kind.boss") : L.T("battle.kind.normal");
             var kindLabel = Ui.Label(row.transform, kind, Ui.Caption, unlocked ? rankColor : Ui.Dim, TextAnchor.UpperLeft, bold: true);
             kindLabel.rectTransform.TopLeft(64, 9, 400, 16);
             var nameLabel = Ui.Label(row.transform, q.Name, Ui.Body, selected ? Ui.GoldHi : unlocked ? Ui.Text : Ui.Dim, TextAnchor.UpperLeft, bold: true);
             nameLabel.rectTransform.TopLeft(64, 26, 400, 24);
-            string state = !unlocked ? "잠김" : profile.HasCleared(q.Id) ? "완료" : selected ? "▶" : "";
-            var mark = Ui.Label(row.transform, state, Ui.Small, state == "완료" ? Ui.Good : Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
+            string state = !unlocked ? L.T("battle.quest.locked") : profile.HasCleared(q.Id) ? L.T("battle.quest.done") : selected ? "▶" : "";
+            var mark = Ui.Label(row.transform, state, Ui.Small, state == L.T("battle.quest.done") ? Ui.Good : Ui.GoldHi, TextAnchor.MiddleRight, bold: true);
             mark.rectTransform.Inset(0, 0, 16, 0);
             Ui.MakeButton(row, onClick, unlocked ? glow : null, 1.01f);
             return row.rectTransform;
@@ -454,25 +455,25 @@ namespace ChainKnights.Client.Battle
             {
                 var names = waves[i].GroupBy(e => e.Name).Select(g => g.Count() > 1 ? $"{g.Key} ×{g.Count()}" : g.Key);
                 int hp = waves[i].Sum(e => e.MaxHp);
-                var line = Ui.Label(parent, $"- {i + 1}무리: {string.Join(", ", names)}  <color=#9A9AA6>HP {hp:N0}</color>", Ui.Small, Ui.Text, TextAnchor.UpperLeft);
+                var line = Ui.Label(parent, L.F("battle.quest.wave", i + 1, string.Join(", ", names), hp), Ui.Small, Ui.Text, TextAnchor.UpperLeft);
                 line.rectTransform.TopLeft(x + 8, ly, width - 16, 22);
                 ly += 24;
             }
 
             var r = q.Reward;
             var parts = new List<string>();
-            if (r.Gold > 0) parts.Add($"골드 {r.Gold:N0}");
-            if (r.Materials > 0) parts.Add($"강화 재료 {r.Materials}");
-            if (r.Tokens > 0) parts.Add($"길드 증표 {r.Tokens}");
-            if (r.Renown > 0) parts.Add($"명성 {r.Renown}");
-            if (r.DropCardId > 0) parts.Add($"카드 「{CardCatalog.Get(r.DropCardId).NameKo}」 (처음 깰 때)");
-            var reward = Ui.Label(parent, "보수: " + string.Join(" · ", parts), Ui.Small, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
+            if (r.Gold > 0) parts.Add(L.F("battle.reward.gold", r.Gold));
+            if (r.Materials > 0) parts.Add(L.F("battle.reward.materials", r.Materials));
+            if (r.Tokens > 0) parts.Add(L.F("battle.reward.tokens", r.Tokens));
+            if (r.Renown > 0) parts.Add(L.F("battle.reward.renown", r.Renown));
+            if (r.DropCardId > 0) parts.Add(L.F("battle.reward.card", CardCatalog.Get(r.DropCardId).NameKo));
+            var reward = Ui.Label(parent, L.T("battle.quest.rewardPrefix") + string.Join(" · ", parts), Ui.Small, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
             reward.rectTransform.TopLeft(x + 4, ly + 10, width - 8, 44);
             reward.lineSpacing = 1.25f;
-            string regionName = QuestCatalog.RegionOf(q)?.Name ?? (q.Kind == QuestKind.Raid ? "얼음 동굴" : "요정의 숲");
-            var region = Ui.Label(parent, $"의뢰지역 : {regionName}", Ui.Caption, Ui.Dim, TextAnchor.LowerLeft);
+            string regionName = QuestCatalog.RegionOf(q)?.Name ?? (q.Kind == QuestKind.Raid ? L.T("battle.region.iceCave") : L.T("battle.region.fairyWood"));
+            var region = Ui.Label(parent, L.F("battle.quest.region", regionName), Ui.Caption, Ui.Dim, TextAnchor.LowerLeft);
             region.rectTransform.TopLeft(x + 4, ly + 60, 300, 20);
-            var due = Ui.Label(parent, profile.HasCleared(q.Id) ? "상태 : 완료 (다시 받을 수 있음)" : "상태 : 접수 가능", Ui.Caption, Ui.Dim, TextAnchor.LowerRight);
+            var due = Ui.Label(parent, profile.HasCleared(q.Id) ? L.T("battle.quest.stateDone") : L.T("battle.quest.stateOpen"), Ui.Caption, Ui.Dim, TextAnchor.LowerRight);
             due.rectTransform.TopLeft(x + width - 300, ly + 60, 296, 20);
         }
 
@@ -506,25 +507,25 @@ namespace ChainKnights.Client.Battle
             if (!selected)
                 portrait.GetComponentInChildren<Image>().color = new Color(0.8f, 0.8f, 0.8f);
 
-            var kind = Ui.Label(card.transform, "모험가 등록증", Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
+            var kind = Ui.Label(card.transform, L.T("battle.party.card"), Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
             kind.rectTransform.TopLeft(156, 16, 240, 16);
             var name = Ui.Heading(card.transform, CardText.JobName(job), Ui.H2 - 2, selected ? Ui.GoldHi : Ui.Text, TextAnchor.UpperLeft);
             name.rectTransform.TopLeft(156, 32, 240, 34);
-            var role = Ui.Label(card.transform, selected ? "내가 맡음" : "AI 동료", Ui.Caption, selected ? Ui.Good : Ui.Dim, TextAnchor.UpperRight, bold: true);
+            var role = Ui.Label(card.transform, selected ? L.T("battle.party.mine") : L.T("battle.party.ai"), Ui.Caption, selected ? Ui.Good : Ui.Dim, TextAnchor.UpperRight, bold: true);
             role.rectTransform.TopRight(16, 18, 120, 18);
 
             var deck = profile.DeckFor(job);
             double average = deck.CardIds.Count > 0 ? deck.CardIds.Average(id => CardCatalog.Get(id).Cost) : 0;
             int awakened = deck.CardIds.Count(id => CardCatalog.Get(id).IsAwakenedFor(job));
             string problem = DeckRules.Validate(profile, deck);
-            var meta = Ui.Label(card.transform, $"종족 : 인간  |  직업 : {CardText.JobName(job)}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+            var meta = Ui.Label(card.transform, L.F("battle.party.race", CardText.JobName(job)), Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
             meta.rectTransform.TopLeft(156, 72, 380, 18);
-            var id = Ui.Label(card.transform, $"ED : {1000 + (int)job * 137:0000}  ·  {JobRole(job)}", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+            var id = Ui.Label(card.transform, L.F("battle.party.id", 1000 + (int)job * 137, JobRole(job)), Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
             id.rectTransform.TopLeft(156, 92, 380, 18);
             Ui.Rule(card.transform, 156, 116, 380);
             var battleDeck = profile.BattleDeck(job);
-            string stats = problem == null ? $"HP {ArthurStats.MaxHp(job, battleDeck):N0} · 방어 {ArthurStats.Defense(job, battleDeck)}  ·  " : "";
-            var deckLine = Ui.Label(card.transform, problem != null ? problem : $"{stats}평균 코스트 {average:0.0}  ·  각성 {awakened}장",
+            string stats = problem == null ? L.F("battle.party.stats", ArthurStats.MaxHp(job, battleDeck), ArthurStats.Defense(job, battleDeck)) : "";
+            var deckLine = Ui.Label(card.transform, problem != null ? problem : L.F("battle.party.deckLine", stats, average, awakened),
                 Ui.Caption, problem != null ? Ui.Danger : Ui.Text, TextAnchor.UpperLeft, bold: problem != null);
             deckLine.rectTransform.TopLeft(156, 126, 380, 20);
 
@@ -542,10 +543,10 @@ namespace ChainKnights.Client.Battle
         {
             switch (job)
             {
-                case Job.Warrior: return "물리 딜러 · 단일·전체 공격, 행동 정지";
-                case Job.Guardian: return "서포터 · 방어력 업, 도발, 드로우";
-                case Job.Mage: return "마법 딜러 · 공격·방어 다운, 독";
-                default: return "힐러 · 회복, 피해 업, 상태이상 해제";
+                case Job.Warrior: return L.T("role.warrior");
+                case Job.Guardian: return L.T("role.guardian");
+                case Job.Mage: return L.T("role.mage");
+                default: return L.T("role.priest");
             }
         }
 
@@ -571,7 +572,7 @@ namespace ChainKnights.Client.Battle
             string problem = DeckRules.ValidateAll(profile);
             if (problem != null)
             {
-                Toast($"{problem} · 덱 편성에서 채워 주세요");
+                Toast(L.F("battle.deckProblem", problem));
                 return;
             }
             ClearScreens();
@@ -592,7 +593,7 @@ namespace ChainKnights.Client.Battle
             jobs.AddRange(Jobs.Where(j => j != myJob));
             var arthurs = jobs.Select((job, i) => new ArthurSetup
             {
-                Name = i == Me ? $"나 · {CardText.JobName(job)}" : CardText.JobName(job),
+                Name = i == Me ? L.F("battle.me", CardText.JobName(job)) : CardText.JobName(job),
                 Job = job,
                 MaxHp = ArthurStats.MaxHp(job, profile.BattleDeck(job)),
                 PhysicalDefense = ArthurStats.Defense(job, profile.BattleDeck(job)),
@@ -659,7 +660,7 @@ namespace ChainKnights.Client.Battle
             paper.AddShadow(0.5f, 4);
             var q = CurrentQuest;
             bool raid = q.Kind == QuestKind.Raid;
-            string kindText = raid ? "레이드 의뢰" : q.Kind == QuestKind.Dungeon ? "재료 던전" : q.IsBoss ? "기사 보스" : "노멀 퀘스트";
+            string kindText = raid ? L.T("battle.kind.raidQuest") : q.Kind == QuestKind.Dungeon ? L.T("battle.kind.dungeon") : q.IsBoss ? L.T("battle.kind.boss") : L.T("battle.kind.normal");
             var kind = Ui.Label(paper.transform, kindText, Ui.Caption, raid ? Ui.Wax : Bronze, TextAnchor.UpperLeft, bold: true);
             kind.rectTransform.TopLeft(22, 12, 220, 16);
             waveLabel = Ui.Label(paper.transform, "", Ui.Caption, Ui.PaperFaint, TextAnchor.UpperRight, bold: true);
@@ -724,7 +725,7 @@ namespace ChainKnights.Client.Battle
                 ring.color = Color.white.WithAlpha(0);
                 ring.rectTransform.Fill(inset: -3);
                 ring.raycastTarget = false;
-                var letter = Ui.Number(glyph.transform, CardText.ElementName(elements[i]), 12, Color.white, TextAnchor.MiddleCenter);
+                var letter = Ui.Number(glyph.transform, CardText.ElementGlyph(elements[i]), 12, Color.white, TextAnchor.MiddleCenter);
                 letter.AddOutline(0.7f, 1);
                 wheelGlyphs[elements[i]] = glyph.rectTransform;
             }
@@ -856,7 +857,7 @@ namespace ChainKnights.Client.Battle
             journalCompact.TopRight(24, 110, 300, 40);
             var tabPlate = Ui.Plate(journalCompact, "Plate", 0.9f, 5);
             tabPlate.rectTransform.Fill();
-            var tabTitle = Ui.Label(tabPlate.transform, "일지", Ui.Caption, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
+            var tabTitle = Ui.Label(tabPlate.transform, L.T("battle.journal"), Ui.Caption, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
             tabTitle.rectTransform.Inset(12, 0, 0, 0);
             journalLast = Ui.Label(tabPlate.transform, "", Ui.Caption, Ui.Text, TextAnchor.MiddleLeft);
             journalLast.rectTransform.Inset(46, 0, 28, 0);
@@ -873,7 +874,7 @@ namespace ChainKnights.Client.Battle
             paper.raycastTarget = false;
             paper.color = paper.color.WithAlpha(0.96f);
             paper.AddShadow(0.5f, 4);
-            var title = Ui.Heading(paper.transform, "모험 일지", Ui.Body, Ui.PaperInk, TextAnchor.UpperLeft);
+            var title = Ui.Heading(paper.transform, L.T("battle.journalFull"), Ui.Body, Ui.PaperInk, TextAnchor.UpperLeft);
             title.rectTransform.TopLeft(18, 12, 200, 22);
             Ui.Rule(paper.transform, 18, 40, 264, Ui.Hex("#C9B48A"));
             var page = Ui.Rect(paper.transform, "Page");
@@ -925,7 +926,7 @@ namespace ChainKnights.Client.Battle
             myHpFill = Ui.Bar(myBar, Ui.HpGreen);
             deckLabel = Ui.Label(controls, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
             deckLabel.rectTransform.BottomLeft(24, 44, 280, 18);
-            var keyHint = Ui.Label(controls, "1~5 카드 · ◀▶ 커서 · Space 고르기 · Enter 확정 · 패드 A 고르기 · Start 확정", Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
+            var keyHint = Ui.Label(controls, L.T("battle.keys"), Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
             keyHint.rectTransform.BottomLeft(40, 28, 520, 18);
 
             // 아래 가운데: COST n / m + 주화 열
@@ -947,8 +948,8 @@ namespace ChainKnights.Client.Battle
             signalHeader.rectTransform.BottomRight(160, 304, 316, 22);
             var signals = new[]
             {
-                (SignalKind.Attack, "공격 갈게"), (SignalKind.NeedDefense, "방어 부탁"), (SignalKind.NeedHeal, "회복 부탁"),
-                (SignalKind.Buff, "버프 걸게"), (SignalKind.FocusPart, "부위 노리자"), (SignalKind.Chain, "체인 가자"),
+                (SignalKind.Attack, L.T("signal.attack")), (SignalKind.NeedDefense, L.T("signal.defense")), (SignalKind.NeedHeal, L.T("signal.heal")),
+                (SignalKind.Buff, L.T("signal.buff")), (SignalKind.FocusPart, L.T("signal.part")), (SignalKind.Chain, L.T("signal.chain")),
             };
             for (int i = 0; i < signals.Length; i++)
             {
@@ -966,9 +967,9 @@ namespace ChainKnights.Client.Battle
             }
 
             // 둥근 패스(파랑)와 확정(빨강)
-            confirmButton = Ui.RoundButton(controls, "확정", 34, Ui.Wax, Confirm, out confirmLabel);
+            confirmButton = Ui.RoundButton(controls, L.T("battle.confirm"), 34, Ui.Wax, Confirm, out confirmLabel);
             ((RectTransform)confirmButton.transform).BottomRight(44, 84, 150, 150);
-            passButton = Ui.RoundButton(controls, "패스", Ui.Body, Ui.Hex("#2F6FB5"), Pass, out _);
+            passButton = Ui.RoundButton(controls, L.T("battle.pass"), Ui.Body, Ui.Hex("#2F6FB5"), Pass, out _);
             ((RectTransform)passButton.transform).BottomRight(44, 254, 92, 92);
         }
 
@@ -1007,7 +1008,7 @@ namespace ChainKnights.Client.Battle
             foreach (var bubble in bubbles)
                 bubble.gameObject.SetActive(false);
 
-            Log($"<color=#8A6A3A>— {session.Turn}턴 · 코스트 {session.Cost} —</color>");
+            Log(L.F("battle.turnLog", session.Turn, session.Cost));
             SyncShown();
             RebuildIntents();
             RebuildHand();
@@ -1015,7 +1016,7 @@ namespace ChainKnights.Client.Battle
             StartCoroutine(FadeGroup(handGroup, 1, 0.25f));
             StartCoroutine(FadeGroup(controlsGroup, 1, 0.25f));
             handGroup.interactable = controlsGroup.interactable = true;
-            StartCoroutine(Banner($"TURN {session.Turn}", Ui.Gold, 0.45f, $"코스트 {session.Cost}", small: true));
+            StartCoroutine(Banner(L.F("battle.turnBanner", session.Turn), Ui.Gold, 0.45f, L.F("battle.costSub", session.Cost), small: true));
             TutorialOnTurn(session.Turn);
         }
 
@@ -1084,7 +1085,7 @@ namespace ChainKnights.Client.Battle
         {
             if (timeLeft <= 0)
             {
-                Log("<color=#9B2F25>시간 초과</color>");
+                Log(L.T("battle.timeout"));
                 // 시간이 끝나면 고르던 카드를 그대로 내고, 낼 수 없으면 넘긴다.
                 if (session.Arthurs[Me].IsAlive && !session.HasSubmitted(Me) && !session.Submit(Me, BuildPlays()).Success)
                     session.Submit(Me, Array.Empty<CardPlay>());
@@ -1125,7 +1126,7 @@ namespace ChainKnights.Client.Battle
                 return;
             if (PickedCost + card.Card.Cost > session.Cost)
             {
-                Toast($"코스트가 부족합니다 ({PickedCost + card.Card.Cost}/{session.Cost})");
+                Toast(L.F("battle.toast.cost", PickedCost + card.Card.Cost, session.Cost));
                 return;
             }
             picked.Add(instanceId);
@@ -1159,7 +1160,7 @@ namespace ChainKnights.Client.Battle
                 return;
             if (picked.Count == 0)
             {
-                Toast("낼 카드를 고르세요 · 넘기려면 패스");
+                Toast(L.T("battle.toast.pick"));
                 return;
             }
             var result = session.Submit(Me, BuildPlays());
@@ -1214,13 +1215,13 @@ namespace ChainKnights.Client.Battle
             var enemy = session.Enemies[enemyIndex];
             if (!enemy.IsAlive)
             {
-                Toast("이미 쓰러진 적입니다");
+                Toast(L.T("battle.toast.dead"));
                 return;
             }
             var part = enemy.Part(partIndex);
             if (part != null && part.IsDestroyed)
             {
-                Toast("이미 파괴된 부위입니다");
+                Toast(L.T("battle.toast.partGone"));
                 return;
             }
             enemyTarget = TargetRef.Enemy(enemyIndex, partIndex);
@@ -1233,7 +1234,7 @@ namespace ChainKnights.Client.Battle
                 return;
             if (!session.Arthurs[index].IsAlive)
             {
-                Toast("쓰러진 아군은 고를 수 없습니다");
+                Toast(L.T("battle.toast.allyDown"));
                 return;
             }
             allyTarget = index;
@@ -1263,7 +1264,7 @@ namespace ChainKnights.Client.Battle
                 var last = picked.Count > 0 ? session.Arthurs[Me].FindInHand(picked[picked.Count - 1]) : null;
                 if (last == null)
                 {
-                    Toast("체인할 속성의 카드를 먼저 고르세요");
+                    Toast(L.T("battle.toast.chainFirst"));
                     return;
                 }
                 element = last.Card.Element;
@@ -1273,7 +1274,7 @@ namespace ChainKnights.Client.Battle
                 part = enemyTarget.Part >= 0 ? enemyTarget.Part : FirstAlivePart();
                 if (part < 0)
                 {
-                    Toast("노릴 부위가 없습니다");
+                    Toast(L.T("battle.toast.noPart"));
                     return;
                 }
             }
@@ -1332,15 +1333,15 @@ namespace ChainKnights.Client.Battle
         {
             switch (signal.Kind)
             {
-                case SignalKind.Attack: return "공격 갈게";
-                case SignalKind.NeedDefense: return "방어 부탁";
-                case SignalKind.NeedHeal: return "회복 부탁";
-                case SignalKind.Buff: return "버프 걸게";
+                case SignalKind.Attack: return L.T("signal.attack");
+                case SignalKind.NeedDefense: return L.T("signal.defense");
+                case SignalKind.NeedHeal: return L.T("signal.heal");
+                case SignalKind.Buff: return L.T("signal.buff");
                 case SignalKind.FocusPart:
                     var part = session.Enemies.Select(e => e.Part(signal.PartIndex)).FirstOrDefault(p => p != null);
-                    return $"{(part != null ? part.Name : "부위")} 노리자";
+                    return L.F("signal.partAt", part != null ? part.Name : L.T("signal.partWord"));
                 default:
-                    return $"{CardText.ElementName(signal.Element ?? Element.Fire)} 체인 가자";
+                    return L.F("signal.chainAt", CardText.ElementName(signal.Element ?? Element.Fire));
             }
         }
 
@@ -1377,7 +1378,7 @@ namespace ChainKnights.Client.Battle
                 if (pair.Key.part < 0)
                 {
                     int hp = shownEnemyHp[pair.Key.enemy];
-                    string status = PartyWidget.StatusText(enemy) + (enemy.StunTurns > 0 ? " 정지" : "");
+                    string status = PartyWidget.StatusText(enemy) + (enemy.StunTurns > 0 ? " " + L.T("battle.stun") : "");
                     pair.Value.Refresh(hp, enemy.MaxHp, status.Trim(), hp <= 0, isTarget);
                 }
                 else
@@ -1390,27 +1391,27 @@ namespace ChainKnights.Client.Battle
 
             turnLabel.text = $"TURN {session.Turn}";
             if (waveLabel != null)
-                waveLabel.text = session.WaveCount > 1 ? $"무리 {session.Wave} / {session.WaveCount}" : "";
+                waveLabel.text = session.WaveCount > 1 ? L.F("battle.wave", session.Wave, session.WaveCount) : "";
             int remaining = session.Cost - PickedCost;
             costLabel.text = $"COST  {remaining} / {session.Cost}";
             RebuildCoins(remaining, session.Cost);
             var me = session.Arthurs[Me];
-            deckLabel.text = $"덱 {me.DrawPileCount} · 버림 {me.DiscardCount}";
+            deckLabel.text = L.F("battle.deckCount", me.DrawPileCount, me.DiscardCount);
             myHpLabel.text = shownArthurHp[Me].ToString("N0");
             Ui.SetBar(myHpFill, shownArthurHp[Me] / (float)me.MaxHp);
             RefreshCharacterHud();
             RefreshElementWheel();
             int signalsLeft = BattleRules.SignalsPerTurn - session.Signals.Count(s => s.ArthurIndex == Me);
-            signalHeader.text = $"신호 · 남은 {signalsLeft}";
+            signalHeader.text = L.F("battle.signals", signalsLeft);
 
             bool locked = MyTurnLocked;
             confirmButton.interactable = !locked;
             passButton.interactable = !locked;
             foreach (var button in signalButtons)
                 button.interactable = planning && me.IsAlive && signalsLeft > 0;
-            confirmLabel.text = !me.IsAlive ? "쓰러짐"
-                : session.HasSubmitted(Me) && planning ? "대기"
-                : "확정";
+            confirmLabel.text = !me.IsAlive ? L.T("battle.down")
+                : session.HasSubmitted(Me) && planning ? L.T("battle.wait")
+                : L.T("battle.confirm");
         }
 
         /// <summary>남은 코스트만큼 밝은 주화, 고른 카드에 쓴 만큼은 흐린 주화.</summary>
@@ -1435,7 +1436,7 @@ namespace ChainKnights.Client.Battle
             {
                 if (enemy.StunTurns > 0)
                 {
-                    pieces[(enemy.Index, -1)].AddToken("행동 정지", false);
+                    pieces[(enemy.Index, -1)].AddToken(L.T("battle.stun"), false);
                     continue;
                 }
                 foreach (var intent in enemy.Intents)
@@ -1453,13 +1454,13 @@ namespace ChainKnights.Client.Battle
         private string IntentText(EnemyAction action, int targetIndex)
         {
             if (action.Kind == EnemyActionKind.PowerUp)
-                return $"▲ {action.Name} +{action.Power}";
-            string stat = action.Stat == StatType.Magic ? "마법" : "물리";
-            string target = action.TargetsAll ? "전체"
-                : targetIndex == Me ? "나"
+                return L.F("battle.intent.powerUp", action.Name, action.Power);
+            string stat = action.Stat == StatType.Magic ? L.T("stat.magic") : L.T("stat.physical");
+            string target = action.TargetsAll ? L.T("battle.intent.all")
+                : targetIndex == Me ? L.T("battle.intent.me")
                 : targetIndex >= 0 ? CardText.JobName(session.Arthurs[targetIndex].Job)
                 : "?";
-            return $"{stat} {action.Power:N0} → {target}";
+            return L.F("battle.intent.attack", stat, action.Power, target);
         }
 
         private void PulseTelegraphs()
@@ -1539,7 +1540,7 @@ namespace ChainKnights.Client.Battle
             }
 
             if (hand.Count == 0)
-                Ui.Label(handArea, "손패 없음", 22, Ui.Dim, TextAnchor.MiddleCenter);
+                Ui.Label(handArea, L.T("battle.noHand"), 22, Ui.Dim, TextAnchor.MiddleCenter);
             if (padCursor >= hand.Count)
                 padCursor = hand.Count - 1;
             if (padCursor >= 0)
@@ -1647,13 +1648,13 @@ namespace ChainKnights.Client.Battle
                         StartCoroutine(ChainLinks(row, slots[linked[k]], slots[linked[k + 1]], Ui.ElementColor(chain.Element)));
                     foreach (int i in linked)
                     {
-                        StartCoroutine(SlamStamp(slots[i], "연계", Ui.Wax, 104, 28, UnityEngine.Random.Range(-14f, 14f)));
+                        StartCoroutine(SlamStamp(slots[i], L.T("stamp.chain"), Ui.Wax, 104, 28, UnityEngine.Random.Range(-14f, 14f)));
                         yield return new WaitForSeconds(0.12f);
                     }
                     bestChainThisBattle = Mathf.Max(bestChainThisBattle, chain.Chain);
-                    Log($"<color=#8A5A1A><b>{CardText.ElementName(chain.Element)} {chain.Chain}체인 ×{BattleRules.ChainMultiplier(chain.Chain):0.0}</b></color>");
-                    yield return Banner($"{CardText.ElementName(chain.Element)}속성  {chain.Chain} CHAIN", Ui.ElementColor(chain.Element), 0.75f,
-                        $"피해·회복 ×{BattleRules.ChainMultiplier(chain.Chain):0.0}", fx: "Effects/fx_chain");
+                    Log(L.F("battle.chainLog", CardText.ElementName(chain.Element), chain.Chain, BattleRules.ChainMultiplier(chain.Chain)));
+                    yield return Banner(L.F("battle.chainBanner", CardText.ElementName(chain.Element), chain.Chain), Ui.ElementColor(chain.Element), 0.75f,
+                        L.F("battle.chainSub", BattleRules.ChainMultiplier(chain.Chain)), fx: "Effects/fx_chain");
                 }
             }
 
@@ -1703,8 +1704,8 @@ namespace ChainKnights.Client.Battle
                 Sound.Play(won ? "sfx_victory" : "sfx_defeat");
                 if (won)
                     Particles(battleLayer, Ui.GoldHi, 30, 500, rise: true);
-                yield return Banner(won ? "QUEST COMPLETE" : "QUEST FAILED", won ? Ui.GoldHi : Ui.Wax, 1.1f,
-                    won ? $"{CurrentQuest.Name} 토벌 완료" : "모든 동료가 쓰러졌다…");
+                yield return Banner(won ? L.T("battle.win") : L.T("battle.lose"), won ? Ui.GoldHi : Ui.Wax, 1.1f,
+                    won ? L.F("battle.winSub", CurrentQuest.Name) : L.T("battle.loseSub"));
                 ShowResult();
             }
             else
@@ -1746,7 +1747,7 @@ namespace ChainKnights.Client.Battle
                             Sound.Play("sfx_critical");
                             StartCoroutine(Shake(10, 0.25f));
                             yield return HitStop(0.09f);
-                            Float(piece.Shape, $"치명 {e.Value:N0}!", Ui.GoldHi, 46);
+                            Float(piece.Shape, L.F("battle.crit", e.Value), Ui.GoldHi, 46);
                         }
                         else
                         {
@@ -1784,12 +1785,12 @@ namespace ChainKnights.Client.Battle
                     {
                         shownEnemyHp[e.TargetIndex] = Mathf.Max(0, shownEnemyHp[e.TargetIndex] - e.Value);
                         damageDealt += e.Value;
-                        Float(PieceFor(e.TargetIndex, -1).Shape, $"독 {e.Value:N0}", Hex("#B48CE0"), 30);
+                        Float(PieceFor(e.TargetIndex, -1).Shape, L.F("battle.poison", e.Value), Hex("#B48CE0"), 30);
                     }
                     else
                     {
                         shownArthurHp[e.TargetIndex] = Mathf.Max(0, shownArthurHp[e.TargetIndex] - e.Value);
-                        Float(partyFloatAt[e.TargetIndex], $"독 {e.Value:N0}", Hex("#B48CE0"), 28);
+                        Float(partyFloatAt[e.TargetIndex], L.F("battle.poison", e.Value), Hex("#B48CE0"), 28);
                     }
                     Log(e.Message);
                     yield return new WaitForSeconds(0.2f);
@@ -1810,13 +1811,13 @@ namespace ChainKnights.Client.Battle
                 }
 
                 case BattleEventType.DrawQueued:
-                    Float(partyFloatAt[e.TargetIndex], $"드로우 +{e.Value}", Ui.Text, 22, 40);
+                    Float(partyFloatAt[e.TargetIndex], L.F("battle.draw", e.Value), Ui.Text, 22, 40);
                     Log(e.Message);
                     yield return new WaitForSeconds(0.1f);
                     break;
 
                 case BattleEventType.Stunned:
-                    Float(PieceFor(e.TargetIndex, -1).Shape, "행동 정지!", Ui.GoldHi, 34, 50);
+                    Float(PieceFor(e.TargetIndex, -1).Shape, L.T("battle.stunned"), Ui.GoldHi, 34, 50);
                     Log($"<b>{e.Message}</b>");
                     yield return new WaitForSeconds(0.3f);
                     break;
@@ -1833,7 +1834,7 @@ namespace ChainKnights.Client.Battle
                     StartCoroutine(Shake(16, 0.4f));
                     yield return HitStop(0.12f);
                     Sound.Play("sfx_part_break");
-                    StartCoroutine(SlamStamp(StampAnchor(piece.Shape), "격파", Ui.Wax, 150, 40, -12));
+                    StartCoroutine(SlamStamp(StampAnchor(piece.Shape), L.T("stamp.break"), Ui.Wax, 150, 40, -12));
                     Float(piece.Shape, "BREAK!", Ui.GoldHi, 60, 110);
                     Log($"<color=#8A5A1A><b>{e.Message}</b></color>");
                     yield return new WaitForSeconds(0.8f);
@@ -1850,7 +1851,7 @@ namespace ChainKnights.Client.Battle
                     }
                     RefreshView();
                     var piece = PieceFor(e.TargetIndex, -1);
-                    StartCoroutine(SlamStamp(StampAnchor(piece.Shape), "토벌", Ui.Wax, 140, 38, 10));
+                    StartCoroutine(SlamStamp(StampAnchor(piece.Shape), L.T("stamp.kill"), Ui.Wax, 140, 38, 10));
                     Log($"<b>{e.Message}</b>");
                     yield return new WaitForSeconds(0.5f);
                     break;
@@ -1858,7 +1859,7 @@ namespace ChainKnights.Client.Battle
 
                 case BattleEventType.ArthurDown:
                     shownArthurHp[e.TargetIndex] = 0;
-                    Float(partyFloatAt[e.TargetIndex], "쓰러짐", Ui.Danger, 30, 30);
+                    Float(partyFloatAt[e.TargetIndex], L.T("battle.down"), Ui.Danger, 30, 30);
                     Log($"<color=#9B2F25><b>{e.Message}</b></color>");
                     yield return new WaitForSeconds(0.35f);
                     break;
@@ -1887,7 +1888,7 @@ namespace ChainKnights.Client.Battle
 
                 case BattleEventType.EnemyActionCanceled:
                     Log($"<color=#8A5A1A>{e.Message}</color>");
-                    yield return Banner("행동 취소!", Ui.Gold, 0.5f, e.Message, small: true);
+                    yield return Banner(L.T("battle.canceled"), Ui.Gold, 0.5f, e.Message, small: true);
                     break;
 
                 case BattleEventType.BattleEnded:
@@ -1945,7 +1946,7 @@ namespace ChainKnights.Client.Battle
             lastReward = victory ? profile.ApplyReward(q) : new List<(string, string)>();
             var records = profile.RecordBattle(q.Id, victory, session.Turn, bestChainThisBattle, damageDealt);
             foreach (var (rname, rvalue) in records)
-                lastReward.Add(($"신기록 · {rname}", rvalue));
+                lastReward.Add((L.F("result.record", rname), rvalue));
             ProfileStore.Save(profile);
             var dim = Ui.Box(overlayLayer, "Dim", Ui.Ink.WithAlpha(0.7f), 1);
             dim.rectTransform.Fill();
@@ -1964,7 +1965,7 @@ namespace ChainKnights.Client.Battle
             verdict.rectTransform.At(0.5f, 0.5f, 0, 364, 800, 40);
             verdict.AddShadow(0.7f, 2);
 
-            var title = Ui.Heading(paper.transform, "보수 정산서", Ui.H1 - 4, Ui.PaperInk, TextAnchor.UpperCenter);
+            var title = Ui.Heading(paper.transform, L.T("result.title"), Ui.H1 - 4, Ui.PaperInk, TextAnchor.UpperCenter);
             title.rectTransform.offsetMax = new Vector2(0, -40);
             var rule = Ui.Box(paper.transform, "Rule", Ui.Hex("#C9B48A"), 1);
             rule.rectTransform.Fill(0, 1, 1, 1);
@@ -1974,9 +1975,9 @@ namespace ChainKnights.Client.Battle
             int alive = session.Arthurs.Count(a => a.IsAlive);
             var lines = new List<(string, string)>
             {
-                ("의뢰", q.Name),
-                ("결과", victory ? "토벌 완료" : "토벌 실패"),
-                ("걸린 턴", $"{session.Turn}턴 · 생존 {alive} / {session.Arthurs.Count} · 피해 {damageDealt:N0}"),
+                (L.T("result.quest"), q.Name),
+                (L.T("result.result"), victory ? L.T("result.won") : L.T("result.lost")),
+                (L.T("result.turns"), L.F("result.turnsValue", session.Turn, alive, session.Arthurs.Count, damageDealt)),
             };
             for (int i = 0; i < lines.Count; i++)
             {
@@ -1986,7 +1987,7 @@ namespace ChainKnights.Client.Battle
                 value.rectTransform.At(0, 1, 380, -128 - i * 36, 400, 30);
             }
             Ui.Rule(paper.transform, 48, 248, 544, Ui.Hex("#C9B48A"));
-            var rewardTitle = Ui.Label(paper.transform, victory ? "보수" : "보수 없음 · 다시 도전하세요", Ui.Small, Ui.PaperFaint, TextAnchor.MiddleLeft, bold: true);
+            var rewardTitle = Ui.Label(paper.transform, victory ? L.T("result.reward") : L.T("result.noReward"), Ui.Small, Ui.PaperFaint, TextAnchor.MiddleLeft, bold: true);
             rewardTitle.rectTransform.TopLeft(50, 258, 300, 24);
             if (!victory)
             {
@@ -2004,17 +2005,17 @@ namespace ChainKnights.Client.Battle
 
             var stampAt = Ui.Rect(paper.transform, "StampAt");
             stampAt.At(1, 0, -110, 90, 10, 10);
-            StartCoroutine(SlamStamp(stampAt, victory ? "완료" : "재도전", victory ? Ui.Wax : Bronze, 170, victory ? 46 : 34, -14, 0.45f));
+            StartCoroutine(SlamStamp(stampAt, victory ? L.T("stamp.done") : L.T("stamp.retry"), victory ? Ui.Wax : Bronze, 170, victory ? 46 : 34, -14, 0.45f));
 
             // 이겼으면 다음 의뢰로, 졌으면 다시 하기가 주요 버튼
             var next = victory ? QuestCatalog.NextNormal(profile.ClearedQuests) : null;
             bool hasNext = next != null && next != q && QuestCatalog.IsUnlocked(next, profile.ClearedQuests);
-            var primary = Ui.PrimaryButton(overlayLayer, hasNext ? $"다음 의뢰 · {next.Name.Split('·').Last().Trim()}" : "다시 하기", Ui.Body,
+            var primary = Ui.PrimaryButton(overlayLayer, hasNext ? L.F("result.next", next.Name.Split('·').Last().Trim()) : L.T("result.again"), Ui.Body,
                 hasNext ? (Action)(() => { quest = next; setupRegion = null; ShowSetup(); }) : StartBattle, out _);
             ((RectTransform)primary.transform).At(0.5f, 0.5f, -236, -300, hasNext ? 320 : 200, 52);
-            var back = Ui.FrameButton(overlayLayer, "출격 준비", Ui.Body, ShowSetup, out _);
+            var back = Ui.FrameButton(overlayLayer, L.T("result.setup"), Ui.Body, ShowSetup, out _);
             ((RectTransform)back.transform).At(0.5f, 0.5f, hasNext ? 60 : 0, -300, 200, 52);
-            var home = Ui.FrameButton(overlayLayer, "접수대로", Ui.Body, ShowHome, out _);
+            var home = Ui.FrameButton(overlayLayer, L.T("result.home"), Ui.Body, ShowHome, out _);
             ((RectTransform)home.transform).At(0.5f, 0.5f, hasNext ? 296 : 236, -300, 200, 52);
 
             StartCoroutine(Pop(sheet));
@@ -2030,12 +2031,12 @@ namespace ChainKnights.Client.Battle
             int strongCards = myDeck.Count(c => strong.Contains(c.Element));
             var lines = new List<string>();
             if (strongCards <= 2)
-                lines.Add($"- 적은 {string.Join("·", enemyElements.Select(CardText.ElementName))} 속성. 내 덱에 유리한 속성({string.Join("·", strong.Select(CardText.ElementName))}) 카드가 {strongCards}장뿐이에요.");
+                lines.Add(L.F("result.hint.element", string.Join("·", enemyElements.Select(CardText.ElementName)), string.Join("·", strong.Select(CardText.ElementName)), strongCards));
             if (session.Turn <= 3)
-                lines.Add("- 3턴 안에 무너졌어요. 수호자 덱에 방어 카드를, 사제 덱에 회복 카드를 더 넣어 보세요.");
+                lines.Add(L.T("result.hint.fast"));
             else
-                lines.Add("- 오래 버텼지만 화력이 모자랐어요. 같은 속성을 몰아 체인을 노리고, 도감에서 카드를 강화해 보세요.");
-            lines.Add("- 재료 던전은 언제든 열려 있어요. 강화 재료를 모아 덱을 키운 뒤 다시 도전하세요.");
+                lines.Add(L.T("result.hint.slow"));
+            lines.Add(L.T("result.hint.dungeon"));
             return string.Join("\n", lines);
         }
 

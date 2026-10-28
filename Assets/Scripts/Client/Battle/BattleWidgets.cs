@@ -4,6 +4,7 @@ using System.Linq;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -26,7 +27,7 @@ namespace ChainKnights.Client.Battle
                 ViewerJob = arthurJob,
                 Selected = selected,
                 ShowLevel = false,
-                Strip = selected ? "선택 완료" : !usable ? "코스트 부족" : null,
+                Strip = selected ? L.T("widget.picked") : !usable ? L.T("widget.noCost") : null,
                 StripColor = selected ? Ui.Hex("#2E7D5B").WithAlpha(0.9f) : Ui.Wax.WithAlpha(0.88f),
             };
             var root = CardFace.Build(parent, def, Width, Height, options);
@@ -177,14 +178,14 @@ namespace ChainKnights.Client.Battle
             {
                 readyBadge.gameObject.SetActive(true);
                 readyBadge.color = Ui.Wax.WithAlpha(0.9f);
-                readyLabel.text = "쓰러짐";
+                readyLabel.text = L.T("widget.down");
                 readyLabel.color = Color.white;
             }
             else if (planning)
             {
                 readyBadge.gameObject.SetActive(true);
                 readyBadge.color = submitted ? Ui.Hex("#2E7D5B") : Ui.Hex("#2B2C34");
-                readyLabel.text = submitted ? "선택 완료" : "선택 중";
+                readyLabel.text = submitted ? L.T("widget.picked") : L.T("widget.picking");
                 readyLabel.color = submitted ? Color.white : Ui.Dim;
             }
             else
@@ -225,13 +226,13 @@ namespace ChainKnights.Client.Battle
         {
             switch (kind)
             {
-                case EffectKind.DamageUp: return "공격↑";
-                case EffectKind.DefenseUp: return "방어↑";
-                case EffectKind.DamageDown: return "공격↓";
-                case EffectKind.DefenseDown: return "방어↓";
-                case EffectKind.Poison: return "독";
-                case EffectKind.HealOverTime: return "재생";
-                case EffectKind.HealBoost: return "회복↑";
+                case EffectKind.DamageUp: return L.T("status.atkUp");
+                case EffectKind.DefenseUp: return L.T("status.defUp");
+                case EffectKind.DamageDown: return L.T("status.atkDown");
+                case EffectKind.DefenseDown: return L.T("status.defDown");
+                case EffectKind.Poison: return L.T("status.poison");
+                case EffectKind.HealOverTime: return L.T("status.regen");
+                case EffectKind.HealBoost: return L.T("status.healUp");
                 default: return kind.ToString();
             }
         }
@@ -266,7 +267,7 @@ namespace ChainKnights.Client.Battle
         private RectTransform bar, namePlate;
 
         /// <summary>HP가 0일 때 보여줄 말. 부위는 "파괴됨", 본체는 "쓰러짐".</summary>
-        public string DestroyedText = "파괴됨";
+        public string DestroyedText = L.T("widget.destroyed");
 
         /// <summary>예고 빛 그림(fx_part_warning)을 쓰는지. 그림이면 발밑 고리, 아니면 뒤쪽 빛 상자.</summary>
         public bool GlowIsArt { get; private set; }
@@ -352,7 +353,7 @@ namespace ChainKnights.Client.Battle
             piece.hpLabel = Ui.Number(piece.Root, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleCenter);
             piece.hpLabel.rectTransform.At(0.5f, 0, x, top - 38, 260, 18);
 
-            piece.targetMark = Ui.Label(piece.Root, "▼ 대상", Ui.Small, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+            piece.targetMark = Ui.Label(piece.Root, L.T("widget.target"), Ui.Small, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
             piece.targetMark.rectTransform.At(0.5f, 0, x, top + 28, 200, 22);
             piece.targetMark.AddOutline(0.8f);
             piece.targetMark.gameObject.AddComponent<Bob>();
