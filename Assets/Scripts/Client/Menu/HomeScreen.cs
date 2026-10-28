@@ -3,6 +3,7 @@ using System.Collections;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -57,18 +58,18 @@ namespace ChainKnights.Client.Menu
             {
                 Ui.Heading(layer, "CHAIN KNIGHTS", Ui.H1, Ui.GoldHi).rectTransform.TopLeft(ColumnX, 100, 600, 60);
             }
-            var tagline = Ui.Label(layer, "모험가 길드 접수대", Ui.Small, Ui.Dim, TextAnchor.MiddleLeft);
+            var tagline = Ui.Label(layer, L.T("home.desk"), Ui.Small, Ui.Dim, TextAnchor.MiddleLeft);
             tagline.rectTransform.TopLeft(ColumnX + 380, 150, 400, 24);
 
             string deckProblem = DeckRules.ValidateAll(profile);
             var tiles = new[]
             {
-                new Tile { Eyebrow = "QUEST", Title = "혼자 출격", Status = deckProblem != null ? $"{deckProblem} · 덱 편성에서 채우기" : NextQuestStatus(profile), Icon = "Icons/icon_signal_attack", Primary = true, OnClick = actions.Solo },
-                new Tile { Eyebrow = "PLAZA", Title = "광장", Status = "준비 중 · 다른 모험가와 파티 모집", Icon = "Lobby/lobby_quest_board", OnClick = () => actions.Toast("광장(멀티플레이)은 준비 중입니다") },
-                new Tile { Eyebrow = "DECK", Title = "덱 편성", Status = $"직업마다 10장 · {CardText.JobName(profile.MainJob)} 조작", Icon = "Cards/card_back", OnClick = actions.Deck },
-                new Tile { Eyebrow = "SUPPLY", Title = "길드 보급", Status = $"카드 뽑기 · 길드 증표 {profile.Tokens}", Icon = "Gacha/gacha_chest", OnClick = actions.Gacha },
-                new Tile { Eyebrow = "ARCHIVE", Title = "카드 도감", Status = $"수집 {profile.Cards.Count} / {CardCatalog.All.Count} · 강화", Icon = "Icons/icon_signal_chain", OnClick = actions.Collection },
-                new Tile { Eyebrow = "OPTIONS", Title = "설정", Status = "소리 · 화면 · 전투 · 저장", Icon = "UI/ui_cost_coin", OnClick = actions.Settings },
+                new Tile { Eyebrow = "QUEST", Title = L.T("home.solo"), Status = deckProblem != null ? L.F("home.deckProblem", deckProblem) : NextQuestStatus(profile), Icon = "Icons/icon_signal_attack", Primary = true, OnClick = actions.Solo },
+                new Tile { Eyebrow = "PLAZA", Title = L.T("home.plaza"), Status = L.T("home.plazaStatus"), Icon = "Lobby/lobby_quest_board", OnClick = () => actions.Toast(L.T("home.plazaSoon")) },
+                new Tile { Eyebrow = "DECK", Title = L.T("home.deck"), Status = L.F("home.deckStatus", CardText.JobName(profile.MainJob)), Icon = "Cards/card_back", OnClick = actions.Deck },
+                new Tile { Eyebrow = "SUPPLY", Title = L.T("home.supply"), Status = L.F("home.supplyStatus", profile.Tokens), Icon = "Gacha/gacha_chest", OnClick = actions.Gacha },
+                new Tile { Eyebrow = "ARCHIVE", Title = L.T("home.archive"), Status = L.F("home.archiveStatus", profile.Cards.Count, CardCatalog.All.Count), Icon = "Icons/icon_signal_chain", OnClick = actions.Collection },
+                new Tile { Eyebrow = "OPTIONS", Title = L.T("home.settings"), Status = L.T("home.settingsStatus"), Icon = "UI/ui_cost_coin", OnClick = actions.Settings },
             };
 
             // 배치: 출격 타일은 가로 전체·높이 150, 나머지는 2열 그리드 높이 118
@@ -86,7 +87,7 @@ namespace ChainKnights.Client.Menu
 
             Registration(layer, profile);
 
-            var version = Ui.Label(layer, "CHAIN KNIGHTS · 기획 단계 빌드", Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.MiddleRight);
+            var version = Ui.Label(layer, L.T("home.build"), Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.MiddleRight);
             version.rectTransform.BottomRight(Ui.Margin, 10, 400, 18);
         }
 
@@ -94,7 +95,7 @@ namespace ChainKnights.Client.Menu
         {
             var next = ChainKnights.Core.Battle.QuestCatalog.NextNormal(profile.ClearedQuests);
             int total = ChainKnights.Core.Battle.QuestCatalog.All.Count;
-            return next != null ? $"다음 의뢰 · {next.Name}  ·  깬 의뢰 {profile.ClearedQuests.Count} / {total}" : $"모든 지역 완료 · 레이드와 재료 던전  ·  깬 의뢰 {profile.ClearedQuests.Count} / {total}";
+            return next != null ? L.F("home.nextQuest", next.Name, profile.ClearedQuests.Count, total) : L.F("home.allDone", profile.ClearedQuests.Count, total);
         }
 
         /// <summary>
@@ -110,12 +111,12 @@ namespace ChainKnights.Client.Menu
             // 말풍선 (접수원의 메모)
             string problem = DeckRules.ValidateAll(profile);
             string text = problem != null
-                ? $"{problem}. 덱 편성에서 채워 주세요."
+                ? L.F("home.memoProblem", problem)
                 : NextMemo(profile);
             var bubble = Ui.Bubble(layer, "Speech");
             bubble.rectTransform.TopLeft(470, 150, 380, 128);
             bubble.AddShadow(0.5f, 4);
-            var who = Ui.Label(bubble.transform, "마르그리트 · 길드 접수원", Ui.Caption, Ui.PaperInk, TextAnchor.UpperLeft, bold: true);
+            var who = Ui.Label(bubble.transform, L.T("home.clerk"), Ui.Caption, Ui.PaperInk, TextAnchor.UpperLeft, bold: true);
             who.rectTransform.TopLeft(22, 14, 300, 16);
             var body = Ui.Label(bubble.transform, text, Ui.Small, problem != null ? Ui.Wax : Ui.Hex("#2B2A30"), TextAnchor.UpperLeft);
             body.rectTransform.Inset(22, 24, 18, 34);
@@ -126,10 +127,10 @@ namespace ChainKnights.Client.Menu
         {
             var next = ChainKnights.Core.Battle.QuestCatalog.NextNormal(profile.ClearedQuests);
             if (next == null)
-                return "지역 의뢰를 모두 끝냈어요. 레이드와 재료 던전이 기다리고 있어요.";
+                return L.T("home.memoAllDone");
             if (profile.ClearedQuests.Count == 0)
-                return $"어서 오세요. 첫 의뢰 「{next.Name}」가 게시판에 붙어 있어요. 혼자 출격으로 시작해 보세요.";
-            return next.IsBoss ? $"「{next.Name}」 의뢰예요. 기사를 처음 쓰러뜨리면 전리품 카드를 받아요." : $"다음 의뢰는 「{next.Name}」예요. 보수로 강화 재료를 받아요.";
+                return L.F("home.memoFirst", next.Name);
+            return next.IsBoss ? L.F("home.memoBoss", next.Name) : L.F("home.memoNext", next.Name);
         }
 
         /// <summary>천천히 숨 쉬듯 위아래로 2px.</summary>
@@ -205,9 +206,9 @@ namespace ChainKnights.Client.Menu
         {
             var items = new[]
             {
-                ("골드", profile.Gold.ToString("N0"), "UI/ui_cost_coin", Ui.Gold),
-                ("길드 증표", profile.Tokens.ToString("N0"), "UI/ui_wax_seal", Ui.Wax),
-                ("강화 재료", profile.Materials.ToString("N0"), "Icons/icon_skill_support", Ui.ElementColor(Element.Ice)),
+                (L.T("home.gold"), profile.Gold.ToString("N0"), "UI/ui_cost_coin", Ui.Gold),
+                (L.T("home.tokens"), profile.Tokens.ToString("N0"), "UI/ui_wax_seal", Ui.Wax),
+                (L.T("home.materials"), profile.Materials.ToString("N0"), "Icons/icon_skill_support", Ui.ElementColor(Element.Ice)),
             };
             const float itemWidth = 200;
             var plate = Ui.Plate(layer, "Wallet", 0.88f, 5);
@@ -252,12 +253,12 @@ namespace ChainKnights.Client.Menu
             var portrait = Ui.Portrait(card.transform, profile.MainJob, 66, 4);
             portrait.rectTransform.At(0, 0.5f, 48, 0, 66, 66);
 
-            var kind = Ui.Label(card.transform, "모험가 등록증", Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
+            var kind = Ui.Label(card.transform, L.T("home.card"), Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
             kind.rectTransform.TopLeft(96, 12, 280, 16);
             var name = Ui.Label(card.transform, $"{profile.Name} · {CardText.JobName(profile.MainJob)}", Ui.Body, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
             name.rectTransform.TopLeft(96, 30, 280, 24);
-            string record = profile.BattlesWon + profile.BattlesLost > 0 ? $" · 토벌 {profile.BattlesWon}승 {profile.BattlesLost}패" + (profile.BestChain >= 2 ? $" · 최대 {profile.BestChain}체인" : "") : "";
-            var info = Ui.Label(card.transform, $"Lv {profile.AdventurerLevel} · 명성 {profile.Renown:N0}{record}", Ui.Caption, Ui.Text, TextAnchor.UpperLeft);
+            string record = profile.BattlesWon + profile.BattlesLost > 0 ? L.F("home.record", profile.BattlesWon, profile.BattlesLost) + (profile.BestChain >= 2 ? L.F("home.bestChain", profile.BestChain) : "") : "";
+            var info = Ui.Label(card.transform, L.F("home.level", profile.AdventurerLevel, profile.Renown) + record, Ui.Caption, Ui.Text, TextAnchor.UpperLeft);
             info.rectTransform.TopLeft(96, 56, 280, 16);
             var barRect = Ui.Rect(card.transform, "Progress");
             barRect.TopLeft(96, 76, 260, 6);

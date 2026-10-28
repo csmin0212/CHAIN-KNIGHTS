@@ -11,6 +11,9 @@ namespace ChainKnights.Core.Cards
 
         public static string ElementName(Element element) => L.T("element." + element.ToString().ToLowerInvariant());
 
+        /// <summary>카드 모서리의 속성 한 글자 (한국어는 화·빙·풍·광·암, 영어는 F·I·W·L·D).</summary>
+        public static string ElementGlyph(Element element) => L.T("glyph." + element.ToString().ToLowerInvariant());
+
         public static string CategoryName(SkillCategory category) => L.T("category." + category.ToString().ToLowerInvariant());
 
         public static string Stars(int rarity) => new string('★', rarity);

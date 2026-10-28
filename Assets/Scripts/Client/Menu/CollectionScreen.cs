@@ -6,6 +6,7 @@ using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -51,7 +52,7 @@ namespace ChainKnights.Client.Menu
         public void Build(Transform layer)
         {
             Ui.Backdrop(layer, 0.82f);
-            Ui.Header(layer, "카드 도감", "출시 카드 84장 · 고른 카드는 오른쪽에서 강화한다", "◀ 접수대", onBack);
+            Ui.Header(layer, L.T("archive.title"), L.T("archive.subtitle"), L.T("ui.back"), onBack);
 
             BuildColumn(layer);
             BuildGrid(layer);
@@ -67,7 +68,7 @@ namespace ChainKnights.Client.Menu
 
         private void BuildColumn(Transform layer)
         {
-            Ui.Section(layer, "수집", ColumnX, Top, ColumnWidth);
+            Ui.Section(layer, L.T("archive.collected"), ColumnX, Top, ColumnWidth);
             countLabel = Ui.Number(layer, "", Ui.H3, Ui.GoldHi);
             countLabel.rectTransform.TopLeft(ColumnX, Top + 26, ColumnWidth, 30);
             var total = Ui.Label(layer, $"/ {CardCatalog.All.Count}", Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
@@ -76,14 +77,14 @@ namespace ChainKnights.Client.Menu
             barRect.TopLeft(ColumnX, Top + 62, ColumnWidth, 10);
             countFill = Ui.Bar(barRect, Ui.Gold);
 
-            goldLabel = WalletRow(layer, "골드", "UI/ui_cost_coin", Top + 88);
-            materialLabel = WalletRow(layer, "강화 재료", "Icons/icon_skill_support", Top + 136);
+            goldLabel = WalletRow(layer, L.T("archive.gold"), "UI/ui_cost_coin", Top + 88);
+            materialLabel = WalletRow(layer, L.T("archive.materials"), "Icons/icon_skill_support", Top + 136);
 
-            Ui.Section(layer, "직업", ColumnX, Top + 192, ColumnWidth);
+            Ui.Section(layer, L.T("archive.job"), ColumnX, Top + 192, ColumnWidth);
             jobColumn = Ui.Rect(layer, "Jobs");
             jobColumn.TopLeft(ColumnX, Top + 218, ColumnWidth, 6 * 72);
 
-            Ui.Section(layer, "속성", ColumnX, Top + 666, ColumnWidth);
+            Ui.Section(layer, L.T("archive.element"), ColumnX, Top + 666, ColumnWidth);
             elementRows = Ui.Rect(layer, "Elements");
             elementRows.TopLeft(ColumnX, Top + 692, ColumnWidth, 80);
         }
@@ -108,7 +109,7 @@ namespace ChainKnights.Client.Menu
         {
             Ui.Clear(jobColumn);
             float y = 0;
-            JobRow(jobColumn, "전체", null, jobFilter == null, y, () => jobFilter = null);
+            JobRow(jobColumn, L.T("archive.all"), null, jobFilter == null, y, () => jobFilter = null);
             y += 72;
             foreach (var job in PlayerProfile.Jobs.Concat(new[] { Job.None }))
             {
@@ -118,7 +119,7 @@ namespace ChainKnights.Client.Menu
             }
 
             Ui.Clear(elementRows);
-            var all = Ui.Chip(elementRows, "모든 속성", elementFilter == null, () => PickElement(null), ColumnWidth);
+            var all = Ui.Chip(elementRows, L.T("archive.allElements"), elementFilter == null, () => PickElement(null), ColumnWidth);
             ((RectTransform)all.transform).TopLeft(0, 0, ColumnWidth, 32);
             float chipWidth = (ColumnWidth - 4 * 8) / 5f;
             int i = 0;
@@ -275,7 +276,7 @@ namespace ChainKnights.Client.Menu
             }
             if (cards.Count == 0)
             {
-                var empty = Ui.Label(gridContent, "조건에 맞는 카드가 없습니다", Ui.Small, Ui.Dim, TextAnchor.UpperCenter);
+                var empty = Ui.Label(gridContent, L.T("archive.noMatch"), Ui.Small, Ui.Dim, TextAnchor.UpperCenter);
                 empty.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 empty.rectTransform.Fill(0, 1, 1, 1);
                 empty.rectTransform.offsetMin = new Vector2(0, -60);
@@ -288,7 +289,7 @@ namespace ChainKnights.Client.Menu
             Ui.Clear(detail);
             if (selectedId == 0 || !CardCatalog.TryGet(selectedId, out var def))
             {
-                var empty = Ui.Label(detail, "카드를 고르면 여기에 자세히 보인다", Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
+                var empty = Ui.Label(detail, L.T("archive.pick"), Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
                 empty.rectTransform.Fill();
                 return;
             }
@@ -308,7 +309,7 @@ namespace ChainKnights.Client.Menu
             if (owned == null)
             {
                 MiniCard.Shade(card, 0.7f);
-                var stamp = Ui.Stamp(card, "미발견", Ui.Wax, 140, 28);
+                var stamp = Ui.Stamp(card, L.T("archive.unknown"), Ui.Wax, 140, 28);
                 stamp.At(0.5f, 0.5f, 0, 0, 140, 140).Rotate(-14);
             }
 
@@ -330,11 +331,11 @@ namespace ChainKnights.Client.Menu
             var stars = Ui.Label(t, owned != null ? $"{CardText.Stars(def.Rarity)} · Lv {level} / {def.MaxLevel}" : CardText.Stars(def.Rarity), Ui.Small, def.Rarity >= 4 ? Ui.GoldHi : Ui.Dim, TextAnchor.MiddleRight, bold: true);
             stars.rectTransform.TopRight(16, 10, 200, 30);
 
-            Row(t, "분류", $"{CardText.JobName(def.Job)} · {CardText.ElementName(def.Element)} · {CategoryName(def.Category)} · 코스트 {def.Cost}", 46);
-            Row(t, "획득", $"No. {def.Id} · {SourceName(def.Source)}", 70);
+            Row(t, L.T("archive.category"), L.F("archive.meta", CardText.JobName(def.Job), CardText.ElementName(def.Element), CategoryName(def.Category), def.Cost), 46);
+            Row(t, L.T("archive.source"), L.F("archive.sourceLine", def.Id, SourceName(def.Source)), 70);
             if (owned != null)
             {
-                Row(t, "보유", owned.Copies > 1 ? $"{owned.Copies}장 · 겹친 {owned.Copies - 1}장은 명성으로" : "1장", 94);
+                Row(t, L.T("archive.owned"), owned.Copies > 1 ? L.F("archive.copies", owned.Copies, owned.Copies - 1) : L.T("archive.oneCopy"), 94);
                 var barRect = Ui.Rect(t, "Level");
                 barRect.TopLeft(16, 126, 484, 10);
                 var fill = Ui.Bar(barRect, Ui.Gold);
@@ -342,9 +343,9 @@ namespace ChainKnights.Client.Menu
             }
             else
             {
-                var missing = Ui.Label(t, "아직 얻지 못한 카드", Ui.Small, Ui.Danger, TextAnchor.MiddleLeft, bold: true);
+                var missing = Ui.Label(t, L.T("archive.notOwned"), Ui.Small, Ui.Danger, TextAnchor.MiddleLeft, bold: true);
                 missing.rectTransform.TopLeft(16, 94, 200, 22);
-                string how = def.Source == CardSource.Gacha ? "길드 보급에서 나온다" : def.Source == CardSource.RaidDrop ? "레이드 보상으로 얻는다" : "";
+                string how = def.Source == CardSource.Gacha ? L.T("archive.fromSupply") : def.Source == CardSource.RaidDrop ? L.T("archive.fromRaid") : "";
                 var hint = Ui.Label(t, how, Ui.Caption, Ui.Dim);
                 hint.rectTransform.TopLeft(16, 118, 484, 20);
             }
@@ -369,14 +370,14 @@ namespace ChainKnights.Client.Menu
 
             int level = owned?.Level ?? 1;
             bool maxed = owned != null && level >= def.MaxLevel;
-            string head = owned == null ? "레벨 1 효과" : maxed ? $"최대 레벨 ({level})" : $"강화하면 · Lv {level} → {level + 1}";
+            string head = owned == null ? L.T("archive.level1") : maxed ? L.F("archive.maxLevel", level) : L.F("archive.nextLevel", level, level + 1);
             var title = Ui.Label(t, head, Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
             title.rectTransform.TopLeft(16, 10, 484, 22);
             Ui.Rule(t, 16, 38, 484);
 
-            var rows = new List<(string label, Color color, CardSkill skill)> { ("통상", Ui.Dim, def.Normal) };
+            var rows = new List<(string label, Color color, CardSkill skill)> { (L.T("archive.normal"), Ui.Dim, def.Normal) };
             if (def.Awakened != null)
-                rows.Add(($"각성 · {CardText.JobName(def.Job)}", Ui.GoldHi, def.Awakened));
+                rows.Add((L.F("archive.awakenedBy", CardText.JobName(def.Job)), Ui.GoldHi, def.Awakened));
 
             float y = 48;
             foreach (var (label, color, skill) in rows)
@@ -400,7 +401,7 @@ namespace ChainKnights.Client.Menu
             }
             if (def.Awakened != null)
             {
-                var note = Ui.Label(t, $"{CardText.JobName(def.Job)}가 쓰면 각성 스킬이 나간다.", Ui.Caption, Ui.Dim);
+                var note = Ui.Label(t, L.F("archive.awakenNote", CardText.JobName(def.Job)), Ui.Caption, Ui.Dim);
                 note.rectTransform.anchorMin = new Vector2(0, 0);
                 note.rectTransform.anchorMax = new Vector2(1, 0);
                 note.rectTransform.offsetMin = new Vector2(16, 8);
@@ -414,20 +415,20 @@ namespace ChainKnights.Client.Menu
             plate.rectTransform.TopLeft(16, 738, 516, 92);
             plate.raycastTarget = false;
             var t = plate.transform;
-            var title = Ui.Label(t, "필요한 것", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
+            var title = Ui.Label(t, L.T("archive.needs"), Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
             title.rectTransform.TopLeft(16, 8, 200, 22);
-            var source = Ui.Label(t, "재료는 경험치 던전, 골드는 골드 던전에서 · 출격 준비 → 재료 던전", Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
+            var source = Ui.Label(t, L.T("archive.dungeonNote"), Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
             source.rectTransform.TopRight(16, 8, 330, 22);
 
             bool canLevel = owned != null && owned.Level < def.MaxLevel;
             int materials = canLevel ? CardUpgrade.MaterialCost(def, owned.Level) : 0;
             int gold = canLevel ? CardUpgrade.GoldCost(owned.Level) : 0;
-            CostRow(t, "강화 재료", "Icons/icon_skill_support", canLevel ? $"× {materials}" : "—", profile.Materials, !canLevel || profile.Materials >= materials, 36);
-            CostRow(t, "골드", "UI/ui_cost_coin", canLevel ? gold.ToString("N0") : "—", profile.Gold, !canLevel || profile.Gold >= gold, 60);
+            CostRow(t, L.T("archive.materials"), "Icons/icon_skill_support", canLevel ? $"× {materials}" : "—", profile.Materials, !canLevel || profile.Materials >= materials, 36);
+            CostRow(t, L.T("archive.gold"), "UI/ui_cost_coin", canLevel ? gold.ToString("N0") : "—", profile.Gold, !canLevel || profile.Gold >= gold, 60);
 
-            var many = Ui.FrameButton(detail, "5레벨 한 번에", Ui.Body, () => Upgrade(5), out _);
+            var many = Ui.FrameButton(detail, L.T("archive.upgradeFive"), Ui.Body, () => Upgrade(5), out _);
             ((RectTransform)many.transform).BottomLeft(16, 16, 180, 48);
-            var once = Ui.PrimaryButton(detail, "강화", Ui.Body, () => Upgrade(1), out _);
+            var once = Ui.PrimaryButton(detail, L.T("archive.upgrade"), Ui.Body, () => Upgrade(1), out _);
             ((RectTransform)once.transform).BottomRight(16, 16, 200, 48);
             bool enabled = CardUpgrade.CanUpgrade(profile, def.Id) == null;
             many.interactable = once.interactable = enabled;
@@ -442,7 +443,7 @@ namespace ChainKnights.Client.Menu
             label.rectTransform.TopLeft(44, y, 140, 22);
             var needLabel = Ui.Number(parent, need, Ui.Small, enough ? Ui.Good : Ui.Danger, TextAnchor.MiddleRight);
             needLabel.rectTransform.TopRight(130, y, 120, 22);
-            var haveLabel = Ui.Label(parent, $"보유 {have:N0}", Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
+            var haveLabel = Ui.Label(parent, L.F("archive.have", have), Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
             haveLabel.rectTransform.TopRight(16, y, 100, 22);
         }
 
@@ -485,36 +486,17 @@ namespace ChainKnights.Client.Menu
                 }
                 // "Lv 19 → 24" 가 위로 떠오른다
                 int after = profile.Find(selectedId).Level;
-                var rise = Ui.Number(detail, $"Lv {before} → {after}", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
+                var rise = Ui.Number(detail, L.F("archive.leveled", before, after), Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
                 rise.rectTransform.sizeDelta = new Vector2(400, 48);
                 rise.rectTransform.position = holder.position;
                 rise.AddOutline(0.9f, 2);
                 host.StartCoroutine(FloatUp(rise.rectTransform));
             }
-            toast(gained < times ? $"Lv {before} → {before + gained} · 재화가 모자라 여기까지" : $"Lv {before} → {before + gained}");
+            toast(gained < times ? L.F("archive.leveledShort", before, before + gained) : L.F("archive.leveled", before, before + gained));
         }
 
-        private static string CategoryName(SkillCategory category)
-        {
-            switch (category)
-            {
-                case SkillCategory.Physical: return "물리";
-                case SkillCategory.Magic: return "마법";
-                case SkillCategory.Support: return "지원";
-                case SkillCategory.Defense: return "방어";
-                case SkillCategory.Heal: return "치유";
-                default: return "방해";
-            }
-        }
+        private static string CategoryName(SkillCategory category) => CardText.CategoryName(category);
 
-        private static string SourceName(CardSource source)
-        {
-            switch (source)
-            {
-                case CardSource.Starter: return "스타터";
-                case CardSource.Gacha: return "길드 보급";
-                default: return "레이드";
-            }
-        }
+        private static string SourceName(CardSource source) => L.T("source." + char.ToLowerInvariant(source.ToString()[0]) + source.ToString().Substring(1));
     }
 }

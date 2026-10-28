@@ -280,9 +280,11 @@ namespace ChainKnights.Client.UI
             ring.color = CategoryColor(def.Category);
             ring.rectTransform.Fill(inset: -1);
             ring.raycastTarget = false;
-            var kindIcon = Ui.Icon(medal.transform, CategoryIcon(def.Category), medalSize * 0.62f);
+            bool authoredMedal = Art.Get($"Icons/icon_kind_{def.Category.ToString().ToLowerInvariant()}") != null;
+            float kindSize = authoredMedal ? medalSize : medalSize * 0.62f;
+            var kindIcon = Ui.Icon(medal.transform, CategoryIcon(def.Category), kindSize);
             if (kindIcon != null)
-                kindIcon.rectTransform.At(0.5f, 0.5f, 0, 0, medalSize * 0.62f, medalSize * 0.62f);
+                kindIcon.rectTransform.At(0.5f, 0.5f, 0, 0, kindSize, kindSize);
             else
                 Ui.Label(medal.transform, CategoryName(def.Category), Px(13), Color.white, TextAnchor.MiddleCenter, bold: true);
 
@@ -315,7 +317,7 @@ namespace ChainKnights.Client.UI
             elementRim.color = Color.white.WithAlpha(0.55f);
             elementRim.rectTransform.Fill();
             elementRim.raycastTarget = false;
-            var elementLetter = Ui.Number(element.transform, CardText.ElementName(def.Element), Px(17), Color.white, TextAnchor.MiddleCenter);
+            var elementLetter = Ui.Number(element.transform, CardText.ElementGlyph(def.Element), Px(17), Color.white, TextAnchor.MiddleCenter);
             elementLetter.AddOutline(0.8f, 1);
 
             string nameText = awakened ? def.NameKo + " <color=#E6C98A>◆</color>" : def.NameKo;

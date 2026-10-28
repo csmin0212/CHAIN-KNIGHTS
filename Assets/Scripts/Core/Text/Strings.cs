@@ -49,6 +49,7 @@ namespace ChainKnights.Core.Text
             // 직업·속성·분류
             ["job.warrior"] = "전사", ["job.guardian"] = "수호자", ["job.mage"] = "마법사", ["job.priest"] = "사제", ["job.none"] = "공용",
             ["element.fire"] = "화", ["element.ice"] = "빙", ["element.wind"] = "풍", ["element.light"] = "광", ["element.dark"] = "암",
+            ["glyph.fire"] = "화", ["glyph.ice"] = "빙", ["glyph.wind"] = "풍", ["glyph.light"] = "광", ["glyph.dark"] = "암",
             ["category.physical"] = "물리", ["category.magic"] = "마법", ["category.support"] = "지원", ["category.defense"] = "방어", ["category.heal"] = "회복", ["category.hinder"] = "방해",
             // 효과문
             ["target.self"] = "자신", ["target.ally"] = "아군 1명", ["target.allies"] = "아군 전원", ["target.enemy"] = "적 단일", ["target.enemies"] = "적 전체",
@@ -86,6 +87,30 @@ namespace ChainKnights.Core.Text
             ["deck.awakened"] = "◆ 각성", ["deck.meta"] = "{0} · {1} · {2} · 코스트 {3} · Lv {4} / {5}",
             ["deck.chainDone"] = "{0} 덱을 {1} 속성 위주로 짰습니다 · 체인 맞추기 쉬움", ["deck.autoDone"] = "{0} 덱을 자동으로 채웠습니다",
             ["deck.saved"] = "저장했습니다", ["deck.savedWith"] = "저장했습니다 · {0}",
+            // 카드 도감
+            ["archive.title"] = "카드 도감", ["archive.subtitle"] = "출시 카드 84장 · 고른 카드는 오른쪽에서 강화한다",
+            ["archive.collected"] = "수집", ["archive.gold"] = "골드", ["archive.materials"] = "강화 재료", ["archive.job"] = "직업", ["archive.element"] = "속성",
+            ["archive.all"] = "전체", ["archive.allElements"] = "모든 속성", ["archive.noMatch"] = "조건에 맞는 카드가 없습니다", ["archive.pick"] = "카드를 고르면 여기에 자세히 보인다",
+            ["archive.unknown"] = "미발견", ["archive.category"] = "분류", ["archive.meta"] = "{0} · {1} · {2} · 코스트 {3}", ["archive.source"] = "획득", ["archive.sourceLine"] = "No. {0} · {1}",
+            ["archive.owned"] = "보유", ["archive.oneCopy"] = "1장", ["archive.copies"] = "{0}장 · 겹친 {1}장은 명성으로",
+            ["archive.notOwned"] = "아직 얻지 못한 카드", ["archive.fromSupply"] = "길드 보급에서 나온다", ["archive.fromRaid"] = "레이드 보상으로 얻는다",
+            ["archive.level1"] = "레벨 1 효과", ["archive.maxLevel"] = "최대 레벨 ({0})", ["archive.nextLevel"] = "강화하면 · Lv {0} → {1}",
+            ["archive.normal"] = "통상", ["archive.awakenedBy"] = "각성 · {0}", ["archive.awakenNote"] = "{0}가 쓰면 각성 스킬이 나간다.",
+            ["archive.needs"] = "필요한 것", ["archive.dungeonNote"] = "재료는 경험치 던전, 골드는 골드 던전에서 · 출격 준비 → 재료 던전",
+            ["archive.have"] = "보유 {0:N0}", ["archive.upgradeFive"] = "5레벨 한 번에", ["archive.upgrade"] = "강화",
+            ["archive.leveled"] = "Lv {0} → {1}", ["archive.leveledShort"] = "Lv {0} → {1} · 재화가 모자라 여기까지",
+            ["source.starter"] = "스타터", ["source.gacha"] = "길드 보급", ["source.raidDrop"] = "레이드",
+            // 접수대 (메인)
+            ["home.desk"] = "모험가 길드 접수대", ["home.clerk"] = "마르그리트 · 길드 접수원",
+            ["home.solo"] = "혼자 출격", ["home.plaza"] = "광장", ["home.plazaStatus"] = "준비 중 · 다른 모험가와 파티 모집", ["home.plazaSoon"] = "광장(멀티플레이)은 준비 중입니다",
+            ["home.deck"] = "덱 편성", ["home.deckStatus"] = "직업마다 10장 · {0} 조작", ["home.supply"] = "길드 보급", ["home.supplyStatus"] = "카드 뽑기 · 길드 증표 {0}",
+            ["home.archive"] = "카드 도감", ["home.archiveStatus"] = "수집 {0} / {1} · 강화", ["home.settings"] = "설정", ["home.settingsStatus"] = "소리 · 화면 · 전투 · 저장",
+            ["home.deckProblem"] = "{0} · 덱 편성에서 채우기", ["home.nextQuest"] = "다음 의뢰 · {0}  ·  깬 의뢰 {1} / {2}", ["home.allDone"] = "모든 지역 완료 · 레이드와 재료 던전  ·  깬 의뢰 {0} / {1}",
+            ["home.memoProblem"] = "{0}. 덱 편성에서 채워 주세요.", ["home.memoAllDone"] = "지역 의뢰를 모두 끝냈어요. 레이드와 재료 던전이 기다리고 있어요.",
+            ["home.memoFirst"] = "어서 오세요. 첫 의뢰 「{0}」가 게시판에 붙어 있어요. 혼자 출격으로 시작해 보세요.",
+            ["home.memoBoss"] = "「{0}」 의뢰예요. 기사를 처음 쓰러뜨리면 전리품 카드를 받아요.", ["home.memoNext"] = "다음 의뢰는 「{0}」예요. 보수로 강화 재료를 받아요.",
+            ["home.gold"] = "골드", ["home.tokens"] = "길드 증표", ["home.materials"] = "강화 재료", ["home.card"] = "모험가 등록증",
+            ["home.level"] = "Lv {0} · 명성 {1:N0}", ["home.record"] = " · 토벌 {0}승 {1}패", ["home.bestChain"] = " · 최대 {0}체인", ["home.build"] = "CHAIN KNIGHTS · 기획 단계 빌드",
         };
     }
 }

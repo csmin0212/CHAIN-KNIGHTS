@@ -39,6 +39,11 @@ namespace ChainKnights.Client.Menu
         public static void ApplyLanguage()
         {
             string lang = Language;
+            // 확인용 실행: -lang en 으로 언어를 강제한다
+            var args = System.Environment.GetCommandLineArgs();
+            int at = System.Array.IndexOf(args, "-lang");
+            if (at >= 0 && at + 1 < args.Length)
+                lang = args[at + 1];
             if (lang == "ko")
             {
                 L.Use("ko", null);
