@@ -137,27 +137,22 @@ namespace ChainKnights.Client.Battle
             var target = battleLayer.Find(name) as RectTransform;
             if (target == null)
                 return;
-            // 옅은 금빛 덮개 + 테두리 선 (안이 비치게)
-            var ring = Ui.Box(overlayLayer, "Highlight", Ui.GoldHi.WithAlpha(0.14f), 10);
+            // 네 변의 가는 금선으로 된 틀 (안은 비친다)
+            var ring = Ui.Rect(overlayLayer, "Highlight").gameObject.AddComponent<Image>();
+            ring.color = Color.clear;
             ring.raycastTarget = false;
-            var edge = Ui.Rect(ring.transform, "Edge").gameObject.AddComponent<Image>();
-            edge.sprite = UiSprites.Rounded(10);
-            edge.type = Image.Type.Sliced;
-            edge.color = Ui.GoldHi.WithAlpha(0.9f);
-            edge.rectTransform.Fill();
-            edge.raycastTarget = false;
-            var inner = Ui.Box(edge.transform, "Inner", Ui.Ink.WithAlpha(0f), 8);
-            inner.rectTransform.Fill(inset: 3);
-            inner.raycastTarget = false;
-            edge.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            var line = Ui.Box(ring.transform, "Line", Ui.GoldHi.WithAlpha(0.95f), 10);
-            line.rectTransform.Fill();
-            line.raycastTarget = false;
-            var cut = Ui.Box(line.transform, "Cut", Ui.Ink, 8);
-            cut.rectTransform.Fill(inset: 3);
-            cut.raycastTarget = false;
-            cut.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            Destroy(edge.gameObject);
+            foreach (var (name2, xMin, yMin, xMax, yMax, w, h) in new[]
+            {
+                ("Top", 0f, 1f, 1f, 1f, 0f, 3f), ("Bottom", 0f, 0f, 1f, 0f, 0f, 3f), ("Left", 0f, 0f, 0f, 1f, 3f, 0f), ("Right", 1f, 0f, 1f, 1f, 3f, 0f),
+            })
+            {
+                var bar = Ui.Box(ring.transform, name2, Ui.GoldHi.WithAlpha(0.95f), 1);
+                bar.rectTransform.anchorMin = new Vector2(xMin, yMin);
+                bar.rectTransform.anchorMax = new Vector2(xMax, yMax);
+                bar.rectTransform.offsetMin = new Vector2(xMin == xMax && xMin == 1 ? -w : 0, yMin == yMax && yMin == 1 ? -h : 0);
+                bar.rectTransform.offsetMax = new Vector2(xMin == xMax && xMin == 0 ? w : 0, yMin == yMax && yMin == 0 ? h : 0);
+                bar.raycastTarget = false;
+            }
             ring.rectTransform.position = target.position;
             ring.rectTransform.sizeDelta = target.rect.size + new Vector2(24, 24);
             ring.rectTransform.pivot = target.pivot;
