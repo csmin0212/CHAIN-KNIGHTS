@@ -6,6 +6,7 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Net;
 using ChainKnights.Core.Text;
 using ChainKnights.Core.Profile;
 using UnityEngine;
@@ -21,8 +22,9 @@ namespace ChainKnights.Client.Battle
     /// </summary>
     public sealed partial class BattleScreen : MonoBehaviour
     {
-        private float PlanSeconds => GameSettings.PlanSeconds;
-        private const int Me = 0;
+        private float PlanSeconds => coop != null ? (float)coop.PlanSeconds : GameSettings.PlanSeconds;
+        /// <summary>내 아서 번호. 혼자 출격은 0, 협력은 로비에서 받은 자리.</summary>
+        private int Me;
         private const float RevealWidth = 150, RevealHeight = 210;
         private static readonly Job[] Jobs = { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
         private static readonly Key[] CardKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5 };
@@ -122,6 +124,10 @@ namespace ChainKnights.Client.Battle
             ProfileStore.ReadOnly = Environment.GetCommandLineArgs().Contains("-autoshot");
             profile = ProfileStore.Load();
             myJob = profile.MainJob;
+            var cmd = Environment.GetCommandLineArgs();
+            int nameArg = Array.IndexOf(cmd, "-name");
+            if (ProfileStore.ReadOnly && nameArg >= 0 && nameArg + 1 < cmd.Length)
+                profile.Name = cmd[nameArg + 1];
 
             GameSettings.ApplyAll();
             if (Environment.GetCommandLineArgs().Contains("-autoshot"))
@@ -170,6 +176,7 @@ namespace ChainKnights.Client.Battle
             StartCoroutine(FadeInScreen());
             Time.timeScale = 1f;
             settingsOpen = false;
+            plazaOpen = false;
             session = null;
             resolving = false;
             if (toastGroup != null)
@@ -214,6 +221,7 @@ namespace ChainKnights.Client.Battle
             HomeScreen.Build(overlayLayer, profile, this, new HomeScreen.Actions
             {
                 Solo = ShowSetup,
+                Plaza = ShowPlaza,
                 Deck = ShowDeck,
                 Gacha = ShowGacha,
                 Collection = ShowCollection,
@@ -280,7 +288,8 @@ namespace ChainKnights.Client.Battle
                 OpenSettings(OpenPause);
             }, out _);
             ((RectTransform)settings.transform).TopLeft(32, 144, 340, 48);
-            var giveUp = Ui.FrameButton(panel.transform, L.T("pause.giveUp"), Ui.Body, () => { Close(); ShowSetup(); }, out var giveUpLabel);
+            var giveUp = Ui.FrameButton(panel.transform, L.T(coop != null ? "pause.leaveParty" : "pause.giveUp"), Ui.Body,
+                () => { Close(); if (coop != null) { LeaveCoop(); ShowHome(); } else ShowSetup(); }, out var giveUpLabel);
             giveUpLabel.color = Ui.Danger;
             ((RectTransform)giveUp.transform).TopLeft(32, 204, 340, 48);
             pause.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;
@@ -575,20 +584,8 @@ namespace ChainKnights.Client.Battle
                 Toast(L.F("battle.deckProblem", problem));
                 return;
             }
-            ClearScreens();
-            ApplyBackground();
+            Me = 0;
             var q = CurrentQuest;
-            Sound.Music(q.Music);
-            battleLayer.anchoredPosition = Vector2.zero;
-            shaking = false;
-            resolving = false;
-            damageDealt = 0;
-            bestChainThisBattle = 0;
-            log.Clear();
-            picked.Clear();
-            enemyTarget = TargetRef.None;
-            allyTarget = Me;
-
             var jobs = new List<Job> { myJob };
             jobs.AddRange(Jobs.Where(j => j != myJob));
             var arthurs = jobs.Select((job, i) => new ArthurSetup
@@ -602,17 +599,37 @@ namespace ChainKnights.Client.Battle
             }).ToList();
 
             var waves = q.Waves();
-            session = new BattleSession(new BattleSetup
+            LaunchBattle(new BattleSetup
             {
                 Arthurs = arthurs,
                 Enemies = waves[0],
                 NextWaves = waves.Skip(1).ToList(),
                 Random = new SeededBattleRandom(Environment.TickCount),
             });
+        }
+
+        /// <summary>혼자 출격과 협력이 같이 쓰는 전투 시작. 세션을 만들고 화면을 짓고 1턴을 시작한다.</summary>
+        private void LaunchBattle(BattleSetup setup)
+        {
+            ClearScreens();
+            ApplyBackground();
+            var q = CurrentQuest;
+            Sound.Music(q.Music);
+            battleLayer.anchoredPosition = Vector2.zero;
+            shaking = false;
+            resolving = false;
+            damageDealt = 0;
+            bestChainThisBattle = 0;
+            log.Clear();
+            picked.Clear();
+            enemyTarget = TargetRef.None;
+            allyTarget = Me;
+            session = new BattleSession(setup);
 
             BuildBattleView();
             Log($"<b>{q.Name}</b>");
-            BeginTutorialIfNeeded();
+            if (coop == null)
+                BeginTutorialIfNeeded();
             BeginTurn();
         }
 
@@ -996,12 +1013,23 @@ namespace ChainKnights.Client.Battle
             planElapsed = 0;
             resolving = false;
 
-            for (int i = 0; i < session.Arthurs.Count; i++)
+            if (coop != null)
             {
-                if (i == Me)
-                    continue;
-                aiSubmitAt[i] = UnityEngine.Random.Range(1.5f, 6f);
-                aiSignalAt[i] = UnityEngine.Random.value < 0.7f ? UnityEngine.Random.Range(0.6f, aiSubmitAt[i] - 0.3f) : -1;
+                // 협력: AI와 시계는 호스트가 돈다. 연출을 끝냈다고 알리고 호스트의 시계(clock)를 기다린다.
+                coop.ResetSubmitted();
+                coopClockRunning = false;
+                coopTimeoutSent = false;
+                coop.Send(new NetMessage(Coop.Ready, session.Turn.ToString()));
+            }
+            else
+            {
+                for (int i = 0; i < session.Arthurs.Count; i++)
+                {
+                    if (i == Me)
+                        continue;
+                    aiSubmitAt[i] = UnityEngine.Random.Range(1.5f, 6f);
+                    aiSignalAt[i] = UnityEngine.Random.value < 0.7f ? UnityEngine.Random.Range(0.6f, aiSubmitAt[i] - 0.3f) : -1;
+                }
             }
 
             FixTargets();
@@ -1023,6 +1051,7 @@ namespace ChainKnights.Client.Battle
         private void Update()
         {
             PulseTelegraphs();
+            TickCoop();
             if (session != null && !settingsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 OpenPause();
             if (session == null || resolving || session.Phase != BattlePhase.Planning || settingsOpen)
@@ -1031,36 +1060,59 @@ namespace ChainKnights.Client.Battle
                 return;
 
             float dt = Time.deltaTime;
-            planElapsed += dt;
-            timeLeft -= dt;
-
-            for (int i = 0; i < session.Arthurs.Count; i++)
+            bool clockRunning = coop == null || coopClockRunning;
+            if (clockRunning)
             {
-                if (i == Me || !session.Arthurs[i].IsAlive || session.HasSubmitted(i))
-                    continue;
-                if (aiSignalAt[i] >= 0 && planElapsed >= aiSignalAt[i])
+                planElapsed += dt;
+                timeLeft -= dt;
+            }
+
+            if (coop == null)
+            {
+                for (int i = 0; i < session.Arthurs.Count; i++)
                 {
-                    aiSignalAt[i] = -1;
-                    SendAiSignal(i);
-                }
-                if (planElapsed >= aiSubmitAt[i])
-                {
-                    session.Submit(i, BattleAI.ChoosePlays(session, i));
-                    RefreshView();
+                    if (i == Me || !session.Arthurs[i].IsAlive || session.HasSubmitted(i))
+                        continue;
+                    if (aiSignalAt[i] >= 0 && planElapsed >= aiSignalAt[i])
+                    {
+                        aiSignalAt[i] = -1;
+                        SendAiSignal(i);
+                    }
+                    if (planElapsed >= aiSubmitAt[i])
+                    {
+                        session.Submit(i, BattleAI.ChoosePlays(session, i));
+                        RefreshView();
+                    }
                 }
             }
 
-            timerFill.fillAmount = Mathf.Clamp01(timeLeft / PlanSeconds);
-            timerFill.color = timeLeft < 5 ? Ui.Wax : Ui.Gold;
-            timerLabel.text = Mathf.CeilToInt(Mathf.Max(timeLeft, 0)).ToString();
-            timerLabel.color = timeLeft < 5 ? Ui.Danger : Ui.Memo;
+            timerFill.fillAmount = clockRunning ? Mathf.Clamp01(timeLeft / PlanSeconds) : 1f;
+            timerFill.color = clockRunning && timeLeft < 5 ? Ui.Wax : Ui.Gold;
+            timerLabel.text = clockRunning ? Mathf.CeilToInt(Mathf.Max(timeLeft, 0)).ToString() : "…";
+            timerLabel.color = clockRunning && timeLeft < 5 ? Ui.Danger : Ui.Memo;
 
             HandleKeys();
             HandleGamepad();
 
-            bool everyoneReady = session.Arthurs.Where(a => a.IsAlive).All(a => session.HasSubmitted(a.Index));
-            if (everyoneReady || timeLeft <= 0)
-                Resolve();
+            if (coop == null)
+            {
+                bool everyoneReady = session.Arthurs.Where(a => a.IsAlive).All(a => session.HasSubmitted(a.Index));
+                if (everyoneReady || timeLeft <= 0)
+                    Resolve();
+            }
+            else if (clockRunning && timeLeft <= 0 && !coopTimeoutSent)
+            {
+                // 협력: 시간이 끝나면 고르던 카드를 그대로 호스트에 보낸다. 공개는 호스트가 한다.
+                coopTimeoutSent = true;
+                if (!MyTurnLocked)
+                {
+                    if (!session.Submit(Me, BuildPlays()).Success)
+                        session.Submit(Me, Array.Empty<CardPlay>());
+                    SendSubmitToHost();
+                    Toast(L.T("coop.timeout"));
+                    RefreshView();
+                }
+            }
         }
 
         private void HandleKeys()
@@ -1096,6 +1148,12 @@ namespace ChainKnights.Client.Battle
                 }
             }
 
+            ResolveNow();
+        }
+
+        /// <summary>모두의 카드가 세션에 들어간 뒤: 처리하고 연출을 시작한다. 협력에서는 호스트의 공개 메시지가 이것을 부른다.</summary>
+        private void ResolveNow()
+        {
             resolving = true;
             if (handHintGroup != null)
                 handHintGroup.alpha = 0;
@@ -1169,6 +1227,7 @@ namespace ChainKnights.Client.Battle
                 Toast(result.Error);
                 return;
             }
+            SendSubmitToHost();
             Sound.Play("sfx_stamp", "sfx_card_play");
             confirmButton.GetComponent<ButtonFx>().Punch(-0.12f, 0.2f);
             RefreshView();
@@ -1204,6 +1263,7 @@ namespace ChainKnights.Client.Battle
                 return;
             picked.Clear();
             session.Submit(Me, Array.Empty<CardPlay>());
+            SendSubmitToHost();
             RebuildHand();
             RefreshView();
         }
@@ -1306,6 +1366,18 @@ namespace ChainKnights.Client.Battle
 
         private void Signal(int index, SignalKind kind, Element? element = null, int partIndex = -1)
         {
+            if (coop != null && index == Me)
+            {
+                coop.Send(new NetMessage(Coop.Signal, session.Turn.ToString(), ((int)kind).ToString(),
+                    element.HasValue ? ((int)element.Value).ToString() : "-1", partIndex.ToString()));
+                return;
+            }
+            ApplySignal(index, kind, element, partIndex);
+        }
+
+        /// <summary>신호를 세션에 넣고 말풍선을 띄운다. 협력에서는 호스트가 뿌린 신호(내 것 포함)가 여기로 온다.</summary>
+        private void ApplySignal(int index, SignalKind kind, Element? element, int partIndex)
+        {
             var result = session.SendSignal(index, kind, element, partIndex);
             if (!result.Success)
             {
@@ -1369,7 +1441,7 @@ namespace ChainKnights.Client.Battle
         {
             bool planning = session.Phase == BattlePhase.Planning && !resolving;
             for (int i = 0; i < party.Count; i++)
-                party[i].Refresh(session.Arthurs[i], shownArthurHp[i], session.HasSubmitted(i), planning, i == allyTarget);
+                party[i].Refresh(session.Arthurs[i], shownArthurHp[i], Ready(i), planning, i == allyTarget);
 
             foreach (var pair in pieces)
             {
@@ -2008,6 +2080,16 @@ namespace ChainKnights.Client.Battle
             StartCoroutine(SlamStamp(stampAt, victory ? L.T("stamp.done") : L.T("stamp.retry"), victory ? Ui.Wax : Bronze, 170, victory ? 46 : 34, -14, 0.45f));
 
             // 이겼으면 다음 의뢰로, 졌으면 다시 하기가 주요 버튼
+            if (coop != null)
+            {
+                // 협력: 파티는 그대로 광장으로 돌아간다 (호스트가 다음 의뢰를 고른다)
+                var plaza = Ui.PrimaryButton(overlayLayer, L.T("result.plaza"), Ui.Body, ShowPlaza, out _);
+                ((RectTransform)plaza.transform).At(0.5f, 0.5f, -110, -300, 200, 52);
+                var leave = Ui.FrameButton(overlayLayer, L.T("result.home"), Ui.Body, () => { LeaveCoop(); ShowHome(); }, out _);
+                ((RectTransform)leave.transform).At(0.5f, 0.5f, 110, -300, 200, 52);
+                StartCoroutine(Pop(sheet));
+                return;
+            }
             var next = victory ? QuestCatalog.NextNormal(profile.ClearedQuests) : null;
             bool hasNext = next != null && next != q && QuestCatalog.IsUnlocked(next, profile.ClearedQuests);
             var primary = Ui.PrimaryButton(overlayLayer, hasNext ? L.F("result.next", next.Name.Split('·').Last().Trim()) : L.T("result.again"), Ui.Body,

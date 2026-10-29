@@ -102,7 +102,7 @@ namespace ChainKnights.Core.Text
             ["source.starter"] = "스타터", ["source.gacha"] = "길드 보급", ["source.raidDrop"] = "레이드",
             // 접수대 (메인)
             ["home.desk"] = "모험가 길드 접수대", ["home.clerk"] = "마르그리트 · 길드 접수원",
-            ["home.solo"] = "혼자 출격", ["home.plaza"] = "광장", ["home.plazaStatus"] = "준비 중 · 다른 모험가와 파티 모집", ["home.plazaSoon"] = "광장(멀티플레이)은 준비 중입니다",
+            ["home.solo"] = "혼자 출격", ["home.plaza"] = "광장", ["home.plazaStatus"] = "같은 네트워크 친구와 4인 협력 · 직접 연결", ["home.plazaSoon"] = "광장(멀티플레이)은 준비 중입니다",
             ["home.deck"] = "덱 편성", ["home.deckStatus"] = "직업마다 10장 · {0} 조작", ["home.supply"] = "길드 보급", ["home.supplyStatus"] = "카드 뽑기 · 길드 증표 {0}",
             ["home.archive"] = "카드 도감", ["home.archiveStatus"] = "수집 {0} / {1} · 강화", ["home.settings"] = "설정", ["home.settingsStatus"] = "소리 · 화면 · 전투 · 저장",
             ["home.deckProblem"] = "{0} · 덱 편성에서 채우기", ["home.nextQuest"] = "다음 의뢰 · {0}  ·  깬 의뢰 {1} / {2}", ["home.allDone"] = "모든 지역 완료 · 레이드와 재료 던전  ·  깬 의뢰 {0} / {1}",
@@ -192,6 +192,22 @@ namespace ChainKnights.Core.Text
             ["supply.guide"] = "보급 안내", ["supply.rates"] = "보급 확률 (초안)", ["supply.pool"] = "보급 카드 {0}종 · 가진 카드는 명성으로", ["supply.receipt"] = "이번 보급 정산", ["supply.receiptEmpty"] = "보급을 받으면 지급 내역이 표시됩니다.",
             ["supply.newCard"] = "신규", ["supply.dup"] = "명성 +{0}", ["supply.summaryNew"] = "새 카드 {0}장", ["supply.summaryBoth"] = "새 카드 {0}장 · 명성 +{1}", ["supply.tenNote"] = "10장 보급은 ★4 이상\n카드 한 장을 보장해요.",
             ["home.level"] = "Lv {0} · 명성 {1:N0}", ["home.record"] = " · 토벌 {0}승 {1}패", ["home.bestChain"] = " · 최대 {0}체인", ["home.build"] = "CHAIN KNIGHTS · 기획 단계 빌드",
+            // 광장 (4인 협력)
+            ["plaza.title"] = "광장 · 파티 모집", ["plaza.subtitle"] = "같은 네트워크의 모험가와 함께 의뢰를 받는다 · 최대 4명 · 빈자리는 AI 동료가 채운다",
+            ["plaza.hostTitle"] = "방 열기", ["plaza.hostDesc"] = "내가 호스트가 되어 의뢰를 고르고 출발을 누른다.\n친구는 아래 주소로 들어온다.", ["plaza.myAddress"] = "내 주소", ["plaza.open"] = "방 열기",
+            ["plaza.lan"] = "같은 Wi-Fi·LAN이면 바로 연결됩니다. 인터넷 너머는 포트 포워딩(TCP {0})이 필요합니다.",
+            ["plaza.joinTitle"] = "참가하기", ["plaza.joinDesc"] = "호스트가 알려 준 주소를 적고 참가를 누른다.\n예: 192.168.0.12 또는 192.168.0.12:{0}", ["plaza.join"] = "참가", ["plaza.connecting"] = "연결 중…",
+            ["plaza.board"] = "의뢰 게시판", ["plaza.hostPicks"] = "호스트가 의뢰를 고른다", ["plaza.youPick"] = "같이 갈 의뢰를 고르세요", ["plaza.party"] = "파티원", ["plaza.partySub"] = "모두 준비 완료가 되면 호스트가 출발",
+            ["plaza.seatEmpty"] = "비어 있음", ["plaza.seatAi"] = "AI 동료가 대신 출격", ["plaza.host"] = "호스트", ["plaza.you"] = "나", ["plaza.readyMark"] = "준비 완료", ["plaza.notReady"] = "준비 중",
+            ["plaza.ready"] = "준비 완료", ["plaza.unready"] = "준비 취소", ["plaza.go"] = "출발", ["plaza.leave"] = "나가기", ["plaza.myJob"] = "내 직업 · {0}",
+            ["plaza.address"] = "방 주소  {0}  ·  친구에게 알려 주세요", ["plaza.connected"] = "{0} 의 방에 들어왔습니다", ["plaza.waitHost"] = "호스트가 출발을 누르기를 기다리는 중",
+            ["plaza.needReady"] = "모두 준비 완료가 되어야 출발할 수 있습니다", ["plaza.joinFailed"] = "연결하지 못했습니다 · {0}", ["plaza.hostFailed"] = "방을 열지 못했습니다 · {0}",
+            ["plaza.rejected"] = "입장할 수 없습니다 · {0}", ["plaza.hostLeft"] = "호스트가 방을 닫았습니다", ["plaza.left"] = "{0} 님이 나갔습니다 · AI 동료가 이어서 둡니다", ["plaza.joined"] = "{0} 님이 들어왔습니다",
+            ["plaza.deckProblem"] = "{0} · 덱 편성에서 채우기", ["plaza.humans"] = "모험가 {0}명 · AI {1}명",
+            ["coop.waitClock"] = "동료를 기다리는 중", ["coop.desync"] = "동기화가 어긋났습니다 (턴 {0}) · 결과가 다를 수 있습니다", ["coop.timeout"] = "시간 종료 · 고른 카드를 그대로 냈습니다",
+            ["coop.full"] = "방이 가득 찼습니다", ["coop.version"] = "게임 버전이 다릅니다", ["coop.badDeck"] = "덱이 10장이 아니거나 겹칩니다", ["coop.inBattle"] = "이미 전투 중인 방입니다",
+            ["coop.noQuest"] = "의뢰를 먼저 고르세요", ["coop.noPlayers"] = "참가자가 없습니다", ["coop.lost"] = "연결이 끊어졌습니다", ["coop.hostOnly"] = "호스트만 할 수 있습니다",
+            ["result.plaza"] = "광장으로", ["pause.leaveParty"] = "파티에서 나가기 · 접수대로",
         };
     }
 }

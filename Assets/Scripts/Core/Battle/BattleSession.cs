@@ -53,6 +53,40 @@ namespace ChainKnights.Core.Battle
         /// <summary>이번 턴에 오간 신호. 모든 플레이어에게 보여준다.</summary>
         public IReadOnlyList<BattleSignal> Signals => signals;
 
+        /// <summary>
+        /// 지금 상태의 지문. 같은 시드와 같은 입력으로 돈 세션은 같은 값이 나온다.
+        /// 협력 전투에서 호스트와 참가자가 어긋나지 않았는지 턴마다 맞춰 본다.
+        /// </summary>
+        public int Fingerprint()
+        {
+            unchecked
+            {
+                int h = 17;
+                h = h * 31 + Turn;
+                h = h * 31 + Wave;
+                h = h * 31 + (int)Phase;
+                foreach (var arthur in arthurs)
+                {
+                    h = h * 31 + arthur.Hp;
+                    h = h * 31 + arthur.DrawPileCount;
+                    h = h * 31 + arthur.DiscardCount;
+                    h = h * 31 + arthur.Statuses.Count;
+                    foreach (var card in arthur.Hand)
+                        h = h * 31 + card.InstanceId;
+                }
+                foreach (var enemy in enemies)
+                {
+                    h = h * 31 + enemy.Hp;
+                    h = h * 31 + enemy.Statuses.Count;
+                    foreach (var part in enemy.Parts)
+                        h = h * 31 + part.Hp;
+                    foreach (var intent in enemy.Intents)
+                        h = h * 31 + intent.TargetArthurIndex + 7;
+                }
+                return h;
+            }
+        }
+
         public BattleSession(BattleSetup setup)
         {
             if (setup == null)

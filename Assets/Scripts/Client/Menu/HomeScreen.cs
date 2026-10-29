@@ -18,6 +18,7 @@ namespace ChainKnights.Client.Menu
         public sealed class Actions
         {
             public Action Solo;
+            public Action Plaza;
             public Action Deck;
             public Action Gacha;
             public Action Collection;
@@ -65,7 +66,7 @@ namespace ChainKnights.Client.Menu
             var tiles = new[]
             {
                 new Tile { Eyebrow = "QUEST", Title = L.T("home.solo"), Status = deckProblem != null ? L.F("home.deckProblem", deckProblem) : NextQuestStatus(profile), Icon = "Icons/icon_signal_attack", Primary = true, OnClick = actions.Solo },
-                new Tile { Eyebrow = "PLAZA", Title = L.T("home.plaza"), Status = L.T("home.plazaStatus"), Icon = "Lobby/lobby_quest_board", OnClick = () => actions.Toast(L.T("home.plazaSoon")) },
+                new Tile { Eyebrow = "PLAZA", Title = L.T("home.plaza"), Status = L.T("home.plazaStatus"), Icon = "Lobby/lobby_quest_board", OnClick = actions.Plaza },
                 new Tile { Eyebrow = "DECK", Title = L.T("home.deck"), Status = L.F("home.deckStatus", CardText.JobName(profile.MainJob)), Icon = "Cards/card_back", OnClick = actions.Deck },
                 new Tile { Eyebrow = "SUPPLY", Title = L.T("home.supply"), Status = L.F("home.supplyStatus", profile.Tokens), Icon = "Gacha/gacha_chest", OnClick = actions.Gacha },
                 new Tile { Eyebrow = "ARCHIVE", Title = L.T("home.archive"), Status = L.F("home.archiveStatus", profile.Cards.Count, CardCatalog.All.Count), Icon = "Icons/icon_signal_chain", OnClick = actions.Collection },

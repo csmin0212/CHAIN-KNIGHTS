@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using ChainKnights.Client.Menu;
 using ChainKnights.Core.Battle;
+using ChainKnights.Core.Cards;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -27,7 +28,13 @@ namespace ChainKnights.Client.Battle
             var runner = new GameObject("AutoShot").AddComponent<AutoShotRunner>();
             if (args.Contains("-raid"))
                 quest = QuestCatalog.Get(args.Contains("-hard") ? "raid-hard" : "raid-medium");
-            runner.Begin(this, args[index + 1], args.Contains("-raid"));
+            int join = Array.IndexOf(args, "-coopjoin");
+            if (args.Contains("-coophost"))
+                runner.BeginCoop(this, args[index + 1], true, null);
+            else if (join >= 0 && join + 1 < args.Length)
+                runner.BeginCoop(this, args[index + 1], false, args[join + 1]);
+            else
+                runner.Begin(this, args[index + 1], args.Contains("-raid"));
         }
 
         // BattleScreen이 화면을 바꿀 때 자기 코루틴을 모두 멈추므로, 찍는 쪽은 따로 돈다.
@@ -42,6 +49,107 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(Run(raid));
+            }
+
+            public void BeginCoop(BattleScreen target, string outputFolder, bool host, string address)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunCoop(host, address));
+            }
+
+            /// <summary>
+            /// 협력 확인: 같은 PC에서 두 개를 띄운다. 하나는 -coophost, 하나는 -coopjoin 127.0.0.1.
+            /// 둘이 자리에 앉고 준비하면 호스트가 출발하고, 3턴을 함께 둔 뒤 끝낸다.
+            /// </summary>
+            private IEnumerator RunCoop(bool host, string address)
+            {
+                string tag = host ? "host" : "join";
+                screen.ShowHome();
+                yield return new WaitForSeconds(0.8f);
+                screen.ShowPlaza();
+                yield return new WaitForSeconds(0.6f);
+                Shot($"50_plaza_entry_{tag}");
+                yield return null;
+                if (host)
+                    screen.HostRoom();
+                else
+                {
+                    // 호스트가 방을 열 시간을 준다
+                    yield return new WaitForSeconds(1.5f);
+                    screen.joinAddress = address;
+                    screen.JoinRoom();
+                }
+                float deadline = Time.realtimeSinceStartup + 60;
+                while (Time.realtimeSinceStartup < deadline && (screen.coop == null || screen.coop.Seat < 0 || screen.coop.Roster.Count(r => r != null && !r.IsAi) < 2))
+                    yield return null;
+                if (screen.coop == null || screen.coop.Seat < 0)
+                {
+                    Debug.LogError("AutoShot coop: no connection");
+                    Application.Quit(1);
+                    yield break;
+                }
+                yield return new WaitForSeconds(0.6f);
+                Shot($"51_plaza_room_{tag}");
+                yield return null;
+                screen.ToggleReady();
+                yield return new WaitForSeconds(0.6f);
+                if (host)
+                {
+                    while (Time.realtimeSinceStartup < deadline && (screen.coop == null || !screen.coop.Room.CanStart(out _)))
+                        yield return null;
+                    yield return new WaitForSeconds(0.4f);
+                    Shot("52_plaza_ready_host");
+                    yield return null;
+                    screen.StartCoopFromHost();
+                }
+                while (Time.realtimeSinceStartup < deadline && screen.session == null)
+                    yield return null;
+                if (screen.session == null)
+                {
+                    Debug.LogError("AutoShot coop: battle did not start");
+                    Application.Quit(1);
+                    yield break;
+                }
+
+                for (int turn = 1; turn <= 3 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
+                {
+                    float turnDeadline = Time.realtimeSinceStartup + 90;
+                    while (Time.realtimeSinceStartup < turnDeadline && screen.session != null && !screen.coopClockRunning && !screen.resolving)
+                        yield return null;
+                    if (screen.session == null)
+                        break;
+                    yield return new WaitForSeconds(0.8f);
+                    if (!screen.resolving && screen.session.Phase == BattlePhase.Planning)
+                    {
+                        foreach (var card in screen.session.Arthurs[screen.Me].Hand.ToList())
+                        {
+                            if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
+                                screen.ToggleCard(card.InstanceId);
+                        }
+                        if (turn == 1)
+                            screen.SendMySignal(SignalKind.Chain);
+                        yield return new WaitForSeconds(0.6f);
+                        Shot($"c{turn}_a_plan_{tag}");
+                        yield return null;
+                        screen.Confirm();
+                    }
+                    while (Time.realtimeSinceStartup < turnDeadline && screen.session != null && !screen.resolving)
+                        yield return null;
+                    for (int i = 0; screen.session != null && screen.resolving && i < 30; i++)
+                    {
+                        yield return new WaitForSeconds(0.25f);
+                        if (i % 3 == 0)
+                            Shot($"c{turn}_b_resolve_{i:00}_{tag}");
+                    }
+                    while (screen.session != null && screen.resolving)
+                        yield return null;
+                }
+                yield return new WaitForSeconds(0.8f);
+                Shot($"99_coop_end_{tag}");
+                yield return new WaitForSeconds(host ? 1.5f : 0.5f);
+                Application.Quit();
             }
 
             private IEnumerator Run(bool raid)
@@ -119,7 +227,7 @@ namespace ChainKnights.Client.Battle
                             yield return null;
                         }
                     }
-                    foreach (var card in screen.session.Arthurs[Me].Hand.ToList())
+                    foreach (var card in screen.session.Arthurs[screen.Me].Hand.ToList())
                     {
                         if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
                             screen.ToggleCard(card.InstanceId);
@@ -129,7 +237,7 @@ namespace ChainKnights.Client.Battle
                     if (turn == 1)
                     {
                         yield return null;
-                        screen.ShowCardDetail(screen.session.Arthurs[Me].Hand[0]);
+                        screen.ShowCardDetail(screen.session.Arthurs[screen.Me].Hand[0]);
                         yield return new WaitForSeconds(0.4f);
                         Shot("t1_a_detail");
                         yield return null;
