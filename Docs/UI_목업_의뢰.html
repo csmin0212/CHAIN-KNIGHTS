@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체인 나이츠 · 의뢰 접수 목업 (몬스터 헌터식 접수대)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&family=Cinzel:wght@700&display=swap">
+<style>
+  /* Ui.cs v2 팔레트 그대로 */
+  :root {
+    --ink:#15161B; --panel:#202127; --panel2:#2B2C34; --gold:#E0B64A; --gold-hi:#F4D67B; --gold-dark:#8A6A3A;
+    --paper:#EFE3C8; --memo:#F4EAD2; --paper-ink:#3B3226; --paper-faint:#7A6A50; --wax:#C8352B; --wax-dark:#6D1F18;
+    --text:#F2EFE8; --dim:#9A9AA6; --good:#7CCF95; --danger:#E2735A; --line:rgba(255,255,255,.14);
+    --fire:#D9583B; --ice:#4C9BD6; --wind:#4FA36B; --light:#E3B53B; --dark:#8A72C4; --bronze:#8A5A1A; --silver:#B8C4D6;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#0a0b0f; font-family:'Noto Sans KR', 'Pretendard', sans-serif; color:var(--text); display:flex; justify-content:center; }
+  .stage { width:1920px; height:1080px; position:relative; overflow:hidden; background:#15161B url('../Assets/Resources/Art/Backgrounds/bg_guild_desk.png') center/cover; }
+  .shade { position:absolute; inset:0; background:rgba(21,22,27,.62); }
+  .abs { position:absolute; }
+  .frame { background:rgba(32,33,39,.96); border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,.45); }
+  .plate { background:rgba(20,21,27,.92); border-radius:6px; }
+  .paper { background:var(--paper) url('../Assets/Resources/Art/UI/ui_quest_paper.png') center/cover; color:var(--paper-ink); border-radius:4px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .h1 { font-size:40px; font-weight:900; color:var(--gold-hi); letter-spacing:-1px; }
+  .h2 { font-size:26px; font-weight:900; color:var(--gold-hi); }
+  .h3 { font-size:20px; font-weight:700; }
+  .cap { font-size:12px; color:var(--dim); letter-spacing:.5px; }
+  .eyebrow { font-family:'Cinzel', serif; font-size:12px; letter-spacing:3px; color:var(--gold); }
+  .rule { height:1px; background:var(--line); }
+  .prule { height:1px; background:#C9B48A; }
+  .back { position:absolute; left:24px; top:24px; height:48px; padding:0 26px; border-radius:24px; background:var(--plate,#14151B); border:1px solid var(--gold-dark); color:var(--gold-hi); font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; }
+
+  /* 왼쪽: 분류 탭 (세로) */
+  .cat { display:flex; align-items:center; gap:14px; height:72px; padding:0 18px; border-radius:8px; border:1px solid transparent; color:var(--dim); }
+  .cat .ico { width:40px; height:40px; border-radius:8px; background:#2B2C34; display:flex; align-items:center; justify-content:center; font-size:20px; }
+  .cat b { display:block; font-size:19px; color:var(--text); }
+  .cat small { font-size:12px; color:var(--dim); }
+  .cat.on { background:var(--panel2); border-color:var(--gold); box-shadow:inset 4px 0 0 var(--gold); }
+  .cat.on b { color:var(--gold-hi); }
+  .chip { display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 16px; border-radius:16px; border:1px solid var(--line); font-size:14px; color:var(--dim); background:rgba(20,21,27,.9); }
+  .chip.on { background:var(--gold); color:var(--ink); border-color:var(--gold); font-weight:700; }
+
+  /* 가운데: 의뢰 목록 */
+  .row { display:flex; align-items:center; gap:14px; height:84px; padding:0 16px 0 14px; border-radius:6px; background:rgba(20,21,27,.78); border:1px solid transparent; margin-bottom:8px; }
+  .row.on { background:var(--panel2); border-color:var(--gold); box-shadow:0 0 0 1px rgba(244,214,123,.35), 0 6px 18px rgba(0,0,0,.4); }
+  .row.lock { opacity:.55; }
+  .medal { width:44px; height:44px; border-radius:50%; background:#15161B; border:3px solid var(--bronze); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; color:var(--bronze); flex:none; }
+  .medal.s { border-color:var(--silver); color:var(--silver); } .medal.g { border-color:var(--gold-hi); color:var(--gold-hi); } .medal.r { border-color:var(--wax); color:var(--wax); }
+  .thumb { width:58px; height:58px; border-radius:6px; background:#0d0e13 center/cover; border:1px solid var(--line); flex:none; }
+  .row > div:nth-child(3) { flex:1; min-width:0; }
+  .row .name { font-size:19px; font-weight:700; }
+  .row .meta { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row.on .name { color:var(--gold-hi); }
+  .row .meta { font-size:13px; color:var(--dim); margin-top:3px; }
+  .row .right { margin-left:auto; text-align:right; min-width:130px; flex:none; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:3px; font-size:11px; font-weight:900; letter-spacing:1px; }
+  .tag.new { background:var(--wax); color:#fff; } .tag.done { background:rgba(124,207,149,.18); color:var(--good); } .tag.lock { background:rgba(154,154,166,.18); color:var(--dim); }
+  .el { display:inline-block; width:18px; height:18px; border-radius:50%; vertical-align:-3px; margin-right:2px; border:1px solid rgba(0,0,0,.4); }
+
+  /* 오른쪽: 의뢰서 */
+  .kv { display:grid; grid-template-columns:110px 1fr; row-gap:8px; font-size:15px; }
+  .kv dt { color:var(--paper-faint); } .kv dd { color:var(--paper-ink); font-weight:500; }
+  .reward { display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border-radius:4px; background:rgba(255,255,255,.45); font-size:15px; }
+  .reward b { font-weight:900; }
+  .stamp { position:absolute; width:120px; height:120px; border-radius:50%; border:5px solid var(--wax); color:var(--wax); display:flex; align-items:center; justify-content:center; font-family:'Noto Serif KR', serif; font-weight:900; font-size:26px; line-height:1.1; text-align:center; opacity:.85; transform:rotate(-12deg); }
+  .round { width:150px; height:150px; border-radius:50%; background:radial-gradient(circle at 50% 35%, #e85a4a, #a12218 70%, #6D1F18); border:4px solid #f0b19a; box-shadow:0 10px 30px rgba(0,0,0,.6), inset 0 -10px 20px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; color:#fff; font-size:36px; font-weight:900; text-shadow:0 2px 4px rgba(0,0,0,.6); }
+  .btn { height:48px; padding:0 28px; border-radius:24px; border:1px solid var(--gold-dark); color:var(--gold-hi); background:rgba(20,21,27,.9); display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; }
+  .bubble { background:var(--memo); color:var(--paper-ink); border-radius:14px; padding:16px 20px; font-size:16px; line-height:1.55; box-shadow:0 8px 24px rgba(0,0,0,.45); position:relative; }
+  .bubble:after { content:''; position:absolute; left:40px; bottom:-14px; border:14px solid transparent; border-top-color:var(--memo); border-bottom:0; }
+  .bubble .who { font-size:12px; font-weight:700; color:var(--paper-faint); margin-bottom:4px; }
+  .note { position:absolute; right:24px; bottom:12px; font-size:12px; color:rgba(154,154,166,.6); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="shade"></div>
+
+  <!-- 머리 -->
+  <div class="back">◀ 접수대</div>
+  <div class="abs" style="left:196px; top:22px;">
+    <div class="eyebrow">QUEST COUNTER</div>
+    <div class="h1" style="line-height:1.05;">의뢰 접수</div>
+  </div>
+  <div class="abs cap" style="left:196px; top:96px;">접수원이 올린 의뢰를 분류별로 보고 고른다 · 고른 뒤 출격 준비에서 직업과 파티를 정한다</div>
+  <div class="abs plate" style="right:24px; top:30px; height:40px; padding:0 18px; display:flex; align-items:center; gap:18px; font-size:14px; border:1px solid var(--line);">
+    <span><span style="color:var(--gold-hi); font-weight:700;">◉</span> 골드 <b>12,350</b></span>
+    <span><span style="color:var(--wax); font-weight:700;">◉</span> 길드 증표 <b>7</b></span>
+    <span><span style="color:var(--ice); font-weight:700;">◆</span> 강화 재료 <b>24</b></span>
+    <span style="color:var(--dim);">깬 의뢰 <b style="color:var(--text);">5 / 18</b></span>
+  </div>
+
+  <!-- 왼쪽: 분류 -->
+  <div class="abs frame" style="left:24px; top:130px; width:300px; height:470px; padding:14px 12px;">
+    <div class="cap" style="padding:4px 8px 10px;">의뢰 분류</div>
+    <div class="cat on"><div class="ico">⚑</div><div><b>지역 의뢰</b><small>시작의 대지 → 해안 → 산 · 3 / 9</small></div></div>
+    <div class="cat"><div class="ico">⚔</div><div><b>기사 토벌</b><small>지역 보스 · 전리품 카드 · 1 / 3</small></div></div>
+    <div class="cat"><div class="ico">◆</div><div><b>재료 던전</b><small>경험치 · 골드 · 초급~상급 · 1 / 6</small></div></div>
+    <div class="cat"><div class="ico">❄</div><div><b>레이드</b><small>빙결룡 글라키에스 · 0 / 3</small></div></div>
+    <div class="rule" style="margin:12px 6px;"></div>
+    <div class="cap" style="padding:0 8px 8px;">등급</div>
+    <div style="display:flex; gap:6px; padding:0 6px; flex-wrap:wrap;">
+      <span class="chip on">전체</span><span class="chip">동</span><span class="chip">은</span><span class="chip">금</span><span class="chip">안 깬 것만</span>
+    </div>
+  </div>
+
+  <!-- 왼쪽 아래: 접수원 + 말풍선 -->
+  <div class="abs bubble" style="left:24px; top:626px; width:300px;">
+    <div class="who">마르그리트 · 길드 접수원</div>
+    화·풍 구골이에요. <b>빙·화 카드</b>를 챙기면 두 배로 들어가요. 체인 연습엔 딱이죠!
+  </div>
+  <img class="abs" src="../Assets/Resources/Art/Characters/npc_clerk_bust_smile.png" style="left:14px; top:756px; width:330px; height:330px; object-fit:contain; object-position:bottom; filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));">
+
+  <!-- 가운데: 의뢰 목록 -->
+  <div class="abs frame" style="left:348px; top:130px; width:690px; height:926px; padding:16px 14px;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; padding:0 6px 10px;">
+      <div class="h2" style="font-size:22px;">지역 의뢰 <span class="cap" style="font-size:13px;">시작의 대지 → 꿈과 현실의 해안 → 산 너머의 시련</span></div>
+      <div class="cap">9건 · 깬 의뢰 3</div>
+    </div>
+    <div class="rule" style="margin:0 6px 12px;"></div>
+
+    <div class="cap" style="padding:0 8px 6px; color:var(--gold);">■ 시작의 대지</div>
+    <div class="row">
+      <div class="medal">동</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_golem.png');"></div>
+      <div><div class="name">구골 정찰</div><div class="meta"><span class="el" style="background:var(--fire)"></span><span class="el" style="background:var(--wind)"></span> 구골 ×2 · 2웨이브 · 골드 500</div></div>
+      <div class="right"><span class="tag done">완료 ✓</span><div class="meta">최단 3턴</div></div>
+    </div>
+    <div class="row">
+      <div class="medal">동</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_golem.png');"></div>
+      <div><div class="name">구골 소탕</div><div class="meta"><span class="el" style="background:var(--fire)"></span><span class="el" style="background:var(--wind)"></span> 구골 ×3 · 3웨이브 · 골드 800</div></div>
+      <div class="right"><span class="tag done">완료 ✓</span><div class="meta">최단 5턴</div></div>
+    </div>
+    <div class="row on">
+      <div class="medal s">은</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_knight_bors.png');"></div>
+      <div><div class="name">기사 보어스</div><div class="meta"><span class="el" style="background:var(--fire)"></span> 기사 보스 · 구골 ×2 + 보어스 · 골드 1,500 · <span style="color:var(--gold-hi);">전리품 카드</span></div></div>
+      <div class="right"><span class="tag new">NEW</span><div class="meta">협력 1~4명</div></div>
+    </div>
+
+    <div class="cap" style="padding:10px 8px 6px; color:var(--gold);">■ 꿈과 현실의 해안</div>
+    <div class="row lock">
+      <div class="medal s">은</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_golem.png'); filter:grayscale(1);"></div>
+      <div><div class="name">구골 정찰</div><div class="meta"><span class="el" style="background:var(--ice)"></span><span class="el" style="background:var(--light)"></span> 구골 ×2 · 2웨이브 · 골드 900</div></div>
+      <div class="right"><span class="tag lock">🔒 잠김</span><div class="meta">기사 보어스 토벌 후</div></div>
+    </div>
+    <div class="row lock">
+      <div class="medal s">은</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_golem.png'); filter:grayscale(1);"></div>
+      <div><div class="name">구골 소탕</div><div class="meta">구골 ×3 · 3웨이브 · 골드 1,200</div></div>
+      <div class="right"><span class="tag lock">🔒 잠김</span></div>
+    </div>
+    <div class="row lock">
+      <div class="medal g">금</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_knight_nadezhda.png'); filter:grayscale(1);"></div>
+      <div><div class="name">기사 나제즈다</div><div class="meta"><span class="el" style="background:var(--ice)"></span> 기사 보스 · 골드 2,500 · 전리품 카드</div></div>
+      <div class="right"><span class="tag lock">🔒 잠김</span></div>
+    </div>
+
+    <div class="cap" style="padding:10px 8px 6px; color:var(--gold);">■ 산 너머의 시련</div>
+    <div class="row lock">
+      <div class="medal g">금</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_golem.png'); filter:grayscale(1);"></div>
+      <div><div class="name">구골 정찰</div><div class="meta"><span class="el" style="background:var(--wind)"></span><span class="el" style="background:var(--dark)"></span> 구골 ×2 · 2웨이브 · 골드 1,400</div></div>
+      <div class="right"><span class="tag lock">🔒 잠김</span><div class="meta">기사 나제즈다 토벌 후</div></div>
+    </div>
+    <div class="row lock">
+      <div class="medal g">금</div>
+      <div class="thumb" style="background-image:url('../Assets/Resources/Art/Enemies/enemy_knight_lamorak.png'); filter:grayscale(1);"></div>
+      <div><div class="name">기사 라모락</div><div class="meta"><span class="el" style="background:var(--wind)"></span> 기사 보스 · 골드 4,000 · 전리품 카드</div></div>
+      <div class="right"><span class="tag lock">🔒 잠김</span></div>
+    </div>
+    <div class="cap" style="padding:8px 8px 0; text-align:center;">▲ ▼ 로 스크롤 · 의뢰를 누르면 오른쪽 의뢰서가 바뀐다</div>
+  </div>
+
+  <!-- 오른쪽: 의뢰서 (양피지) -->
+  <div class="abs paper" style="left:1062px; top:130px; width:834px; height:926px; padding:0;">
+    <img src="../Assets/Resources/Art/UI/ui_pin.png" class="abs" style="left:50%; top:-10px; width:28px; transform:translateX(-50%);">
+    <!-- 머리띠: 대상 그림 -->
+    <div class="abs" style="left:0; top:0; width:834px; height:250px; border-radius:4px 4px 0 0; overflow:hidden; background:linear-gradient(90deg, #2a1d14, #4a3322);">
+      <img src="../Assets/Resources/Art/Backgrounds/bg_field_start.png" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55;">
+      <img src="../Assets/Resources/Art/Enemies/enemy_knight_bors.png" style="position:absolute; right:40px; bottom:-20px; height:290px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));">
+      <img src="../Assets/Resources/Art/Enemies/enemy_golem.png" style="position:absolute; right:300px; bottom:-10px; height:160px; opacity:.9;">
+      <div class="abs" style="left:28px; top:24px;">
+        <div class="eyebrow" style="color:var(--gold-hi); text-shadow:0 1px 2px #000;">BOSS QUEST · RANK SILVER</div>
+        <div style="font-family:'Noto Serif KR', serif; font-size:40px; font-weight:900; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.8); margin-top:4px;">시작의 대지 · 기사 보어스</div>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <span class="chip" style="background:rgba(0,0,0,.55); color:#fff; border-color:rgba(255,255,255,.3);"><span class="el" style="background:var(--fire); margin-right:6px;"></span>화 속성 기사</span>
+          <span class="chip" style="background:rgba(0,0,0,.55); color:#fff; border-color:rgba(255,255,255,.3);">3웨이브</span>
+          <span class="chip" style="background:rgba(0,0,0,.55); color:#fff; border-color:rgba(255,255,255,.3);">협력 1~4명</span>
+        </div>
+      </div>
+      <div class="abs" style="left:28px; bottom:16px; font-size:13px; color:rgba(255,255,255,.75);">의뢰 지역: 시작의 대지 · 성문 앞 길목</div>
+    </div>
+
+    <div class="abs" style="left:36px; top:272px; width:762px;">
+      <dl class="kv">
+        <dt>의뢰인</dt><dd>시작 마을 촌장 · 접수원 마르그리트 대리</dd>
+        <dt>의뢰 내용</dt><dd style="line-height:1.55;">구골을 거느린 기사 보어스가 길목을 막았다. 3턴마다 전체 공격 「불꽃 선풍」을 쓴다. 처음 쓰러뜨리면 전리품 카드를 얻는다.</dd>
+      </dl>
+      <div class="prule" style="margin:16px 0 14px;"></div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--paper-faint); letter-spacing:1px; margin-bottom:8px;">목표 · 적 무리</div>
+          <div style="font-size:15px; line-height:1.9;">
+            <div><b>1무리</b> 화형 구골, 풍형 구골 <span style="color:var(--paper-faint)">HP 4,000</span></div>
+            <div><b>2무리</b> 화형 구골 ×2, 풍형 구골 <span style="color:var(--paper-faint)">HP 6,000</span></div>
+            <div><b>3무리</b> <span style="color:var(--wax); font-weight:700;">기사 보어스</span> + 구골 <span style="color:var(--paper-faint)">HP 12,000</span></div>
+          </div>
+          <div style="font-size:13px; font-weight:700; color:var(--paper-faint); letter-spacing:1px; margin:16px 0 8px;">조건</div>
+          <div style="font-size:15px; line-height:1.9;">
+            <div>턴당 선택 시간 <b>20초</b> · 파티 전원 전투 불능이면 실패</div>
+            <div>선행 조건 <b>구골 소탕</b> 완료 <span style="color:var(--good); font-weight:700;">✓</span></div>
+          </div>
+          <div style="font-size:13px; font-weight:700; color:var(--paper-faint); letter-spacing:1px; margin:16px 0 8px;">추천 속성</div>
+          <div style="display:flex; gap:8px; align-items:center; font-size:15px;">
+            <span class="el" style="background:var(--ice); width:26px; height:26px;"></span><b>빙</b> <span style="color:var(--paper-faint)">(보어스에 ×2)</span>
+            <span class="el" style="background:var(--fire); width:26px; height:26px; margin-left:10px;"></span><b>화</b> <span style="color:var(--paper-faint)">(풍 구골에 ×2)</span>
+          </div>
+          <div style="font-size:13px; font-weight:700; color:var(--paper-faint); letter-spacing:1px; margin:16px 0 8px;">내 기록</div>
+          <div style="font-size:15px; line-height:1.8;">
+            <div>도전 <b>0회</b> · 최단 <b>—</b></div>
+            <div style="color:var(--paper-faint);">파티원 추천: 빙 마법사 · 사제</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--paper-faint); letter-spacing:1px; margin-bottom:8px;">보수</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="reward"><span>골드</span><b>1,500</b></div>
+            <div class="reward"><span>강화 재료</span><b>5</b></div>
+            <div class="reward"><span>명성</span><b>60</b></div>
+            <div class="reward" style="background:rgba(224,182,74,.35); border:1px solid var(--gold-dark);"><span>전리품 카드 <span style="color:var(--paper-faint); font-size:12px;">(첫 토벌)</span></span><b>★4 제2형 보어스</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stamp" style="right:150px; top:620px;">접수<br>가능</div>
+
+    <!-- 아래: 수주 -->
+    <div class="abs" style="left:36px; bottom:28px; display:flex; gap:12px; align-items:center;">
+      <span class="btn">파티 모집 · 광장</span>
+      <span class="btn" style="color:var(--dim);">덱 편성</span>
+    </div>
+    <div class="abs round" style="right:40px; bottom:28px;">수주</div>
+    <div class="abs cap" style="right:206px; bottom:52px; text-align:right; color:var(--paper-faint);">수주 → 출격 준비<br>(직업 · 파티 정하기)</div>
+  </div>
+
+  <div class="note">UI_목업_의뢰.html · 1920×1080 · 몬스터 헌터 접수대 모티브 · 팔레트 Ui.cs v2</div>
+</div>
+</body>
+</html>

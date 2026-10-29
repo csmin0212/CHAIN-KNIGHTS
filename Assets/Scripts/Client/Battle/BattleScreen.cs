@@ -220,7 +220,7 @@ namespace ChainKnights.Client.Battle
             Sound.Music("bgm_lobby");
             HomeScreen.Build(overlayLayer, profile, this, new HomeScreen.Actions
             {
-                Solo = ShowSetup,
+                Solo = ShowQuestCounter,
                 Plaza = ShowPlaza,
                 Deck = ShowDeck,
                 Gacha = ShowGacha,
@@ -334,51 +334,13 @@ namespace ChainKnights.Client.Battle
             // 왼쪽: 의뢰 정보 (갈바테인 양식). 위에 지역 탭, 아래 그 지역의 의뢰 목록, 그 아래 고른 의뢰의 양식.
             var board = Ui.Frame(overlayLayer, "Board");
             ((RectTransform)board.transform.parent).TopLeft(24, 124, 600, 860);
-            PanelTitle(board.transform, L.T("battle.quest.info"), L.F("battle.quest.cleared", profile.ClearedQuests.Count, QuestCatalog.All.Count), 584);
+            PanelTitle(board.transform, L.T("setup.accepted"), L.F("battle.quest.cleared", profile.ClearedQuests.Count, QuestCatalog.All.Count), 584);
             var current = CurrentQuest;
-            if (setupRegion == null)
-                setupRegion = current.Kind == QuestKind.Normal ? current.RegionId : current.Kind == QuestKind.Dungeon ? "dungeon" : "raid";
-
-            var tabs = new List<(string id, string label)>();
-            foreach (var region in QuestCatalog.Regions)
-                tabs.Add((region.Id, region.Name.Split(' ')[0]));
-            tabs.Add(("dungeon", L.T("battle.quest.dungeons")));
-            tabs.Add(("raid", L.T("battle.quest.raids")));
-            float tabX = 16;
-            foreach (var (id, label) in tabs)
-            {
-                string captured = id;
-                float width = label.Length * 13 + 26;
-                var tab = Ui.Chip(board.transform, label, setupRegion == id, () =>
-                {
-                    setupRegion = captured;
-                    ShowSetup();
-                }, width, 34);
-                ((RectTransform)tab.transform).TopLeft(tabX, 68, width, 34);
-                tabX += width + 6;
-            }
-
-            IReadOnlyList<QuestDef> list = setupRegion == "dungeon" ? QuestCatalog.Dungeons
-                : setupRegion == "raid" ? QuestCatalog.Raids
-                : QuestCatalog.Regions.First(r => r.Id == setupRegion).Quests;
-            for (int i = 0; i < list.Count; i++)
-            {
-                var q = list[i];
-                bool unlocked = QuestCatalog.IsUnlocked(q, profile.ClearedQuests);
-                var row = QuestRow(board.transform, q, unlocked, quest == q, () =>
-                {
-                    if (!unlocked)
-                    {
-                        var need = QuestCatalog.Get(q.Requires);
-                        Toast(L.F("battle.quest.needFirst", need?.Name));
-                        return;
-                    }
-                    quest = q;
-                    ShowSetup();
-                });
-                row.TopLeft(16, 114 + i * 68, 552, 60);
-            }
-            QuestForm(board.transform, 16, 120 + list.Count * 68 + 8, 552, current);
+            var acceptedRow = QuestRow(board.transform, current, true, true, ShowQuestCounter);
+            acceptedRow.TopLeft(16, 72, 552, 60);
+            QuestForm(board.transform, 16, 148, 552, current);
+            var change = Ui.FrameButton(board.transform, L.T("setup.change"), Ui.Small, ShowQuestCounter, out _);
+            ((RectTransform)change.transform).BottomRight(16, 16, 140, 36);
 
             // 가운데: 내 아서 (직업을 바꾸면 사람이 바뀐다)
             var figure = Ui.Figure(overlayLayer, myJob, 560, 700, out var figureImage);

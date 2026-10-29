@@ -129,7 +129,7 @@ namespace ChainKnights.Core.Text
             ["enemy.frostBolt"] = "냉기탄", ["enemy.breath"] = "빙결 브레스", ["enemy.clawStrike"] = "발톱 찍기", ["enemy.wingBeat"] = "서리 날갯짓",
             ["boss.borsSingle"] = "보어스의 도끼", ["boss.borsAll"] = "불꽃 선풍", ["boss.nadezhdaSingle"] = "서리 창", ["boss.nadezhdaAll"] = "얼음 파도", ["boss.lamorakSingle"] = "쌍검 난무", ["boss.lamorakAll"] = "바람 가르기",
             // 전투 HUD · 출격 준비 · 결과 (BattleScreen)
-            ["battle.quest.title"] = "출격 준비", ["battle.quest.subtitle"] = "의뢰를 고르고 내가 맡을 직업을 정한다 · 남은 세 직업은 AI 동료가 내 덱으로 싸운다",
+            ["battle.quest.title"] = "출격 준비", ["battle.quest.subtitle"] = "내가 맡을 직업을 정한다 · 남은 세 직업은 AI 동료가 내 덱으로 싸운다",
             ["battle.quest.info"] = "의뢰 정보", ["battle.quest.cleared"] = "깬 의뢰 {0} / {1}", ["battle.quest.dungeons"] = "재료 던전", ["battle.quest.raids"] = "레이드",
             ["battle.quest.locked"] = "잠김", ["battle.quest.done"] = "완료", ["battle.quest.needFirst"] = "먼저 「{0}」을 깨야 열린다",
             ["battle.kind.raid"] = "레이드", ["battle.kind.dungeon"] = "재료 던전", ["battle.kind.boss"] = "기사 보스", ["battle.kind.normal"] = "노멀 퀘스트", ["battle.kind.raidQuest"] = "레이드 의뢰",
@@ -208,6 +208,24 @@ namespace ChainKnights.Core.Text
             ["coop.full"] = "방이 가득 찼습니다", ["coop.version"] = "게임 버전이 다릅니다", ["coop.badDeck"] = "덱이 10장이 아니거나 겹칩니다", ["coop.inBattle"] = "이미 전투 중인 방입니다",
             ["coop.noQuest"] = "의뢰를 먼저 고르세요", ["coop.noPlayers"] = "참가자가 없습니다", ["coop.lost"] = "연결이 끊어졌습니다", ["coop.hostOnly"] = "호스트만 할 수 있습니다",
             ["result.plaza"] = "광장으로", ["pause.leaveParty"] = "파티에서 나가기 · 접수대로",
+            // 의뢰 접수 (접수대)
+            ["counter.title"] = "의뢰 접수", ["counter.subtitle"] = "접수원이 올린 의뢰를 분류별로 보고 고른다 · 고른 뒤 출격 준비에서 직업과 파티를 정한다", ["counter.eyebrow"] = "QUEST COUNTER",
+            ["counter.categories"] = "의뢰 분류", ["counter.cat.region"] = "지역 의뢰", ["counter.cat.regionSub"] = "세 지역 · 정찰과 소탕", ["counter.cat.boss"] = "기사 토벌", ["counter.cat.bossSub"] = "지역 보스 · 전리품 카드",
+            ["counter.cat.dungeon"] = "재료 던전", ["counter.cat.dungeonSub"] = "경험치 · 골드 · 초급~상급", ["counter.cat.raid"] = "레이드", ["counter.cat.raidSub"] = "빙결룡 글라키에스", ["counter.progress"] = "{0} / {1}",
+            ["counter.rank"] = "등급", ["counter.all"] = "전체", ["counter.unclearedOnly"] = "안 깬 것만", ["counter.count"] = "{0}건 · 깬 의뢰 {1}", ["counter.scrollHint"] = "휠로 스크롤 · 의뢰를 누르면 오른쪽 의뢰서가 바뀐다",
+            ["counter.new"] = "NEW", ["counter.done"] = "완료 ✓", ["counter.locked"] = "잠김", ["counter.fastest"] = "최단 {0}턴", ["counter.after"] = "{0} 토벌 후", ["counter.coopRange"] = "협력 1~4명",
+            ["counter.enemies"] = "적 {0}마리", ["counter.meta"] = "{0} · {1}웨이브 · 골드 {2:N0}", ["counter.metaBoss"] = "{0} · {1}웨이브 · 골드 {2:N0}", ["counter.drop"] = "전리품 카드", ["counter.dropFirst"] = "(첫 토벌)",
+            ["counter.client"] = "의뢰인", ["counter.clientRegion"] = "{0} 촌장 · 접수원 마르그리트 대리", ["counter.clientDungeon"] = "길드 자재부", ["counter.clientRaid"] = "길드 토벌대", ["counter.content"] = "의뢰 내용",
+            ["counter.goal"] = "목표 · 적 무리", ["counter.waveLine"] = "{0}무리", ["counter.conditions"] = "조건", ["counter.condTime"] = "턴당 선택 시간 <b>{0}초</b> · 파티 전원 전투 불능이면 실패",
+            ["counter.condPrereq"] = "선행 조건 <b>{0}</b> 완료", ["counter.condNone"] = "선행 조건 없음 · 바로 받을 수 있다", ["counter.recommended"] = "추천 속성", ["counter.vs"] = "({0}에 ×2)",
+            ["counter.record"] = "내 기록", ["counter.recordDone"] = "완료 · 최단 <b>{0}</b>", ["counter.turns"] = "{0}턴", ["counter.recordNone"] = "아직 도전하지 않았다", ["counter.partyAdvice"] = "파티원 추천: {0} 속성 덱",
+            ["counter.rewards"] = "보수", ["counter.renown"] = "명성", ["counter.stampOpen"] = "접수\n가능", ["counter.stampDone"] = "완료", ["counter.stampLocked"] = "잠김",
+            ["counter.accept"] = "수주", ["counter.party"] = "파티 모집 · 광장", ["counter.deck"] = "덱 편성", ["counter.acceptHint"] = "수주 → 출격 준비\n(직업 · 파티 정하기)", ["counter.regionLine"] = "의뢰 지역: {0}",
+            ["counter.chipElement"] = "{0} 속성", ["counter.chipKnight"] = "{0} 속성 기사", ["counter.chipWaves"] = "{0}웨이브",
+            ["counter.tip.normal"] = "{0} 구골이에요. <b>{1} 카드</b>를 챙기면 두 배로 들어가요. 체인 연습엔 딱이죠!", ["counter.tip.boss"] = "{0} 속성 기사예요. 3턴마다 전체 공격이 오니 그 턴엔 방어·회복을 맞추세요. <b>{1} 카드</b>가 잘 들어가요.",
+            ["counter.tip.dungeon"] = "요정은 HP가 많지만 공격이 약해요. 공격 카드를 몰아서 빨리 끝내는 게 이득이에요.", ["counter.tip.raid"] = "빙결룡이에요. 부위를 먼저 부수면 패턴이 끊겨요. <b>풍 속성 카드</b>를 꼭 챙기세요.",
+            ["counter.tip.locked"] = "이 의뢰는 아직이에요. 먼저 「{0}」을 끝내고 오세요.", ["counter.tip.done"] = "이미 끝낸 의뢰예요. 다시 받으면 보수를 또 받을 수 있어요.",
+            ["setup.accepted"] = "수주한 의뢰", ["setup.change"] = "의뢰 바꾸기",
         };
     }
 }

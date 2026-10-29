@@ -207,6 +207,16 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.8f);
                 Shot("00_collection");
                 yield return null;
+                screen.ShowQuestCounter();
+                yield return new WaitForSeconds(0.7f);
+                Shot("01_counter");
+                yield return null;
+                screen.quest = QuestCatalog.Regions[0].Quests[2];
+                screen.ShowQuestCounter();
+                yield return new WaitForSeconds(0.5f);
+                Shot("01_counter_boss");
+                yield return null;
+                screen.quest = raid ? screen.quest : QuestCatalog.Regions[0].Quests[0];
                 screen.ShowSetup();
                 yield return new WaitForSeconds(0.6f);
                 Shot("01_setup");
