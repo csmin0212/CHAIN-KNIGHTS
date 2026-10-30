@@ -56,7 +56,7 @@ User::PosInfo User::get_pos() const
     return pos_;
 }
 
-void User::set_pos(float x, float y, std::int8_t facing)
+void User::set_pos(float x, float y, std::int8_t facing, std::int8_t map)
 {
-    pos_ = { x, y, facing };
+    pos_ = { x, y, facing, map };
 }

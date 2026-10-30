@@ -84,6 +84,7 @@ struct C2S_Connect
     std::string username = "";
     int8_t job = 0;
     int16_t level = 0;
+    int8_t map = 0;
 
     static C2S_Connect deserialize(std::span<const std::byte> payload)
     {
@@ -92,6 +93,7 @@ struct C2S_Connect
         packet.username = reader.read_string();
         packet.job = reader.read<int8_t>();
         packet.level = reader.read<int16_t>();
+        packet.map = reader.read<int8_t>();
         return packet;
     }
 
@@ -101,6 +103,7 @@ struct C2S_Connect
         body.write_string(username);
         body.write<int8_t>(job);
         body.write<int16_t>(level);
+        body.write<int8_t>(map);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -127,6 +130,7 @@ struct S2C_Connect
     float y = 0.0f;
     int8_t facing = 0;
     int8_t state = 0;
+    int8_t map = 0;
 
     static S2C_Connect deserialize(std::span<const std::byte> payload)
     {
@@ -141,6 +145,7 @@ struct S2C_Connect
         packet.y = reader.read<float>();
         packet.facing = reader.read<int8_t>();
         packet.state = reader.read<int8_t>();
+        packet.map = reader.read<int8_t>();
         return packet;
     }
 
@@ -156,6 +161,7 @@ struct S2C_Connect
         body.write<float>(y);
         body.write<int8_t>(facing);
         body.write<int8_t>(state);
+        body.write<int8_t>(map);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -233,6 +239,7 @@ struct C2S_SetPosition
     float x = 0.0f;
     float y = 0.0f;
     int8_t facing = 0;
+    int8_t map = 0;
 
     static C2S_SetPosition deserialize(std::span<const std::byte> payload)
     {
@@ -241,6 +248,7 @@ struct C2S_SetPosition
         packet.x = reader.read<float>();
         packet.y = reader.read<float>();
         packet.facing = reader.read<int8_t>();
+        packet.map = reader.read<int8_t>();
         return packet;
     }
 
@@ -250,6 +258,7 @@ struct C2S_SetPosition
         body.write<float>(x);
         body.write<float>(y);
         body.write<int8_t>(facing);
+        body.write<int8_t>(map);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -271,6 +280,7 @@ struct S2C_SetPosition
     float x = 0.0f;
     float y = 0.0f;
     int8_t facing = 0;
+    int8_t map = 0;
 
     static S2C_SetPosition deserialize(std::span<const std::byte> payload)
     {
@@ -280,6 +290,7 @@ struct S2C_SetPosition
         packet.x = reader.read<float>();
         packet.y = reader.read<float>();
         packet.facing = reader.read<int8_t>();
+        packet.map = reader.read<int8_t>();
         return packet;
     }
 
@@ -290,6 +301,7 @@ struct S2C_SetPosition
         body.write<float>(x);
         body.write<float>(y);
         body.write<int8_t>(facing);
+        body.write<int8_t>(map);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -313,6 +325,7 @@ struct C2S_Move
     float vy = 0.0f;
     int8_t facing = 0;
     bool moving = false;
+    int8_t map = 0;
 
     static C2S_Move deserialize(std::span<const std::byte> payload)
     {
@@ -324,6 +337,7 @@ struct C2S_Move
         packet.vy = reader.read<float>();
         packet.facing = reader.read<int8_t>();
         packet.moving = reader.read<bool>();
+        packet.map = reader.read<int8_t>();
         return packet;
     }
 
@@ -336,6 +350,7 @@ struct C2S_Move
         body.write<float>(vy);
         body.write<int8_t>(facing);
         body.write<bool>(moving);
+        body.write<int8_t>(map);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -360,6 +375,7 @@ struct S2C_Move
     float vy = 0.0f;
     int8_t facing = 0;
     bool moving = false;
+    int8_t map = 0;
 
     static S2C_Move deserialize(std::span<const std::byte> payload)
     {
@@ -372,6 +388,7 @@ struct S2C_Move
         packet.vy = reader.read<float>();
         packet.facing = reader.read<int8_t>();
         packet.moving = reader.read<bool>();
+        packet.map = reader.read<int8_t>();
         return packet;
     }
 
@@ -385,6 +402,7 @@ struct S2C_Move
         body.write<float>(vy);
         body.write<int8_t>(facing);
         body.write<bool>(moving);
+        body.write<int8_t>(map);
 
         PacketHeader header;
         header.packet_id = ID;

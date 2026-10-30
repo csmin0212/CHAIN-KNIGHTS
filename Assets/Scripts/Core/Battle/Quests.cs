@@ -14,6 +14,8 @@ namespace ChainKnights.Core.Battle
         Dungeon,
         /// <summary>레이드 보스.</summary>
         Raid,
+        /// <summary>마을 NPC와의 대련 (가렌 고유). 1무리, 짧고 보상 작음. All에는 들어가지 않는다.</summary>
+        Spar,
     }
 
     /// <summary>퀘스트 보상. 보스는 처음 깰 때 카드를 떨군다.</summary>
@@ -72,6 +74,8 @@ namespace ChainKnights.Core.Battle
         public static readonly IReadOnlyList<QuestDef> Dungeons;
         public static readonly IReadOnlyList<QuestDef> Raids;
         public static readonly IReadOnlyList<QuestDef> All;
+        /// <summary>대련 의뢰 (마을 NPC). 게시판·진행 수에는 세지 않는다.</summary>
+        public static readonly IReadOnlyList<QuestDef> Spars;
 
         static QuestCatalog()
         {
@@ -106,9 +110,26 @@ namespace ChainKnights.Core.Battle
             };
 
             All = Regions.SelectMany(r => r.Quests).Concat(Dungeons).Concat(Raids).ToList();
+            Spars = new List<QuestDef>
+            {
+                Spar("born", Element.Fire, 3500, 220),
+                Spar("ines", Element.Wind, 3000, 260),
+            };
         }
 
-        public static QuestDef Get(string id) => All.FirstOrDefault(q => q.Id == id);
+        public static QuestDef Get(string id) => All.FirstOrDefault(q => q.Id == id) ?? Spars.FirstOrDefault(q => q.Id == id);
+
+        private static QuestDef Spar(string npcKey, Element element, int hp, int power)
+        {
+            return new QuestDef
+            {
+                Id = "spar-" + npcKey, Kind = QuestKind.Spar, NameFn = () => L.F("quest.spar", L.T("town.npc." + npcKey)), RankKey = "rank.bronze",
+                DescriptionFn = () => L.T("quest.sparDesc"),
+                Background = "Backgrounds/bg_field_start", Music = "bgm_battle",
+                Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Sparring(L.T("town.npc." + npcKey), element, hp, power) } },
+                Reward = new QuestReward { Gold = 200, Materials = 1, Renown = 5 },
+            };
+        }
 
         public static Region RegionOf(QuestDef quest) => Regions.FirstOrDefault(r => r.Id == quest.RegionId);
 

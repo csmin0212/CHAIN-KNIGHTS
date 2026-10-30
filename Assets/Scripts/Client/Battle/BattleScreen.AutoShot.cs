@@ -31,6 +31,8 @@ namespace ChainKnights.Client.Battle
             int join = Array.IndexOf(args, "-coopjoin");
             if (args.Contains("-plazatest"))
                 runner.BeginPlaza(this, args[index + 1]);
+            else if (args.Contains("-town"))
+                runner.BeginTown(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -51,6 +53,84 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(Run(raid));
+            }
+
+            public void BeginTown(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunTown());
+            }
+
+            /// <summary>마을 확인: 광장 → 할리 앞 할 일 목록 → 대화 카드 → 들판 → 보른 의뢰 대화·선택지·수락 → 상자.</summary>
+            private IEnumerator RunTown()
+            {
+                screen.ShowHome();
+                yield return new WaitForSeconds(1.0f);
+                Shot("60_town_plaza");
+                yield return null;
+                var harley = ChainKnights.Core.Town.TownData.Npc("harley");
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(620, 600);
+                screen.lobbyMe.Facing = 1;
+                screen.UpdateCamera(0, true);
+                yield return new WaitForSeconds(0.4f);
+                screen.OpenInteractList(harley);
+                yield return new WaitForSeconds(0.5f);
+                Shot("61_town_list");
+                yield return null;
+                screen.PickInteract(harley, harley.Actions[0]);
+                yield return new WaitForSeconds(1.6f);
+                Shot("62_town_dialogue");
+                yield return null;
+                screen.AdvanceDialogue();
+                yield return new WaitForSeconds(1.2f);
+                Shot("63_town_dialogue_hero");
+                yield return null;
+                screen.CloseDialogue();
+                yield return new WaitForSeconds(0.5f);
+
+                var born = ChainKnights.Core.Town.TownData.Npc("born");
+                screen.TravelTo("field", new Vector2(1180, 620), 2);
+                yield return new WaitForSeconds(0.6f);
+                Shot("64_town_field");
+                yield return null;
+                screen.OpenInteractList(born);
+                yield return new WaitForSeconds(0.3f);
+                screen.PickInteract(born, born.Actions[0]);
+                yield return new WaitForSeconds(1.4f);
+                Shot("65_town_born");
+                yield return null;
+                for (int i = 0; i < 3; i++)
+                {
+                    screen.AdvanceDialogue();
+                    yield return new WaitForSeconds(0.9f);
+                }
+                screen.AdvanceDialogue();
+                yield return new WaitForSeconds(0.6f);
+                Shot("66_town_choices");
+                yield return null;
+                screen.PickDialogueChoice(0);
+                yield return new WaitForSeconds(1.2f);
+                Shot("67_town_accepted");
+                yield return null;
+                screen.CloseDialogue();
+                yield return new WaitForSeconds(0.4f);
+
+                // 상자: 들판 왼쪽 위
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(300, 220);
+                screen.lobbyMe.Facing = 3;
+                screen.UpdateCamera(0, true);
+                yield return new WaitForSeconds(0.4f);
+                Shot("68_town_chest");
+                yield return null;
+                var chest = ChainKnights.Core.Town.TownData.Things.First(t => t.Key == "field-1");
+                screen.UseThing(chest);
+                yield return new WaitForSeconds(0.8f);
+                Shot("69_town_chest_open");
+                yield return new WaitForSeconds(0.3f);
+                Debug.Log("AutoShot town: flags=" + string.Join(",", screen.profile.TownFlags));
+                Application.Quit();
             }
 
             public void BeginPlaza(BattleScreen target, string outputFolder)

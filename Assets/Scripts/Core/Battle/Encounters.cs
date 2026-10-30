@@ -58,6 +58,21 @@ namespace ChainKnights.Core.Battle
             };
         }
 
+        /// <summary>마을 사람과의 대련 상대. 기사처럼 치지만 약하고, 전체 공격은 없다.</summary>
+        public static EnemySetup Sparring(string name, Element element, int maxHp, int power)
+        {
+            var hit = EnemyAction.Attack(L.T("enemy.sparHit"), StatType.Physical, power);
+            return new EnemySetup
+            {
+                Name = name,
+                Element = element,
+                MaxHp = maxHp,
+                PhysicalDefense = 30,
+                MagicDefense = 30,
+                Brain = new PatternBrain(_ => new[] { hit }),
+            };
+        }
+
         /// <summary>재료 던전 요정. HP가 높고 공격이 약하다.</summary>
         public static EnemySetup Fairy(string name, Element element, int maxHp, int power)
         {

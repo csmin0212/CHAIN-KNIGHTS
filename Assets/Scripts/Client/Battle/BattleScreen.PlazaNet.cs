@@ -27,6 +27,7 @@ namespace ChainKnights.Client.Battle
             public bool Moving, Running;
             public int State; // 0 광장 1 파티 2 전투
             public int Level = 1;
+            public int Map; // TownData.Maps 순서. 같은 맵의 사람만 세운다.
             public LobbyActor Actor;
         }
 
@@ -116,7 +117,7 @@ namespace ChainKnights.Client.Battle
             if (!plazaHelloSent)
             {
                 plazaHelloSent = true;
-                plaza.Send(new C2S_Connect { username = profile.Name, job = (sbyte)myJob, level = (short)profile.AdventurerLevel }.Serialize());
+                plaza.Send(new C2S_Connect { username = profile.Name, job = (sbyte)myJob, level = (short)profile.AdventurerLevel, map = (sbyte)TownMapIndex }.Serialize());
             }
             int guard = 0;
             while (plaza != null && guard++ < 128 && plaza.TryReceive(out uint id, out byte[] payload))
@@ -138,8 +139,8 @@ namespace ChainKnights.Client.Battle
                         if (lobbyActive)
                         {
                             AddLobbyChat(L.F("lobby.sysOnline", plaza.Address));
-                            // 내 자리를 서버에 알린다 (돌아온 위치)
-                            plaza.Send(new C2S_SetPosition { x = lobbyPos.x, y = lobbyPos.y, facing = (sbyte)lobbyFacing }.Serialize());
+                            // 내 자리를 서버에 알린다 (돌아온 위치·맵)
+                            SendPlazaPosition();
                             SendPlazaStatus(0);
                         }
                         break;
@@ -157,9 +158,10 @@ namespace ChainKnights.Client.Battle
                     peer.Pos = new Vector2(p.x, p.y);
                     peer.Facing = p.facing;
                     peer.State = p.state;
+                    peer.Map = p.map;
                     if (lobbyActive)
                     {
-                        EnsurePeerActor(peer);
+                        SyncPeerActor(peer);
                         RefreshLobbyPlayers();
                     }
                     break;
@@ -182,11 +184,18 @@ namespace ChainKnights.Client.Battle
                         peer.Pos = new Vector2(p.x, p.y);
                         peer.Facing = p.facing;
                         peer.Moving = false;
+                        bool mapChanged = peer.Map != p.map;
+                        peer.Map = p.map;
                         if (peer.Actor != null)
                         {
                             peer.Actor.Pos = peer.Pos;
                             peer.Actor.Target = peer.Pos;
                             peer.Actor.Facing = p.facing;
+                        }
+                        if (mapChanged && lobbyActive)
+                        {
+                            SyncPeerActor(peer);
+                            RefreshLobbyPlayers();
                         }
                     }
                     break;
@@ -200,6 +209,15 @@ namespace ChainKnights.Client.Battle
                         peer.Facing = p.facing;
                         peer.Moving = p.moving;
                         peer.Running = Mathf.Abs(p.vx) > WalkSpeed + 1;
+                        if (peer.Map != p.map)
+                        {
+                            peer.Map = p.map;
+                            if (lobbyActive)
+                            {
+                                SyncPeerActor(peer);
+                                RefreshLobbyPlayers();
+                            }
+                        }
                         if (peer.Actor != null)
                         {
                             peer.Actor.Target = peer.Pos;
@@ -245,9 +263,28 @@ namespace ChainKnights.Client.Battle
             }
         }
 
+        /// <summary>같은 맵이면 세우고, 다른 맵으로 갔으면 치운다.</summary>
+        private void SyncPeerActor(PlazaPeer peer)
+        {
+            if (peer.Map == TownMapIndex)
+                EnsurePeerActor(peer);
+            else if (peer.Actor != null)
+            {
+                DestroyLobbyActor(peer.Actor);
+                peer.Actor = null;
+            }
+        }
+
+        /// <summary>내 자리와 맵을 서버에 알린다 (들어올 때, 맵을 옮길 때).</summary>
+        private void SendPlazaPosition()
+        {
+            if (PlazaOnline)
+                plaza.Send(new C2S_SetPosition { x = lobbyPos.x, y = lobbyPos.y, facing = (sbyte)lobbyFacing, map = (sbyte)TownMapIndex }.Serialize());
+        }
+
         private void EnsurePeerActor(PlazaPeer peer)
         {
-            if (peer.Actor != null || lobbyWorld == null)
+            if (peer.Actor != null || lobbyWorld == null || peer.Map != TownMapIndex)
                 return;
             peer.Actor = AddLobbyActor(peer.Name, L.F("lobby.tag", CardText.JobName(peer.Job), peer.Level), peer.Job, peer.Pos);
             peer.Actor.PeerId = peer.Id;
@@ -261,11 +298,7 @@ namespace ChainKnights.Client.Battle
                 return;
             if (peer.Actor != null)
             {
-                lobbyActors.Remove(peer.Actor);
-                if (peer.Actor.Root != null) Destroy(peer.Actor.Root.gameObject);
-                if (peer.Actor.Shadow != null) Destroy(peer.Actor.Shadow.gameObject);
-                if (peer.Actor.Tag != null) Destroy(peer.Actor.Tag.gameObject);
-                if (peer.Actor.Bubble != null) Destroy(peer.Actor.Bubble.gameObject);
+                DestroyLobbyActor(peer.Actor);
                 peer.Actor = null;
             }
             plazaPeers.Remove(id);
@@ -312,7 +345,7 @@ namespace ChainKnights.Client.Battle
             {
                 x = lobbyMe.Pos.x, y = lobbyMe.Pos.y,
                 vx = moving ? (lobbyMe.Running ? RunSpeed : WalkSpeed) : 0, vy = 0,
-                facing = (sbyte)lobbyMe.Facing, moving = moving,
+                facing = (sbyte)lobbyMe.Facing, moving = moving, map = (sbyte)TownMapIndex,
             }.Serialize());
         }
 

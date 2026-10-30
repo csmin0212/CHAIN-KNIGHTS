@@ -48,6 +48,8 @@ namespace ChainKnights.Core.Profile
         public List<JobDeck> Decks = new List<JobDeck>();
         /// <summary>깬 퀘스트 번호 (QuestCatalog의 Id).</summary>
         public List<string> ClearedQuests = new List<string>();
+        /// <summary>마을 진행 표식 (의뢰 수락·보고, 연 상자, 이스터에그, 힌트). Core.Town.TownProgress가 읽고 쓴다.</summary>
+        public List<string> TownFlags = new List<string>();
 
         public bool HasCleared(string questId) => ClearedQuests.Contains(questId);
 
@@ -194,6 +196,7 @@ namespace ChainKnights.Core.Profile
             }
             Decks.RemoveAll(d => !Jobs.Contains(d.Job));
             ClearedQuests = ClearedQuests.Where(id => QuestCatalog.Get(id) != null).Distinct().ToList();
+            TownFlags = (TownFlags ?? new List<string>()).Where(f => !string.IsNullOrEmpty(f)).ToList();
             if (!Jobs.Contains(MainJob))
                 MainJob = Job.Warrior;
             SaveVersion = Version;

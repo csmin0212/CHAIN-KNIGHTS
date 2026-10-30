@@ -59,16 +59,16 @@ class Client:
             uid = struct.unpack_from("<i", body, 0)[0]
             name, off = read_string(body, 4)
             job, level, other = struct.unpack_from("<bh?", body, off)
-            x, y, facing, state = struct.unpack_from("<ffbb", body, off + 4)
-            return ("Connect", uid, name, job, other, round(x), round(y), facing, state, level)
+            x, y, facing, mp, state = struct.unpack_from("<ffbbb", body, off + 4)
+            return ("Connect", uid, name, job, other, round(x), round(y), facing, state, level, mp)
         if pid == 2:
             uid = struct.unpack_from("<i", body, 0)[0]
             reason, _ = read_string(body, 4)
             return ("Disconnect", uid, reason)
         if pid == 3:
-            return ("SetPosition",) + struct.unpack_from("<iffb", body, 0)
+            return ("SetPosition",) + struct.unpack_from("<iffbb", body, 0)
         if pid == 4:
-            return ("Move",) + struct.unpack_from("<iffffb?", body, 0)
+            return ("Move",) + struct.unpack_from("<iffffb?b", body, 0)
         if pid == 5:
             uid = struct.unpack_from("<i", body, 0)[0]
             name, off = read_string(body, 4)
@@ -90,23 +90,24 @@ def expect(cond, what):
 
 ok = True
 a = Client("가렌")
-a.send(1, s("가렌") + struct.pack("<bh", 1, 7))
+a.send(1, s("가렌") + struct.pack("<bhb", 1, 7, 0))
 a.pump()
 ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[4] is False for m in a.inbox), "A gets own Connect (is_other_user=false)")
 a_id = next(m[1] for m in a.inbox if m[0] == "Connect" and m[4] is False)
 
 b = Client("뤼미에르")
-b.send(1, s("뤼미에르") + struct.pack("<bh", 3, 2))
+b.send(1, s("뤼미에르") + struct.pack("<bhb", 3, 2, 0))
 b.pump()
 a.pump()
 ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[4] is True and m[9] == 7 for m in b.inbox), "B sees A as other user with position and level")
 ok &= expect(any(m[0] == "Connect" and m[2] == "뤼미에르" and m[4] is True for m in a.inbox), "A is told about B")
 
 a.inbox.clear(); b.inbox.clear()
-a.send(4, struct.pack("<ffffb?", 1400.0, 700.0, 260.0, 0.0, 2, True))
+a.send(4, struct.pack("<ffffb?b", 1400.0, 700.0, 260.0, 0.0, 2, True, 1))
 b.pump(); a.pump()
 ok &= expect(any(m[0] == "Move" and m[1] == a_id and round(m[2]) == 1400 for m in b.inbox), "B receives A's Move")
 ok &= expect(not any(m[0] == "Move" for m in a.inbox), "A does not get its own Move back")
+ok &= expect(any(m[0] == "Move" and m[1] == a_id and m[8] == 1 for m in b.inbox), "B sees A's Move carry map=1")
 
 a.inbox.clear(); b.inbox.clear()
 b.send(5, s("빙결룡 중급 가실 분~"))
@@ -121,10 +122,11 @@ ok &= expect(any(m[0] == "Status" and m[1] == a_id and m[2] == 1 for m in b.inbo
 
 # 늦게 들어온 C는 A의 최신 위치와 상태를 받아야 한다
 c = Client("셀린")
-c.send(1, s("셀린") + struct.pack("<bh", 4, 5))
+c.send(1, s("셀린") + struct.pack("<bhb", 4, 5, 0))
 c.pump()
 ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[5] == 1400 and m[8] == 1 for m in c.inbox), "late joiner C gets A's latest position and state")
-
+ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[10] == 1 for m in c.inbox), "late joiner C gets A's map (field)")
+print([m for m in b.inbox if m[0]=="Move"]); 
 a.inbox.clear(); b.inbox.clear(); c.inbox.clear()
 b.send(2)
 b.sock.close()

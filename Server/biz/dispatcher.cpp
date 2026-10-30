@@ -10,8 +10,8 @@ namespace
 {
     constexpr std::size_t MaxNameBytes = 32;
     constexpr std::size_t MaxChatBytes = 256;
-    constexpr float WorldWidth = 2560.0f;
-    constexpr float WorldHeight = 1440.0f;
+    constexpr float WorldWidth = 4096.0f; // 가장 큰 맵(들판 2880×1620)까지 넉넉히
+    constexpr float WorldHeight = 4096.0f;
 
     bool inside_world(float x, float y)
     {
@@ -116,6 +116,10 @@ Error Dispatcher::handle_connect(std::shared_ptr<User> user, const Packet::C2S_C
     user->set_job(packet.job);
     user->set_level(packet.level < 1 ? 1 : packet.level);
     user->set_state(User::State::Plaza);
+    {
+        auto pos = user->get_pos();
+        user->set_pos(pos.x, pos.y, pos.facing, packet.map);
+    }
 
     auto describe = [](const std::shared_ptr<User>& who, bool other)
     {
@@ -129,6 +133,7 @@ Error Dispatcher::handle_connect(std::shared_ptr<User> user, const Packet::C2S_C
         info.x = pos.x;
         info.y = pos.y;
         info.facing = pos.facing;
+        info.map = pos.map;
         info.state = static_cast<std::int8_t>(who->get_state());
         return info;
     };
@@ -169,13 +174,14 @@ Error Dispatcher::handle_set_position(std::shared_ptr<User> user, const Packet::
         return Error::NotLoggedIn;
     if (!inside_world(packet.x, packet.y))
         return Error::None;
-    user->set_pos(packet.x, packet.y, packet.facing);
+    user->set_pos(packet.x, packet.y, packet.facing, packet.map);
 
     Packet::S2C_SetPosition pos;
     pos.userid = static_cast<std::int32_t>(user->get_user_id());
     pos.x = packet.x;
     pos.y = packet.y;
     pos.facing = packet.facing;
+    pos.map = packet.map;
     world_->broadcast_except_user(pos, user);
     return Error::None;
 }
@@ -187,7 +193,7 @@ Error Dispatcher::handle_move(std::shared_ptr<User> user, const Packet::C2S_Move
         return Error::NotLoggedIn;
     if (!inside_world(packet.x, packet.y))
         return Error::None;
-    user->set_pos(packet.x, packet.y, packet.facing);
+    user->set_pos(packet.x, packet.y, packet.facing, packet.map);
 
     Packet::S2C_Move move;
     move.userid = static_cast<std::int32_t>(user->get_user_id());
@@ -197,6 +203,7 @@ Error Dispatcher::handle_move(std::shared_ptr<User> user, const Packet::C2S_Move
     move.vy = packet.vy;
     move.facing = packet.facing;
     move.moving = packet.moving;
+    move.map = packet.map;
     world_->broadcast_except_user(move, user);
     return Error::None;
 }

@@ -42,6 +42,7 @@ namespace ChainKnights.Core.Net.Packets
         public string username = string.Empty;
         public sbyte job = 0;
         public short level = 0;
+        public sbyte map = 0;
 
         public byte[] Serialize()
         {
@@ -50,6 +51,7 @@ namespace ChainKnights.Core.Net.Packets
             PacketHelper.WritePacketString(bodyWriter, username);
             bodyWriter.Write(job);
             bodyWriter.Write(level);
+            bodyWriter.Write(map);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -68,6 +70,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.username = PacketHelper.ReadPacketString(reader);
             packet.job = reader.ReadSByte();
             packet.level = reader.ReadInt16();
+            packet.map = reader.ReadSByte();
             return packet;
         }
 
@@ -93,6 +96,7 @@ namespace ChainKnights.Core.Net.Packets
         public float y = 0.0f;
         public sbyte facing = 0;
         public sbyte state = 0;
+        public sbyte map = 0;
 
         public byte[] Serialize()
         {
@@ -107,6 +111,7 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(y);
             bodyWriter.Write(facing);
             bodyWriter.Write(state);
+            bodyWriter.Write(map);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -131,6 +136,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.y = reader.ReadSingle();
             packet.facing = reader.ReadSByte();
             packet.state = reader.ReadSByte();
+            packet.map = reader.ReadSByte();
             return packet;
         }
 
@@ -218,6 +224,7 @@ namespace ChainKnights.Core.Net.Packets
         public float x = 0.0f;
         public float y = 0.0f;
         public sbyte facing = 0;
+        public sbyte map = 0;
 
         public byte[] Serialize()
         {
@@ -226,6 +233,7 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(x);
             bodyWriter.Write(y);
             bodyWriter.Write(facing);
+            bodyWriter.Write(map);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -244,6 +252,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.x = reader.ReadSingle();
             packet.y = reader.ReadSingle();
             packet.facing = reader.ReadSByte();
+            packet.map = reader.ReadSByte();
             return packet;
         }
 
@@ -264,6 +273,7 @@ namespace ChainKnights.Core.Net.Packets
         public float x = 0.0f;
         public float y = 0.0f;
         public sbyte facing = 0;
+        public sbyte map = 0;
 
         public byte[] Serialize()
         {
@@ -273,6 +283,7 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(x);
             bodyWriter.Write(y);
             bodyWriter.Write(facing);
+            bodyWriter.Write(map);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -292,6 +303,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.x = reader.ReadSingle();
             packet.y = reader.ReadSingle();
             packet.facing = reader.ReadSByte();
+            packet.map = reader.ReadSByte();
             return packet;
         }
 
@@ -314,6 +326,7 @@ namespace ChainKnights.Core.Net.Packets
         public float vy = 0.0f;
         public sbyte facing = 0;
         public bool moving = false;
+        public sbyte map = 0;
 
         public byte[] Serialize()
         {
@@ -325,6 +338,7 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(vy);
             bodyWriter.Write(facing);
             bodyWriter.Write(moving);
+            bodyWriter.Write(map);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -346,6 +360,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.vy = reader.ReadSingle();
             packet.facing = reader.ReadSByte();
             packet.moving = reader.ReadBoolean();
+            packet.map = reader.ReadSByte();
             return packet;
         }
 
@@ -369,6 +384,7 @@ namespace ChainKnights.Core.Net.Packets
         public float vy = 0.0f;
         public sbyte facing = 0;
         public bool moving = false;
+        public sbyte map = 0;
 
         public byte[] Serialize()
         {
@@ -381,6 +397,7 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(vy);
             bodyWriter.Write(facing);
             bodyWriter.Write(moving);
+            bodyWriter.Write(map);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -403,6 +420,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.vy = reader.ReadSingle();
             packet.facing = reader.ReadSByte();
             packet.moving = reader.ReadBoolean();
+            packet.map = reader.ReadSByte();
             return packet;
         }
 

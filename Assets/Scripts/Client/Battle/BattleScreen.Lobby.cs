@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using ChainKnights.Client.Menu;
@@ -7,6 +8,7 @@ using ChainKnights.Client.UI;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
 using ChainKnights.Core.Text;
+using ChainKnights.Core.Town;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -14,26 +16,20 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Battle
 {
     /// <summary>
-    /// 공유 로비 「길드 앞 광장」 (Docs/UI_목업_로비.html). 배경 일러스트 위를 32×48 도트 아바타가 걸어 다닌다.
-    /// 월드 좌표 = 배경 그림 픽셀(2560×1440, 원점 왼쪽 아래). 서버가 없으면 나와 접수원 NPC만 있는 오프라인 광장.
-    /// 장소(길드 홀·게시판·보급소·여관) 앞에서 E를 누르면 해당 화면으로 가고, 돌아오면 같은 자리에 선다.
-    /// 이름표·말풍선·E 프롬프트는 화면 해상도 층(HUD)에 그린다 (월드는 0.75배라 글씨가 뭉개진다).
+    /// 마을(세계 허브, Docs/설계_마을.md · UI_목업_마을.html). 큰 맵 위를 32×48 도트 아바타가 걸어 다니고 카메라가 따라온다.
+    /// 월드 좌표 = 맵 그림 픽셀(원점 왼쪽 아래). 맵·NPC·의뢰·상자·출구는 Core.Town.TownData, 대사는 TownScript.
+    /// 장소(길드 홀·게시판·보급소·여관) 앞에서 E면 그 화면으로, NPC 앞에서 E면 할 일 목록(옥토패스식), 고르면
+    /// NPC 옆에 카드가 펼쳐지는 대화(BattleScreen.Dialogue.cs). 서버가 있으면 같은 맵의 다른 사람이 보인다 (PlazaNet.cs).
+    /// 이름표·말풍선·머리 위 표식·E 프롬프트는 화면 해상도 층(HUD)에 그린다.
     /// </summary>
     public sealed partial class BattleScreen
     {
-        private const float LobbyW = 2560, LobbyH = 1440;
-        private const float LobbyScale = 1920f / LobbyW;
         private const float WalkSpeed = 260;
         private const float RunSpeed = 430;
         private const float AvatarW = 128, AvatarH = 192;
         private const float InteractRadius = 170;
-
-        /// <summary>걸을 수 있는 자갈 바닥 (월드 좌표, 발끝 기준).</summary>
-        private static readonly Vector2[] LobbyFloor =
-        {
-            new Vector2(717, 1018), new Vector2(1920, 1018), new Vector2(1997, 851), new Vector2(2112, 710), new Vector2(2253, 608), new Vector2(2534, 390),
-            new Vector2(2509, 0), new Vector2(384, 0), new Vector2(320, 288), new Vector2(422, 570), new Vector2(538, 774), new Vector2(640, 877),
-        };
+        /// <summary>숨은 상자는 이 거리 안에 오거나 탐문 힌트를 들은 뒤에만 보인다.</summary>
+        private const float RevealRadius = 240;
 
         private sealed class LobbyPoi
         {
@@ -42,6 +38,9 @@ namespace ChainKnights.Client.Battle
             public Action Open;
             public RectTransform Marker;
             public float Phase;
+            public TownNpc Npc;
+            public TownThing Thing;
+            public string Prompt;
         }
 
         private sealed class LobbyActor
@@ -49,6 +48,7 @@ namespace ChainKnights.Client.Battle
             public string Name, Sub;
             public Job Job;
             public bool IsMe, IsNpc;
+            public TownNpc Npc;
             public Vector2 Pos, Target;
             public int PeerId = -1; // 서버의 다른 사람이면 그 번호
             public int Facing; // 0 아래 1 왼쪽 2 오른쪽 3 위 (시트 줄 순서)
@@ -56,59 +56,74 @@ namespace ChainKnights.Client.Battle
             public float Anim;
             public RectTransform Root, Shadow, Bubble, Tag;
             public Image Image;
-            public Text BubbleText;
+            public Text BubbleText, Marker;
             public float BubbleUntil;
             public Sprite[] Frames; // 16장: 줄 × 4프레임
             public Sprite[] RunFrames; // 달리기 시트 (없으면 null)
         }
 
-        private RectTransform lobbyWorld, lobbyHud, lobbyLabels, lobbyPrompt, lobbyPlayers, lobbyMenu;
-        private Text lobbyPromptText, lobbyChatLog, lobbyStatus, lobbyChatNote;
+        private sealed class ThingView
+        {
+            public TownThing Thing;
+            public RectTransform Root, Sparkle;
+            public Image Icon;
+            public float Phase;
+        }
+
+        private RectTransform lobbyWorld, lobbyHud, lobbyLabels, lobbyPrompt, lobbyPlayers, lobbyMenu, townList;
+        private Text lobbyPromptText, lobbyChatLog, lobbyStatus, lobbyChatNote, lobbyTitle;
         private InputField lobbyChatInput;
-        private bool lobbyActive, lobbyPlayersHidden;
+        private bool lobbyActive, lobbyPlayersHidden, lobbyTraveling;
         private Vector2 lobbyPos = new Vector2(1280, 560);
+        private Vector2 lobbyCam;
         private int lobbyFacing;
         private LobbyActor lobbyMe, lobbyClerk;
+        private TownMap townMap;
+        private string townMapId = "plaza";
+        private Vector2[] lobbyFloor;
         private readonly List<LobbyActor> lobbyActors = new List<LobbyActor>();
         private readonly List<LobbyPoi> lobbyPois = new List<LobbyPoi>();
+        private readonly List<ThingView> lobbyThings = new List<ThingView>();
         private readonly List<string> lobbyChat = new List<string>();
         private LobbyPoi lobbyNear;
         private Vector2 lobbyAutoMove; // 확인용 실행이 넣는 입력
         private static readonly Dictionary<string, Sprite[]> lobbySheets = new Dictionary<string, Sprite[]>();
 
-        /// <summary>메인 화면 = 광장. 접수대 타일 메뉴는 Esc 메뉴의 「접수대 메뉴」로 간다.</summary>
+        private float LobbyScale => townMap != null ? townMap.Scale : 1f;
+        /// <summary>서버에 보내는 맵 번호 (TownData.Maps 순서).</summary>
+        private int TownMapIndex
+        {
+            get
+            {
+                for (int i = 0; i < TownData.Maps.Count; i++)
+                    if (TownData.Maps[i].Id == townMapId) return i;
+                return 0;
+            }
+        }
+
         private void ShowHome() => ShowLobby();
 
         private void ShowLobby()
         {
             ClearScreens();
-            ApplyBackground(Art.Get("Backgrounds/bg_lobby") != null ? "Backgrounds/bg_lobby" : "Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            ApplyBackground("-"); // 맵 그림은 월드 안에 있다. 바깥은 어둡게.
             lobbyActive = true;
+            dialogue = null;
+            townList = null;
+            lobbyTraveling = false;
+            lobbyWorld = null;
+            lobbyPlayers = null;
             lobbyActors.Clear();
             lobbyPois.Clear();
+            lobbyThings.Clear();
             lobbyNear = null;
-            lobbyPlayers = null;
 
-            // 월드: 배경 그림 크기 그대로 두고 화면에 맞춰 줄인다 (16:9 기준)
-            lobbyWorld = Ui.Rect(battleLayer, "LobbyWorld");
-            lobbyWorld.At(0.5f, 0.5f, 0, 0, LobbyW, LobbyH);
-            lobbyWorld.localScale = Vector3.one * LobbyScale;
-
-            BuildLobbyPois();
             BuildLobbyHud();
-            // 접수원 NPC: 길드 홀 문 앞 계단 오른쪽
-            lobbyClerk = AddLobbyActor(L.T("tut.clerk").Split('·')[0].Trim(), L.T("lobby.clerkSub"), Job.Priest, new Vector2(1500, 930), isNpc: true);
-            lobbyClerk.Facing = 0;
-            lobbyPois.Add(new LobbyPoi { Key = "clerk", Trigger = lobbyClerk.Pos + new Vector2(0, -20), Open = TalkToClerk });
-            lobbyMe = AddLobbyActor(profile.Name, L.F("lobby.tag", CardText.JobName(myJob), profile.AdventurerLevel) + " · " + L.T("lobby.me"), myJob, lobbyPos, isMe: true);
-            lobbyMe.Facing = lobbyFacing;
+            BuildTownWorld(townMapId, lobbyPos, lobbyFacing);
             ConnectPlaza();
-            RebuildPlazaActors();
-            RefreshLobbyPlayers();
             if (PlazaOnline)
             {
-                plaza.Send(new ChainKnights.Core.Net.Packets.C2S_SetPosition { x = lobbyPos.x, y = lobbyPos.y, facing = (sbyte)lobbyFacing }.Serialize());
+                SendPlazaPosition();
                 SendPlazaStatus(0);
             }
 
@@ -122,8 +137,105 @@ namespace ChainKnights.Client.Battle
             UpdateLobby();
         }
 
-        /// <summary>월드(배경 픽셀, 원점 왼쪽 아래) → HUD 화면 좌표(원점 가운데).</summary>
-        private static Vector2 LobbyScreen(Vector2 world) => world * LobbyScale - new Vector2(960, 540);
+        /// <summary>월드(맵 픽셀, 원점 왼쪽 아래) → HUD 화면 좌표(원점 가운데). 카메라가 보는 점이 화면 가운데.</summary>
+        private Vector2 LobbyScreen(Vector2 world) => (world - lobbyCam) * LobbyScale;
+
+        // ───────────────────────── 맵 ─────────────────────────
+
+        /// <summary>맵 하나를 세운다 (월드 층과 그 위의 모든 것). 맵을 옮길 때는 HUD는 두고 이것만 다시 부른다.</summary>
+        private void BuildTownWorld(string mapId, Vector2 at, int facing)
+        {
+            foreach (var actor in lobbyActors.ToList())
+                DestroyLobbyActor(actor);
+            lobbyActors.Clear();
+            foreach (var peer in plazaPeers.Values)
+                peer.Actor = null;
+            lobbyPois.Clear();
+            lobbyThings.Clear();
+            lobbyNear = null;
+            lobbyClerk = null;
+            if (lobbyWorld != null)
+                Destroy(lobbyWorld.gameObject);
+            if (lobbyPrompt != null)
+                lobbyPrompt.gameObject.SetActive(false);
+
+            townMapId = mapId;
+            townMap = TownData.Map(mapId) ?? TownData.Maps[0];
+            townMapId = townMap.Id;
+            lobbyFloor = new Vector2[townMap.Floor.Length / 2];
+            for (int i = 0; i < lobbyFloor.Length; i++)
+                lobbyFloor[i] = new Vector2(townMap.Floor[i * 2], townMap.Floor[i * 2 + 1]);
+            Sound.Music(townMap.Music);
+            if (lobbyTitle != null)
+                lobbyTitle.text = L.T(townMap.NameKey);
+
+            lobbyWorld = Ui.Rect(battleLayer, "TownWorld");
+            lobbyWorld.anchorMin = lobbyWorld.anchorMax = new Vector2(0.5f, 0.5f);
+            lobbyWorld.pivot = Vector2.zero;
+            lobbyWorld.sizeDelta = new Vector2(townMap.Width, townMap.Height);
+            lobbyWorld.localScale = Vector3.one * LobbyScale;
+            var ground = Ui.Rect(lobbyWorld, "Map").gameObject.AddComponent<Image>();
+            ground.rectTransform.Fill();
+            ground.raycastTarget = false;
+            if (!Art.TryApply(ground, townMap.Background, Color.white))
+                ground.color = Ui.Hex("#2A3A2E");
+            ground.preserveAspect = false;
+
+            if (townMapId == "plaza")
+                BuildLobbyPois();
+            BuildTownThings();
+            foreach (var npc in TownData.Npcs.Where(n => n.Map == townMapId))
+                AddTownNpc(npc);
+
+            lobbyPos = at;
+            lobbyFacing = facing;
+            lobbyMe = AddLobbyActor(profile.Name, L.F("lobby.tag", CardText.JobName(myJob), profile.AdventurerLevel) + " · " + L.T("lobby.me"), myJob, lobbyPos, isMe: true);
+            lobbyMe.Facing = facing;
+            RebuildPlazaActors();
+            RefreshLobbyPlayers();
+            UpdateCamera(0, true);
+            RefreshTownMarkers();
+            RefreshTownThings();
+        }
+
+        private void UpdateCamera(float dt, bool snap)
+        {
+            if (lobbyWorld == null || lobbyMe == null)
+                return;
+            float s = LobbyScale;
+            float hw = 960 / s, hh = 540 / s;
+            var target = lobbyMe.Pos + new Vector2(0, AvatarH * 0.5f);
+            target.x = townMap.Width <= hw * 2 ? townMap.Width / 2 : Mathf.Clamp(target.x, hw, townMap.Width - hw);
+            target.y = townMap.Height <= hh * 2 ? townMap.Height / 2 : Mathf.Clamp(target.y, hh, townMap.Height - hh);
+            lobbyCam = snap ? target : Vector2.Lerp(lobbyCam, target, 1 - Mathf.Exp(-7f * dt));
+            lobbyWorld.anchoredPosition = -lobbyCam * s;
+        }
+
+        /// <summary>출구 위에 서면 맵을 옮긴다: 어두워지고, 다음 맵에 서고, 밝아진다. 연결은 유지된다.</summary>
+        private IEnumerator Travel(TownExit exit)
+        {
+            lobbyTraveling = true;
+            lobbyMe.Moving = false;
+            SendPlazaMove();
+            var veil = Ui.Box(overlayLayer, "TravelVeil", Ui.Ink.WithAlpha(0), 1);
+            veil.rectTransform.Fill(inset: -200);
+            veil.transform.SetAsLastSibling();
+            yield return Tween(0.22f, t => veil.color = Ui.Ink.WithAlpha(t));
+            BuildTownWorld(exit.ToMap, new Vector2(exit.ArriveX, exit.ArriveY), exit.ArriveFacing);
+            SendPlazaPosition();
+            Toast(L.T(townMap.NameKey));
+            veil.transform.SetAsLastSibling();
+            yield return Tween(0.25f, t => veil.color = Ui.Ink.WithAlpha(1 - t));
+            Destroy(veil.gameObject);
+            lobbyTraveling = false;
+        }
+
+        /// <summary>확인용 실행이 쓴다: 바로 다른 맵의 한 자리에 선다.</summary>
+        private void TravelTo(string mapId, Vector2 at, int facing)
+        {
+            BuildTownWorld(mapId, at, facing);
+            SendPlazaPosition();
+        }
 
         // ───────────────────────── 장소 ─────────────────────────
 
@@ -131,7 +243,7 @@ namespace ChainKnights.Client.Battle
         {
             void Add(string key, string icon, Vector2 pin, Vector2 trigger, Action open)
             {
-                var poi = new LobbyPoi { Key = key, Icon = icon, Pin = pin, Trigger = trigger, Open = open, Phase = lobbyPois.Count * 0.9f };
+                var poi = new LobbyPoi { Key = key, Icon = icon, Pin = pin, Trigger = trigger, Open = open, Phase = lobbyPois.Count * 0.9f, Prompt = L.T("lobby.prompt." + key) };
                 poi.Marker = BuildLobbyMarker(poi);
                 lobbyPois.Add(poi);
             }
@@ -173,6 +285,189 @@ namespace ChainKnights.Client.Battle
             return marker;
         }
 
+        // ───────────────────────── NPC · 상자 · 이스터에그 ─────────────────────────
+
+        private static Color NpcTint(string key)
+        {
+            switch (key)
+            {
+                case "harley": return Ui.Hex("#F0C9A0");
+                case "olga": return Ui.Hex("#B9B4D6");
+                case "pip": return Ui.Hex("#A8D8B0");
+                case "born": return Ui.Hex("#B7C3D8");
+                case "ines": return Ui.Hex("#C9D6A3");
+                default: return Color.white;
+            }
+        }
+
+        private void AddTownNpc(TownNpc npc)
+        {
+            var actor = AddLobbyActor(npc.Name, npc.Role, Job.None, new Vector2(npc.X, npc.Y), isNpc: true, sheet: npc.SpriteKey);
+            actor.Npc = npc;
+            actor.Facing = npc.Facing;
+            var marker = Ui.Label(lobbyLabels, "", Ui.H2, Ui.GoldHi, TextAnchor.LowerCenter, bold: true);
+            marker.rectTransform.anchorMin = marker.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            marker.rectTransform.sizeDelta = new Vector2(60, 44);
+            marker.rectTransform.pivot = new Vector2(0.5f, 0);
+            marker.AddOutline(0.95f, 2);
+            marker.raycastTarget = false;
+            actor.Marker = marker;
+            if (npc.Key == "clerk")
+                lobbyClerk = actor;
+            lobbyPois.Add(new LobbyPoi
+            {
+                Key = "npc:" + npc.Key, Npc = npc, Trigger = actor.Pos + new Vector2(0, -20),
+                Prompt = $"{npc.Name} · {npc.Role}", Open = () => OpenInteractList(npc),
+            });
+        }
+
+        /// <summary>머리 위 표식: ! 의뢰, ? 대표 고유 행동, … 잡담. 진행이 바뀔 때마다.</summary>
+        private void RefreshTownMarkers()
+        {
+            foreach (var actor in lobbyActors)
+                if (actor.Npc != null && actor.Marker != null)
+                    actor.Marker.text = TownProgress.Marker(profile, actor.Npc, myJob);
+        }
+
+        private void BuildTownThings()
+        {
+            foreach (var thing in TownData.Things.Where(t => t.Map == townMapId))
+            {
+                var view = new ThingView { Thing = thing, Phase = lobbyThings.Count * 1.3f };
+                var root = Ui.Rect(lobbyWorld, "Thing_" + thing.Key);
+                root.anchorMin = root.anchorMax = Vector2.zero;
+                root.pivot = new Vector2(0.5f, 0);
+                root.sizeDelta = new Vector2(96, 110);
+                root.anchoredPosition = new Vector2(thing.X, thing.Y);
+                view.Root = root;
+                if (thing.Kind == TownThingKind.Chest)
+                {
+                    var shadow = Ui.Circle(root, "Shadow", Color.black.WithAlpha(0.3f));
+                    shadow.rectTransform.At(0.5f, 0, 0, 2, 70, 18);
+                    shadow.raycastTarget = false;
+                    var icon = Ui.Icon(root, Art.Get("Lobby/chest_closed") != null ? "Lobby/chest_closed" : "Gacha/gacha_chest", 64);
+                    if (icon != null)
+                    {
+                        icon.rectTransform.At(0.5f, 0, 0, 8, 64, 64);
+                        icon.raycastTarget = false;
+                        view.Icon = icon;
+                    }
+                    var spark = Ui.Label(root, "◆", Ui.Small, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+                    spark.rectTransform.At(0.5f, 0, 28, 70, 24, 24);
+                    spark.AddOutline(0.8f, 1.5f);
+                    spark.raycastTarget = false;
+                    view.Sparkle = spark.rectTransform;
+                }
+                else if (thing.Key == "cat")
+                {
+                    // 자리 표시: 노란 고양이 (Lobby/cat.png가 오면 그것으로)
+                    var cat = Ui.Icon(root, "Lobby/cat", 48);
+                    if (cat != null)
+                        cat.rectTransform.At(0.5f, 0, 0, 2, 48, 48);
+                    else
+                    {
+                        var body = Ui.Box(root, "Body", Ui.Hex("#E8C25A"), 10);
+                        body.rectTransform.At(0.5f, 0, 0, 4, 40, 24);
+                        body.raycastTarget = false;
+                        var head = Ui.Box(root, "Head", Ui.Hex("#E8C25A"), 8);
+                        head.rectTransform.At(0.5f, 0, 18, 18, 22, 22);
+                        head.raycastTarget = false;
+                        var ear = Ui.Diamond(head.transform, Ui.Hex("#E8C25A"), 12);
+                        ear.rectTransform.anchoredPosition = new Vector2(-6, 12);
+                        var ear2 = Ui.Diamond(head.transform, Ui.Hex("#E8C25A"), 12);
+                        ear2.rectTransform.anchoredPosition = new Vector2(6, 12);
+                        var eye = Ui.Box(head.transform, "Eye", Ui.Hex("#2B2A33"), 2);
+                        eye.rectTransform.At(0.5f, 0.5f, -4, 1, 3, 5);
+                        var eye2 = Ui.Box(head.transform, "Eye2", Ui.Hex("#2B2A33"), 2);
+                        eye2.rectTransform.At(0.5f, 0.5f, 4, 1, 3, 5);
+                    }
+                }
+                else if (thing.Key == "statue")
+                {
+                    var stone = Ui.Box(root, "Stone", Ui.Hex("#6E7480"), 6);
+                    stone.rectTransform.At(0.5f, 0, 0, 0, 70, 30);
+                    stone.raycastTarget = false;
+                    var fig = Ui.Box(root, "Figure", Ui.Hex("#858B98"), 10);
+                    fig.rectTransform.At(0.5f, 0, 0, 28, 46, 70);
+                    fig.raycastTarget = false;
+                    var sign = Ui.Plate(root, "Sign", 1f, 2, Ui.Paper, Ui.GoldDark);
+                    sign.rectTransform.At(0.5f, 0, 44, 14, 36, 22);
+                    sign.raycastTarget = false;
+                }
+                lobbyThings.Add(view);
+                lobbyPois.Add(new LobbyPoi
+                {
+                    Key = "thing:" + thing.Key, Thing = thing, Trigger = new Vector2(thing.X, thing.Y),
+                    Prompt = L.T(thing.Kind == TownThingKind.Chest ? "town.prompt.chest" : "town.prompt.look"), Open = () => UseThing(thing),
+                });
+            }
+        }
+
+        private bool ThingUsable(TownThing thing)
+        {
+            var view = lobbyThings.FirstOrDefault(v => v.Thing == thing);
+            if (view == null || !view.Root.gameObject.activeSelf)
+                return false;
+            return thing.Kind != TownThingKind.Chest || !TownProgress.ChestOpened(profile, thing);
+        }
+
+        private void RefreshTownThings()
+        {
+            foreach (var v in lobbyThings)
+            {
+                bool opened = v.Thing.Kind == TownThingKind.Chest && TownProgress.ChestOpened(profile, v.Thing);
+                bool hidden = v.Thing.Hidden && !opened && !TownProgress.Hinted(profile, townMapId)
+                    && lobbyMe != null && Vector2.Distance(lobbyMe.Pos, new Vector2(v.Thing.X, v.Thing.Y)) > RevealRadius;
+                if (v.Root.gameObject.activeSelf == hidden)
+                    v.Root.gameObject.SetActive(!hidden);
+                if (v.Icon != null)
+                    v.Icon.color = opened ? Color.white.WithAlpha(0.45f) : Color.white;
+                if (v.Sparkle != null)
+                {
+                    v.Sparkle.gameObject.SetActive(!opened);
+                    v.Sparkle.anchoredPosition = new Vector2(26 + Mathf.Sin(Time.unscaledTime * 2.1f + v.Phase) * 6, 54 + Mathf.Cos(Time.unscaledTime * 2.7f + v.Phase) * 6);
+                    v.Sparkle.localScale = Vector3.one * (0.7f + 0.3f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3f + v.Phase)));
+                }
+            }
+        }
+
+        private void UseThing(TownThing thing)
+        {
+            if (thing.Kind == TownThingKind.Chest)
+            {
+                if (TownProgress.ChestOpened(profile, thing))
+                    return;
+                TownProgress.Set(profile, "chest:" + thing.Key);
+                string got = GrantTownReward(thing.Gold, thing.Materials, thing.Tokens, thing.CardId);
+                Toast(L.F("town.toast.chest", got));
+                Sound.Play("sfx_reward", "sfx_button");
+                ProfileStore.Save(profile);
+                RefreshTownThings();
+                var view = lobbyThings.FirstOrDefault(v => v.Thing == thing);
+                if (view != null)
+                    StartCoroutine(Pop(view.Root));
+                return;
+            }
+            TownProgress.Set(profile, "egg:" + thing.Key);
+            ProfileStore.Save(profile);
+            StartDialogue(thing.Node, null, new Vector2(thing.X, thing.Y + 40));
+        }
+
+        /// <summary>골드·재료·증표·카드를 더하고 「골드 +300 · 강화 재료 +2」 꼴로 돌려준다.</summary>
+        private string GrantTownReward(int gold, int materials, int tokens, int cardId)
+        {
+            var parts = new List<string>();
+            if (gold > 0) { profile.Gold += gold; parts.Add($"{L.T("home.gold")} +{gold:N0}"); }
+            if (materials > 0) { profile.Materials += materials; parts.Add($"{L.T("home.materials")} +{materials}"); }
+            if (tokens > 0) { profile.Tokens += tokens; parts.Add($"{L.T("home.tokens")} +{tokens}"); }
+            if (cardId != 0 && CardCatalog.TryGet(cardId, out var card))
+            {
+                profile.AddCard(cardId);
+                parts.Add(card.NameKo);
+            }
+            return parts.Count > 0 ? string.Join(" · ", parts) : L.T("town.toast.nothing");
+        }
+
         // ───────────────────────── 아바타 ─────────────────────────
 
         private static Sprite[] LobbySheet(string key)
@@ -194,11 +489,19 @@ namespace ChainKnights.Client.Battle
             return frames;
         }
 
-        private LobbyActor AddLobbyActor(string name, string sub, Job job, Vector2 pos, bool isMe = false, bool isNpc = false)
+        private LobbyActor AddLobbyActor(string name, string sub, Job job, Vector2 pos, bool isMe = false, bool isNpc = false, string sheet = null)
         {
             var actor = new LobbyActor { Name = name, Sub = sub, Job = job, IsMe = isMe, IsNpc = isNpc, Pos = pos, Facing = 0 };
-            actor.Frames = LobbySheet(isNpc ? "clerk" : Ui.JobKey(job));
-            actor.RunFrames = LobbySheet((isNpc ? "clerk" : Ui.JobKey(job)) + "_run");
+            string key = sheet ?? (isNpc ? "clerk" : Ui.JobKey(job));
+            actor.Frames = LobbySheet(key);
+            actor.RunFrames = LobbySheet(key + "_run");
+            var tint = Color.white;
+            if (actor.Frames == null && isNpc)
+            {
+                // 아직 시트가 없는 마을 사람: 접수원 시트를 색만 바꿔 세운다 (에셋_목록 §10)
+                actor.Frames = LobbySheet("clerk");
+                tint = NpcTint(key);
+            }
             var shadow = Ui.Circle(lobbyWorld, "Shadow", Color.black.WithAlpha(0.35f));
             shadow.rectTransform.anchorMin = shadow.rectTransform.anchorMax = Vector2.zero;
             shadow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -214,6 +517,7 @@ namespace ChainKnights.Client.Battle
             var image = Ui.Rect(root, "Sprite").gameObject.AddComponent<Image>();
             image.rectTransform.Fill();
             image.raycastTarget = false;
+            image.color = tint;
             if (actor.Frames == null)
             {
                 image.sprite = UiSprites.Rounded(8);
@@ -236,7 +540,7 @@ namespace ChainKnights.Client.Battle
             subLabel.raycastTarget = false;
             actor.Tag = tagRoot;
 
-            // 말풍선 (채팅)
+            // 말풍선 (채팅·혼잣말)
             var bubble = Ui.Rect(lobbyLabels, "Bubble_" + name);
             bubble.pivot = new Vector2(0.5f, 0);
             bubble.sizeDelta = new Vector2(240, 44);
@@ -260,6 +564,16 @@ namespace ChainKnights.Client.Battle
             return actor;
         }
 
+        private void DestroyLobbyActor(LobbyActor actor)
+        {
+            if (actor.Root != null) Destroy(actor.Root.gameObject);
+            if (actor.Shadow != null) Destroy(actor.Shadow.gameObject);
+            if (actor.Tag != null) Destroy(actor.Tag.gameObject);
+            if (actor.Bubble != null) Destroy(actor.Bubble.gameObject);
+            if (actor.Marker != null) Destroy(actor.Marker.gameObject);
+            lobbyActors.Remove(actor);
+        }
+
         private void PlaceLobbyActor(LobbyActor actor)
         {
             actor.Root.anchoredPosition = actor.Pos;
@@ -267,6 +581,8 @@ namespace ChainKnights.Client.Battle
             var head = LobbyScreen(actor.Pos + new Vector2(0, AvatarH));
             actor.Tag.anchoredPosition = head + new Vector2(0, 6);
             actor.Bubble.anchoredPosition = head + new Vector2(0, 118);
+            if (actor.Marker != null)
+                actor.Marker.rectTransform.anchoredPosition = head + new Vector2(0, 52 + Mathf.Sin(Time.unscaledTime * 3f + actor.Pos.x * 0.01f) * 5);
             if (actor.Frames != null)
             {
                 int frame = actor.Moving ? (int)actor.Anim % 4 : 1;
@@ -296,10 +612,11 @@ namespace ChainKnights.Client.Battle
             bool typing = lobbyChatInput != null && lobbyChatInput.isFocused;
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
+            bool busy = typing || settingsOpen || lobbyMenu != null || townList != null || dialogue != null || lobbyTraveling;
 
             // 걷기
             var move = Vector2.zero;
-            if (!typing && !settingsOpen && lobbyMenu == null)
+            if (!busy)
             {
                 if (keyboard != null)
                 {
@@ -313,8 +630,8 @@ namespace ChainKnights.Client.Battle
                     var stick = pad.leftStick.ReadValue();
                     if (stick.magnitude > 0.25f) move = stick;
                 }
+                if (move == Vector2.zero) move = lobbyAutoMove;
             }
-            if (move == Vector2.zero) move = lobbyAutoMove;
             if (move.sqrMagnitude > 1) move.Normalize();
             lobbyMe.Moving = move != Vector2.zero;
             lobbyMe.Running = lobbyMe.Moving && !typing && ((keyboard != null && keyboard.leftShiftKey.isPressed) || (pad != null && pad.rightTrigger.ReadValue() > 0.5f));
@@ -329,41 +646,75 @@ namespace ChainKnights.Client.Battle
                 lobbyMe.Anim += dt * (lobbyMe.Running ? 12 : 8);
                 lobbyPos = lobbyMe.Pos;
                 lobbyFacing = lobbyMe.Facing;
+
+                // 출구
+                var exit = townMap.Exits.FirstOrDefault(e => e.Contains(lobbyMe.Pos.x, lobbyMe.Pos.y));
+                if (exit != null)
+                {
+                    StartCoroutine(Travel(exit));
+                    return;
+                }
             }
             SendPlazaMove();
             InterpolatePeers(dt);
+            UpdateCamera(dt, false);
+            RefreshTownThings();
 
-            // 가까운 장소와 E
+            // 가까운 것과 E
             LobbyPoi near = null;
             float best = InteractRadius;
             foreach (var poi in lobbyPois)
             {
+                if (poi.Thing != null && !ThingUsable(poi.Thing))
+                    continue;
                 float d = Vector2.Distance(lobbyMe.Pos, poi.Trigger);
                 if (d < best) { best = d; near = poi; }
                 if (poi.Marker != null)
                     poi.Marker.anchoredPosition = poi.Pin + new Vector2(0, Mathf.Sin(Time.unscaledTime * 3.2f + poi.Phase) * 6);
             }
+            if (busy)
+                near = null;
             if (near != lobbyNear)
             {
                 lobbyNear = near;
                 lobbyPrompt.gameObject.SetActive(near != null);
                 if (near != null)
                 {
-                    lobbyPromptText.text = $"<color=#F4D67B><b> E </b></color>  {L.T("lobby.prompt." + near.Key)}";
+                    lobbyPromptText.text = $"<color=#F4D67B><b> E </b></color>  {near.Prompt}";
+                    lobbyPrompt.sizeDelta = new Vector2(Mathf.Clamp(near.Prompt.Length * 15 + 90, 200, 520), 36);
                     StartCoroutine(Pop(lobbyPrompt));
                 }
             }
-            if (near != null && !typing && lobbyMenu == null && keyboard != null && (keyboard.eKey.wasPressedThisFrame || (pad != null && pad.buttonSouth.wasPressedThisFrame)))
+            if (near != null && !busy && keyboard != null && (keyboard.eKey.wasPressedThisFrame || (pad != null && pad.buttonSouth.wasPressedThisFrame)))
             {
-                if (near.Key != "clerk")
+                if (near.Npc == null && near.Thing == null)
                     Sound.Play("sfx_button");
                 near.Open();
-                if (near.Key != "clerk")
+                if (near.Npc == null && near.Thing == null)
                     return;
             }
 
+            // 할 일 목록 · 대화의 키
+            if (townList != null && keyboard != null)
+            {
+                if (keyboard.escapeKey.wasPressedThisFrame || keyboard.qKey.wasPressedThisFrame)
+                    CloseInteractList();
+                else
+                {
+                    var digits = new[] { keyboard.digit1Key, keyboard.digit2Key, keyboard.digit3Key, keyboard.digit4Key, keyboard.digit5Key };
+                    for (int i = 0; i < digits.Length && i < townListActions.Count; i++)
+                        if (digits[i].wasPressedThisFrame)
+                        {
+                            townListActions[i]?.Invoke();
+                            break;
+                        }
+                }
+            }
+            else if (dialogue != null)
+                UpdateDialogue(keyboard, pad);
+
             // 채팅·목록·메뉴 키
-            if (keyboard != null && !typing && lobbyMenu == null)
+            if (keyboard != null && !busy)
             {
                 if (keyboard.enterKey.wasPressedThisFrame)
                 {
@@ -376,7 +727,7 @@ namespace ChainKnights.Client.Battle
                     if (lobbyPlayers != null)
                         lobbyPlayers.gameObject.SetActive(!lobbyPlayersHidden);
                 }
-                if (keyboard.escapeKey.wasPressedThisFrame && !settingsOpen)
+                if (keyboard.escapeKey.wasPressedThisFrame)
                     OpenLobbyMenu();
             }
             else if (keyboard != null && typing && keyboard.escapeKey.wasPressedThisFrame)
@@ -395,17 +746,116 @@ namespace ChainKnights.Client.Battle
                 lobbyPrompt.anchoredPosition = LobbyScreen(lobbyMe.Pos + new Vector2(0, AvatarH)) + new Vector2(0, 70);
         }
 
-        private static bool InsideFloor(Vector2 p)
+        private bool InsideFloor(Vector2 p)
         {
+            var floor = lobbyFloor;
+            if (floor == null || floor.Length < 3)
+                return true;
             bool inside = false;
-            for (int i = 0, j = LobbyFloor.Length - 1; i < LobbyFloor.Length; j = i++)
+            for (int i = 0, j = floor.Length - 1; i < floor.Length; j = i++)
             {
-                var a = LobbyFloor[i];
-                var b = LobbyFloor[j];
+                var a = floor[i];
+                var b = floor[j];
                 if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x)
                     inside = !inside;
             }
             return inside;
+        }
+
+        // ───────────────────────── 할 일 목록 (NPC 앞 E) ─────────────────────────
+
+        private readonly List<Action> townListActions = new List<Action>();
+
+        /// <summary>옥토패스식: NPC 이름·역할 아래 할 수 있는 일. 대표 고유 행동은 내 대표가 아니면 잠겨 보인다.</summary>
+        private void OpenInteractList(TownNpc npc)
+        {
+            if (townList != null || dialogue != null)
+                return;
+            var actor = lobbyActors.FirstOrDefault(a => a.Npc == npc);
+            if (actor != null)
+                actor.Facing = lobbyMe.Pos.x < actor.Pos.x ? 1 : 2;
+            lobbyMe.Moving = false;
+            Sound.Play("sfx_button");
+            townListActions.Clear();
+            var rows = npc.Actions;
+            float h = 86 + rows.Count * 50;
+            townList = Ui.Rect(lobbyHud, "InteractList");
+            townList.At(0.5f, 0, 0, 236 + h / 2, 560, h);
+            var plate = Ui.Plate(townList, "Bg", 0.94f, 8, Ui.Ink, Ui.GoldDark);
+            plate.rectTransform.Fill();
+            plate.AddShadow(0.6f, 6);
+            var name = Ui.Heading(townList, npc.Name, Ui.H3, Ui.GoldHi, TextAnchor.UpperLeft);
+            name.rectTransform.TopLeft(22, 14, 320, 30);
+            var role = Ui.Label(townList, npc.Role, Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
+            role.rectTransform.TopLeft(22, 48, 320, 18);
+            var hint = Ui.Label(townList, L.T("town.list.hint"), Ui.Caption, Ui.Dim, TextAnchor.UpperRight);
+            hint.rectTransform.TopRight(22, 22, 260, 18);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var action = rows[i];
+                bool locked = action.Kind == TownActionKind.Hero && action.Hero != myJob;
+                var row = Ui.Box(townList, "Row", locked ? Ui.Panel2.WithAlpha(0.45f) : Ui.Panel2, 6);
+                row.rectTransform.TopLeft(16, 78 + i * 50, 528, 44);
+                var key = Ui.Plate(row.transform, "Key", 1f, 4, locked ? Ui.Panel2 : Ui.Wax, null);
+                key.rectTransform.At(0, 0.5f, 25, 0, 30, 28);
+                key.raycastTarget = false;
+                Ui.Label(key.transform, (i + 1).ToString(), Ui.Small, Color.white, TextAnchor.MiddleCenter, bold: true).rectTransform.Fill();
+                string label = L.T(action.LabelKey);
+                if (action.Kind == TownActionKind.Hero)
+                    label += locked
+                        ? $"  <color=#9A9AA6>{L.F("town.list.only", Ui.CharacterName(action.Hero.Value))}</color>"
+                        : $"  <color=#F4D67B>{L.T("town.list.hero")}</color>";
+                var text = Ui.Label(row.transform, label, Ui.Body, locked ? Ui.Dim : Ui.Text, TextAnchor.MiddleLeft, bold: !locked);
+                text.rectTransform.Inset(56, 0, 12, 0);
+                text.raycastTarget = false;
+                if (locked)
+                {
+                    row.raycastTarget = false;
+                    townListActions.Add(null);
+                }
+                else
+                {
+                    var pick = action;
+                    Action act = () => PickInteract(npc, pick);
+                    Ui.MakeButton(row, act);
+                    townListActions.Add(act);
+                }
+            }
+            StartCoroutine(Pop(townList));
+        }
+
+        private void CloseInteractList()
+        {
+            if (townList != null)
+                Destroy(townList.gameObject);
+            townList = null;
+            townListActions.Clear();
+        }
+
+        private void PickInteract(TownNpc npc, TownAction action)
+        {
+            CloseInteractList();
+            switch (action.Kind)
+            {
+                case TownActionKind.Talk:
+                    StartDialogue(TownScript.StartFor(npc, profile, myJob), npc);
+                    break;
+                case TownActionKind.Observe:
+                    LobbySay(lobbyMe, TownScript.Observe(npc.Key, myJob), 5.5f);
+                    Sound.Play("sfx_memo", "sfx_button", 0.5f);
+                    break;
+                case TownActionKind.Trade:
+                    StartDialogue(npc.Key + ".trade", npc);
+                    break;
+                case TownActionKind.Hero:
+                {
+                    string node = npc.Key + "." + action.Key;
+                    if (action.Key == "comfort" && TownProgress.Has(profile, "comfort:" + npc.Key) && TownScript.Get(node + ".again") != null)
+                        node += ".again";
+                    StartDialogue(node, npc);
+                    break;
+                }
+            }
         }
 
         // ───────────────────────── HUD ─────────────────────────
@@ -422,8 +872,8 @@ namespace ChainKnights.Client.Battle
             var eyebrow = Ui.Label(place.transform, L.T("lobby.eyebrow"), Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
             eyebrow.rectTransform.TopLeft(16, 10, 300, 14);
             eyebrow.font = Ui.BannerFont;
-            var title = Ui.Heading(place.transform, L.T("lobby.title"), Ui.H2 - 2, Ui.GoldHi, TextAnchor.UpperLeft);
-            title.rectTransform.TopLeft(16, 26, 340, 30);
+            lobbyTitle = Ui.Heading(place.transform, L.T(townMap != null ? townMap.NameKey : "lobby.title"), Ui.H2 - 2, Ui.GoldHi, TextAnchor.UpperLeft);
+            lobbyTitle.rectTransform.TopLeft(16, 26, 340, 30);
             lobbyStatus = Ui.Label(place.transform, "", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
             lobbyStatus.rectTransform.TopLeft(16, 60, 350, 16);
             RefreshLobbyStatus();
@@ -596,7 +1046,7 @@ namespace ChainKnights.Client.Battle
                 (L.T("lobby.menu.toTitle"), () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, true, false));
         }
 
-        /// <summary>접수원에게 말 걸기: 지금 할 일(다음 의뢰·덱 문제)을 말풍선으로.</summary>
+        /// <summary>접수원의 한마디: 지금 할 일(다음 의뢰·덱 문제)을 말풍선으로. 대화 「말 걸기」가 끝난 뒤와 확인용 실행이 쓴다.</summary>
         private void TalkToClerk()
         {
             if (lobbyClerk == null)

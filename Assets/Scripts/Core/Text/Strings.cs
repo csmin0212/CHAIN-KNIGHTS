@@ -239,6 +239,17 @@ namespace ChainKnights.Core.Text
             ["lobby.connecting"] = "서버에 연결하는 중 · {0}", ["lobby.sysOnline"] = "<color=#7CCF95>· 서버에 연결됐습니다 · {0}</color>", ["lobby.sysJoin"] = "<color=#E0B64A>· {0} 님이 광장에 들어왔습니다</color>",
             ["lobby.sysLeave"] = "<color=#E0B64A>· {0} 님이 나갔습니다</color>", ["lobby.sysLost"] = "<color=#E2735A>· 서버 연결이 끊어졌습니다 ({0}) · 10초 뒤 다시 시도</color>", ["lobby.lost"] = "서버 연결이 끊어졌습니다",
             ["lobby.serverError"] = "서버 오류", ["settings.server"] = "광장 서버", ["settings.serverHint"] = "주소:포트 · 바꾸면 바로 다시 연결",
+            // 마을 (Core.Town)
+            ["town.map.field"] = "성문 밖 들판", ["town.act.talk"] = "말 걸기", ["town.act.observe"] = "살펴보기", ["town.act.trade"] = "거래",
+            ["town.act.haggle"] = "흥정", ["town.act.comfort"] = "위로", ["town.act.inquire"] = "탐문", ["town.act.spar"] = "대련",
+            ["town.npc.clerk"] = "마르그리트", ["town.npc.harley"] = "할리", ["town.npc.olga"] = "올가", ["town.npc.pip"] = "핍", ["town.npc.born"] = "보른", ["town.npc.ines"] = "이네스",
+            ["town.role.harley"] = "잡화 상인", ["town.role.olga"] = "촌장", ["town.role.pip"] = "동네 아이", ["town.role.born"] = "성문 문지기", ["town.role.ines"] = "사냥꾼",
+            ["town.npc.cat"] = "노란 고양이", ["town.npc.statue"] = "구골 동상",
+            ["quest.spar"] = "대련 · {0}", ["quest.sparDesc"] = "마을 사람과의 대련. 1무리, 전체 공격 없음. 이기면 골드와 재료를 조금.", ["enemy.sparHit"] = "대련 일격",
+            ["town.prompt.chest"] = "상자 열기", ["town.prompt.look"] = "살펴보기", ["town.list.hint"] = "1~4 고르기 · Esc 닫기", ["town.list.only"] = "{0}만", ["town.list.hero"] = "대표 행동",
+            ["town.dialog.hint"] = "E 다음 · Esc 그만", ["town.dialog.choose"] = "번호로 고르기",
+            ["town.toast.chest"] = "상자 · {0}", ["town.toast.nothing"] = "비어 있다", ["town.toast.accepted"] = "의뢰 수락 · {0} — 길드 홀 게시판에서 출발", ["town.toast.reported"] = "의뢰 완료 · {0} · {1}",
+            ["town.toast.got"] = "{0}", ["town.toast.needMat"] = "강화 재료가 {0}개 필요해요", ["town.toast.hint"] = "어딘가 반짝이는 곳이 생겼다", ["town.toast.trade"] = "거래 · {0}",
         };
     }
 }

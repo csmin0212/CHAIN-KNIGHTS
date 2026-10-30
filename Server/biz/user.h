@@ -59,9 +59,10 @@ public:
         float x;
         float y;
         std::int8_t facing;
+        std::int8_t map; // 0 광장, 1 성문 밖 들판 (Core.Town.TownData.Maps 순서)
     };
     PosInfo get_pos() const;
-    void set_pos(float x, float y, std::int8_t facing);
+    void set_pos(float x, float y, std::int8_t facing, std::int8_t map);
 
 private:
     std::shared_ptr<Session> session_;
@@ -74,7 +75,7 @@ private:
     State state_{ State::Plaza };
 
     // 광장 기본 위치: 나침반 한가운데 (월드 2560×1440, 원점 왼쪽 아래)
-    PosInfo pos_{ 1280.0f, 560.0f, 0 };
+    PosInfo pos_{ 1280.0f, 560.0f, 0, 0 };
 };
 
 #endif // __USER_H__
