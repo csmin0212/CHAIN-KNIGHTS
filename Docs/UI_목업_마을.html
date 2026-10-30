@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체인 나이츠 · 마을 목업 (카메라 따라다니기 · 상호작용 목록 · 대화 창)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&family=Cinzel:wght@700&display=swap">
+<style>
+  :root { --ink:#15161B; --panel:#202127; --panel2:#2B2C34; --gold:#E0B64A; --gold-hi:#F4D67B; --gold-dark:#8A6A3A; --paper:#EFE3C8; --memo:#F4EAD2; --paper-ink:#3B3226; --paper-faint:#7A6A50; --wax:#C8352B; --text:#F2EFE8; --dim:#9A9AA6; --good:#7CCF95; --line:rgba(255,255,255,.14); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#0a0b0f; font-family:'Noto Sans KR', sans-serif; color:var(--text); display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px 0; }
+  .stage { width:1920px; height:1080px; position:relative; overflow:hidden; background:#15161B; }
+  /* 카메라: 맵(2560×1440)을 1.3배로 키워 일부만 보이게 → 따라다니는 느낌 */
+  .map { position:absolute; width:3328px; height:1872px; left:-900px; top:-520px; background:url('../Assets/Resources/Art/Backgrounds/bg_lobby.png') center/cover; }
+  .abs { position:absolute; }
+  .avatar { position:absolute; width:32px; height:48px; transform:scale(4); transform-origin:bottom center; image-rendering:pixelated; }
+  .avatar .spr { width:32px; height:48px; background-repeat:no-repeat; }
+  .shadow { position:absolute; width:100px; height:26px; border-radius:50%; background:rgba(0,0,0,.35); filter:blur(2px); transform:translate(-50%,-8px); }
+  .tag { position:absolute; transform:translateX(-50%); white-space:nowrap; font-size:16px; font-weight:700; color:#fff; text-shadow:0 1px 2px #000, 0 0 6px rgba(0,0,0,.8); text-align:center; }
+  .tag small { display:block; font-size:12px; font-weight:500; color:rgba(255,255,255,.85); }
+  .mark { position:absolute; transform:translateX(-50%); width:30px; height:30px; border-radius:50%; background:var(--gold); color:var(--ink); font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,.5); animation:bob 1.2s ease-in-out infinite; }
+  .mark.q { background:#8FB4E8; }
+  @keyframes bob { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-6px)} }
+  .plate { background:rgba(20,21,27,.9); border:1px solid var(--line); border-radius:6px; }
+  .cap { font-size:12px; color:var(--dim); }
+  .eyebrow { font-family:'Cinzel', serif; font-size:11px; letter-spacing:3px; color:var(--gold); }
+  .chip { display:inline-flex; align-items:center; height:28px; padding:0 12px; border-radius:14px; background:rgba(20,21,27,.85); border:1px solid var(--line); font-size:13px; color:var(--dim); }
+  .chip b { display:inline-block; min-width:20px; height:18px; line-height:18px; border-radius:3px; background:var(--panel2); color:var(--gold-hi); text-align:center; margin-right:6px; font-size:11px; padding:0 4px; }
+  /* 옥토패스식 상호작용 목록 */
+  .actions { position:absolute; left:50%; bottom:200px; transform:translateX(-50%); width:420px; background:rgba(20,21,27,.94); border:1px solid var(--gold-dark); border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,.6); overflow:hidden; }
+  .actions .who { padding:12px 16px 10px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; }
+  .actions .who .face { width:40px; height:40px; border-radius:6px; background:#0d0e13 url('../Assets/Resources/Art/Characters/npc_clerk_bust.png') center 20%/cover; border:1px solid var(--gold-dark); }
+  .actions .who b { font-size:17px; color:var(--gold-hi); }
+  .actions .who small { display:block; color:var(--dim); font-size:12px; }
+  .actions .row { display:flex; align-items:center; gap:12px; padding:10px 16px; font-size:15px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .actions .row:last-child { border-bottom:0; }
+  .actions .row .key { width:22px; height:22px; border-radius:4px; background:var(--panel2); color:var(--gold-hi); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .actions .row .ico { width:26px; height:26px; border-radius:50%; background:var(--panel2); display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--gold-hi); }
+  .actions .row.on { background:rgba(224,182,74,.14); }
+  .actions .row.on .name { color:var(--gold-hi); font-weight:700; }
+  .actions .row .hint { margin-left:auto; font-size:12px; color:var(--dim); }
+  .actions .row.mine .ico { background:var(--wax); color:#fff; }
+  /* 대화 창 (비주얼 노벨 · 갈바테인) */
+  .dim { position:absolute; inset:0; background:rgba(10,10,14,.35); }
+  .bust { position:absolute; bottom:0; height:820px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+  .bust.quiet { filter:brightness(.55) drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+  .dialog { position:absolute; left:50%; bottom:40px; transform:translateX(-50%); width:1320px; height:250px; background:var(--paper) url('../Assets/Resources/Art/UI/ui_quest_paper.png') center/cover; border-radius:6px; box-shadow:0 14px 40px rgba(0,0,0,.6); }
+  .dialog:before { content:''; position:absolute; inset:8px; border:1px solid rgba(138,106,58,.6); border-radius:4px; pointer-events:none; }
+  .dialog .name { position:absolute; left:40px; top:-22px; background:var(--ink); color:var(--gold-hi); font-weight:900; font-size:18px; padding:8px 20px; border-radius:6px; border:1px solid var(--gold-dark); }
+  .dialog .name small { color:var(--dim); font-weight:500; margin-left:8px; font-size:13px; }
+  .dialog .text { position:absolute; left:44px; top:48px; width:900px; font-size:22px; line-height:1.7; color:var(--paper-ink); font-family:'Noto Sans KR', sans-serif; }
+  .dialog .text .cursor { display:inline-block; width:10px; height:22px; background:var(--wax); vertical-align:-3px; margin-left:6px; animation:blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:0 } }
+  .dialog .tail { position:absolute; left:120px; top:-18px; border:14px solid transparent; border-bottom-color:var(--paper); border-top:0; }
+  .dialog .choices { position:absolute; right:36px; top:44px; width:330px; display:flex; flex-direction:column; gap:8px; }
+  .dialog .choices div { background:rgba(255,255,255,.55); border:1px solid rgba(138,106,58,.5); border-radius:4px; padding:10px 14px; font-size:16px; color:var(--paper-ink); }
+  .dialog .choices div.on { background:var(--ink); color:var(--gold-hi); border-color:var(--gold); font-weight:700; }
+  .dialog .skip { position:absolute; right:36px; bottom:14px; font-size:12px; color:var(--paper-faint); }
+  .label { color:#fff; font-size:14px; background:rgba(0,0,0,.6); padding:4px 10px; border-radius:4px; position:absolute; left:24px; top:24px; }
+  .note { position:absolute; right:24px; bottom:8px; font-size:11px; color:rgba(154,154,166,.6); }
+</style>
+</head>
+<body>
+
+<!-- 장면 1: 펼쳐진 맵을 카메라가 따라다니고, NPC 앞에서 상호작용 목록이 뜬다 -->
+<div class="stage">
+  <div class="map"></div>
+  <!-- NPC 접수원 (문 앞) -->
+  <div class="shadow" style="left:980px; top:470px;"></div>
+  <div class="avatar" style="left:964px; top:422px;"><div class="spr" style="background-image:url('../Assets/Resources/Art/Lobby/lobby_sprite_clerk.png'); background-position:-32px 0;"></div></div>
+  <div class="mark" style="left:980px; top:180px;">!</div>
+  <div class="tag" style="left:980px; top:216px;">마르그리트 <small>길드 접수원</small></div>
+  <!-- 촌장 -->
+  <div class="shadow" style="left:560px; top:640px;"></div>
+  <div class="avatar" style="left:544px; top:592px;"><div class="spr" style="background-image:url('../Assets/Resources/Art/Lobby/lobby_sprite_priest.png'); background-position:-32px 0; filter:sepia(1) saturate(.4);"></div></div>
+  <div class="mark q" style="left:560px; top:350px;">?</div>
+  <div class="tag" style="left:560px; top:386px;">올가 <small>촌장</small></div>
+  <!-- 나 (가렌) 화면 가운데, 카메라가 따라옴 -->
+  <div class="shadow" style="left:960px; top:600px;"></div>
+  <div class="avatar" style="left:944px; top:552px;"><div class="spr" style="background-image:url('../Assets/Resources/Art/Lobby/lobby_sprite_warrior.png'); background-position:-32px -144px;"></div></div>
+  <div class="tag" style="left:960px; top:346px; color:var(--gold-hi);">가렌 <small>전사 · Lv 3 · 나</small></div>
+  <!-- 숨은 상자 반짝임 -->
+  <div class="abs" style="left:1500px; top:760px; width:40px; height:40px; background:radial-gradient(circle, rgba(244,214,123,.9), rgba(244,214,123,0) 70%); animation:blink 1.4s infinite;"></div>
+  <div class="abs" style="left:1512px; top:782px; width:16px; height:12px; background:#8A5A1A; border:2px solid #3b2a14; border-radius:2px;"></div>
+
+  <!-- HUD -->
+  <div class="abs plate" style="left:24px; top:24px; width:380px; padding:12px 16px;">
+    <div class="eyebrow">VILLAGE</div>
+    <div style="font-size:22px; font-weight:900; color:var(--gold-hi);">브렌 마을 · 길드 앞</div>
+    <div class="cap" style="margin-top:4px;"><span style="color:var(--good)">●</span> 서버 연결됨 · 같은 마을 3명 · 들판 1명</div>
+  </div>
+  <div class="abs plate" style="right:24px; top:24px; width:300px; padding:12px 16px;">
+    <div class="cap">진행 중인 의뢰</div>
+    <div style="font-size:15px; font-weight:700; margin-top:4px;">보른 · 성문 밖 순찰 <span class="cap">1/2</span></div>
+    <div class="cap" style="margin-top:2px;">구골 정찰을 끝내고 보른에게 돌아간다</div>
+  </div>
+
+  <!-- 옥토패스식 상호작용 목록 -->
+  <div class="actions">
+    <div class="who"><div class="face"></div><div><b>마르그리트</b><small>길드 접수원 · 의뢰가 있다</small></div></div>
+    <div class="row on"><div class="key">1</div><div class="ico">💬</div><div class="name">말 걸기</div><div class="hint">E</div></div>
+    <div class="row"><div class="key">2</div><div class="ico">!</div><div class="name">의뢰 · 기사 보어스</div><div class="hint">NEW</div></div>
+    <div class="row"><div class="key">3</div><div class="ico">👁</div><div class="name">살펴보기</div><div class="hint">가렌의 눈으로</div></div>
+    <div class="row mine"><div class="key">4</div><div class="ico">⚔</div><div class="name">대련</div><div class="hint">가렌 고유 · 접수원은 거절</div></div>
+  </div>
+
+  <div class="abs" style="right:24px; bottom:24px; display:flex; gap:8px;">
+    <span class="chip"><b>WASD</b>이동</span><span class="chip"><b>Shift</b>달리기</span><span class="chip"><b>1~4</b>고르기</span><span class="chip"><b>E</b>실행</span><span class="chip"><b>Esc</b>메뉴</span>
+  </div>
+  <div class="label">장면 1 · 마을 (카메라가 나를 따라오고, 맵은 화면보다 크다) · NPC 앞 상호작용 목록</div>
+  <div class="note">UI_목업_마을.html · 1920×1080</div>
+</div>
+
+<!-- 장면 2: 대화 창 (비주얼 노벨 · 갈바테인) -->
+<div class="stage">
+  <div class="map" style="filter:brightness(.7);"></div>
+  <div class="dim"></div>
+  <img class="bust" src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" style="left:80px; height:860px;">
+  <img class="bust quiet" src="../Assets/Resources/Art/Characters/npc_clerk_bust.png" style="right:60px;">
+  <div class="dialog">
+    <div class="tail" style="left:150px;"></div>
+    <div class="name">가렌 <small>전사 · 대표</small></div>
+    <div class="text">둘 이상? 그럼 넷이면 되겠네. 가자.<br>…아, 보어스란 놈은 또 뭐야. 기사가 왜 구골을 끌고 다녀?<span class="cursor"></span></div>
+    <div class="choices">
+      <div class="on">① 그래서, 어디로 가면 돼?</div>
+      <div>② 보수부터 얘기하자.</div>
+      <div>③ (이사를 본다) 네가 말해 봐.</div>
+    </div>
+    <div class="skip">E · 다음  ·  Esc · 건너뛰기  ·  Tab · 지난 대사</div>
+  </div>
+  <div class="label">장면 2 · 대화 창 — 말하는 쪽이 밝고, 말풍선 꼬리가 그쪽을 가리킨다. 대표 캐릭터(가렌)의 말투로 대사가 바뀐다</div>
+</div>
+
+</body>
+</html>
