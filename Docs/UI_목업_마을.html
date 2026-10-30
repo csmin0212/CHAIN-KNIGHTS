@@ -111,24 +111,34 @@
   <div class="note">UI_목업_마을.html · 1920×1080</div>
 </div>
 
-<!-- 장면 2: 대화 창 (비주얼 노벨 · 갈바테인) -->
-<div class="stage">
-  <div class="map" style="filter:brightness(.7);"></div>
-  <div class="dim"></div>
-  <img class="bust" src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" style="left:80px; height:860px;">
-  <img class="bust quiet" src="../Assets/Resources/Art/Characters/npc_clerk_bust.png" style="right:60px;">
-  <div class="dialog">
-    <div class="tail" style="left:150px;"></div>
-    <div class="name">가렌 <small>전사 · 대표</small></div>
-    <div class="text">둘 이상? 그럼 넷이면 되겠네. 가자.<br>…아, 보어스란 놈은 또 뭐야. 기사가 왜 구골을 끌고 다녀?<span class="cursor"></span></div>
-    <div class="choices">
-      <div class="on">① 그래서, 어디로 가면 돼?</div>
-      <div>② 보수부터 얘기하자.</div>
-      <div>③ (이사를 본다) 네가 말해 봐.</div>
-    </div>
-    <div class="skip">E · 다음  ·  Esc · 건너뛰기  ·  Tab · 지난 대사</div>
+<!-- 장면 2: 대화 (갈바테인 느낌) — 장소 일러스트 안에 전신 일러스트가 서고, 말은 그 사람 옆 작은 말풍선으로 -->
+<div class="stage" style="background:#15161B url('../Assets/Resources/Art/Backgrounds/bg_guild_desk.png') center/cover;">
+  <div class="abs" style="inset:0; background:rgba(21,22,27,.18);"></div>
+  <!-- 전신 일러스트 두 사람 (무릎 위까지, 화면 아래로 빠짐). 말하는 쪽이 밝다 -->
+  <img src="../Assets/Resources/Art/Characters/arthur_full_warrior.png" class="abs" style="left:300px; top:150px; height:1240px; filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));">
+  <img src="../Assets/Resources/Art/Characters/npc_clerk_full.png" class="abs" style="left:980px; top:170px; height:1200px; filter:brightness(.6) drop-shadow(0 10px 18px rgba(0,0,0,.6));">
+  <!-- 말풍선: 말하는 사람 옆, 작은 어두운 상자 + 꼬리 -->
+  <div class="abs" style="left:700px; top:300px; width:430px; background:rgba(20,21,27,.92); border:1px solid var(--gold-dark); border-radius:10px; padding:14px 18px 12px; box-shadow:0 10px 30px rgba(0,0,0,.6);">
+    <div style="position:absolute; left:-14px; top:34px; border:12px solid transparent; border-right-color:rgba(20,21,27,.92); border-left:0;"></div>
+    <div style="font-size:12px; color:var(--gold); font-weight:700; margin-bottom:6px;">가렌 <span style="color:var(--dim); font-weight:500;">· 대표</span></div>
+    <div style="font-size:19px; line-height:1.6; color:var(--text);">둘 이상? 그럼 넷이면 되겠네. 가자.<br>…아, 보어스란 놈은 또 뭐야. 기사가 왜 구골을 끌고 다녀?<span class="cursor" style="display:inline-block; width:9px; height:19px; background:var(--wax); vertical-align:-3px; margin-left:6px;"></span></div>
   </div>
-  <div class="label">장면 2 · 대화 창 — 말하는 쪽이 밝고, 말풍선 꼬리가 그쪽을 가리킨다. 대표 캐릭터(가렌)의 말투로 대사가 바뀐다</div>
+  <!-- 지난 말풍선은 흐리게 남아 흐름이 보인다 -->
+  <div class="abs" style="left:1420px; top:420px; width:330px; background:rgba(20,21,27,.55); border:1px solid rgba(138,106,58,.4); border-radius:10px; padding:12px 16px; color:rgba(242,239,232,.55); font-size:16px; line-height:1.55;">
+    <div style="font-size:11px; color:rgba(224,182,74,.6); font-weight:700; margin-bottom:4px;">마르그리트</div>
+    가려면 둘 이상 데리고 가세요. 보른 씨가 그러더라고요.
+  </div>
+  <!-- 선택지: 말풍선 아래 작은 목록 -->
+  <div class="abs" style="left:700px; top:470px; width:430px; display:flex; flex-direction:column; gap:6px;">
+    <div style="background:var(--ink); border:1px solid var(--gold); color:var(--gold-hi); border-radius:8px; padding:9px 14px; font-size:15px; font-weight:700;">① 그래서, 어디로 가면 돼?</div>
+    <div style="background:rgba(20,21,27,.8); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:9px 14px; font-size:15px;">② 보수부터 얘기하자.</div>
+    <div style="background:rgba(20,21,27,.8); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:9px 14px; font-size:15px;">③ (이사를 본다) 네가 말해 봐.</div>
+  </div>
+  <!-- 최소 HUD: 오른쪽 위 톱니, 오른쪽 아래 작은 안내 -->
+  <div class="abs" style="right:28px; top:22px; width:36px; height:36px; border-radius:50%; background:rgba(20,21,27,.7); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--dim); font-size:18px;">⚙</div>
+  <div class="abs" style="right:28px; bottom:18px; font-size:12px; color:rgba(242,239,232,.55);">E · 다음  ·  Esc · 건너뛰기  ·  Tab · 지난 대사</div>
+  <div class="abs plate" style="left:24px; top:22px; padding:8px 14px; font-size:13px; color:var(--dim);">길드 홀 · 접수대 앞</div>
+  <div class="label" style="top:60px;">장면 2 · 대화 — 장소 일러스트 안에 전신 일러스트가 서고, 말은 그 사람 옆 작은 말풍선. 말하는 쪽이 밝고 지난 말풍선은 흐리게 남는다. 대표 캐릭터(가렌)의 말투</div>
 </div>
 
 </body>
