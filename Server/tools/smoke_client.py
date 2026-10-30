@@ -58,9 +58,9 @@ class Client:
         if pid == 1:
             uid = struct.unpack_from("<i", body, 0)[0]
             name, off = read_string(body, 4)
-            job, other = struct.unpack_from("<b?", body, off)
-            x, y, facing, state = struct.unpack_from("<ffbb", body, off + 2)
-            return ("Connect", uid, name, job, other, round(x), round(y), facing, state)
+            job, level, other = struct.unpack_from("<bh?", body, off)
+            x, y, facing, state = struct.unpack_from("<ffbb", body, off + 4)
+            return ("Connect", uid, name, job, other, round(x), round(y), facing, state, level)
         if pid == 2:
             uid = struct.unpack_from("<i", body, 0)[0]
             reason, _ = read_string(body, 4)
@@ -90,16 +90,16 @@ def expect(cond, what):
 
 ok = True
 a = Client("가렌")
-a.send(1, s("가렌") + struct.pack("<b", 1))
+a.send(1, s("가렌") + struct.pack("<bh", 1, 7))
 a.pump()
 ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[4] is False for m in a.inbox), "A gets own Connect (is_other_user=false)")
 a_id = next(m[1] for m in a.inbox if m[0] == "Connect" and m[4] is False)
 
 b = Client("뤼미에르")
-b.send(1, s("뤼미에르") + struct.pack("<b", 3))
+b.send(1, s("뤼미에르") + struct.pack("<bh", 3, 2))
 b.pump()
 a.pump()
-ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[4] is True for m in b.inbox), "B sees A as other user with position")
+ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[4] is True and m[9] == 7 for m in b.inbox), "B sees A as other user with position and level")
 ok &= expect(any(m[0] == "Connect" and m[2] == "뤼미에르" and m[4] is True for m in a.inbox), "A is told about B")
 
 a.inbox.clear(); b.inbox.clear()
@@ -115,13 +115,13 @@ ok &= expect(any(m[0] == "Chat" and m[2] == "뤼미에르" and "빙결룡" in m[
 ok &= expect(any(m[0] == "Chat" and m[2] == "뤼미에르" for m in b.inbox), "B gets its own Chat echoed by broadcast")
 
 a.inbox.clear(); b.inbox.clear()
-a.send(6, struct.pack("<b", 1))
+a.send(6, struct.pack("<bh", 1, 7))
 b.pump()
 ok &= expect(any(m[0] == "Status" and m[1] == a_id and m[2] == 1 for m in b.inbox), "B sees A's status = party")
 
 # 늦게 들어온 C는 A의 최신 위치와 상태를 받아야 한다
 c = Client("셀린")
-c.send(1, s("셀린") + struct.pack("<b", 4))
+c.send(1, s("셀린") + struct.pack("<bh", 4, 5))
 c.pump()
 ok &= expect(any(m[0] == "Connect" and m[2] == "가렌" and m[5] == 1400 and m[8] == 1 for m in c.inbox), "late joiner C gets A's latest position and state")
 

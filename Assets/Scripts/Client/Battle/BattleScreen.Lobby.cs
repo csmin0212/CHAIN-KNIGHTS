@@ -5,6 +5,7 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.Net;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Profile;
 using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -67,7 +68,7 @@ namespace ChainKnights.Client.Battle
         private bool lobbyActive, lobbyPlayersHidden;
         private Vector2 lobbyPos = new Vector2(1280, 560);
         private int lobbyFacing;
-        private LobbyActor lobbyMe;
+        private LobbyActor lobbyMe, lobbyClerk;
         private readonly List<LobbyActor> lobbyActors = new List<LobbyActor>();
         private readonly List<LobbyPoi> lobbyPois = new List<LobbyPoi>();
         private readonly List<string> lobbyChat = new List<string>();
@@ -97,8 +98,9 @@ namespace ChainKnights.Client.Battle
             BuildLobbyPois();
             BuildLobbyHud();
             // 접수원 NPC: 길드 홀 문 앞 계단 오른쪽
-            var clerk = AddLobbyActor(L.T("tut.clerk").Split('·')[0].Trim(), L.T("lobby.clerkSub"), Job.Priest, new Vector2(1500, 930), isNpc: true);
-            clerk.Facing = 0;
+            lobbyClerk = AddLobbyActor(L.T("tut.clerk").Split('·')[0].Trim(), L.T("lobby.clerkSub"), Job.Priest, new Vector2(1500, 930), isNpc: true);
+            lobbyClerk.Facing = 0;
+            lobbyPois.Add(new LobbyPoi { Key = "clerk", Trigger = lobbyClerk.Pos + new Vector2(0, -20), Open = TalkToClerk });
             lobbyMe = AddLobbyActor(profile.Name, L.F("lobby.tag", CardText.JobName(myJob), profile.AdventurerLevel) + " · " + L.T("lobby.me"), myJob, lobbyPos, isMe: true);
             lobbyMe.Facing = lobbyFacing;
             ConnectPlaza();
@@ -273,13 +275,14 @@ namespace ChainKnights.Client.Battle
             }
         }
 
-        private void LobbySay(LobbyActor actor, string text)
+        private void LobbySay(LobbyActor actor, string text, float seconds = 4.5f)
         {
             actor.BubbleText.text = text;
             float width = Mathf.Clamp(text.Length * 14 + 40, 100, 460);
-            actor.Bubble.sizeDelta = new Vector2(width, 44);
+            int lines = Mathf.Max(1, Mathf.CeilToInt(text.Length * 14f / 420f));
+            actor.Bubble.sizeDelta = new Vector2(width, 22 + lines * 22);
             actor.Bubble.gameObject.SetActive(true);
-            actor.BubbleUntil = Time.unscaledTime + 4.5f;
+            actor.BubbleUntil = Time.unscaledTime + seconds;
             StartCoroutine(Pop(actor.Bubble));
         }
 
@@ -337,7 +340,8 @@ namespace ChainKnights.Client.Battle
             {
                 float d = Vector2.Distance(lobbyMe.Pos, poi.Trigger);
                 if (d < best) { best = d; near = poi; }
-                poi.Marker.anchoredPosition = poi.Pin + new Vector2(0, Mathf.Sin(Time.unscaledTime * 3.2f + poi.Phase) * 6);
+                if (poi.Marker != null)
+                    poi.Marker.anchoredPosition = poi.Pin + new Vector2(0, Mathf.Sin(Time.unscaledTime * 3.2f + poi.Phase) * 6);
             }
             if (near != lobbyNear)
             {
@@ -351,9 +355,11 @@ namespace ChainKnights.Client.Battle
             }
             if (near != null && !typing && lobbyMenu == null && keyboard != null && (keyboard.eKey.wasPressedThisFrame || (pad != null && pad.buttonSouth.wasPressedThisFrame)))
             {
-                Sound.Play("sfx_button");
+                if (near.Key != "clerk")
+                    Sound.Play("sfx_button");
                 near.Open();
-                return;
+                if (near.Key != "clerk")
+                    return;
             }
 
             // 채팅·목록·메뉴 키
@@ -536,7 +542,7 @@ namespace ChainKnights.Client.Battle
                 ? $"<color=#7CCF95>●</color> {L.F("lobby.online", plaza.Address, plazaPeers.Count + 1)}"
                 : plaza != null && plaza.State == PlazaLink.LinkState.Connecting
                     ? $"<color=#E0B64A>●</color> {L.F("lobby.connecting", plaza.Address)}"
-                    : $"<color=#9A9AA6>●</color> {L.T("lobby.offline")}";
+                    : $"<color=#9A9AA6>●</color> {(plazaLastError != null ? L.F("lobby.offlineWhy", plazaLastError) : L.T("lobby.offline"))}";
         }
 
         private void SubmitLobbyChat(string text)
@@ -578,28 +584,28 @@ namespace ChainKnights.Client.Battle
         {
             if (lobbyMenu != null)
                 return;
-            lobbyMenu = Ui.Rect(overlayLayer, "LobbyMenu").Fill();
-            Ui.Backdrop(lobbyMenu, 0.6f, blockClicks: true);
-            var panel = Ui.Frame(lobbyMenu, "Panel");
-            ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 420, 350);
-            var title = Ui.Heading(panel.transform, L.T("lobby.menu.title"), Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
-            title.rectTransform.TopLeft(0, 20, 404, 40);
             void Close()
             {
                 if (lobbyMenu != null) Destroy(lobbyMenu.gameObject);
                 lobbyMenu = null;
             }
-            var resume = Ui.PrimaryButton(panel.transform, L.T("lobby.menu.resume"), Ui.Body, Close, out _);
-            ((RectTransform)resume.transform).TopLeft(32, 84, 340, 48);
-            var desk = Ui.FrameButton(panel.transform, L.T("lobby.menu.desk"), Ui.Body, () => { Close(); ShowDesk(); }, out _);
-            ((RectTransform)desk.transform).TopLeft(32, 144, 340, 48);
-            var settings = Ui.FrameButton(panel.transform, L.T("lobby.menu.settings"), Ui.Body, () => { Close(); OpenSettings(null); }, out _);
-            ((RectTransform)settings.transform).TopLeft(32, 204, 340, 48);
-            var toTitle = Ui.FrameButton(panel.transform, L.T("lobby.menu.toTitle"), Ui.Body, () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, out var toTitleLabel);
-            toTitleLabel.color = Ui.Danger;
-            ((RectTransform)toTitle.transform).TopLeft(32, 264, 340, 48);
-            float openedAt = Time.unscaledTime;
-            lobbyMenu.gameObject.AddComponent<EscapeToClose>().OnEscape = () => { if (Time.unscaledTime - openedAt > 0.15f) Close(); };
+            lobbyMenu = OpenMenu(L.T("lobby.menu.title"), Close,
+                (L.T("lobby.menu.resume"), Close, false, true),
+                (L.T("lobby.menu.desk"), () => { Close(); ShowDesk(); }, false, false),
+                (L.T("lobby.menu.settings"), () => { Close(); OpenSettings(null); }, false, false),
+                (L.T("lobby.menu.toTitle"), () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, true, false));
+        }
+
+        /// <summary>접수원에게 말 걸기: 지금 할 일(다음 의뢰·덱 문제)을 말풍선으로.</summary>
+        private void TalkToClerk()
+        {
+            if (lobbyClerk == null)
+                return;
+            string problem = DeckRules.ValidateAll(profile);
+            string text = problem != null ? L.F("home.memoProblem", problem) : HomeScreen.NextMemo(profile);
+            LobbySay(lobbyClerk, text, 7f);
+            lobbyClerk.Facing = lobbyMe.Pos.x < lobbyClerk.Pos.x ? 1 : 2;
+            Sound.Play("sfx_memo", "sfx_button", 0.6f);
         }
     }
 }

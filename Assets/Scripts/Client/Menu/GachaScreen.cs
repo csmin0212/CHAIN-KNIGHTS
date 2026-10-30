@@ -34,7 +34,7 @@ namespace ChainKnights.Client.Menu
         private RectTransform tabs;
         private int pullCount = GuildSupply.TenPull;
         private Text tokensLabel, renownLabel;
-        private Text pullHint, receipt;
+        private Text pullHint, receipt, receiptSummary;
         private Text hint;
         private bool busy;
         public bool IsBusy => busy;
@@ -78,9 +78,9 @@ namespace ChainKnights.Client.Menu
             var clerk = Ui.Figure(layer, Job.None, 240, 240, out _, bust: true, clerk: true);
             clerk.TopLeft(24, 500, 240, 240);
             var advice = Ui.Bubble(layer, "ClerkAdvice");
-            advice.rectTransform.TopLeft(24, 756, 240, 104);
-            Ui.Label(advice.transform, "마르그리트", Ui.Caption, Ui.PaperInk, bold: true).rectTransform.TopLeft(16, 12, 208, 20);
-            Ui.Label(advice.transform, L.T("supply.tenNote"), Ui.Small, Ui.PaperInk).rectTransform.Inset(16, 16, 16, 36);
+            advice.rectTransform.TopLeft(24, 748, 240, 112);
+            Ui.Label(advice.transform, L.T("tut.clerk").Split('·')[0].Trim(), Ui.Caption, Ui.PaperInk, bold: true).rectTransform.TopLeft(28, 24, 200, 18);
+            Ui.Label(advice.transform, L.T("supply.tenNote"), Ui.Small, Ui.PaperInk, TextAnchor.UpperLeft).rectTransform.Inset(28, 18, 16, 44);
             Ui.Section(layer, L.T("supply.chest"), 288, 124, 1184);
 
             // 가운데: 보급 상자와 뒤의 빛
@@ -206,8 +206,10 @@ namespace ChainKnights.Client.Menu
             var rule = Ui.Label(plate.transform, L.F("supply.pool", pool), Ui.Caption, Ui.Dim);
             rule.rectTransform.TopLeft(16, 208, 352, 24);
             Ui.Section(plate.transform, L.T("supply.receipt"), 16, 256, 352);
+            receiptSummary = Ui.Label(plate.transform, "", Ui.Small, Ui.GoldHi, TextAnchor.MiddleLeft, bold: true);
+            receiptSummary.rectTransform.TopLeft(16, 290, 352, 24);
             receipt = Ui.Label(plate.transform, L.T("supply.receiptEmpty"), Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
-            receipt.rectTransform.TopLeft(16, 296, 352, 432);
+            receipt.rectTransform.TopLeft(16, 318, 352, 410);
             receipt.lineSpacing = 1.4f;
         }
 
@@ -304,7 +306,7 @@ namespace ChainKnights.Client.Menu
 
             int newCount = results.Count(r => r.IsNew);
             int renown = results.Sum(r => r.Renown);
-            toast(renown > 0 ? L.F("supply.summaryBoth", newCount, renown) : L.F("supply.summaryNew", newCount));
+            receiptSummary.text = renown > 0 ? L.F("supply.summaryBoth", newCount, renown) : L.F("supply.summaryNew", newCount);
             glow.localScale = Vector3.one;
             glowImage.color = Color.white.WithAlpha(0.55f);
             buttons.interactable = true;

@@ -114,6 +114,7 @@ Error Dispatcher::handle_connect(std::shared_ptr<User> user, const Packet::C2S_C
     user->set_login(true);
     user->set_username(packet.username);
     user->set_job(packet.job);
+    user->set_level(packet.level < 1 ? 1 : packet.level);
     user->set_state(User::State::Plaza);
 
     auto describe = [](const std::shared_ptr<User>& who, bool other)
@@ -122,6 +123,7 @@ Error Dispatcher::handle_connect(std::shared_ptr<User> user, const Packet::C2S_C
         info.userid = static_cast<std::int32_t>(who->get_user_id());
         info.username = who->get_username();
         info.job = who->get_job();
+        info.level = who->get_level();
         info.is_other_user = other;
         auto pos = who->get_pos();
         info.x = pos.x;

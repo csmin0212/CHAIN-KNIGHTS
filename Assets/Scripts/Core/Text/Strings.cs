@@ -61,7 +61,7 @@ namespace ChainKnights.Core.Text
             // 공통 UI
             ["ui.back"] = "◀ 광장", ["ui.close"] = "닫기", ["ui.next"] = "다음", ["ui.ok"] = "알겠어요", ["ui.quit"] = "게임 종료", ["ui.register"] = "등록",
             // 타이틀
-            ["title.tagline"] = "보이지 않는 협동 · 4인 체인 카드 배틀", ["title.press"] = "아무 키나 누르세요", ["title.version"] = "v{0} · 기획 단계 빌드",
+            ["title.tagline"] = "보이지 않는 협동 · 4인 체인 카드 배틀", ["title.press"] = "아무 키 · 패드 A 를 누르세요", ["title.version"] = "v{0} · 기획 단계 빌드",
             ["title.continue"] = "이어서 · {0} ({1}) · 깬 의뢰 {2} / {3} · 명성 {4:N0}",
             // 이름 입력
             ["name.default"] = "모험가", ["name.clerk"] = "마르그리트 · 길드 접수원", ["name.ask"] = "길드에 처음 오셨네요. 등록증에 적을 이름을 알려 주세요.",
@@ -76,7 +76,7 @@ namespace ChainKnights.Core.Text
             ["settings.language"] = "언어",
             // 덱 편성
             ["deck.title"] = "덱 편성", ["deck.subtitle"] = "혼자 출격하면 네 직업 덱을 모두 쓴다 · 내가 고른 직업만 직접 조작",
-            ["deck.previewHint"] = "카드에 마우스를 올리면\n여기에 크게 보인다", ["deck.auto"] = "자동 편성", ["deck.chain"] = "체인 편성", ["deck.clear"] = "비우기", ["deck.save"] = "저장",
+            ["deck.previewHint"] = "카드에 마우스를 올리면\n여기에 크게 보인다\n덱의 카드를 누르면 뺀다", ["deck.auto"] = "자동 편성", ["deck.chain"] = "체인 편성", ["deck.clear"] = "비우기", ["deck.save"] = "저장",
             ["deck.owned"] = "보유 카드", ["deck.ownedHint"] = "누르면 넣기 · 덱에 든 카드는 빼기",
             ["deck.tabInfo"] = "{0}/{1} · 평균 코스트 {2:0.0}", ["deck.needFill"] = "채워야 출격 가능", ["deck.mine"] = "내가 조작", ["deck.ai"] = "AI 동료",
             ["deck.section"] = "{0} 덱 · {1} / {2}", ["deck.rule"] = "같은 이름은 1장 · 각성 카드 {0}장", ["deck.empty"] = "빈 칸",
@@ -102,7 +102,7 @@ namespace ChainKnights.Core.Text
             ["source.starter"] = "스타터", ["source.gacha"] = "길드 보급", ["source.raidDrop"] = "레이드",
             // 접수대 (메인)
             ["home.desk"] = "모험가 길드 접수대", ["home.clerk"] = "마르그리트 · 길드 접수원",
-            ["home.solo"] = "혼자 출격", ["home.plaza"] = "광장", ["home.plazaStatus"] = "같은 네트워크 친구와 4인 협력 · 직접 연결", ["home.plazaSoon"] = "광장(멀티플레이)은 준비 중입니다",
+            ["home.solo"] = "혼자 출격", ["home.plaza"] = "파티 모집", ["home.plazaStatus"] = "게시판 · 직접 연결 방 (서버 방 목록 예정)", ["home.plazaSoon"] = "광장(멀티플레이)은 준비 중입니다",
             ["home.deck"] = "덱 편성", ["home.deckStatus"] = "직업마다 10장 · {0} 조작", ["home.supply"] = "길드 보급", ["home.supplyStatus"] = "카드 뽑기 · 길드 증표 {0}",
             ["home.archive"] = "카드 도감", ["home.archiveStatus"] = "수집 {0} / {1} · 강화", ["home.settings"] = "설정", ["home.settingsStatus"] = "소리 · 화면 · 전투 · 저장",
             ["home.deckProblem"] = "{0} · 덱 편성에서 채우기", ["home.nextQuest"] = "다음 의뢰 · {0}  ·  깬 의뢰 {1} / {2}", ["home.allDone"] = "모든 지역 완료 · 레이드와 재료 던전  ·  깬 의뢰 {0} / {1}",
@@ -232,13 +232,13 @@ namespace ChainKnights.Core.Text
             ["lobby.chatHint"] = "Enter 를 눌러 채팅…", ["lobby.chatCommands"] = "서버가 생기면 모두에게 보입니다",
             ["lobby.sysWelcome"] = "<color=#E0B64A>· 길드 앞 광장에 왔습니다. WASD로 걷고, 장소 앞에서 E</color>", ["lobby.sysOffline"] = "<color=#E0B64A>· 서버가 없어 혼자 있는 광장입니다</color>",
             ["lobby.poi.guild"] = "길드 홀 · 의뢰 접수", ["lobby.poi.board"] = "게시판 · 파티 모집", ["lobby.poi.supply"] = "보급소 · 길드 보급", ["lobby.poi.inn"] = "여관 · 덱 편성",
-            ["lobby.prompt.guild"] = "길드 홀로 들어가기 · 의뢰 접수", ["lobby.prompt.board"] = "게시판 보기 · 파티 모집", ["lobby.prompt.supply"] = "보급소 · 길드 보급", ["lobby.prompt.inn"] = "여관 · 덱 편성",
+            ["lobby.prompt.guild"] = "길드 홀로 들어가기 · 의뢰 접수", ["lobby.prompt.board"] = "게시판 보기 · 파티 모집", ["lobby.prompt.supply"] = "보급소 · 길드 보급", ["lobby.prompt.inn"] = "여관 · 덱 편성", ["lobby.prompt.clerk"] = "말 걸기 · 마르그리트", ["lobby.offlineWhy"] = "오프라인 · {0} · 10초 뒤 다시 시도",
             ["lobby.key.move"] = "이동", ["lobby.key.run"] = "달리기", ["lobby.key.interact"] = "상호작용", ["lobby.key.chat"] = "채팅", ["lobby.key.players"] = "접속자", ["lobby.key.menu"] = "메뉴",
             ["lobby.menu.title"] = "메뉴", ["lobby.menu.resume"] = "계속", ["lobby.menu.desk"] = "접수대 메뉴 (덱 · 보급 · 도감 · 설정)", ["lobby.menu.settings"] = "설정", ["lobby.menu.toTitle"] = "타이틀로",
             ["lobby.tag"] = "{0} · Lv {1}", ["lobby.clerkSub"] = "길드 접수원", ["lobby.me"] = "나", ["desk.back"] = "◀ 광장",
             ["lobby.connecting"] = "서버에 연결하는 중 · {0}", ["lobby.sysOnline"] = "<color=#7CCF95>· 서버에 연결됐습니다 · {0}</color>", ["lobby.sysJoin"] = "<color=#E0B64A>· {0} 님이 광장에 들어왔습니다</color>",
             ["lobby.sysLeave"] = "<color=#E0B64A>· {0} 님이 나갔습니다</color>", ["lobby.sysLost"] = "<color=#E2735A>· 서버 연결이 끊어졌습니다 ({0}) · 10초 뒤 다시 시도</color>", ["lobby.lost"] = "서버 연결이 끊어졌습니다",
-            ["lobby.serverError"] = "서버 오류", ["settings.server"] = "광장 서버", ["settings.serverHint"] = "주소:포트 · 다음 광장 입장부터",
+            ["lobby.serverError"] = "서버 오류", ["settings.server"] = "광장 서버", ["settings.serverHint"] = "주소:포트 · 바꾸면 바로 다시 연결",
         };
     }
 }

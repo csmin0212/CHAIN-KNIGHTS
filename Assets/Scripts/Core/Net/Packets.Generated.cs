@@ -41,6 +41,7 @@ namespace ChainKnights.Core.Net.Packets
 
         public string username = string.Empty;
         public sbyte job = 0;
+        public short level = 0;
 
         public byte[] Serialize()
         {
@@ -48,6 +49,7 @@ namespace ChainKnights.Core.Net.Packets
             using var bodyWriter = new BinaryWriter(bodyMs);
             PacketHelper.WritePacketString(bodyWriter, username);
             bodyWriter.Write(job);
+            bodyWriter.Write(level);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -65,6 +67,7 @@ namespace ChainKnights.Core.Net.Packets
             var packet = new C2S_Connect();
             packet.username = PacketHelper.ReadPacketString(reader);
             packet.job = reader.ReadSByte();
+            packet.level = reader.ReadInt16();
             return packet;
         }
 
@@ -84,6 +87,7 @@ namespace ChainKnights.Core.Net.Packets
         public int userid = 0;
         public string username = string.Empty;
         public sbyte job = 0;
+        public short level = 0;
         public bool is_other_user = false;
         public float x = 0.0f;
         public float y = 0.0f;
@@ -97,6 +101,7 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(userid);
             PacketHelper.WritePacketString(bodyWriter, username);
             bodyWriter.Write(job);
+            bodyWriter.Write(level);
             bodyWriter.Write(is_other_user);
             bodyWriter.Write(x);
             bodyWriter.Write(y);
@@ -120,6 +125,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.userid = reader.ReadInt32();
             packet.username = PacketHelper.ReadPacketString(reader);
             packet.job = reader.ReadSByte();
+            packet.level = reader.ReadInt16();
             packet.is_other_user = reader.ReadBoolean();
             packet.x = reader.ReadSingle();
             packet.y = reader.ReadSingle();

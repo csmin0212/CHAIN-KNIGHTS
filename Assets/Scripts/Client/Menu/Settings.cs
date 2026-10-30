@@ -25,6 +25,8 @@ namespace ChainKnights.Client.Menu
 
         /// <summary>광장 서버 주소 ("주소:포트"). 비우면 혼자 광장.</summary>
         public static string ServerAddress { get => PlayerPrefs.GetString("server.address", "127.0.0.1:8080"); set => PlayerPrefs.SetString("server.address", value); }
+        /// <summary>설정에서 서버 주소를 바꿨을 때. 광장이 바로 다시 붙는다.</summary>
+        public static Action ServerAddressChanged;
 
         public static bool TutorialDone { get => PlayerPrefs.GetInt("tutorial.done", 0) == 1; set => PlayerPrefs.SetInt("tutorial.done", value ? 1 : 0); }
 
@@ -208,7 +210,12 @@ namespace ChainKnights.Client.Menu
             serverInput.characterLimit = 48;
             serverInput.text = GameSettings.ServerAddress;
             serverInput.caretColor = Ui.GoldHi;
-            serverInput.onEndEdit.AddListener(value => GameSettings.ServerAddress = value.Trim());
+            serverInput.onEndEdit.AddListener(value =>
+            {
+                if (value.Trim() == GameSettings.ServerAddress) return;
+                GameSettings.ServerAddress = value.Trim();
+                GameSettings.ServerAddressChanged?.Invoke();
+            });
             var serverHint = Ui.Label(panel.transform, L.T("settings.serverHint"), Ui.Caption, Ui.Dim);
             serverHint.rectTransform.TopLeft(530, y + 2, 190, 34);
             y += 56;

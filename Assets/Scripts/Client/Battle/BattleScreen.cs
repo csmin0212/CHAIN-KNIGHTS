@@ -130,6 +130,16 @@ namespace ChainKnights.Client.Battle
                 profile.Name = cmd[nameArg + 1];
 
             GameSettings.ApplyAll();
+            GameSettings.ServerAddressChanged = () =>
+            {
+                LeavePlaza();
+                plazaLastError = null;
+                if (lobbyActive)
+                {
+                    ConnectPlaza();
+                    RefreshLobbyPlayers();
+                }
+            };
             if (Environment.GetCommandLineArgs().Contains("-autoshot"))
                 ShowHome();
             else
@@ -265,39 +275,54 @@ namespace ChainKnights.Client.Battle
             ShowTitle();
         }
 
-        /// <summary>전투 일시정지: 설정 · 출격 준비로 · 접수대로.</summary>
+        /// <summary>
+        /// 공통 메뉴 틀: 제목 + 세로 버튼. 광장 Esc 메뉴와 전투 일시정지가 같이 쓴다.
+        /// (primary는 금색 버튼, danger는 빨간 글씨.) 연출 트윈은 Time.deltaTime이라 일시정지 중엔 쓰지 않는다.
+        /// </summary>
+        private RectTransform OpenMenu(string title, Action onClose, params (string label, Action action, bool danger, bool primary)[] items)
+        {
+            var menu = Ui.Rect(overlayLayer, "Menu").Fill();
+            Ui.Backdrop(menu, 0.7f, blockClicks: true);
+            var panel = Ui.Frame(menu, "Panel");
+            ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 420, 84 + items.Length * 60 + 20);
+            var heading = Ui.Heading(panel.transform, title, Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
+            heading.rectTransform.TopLeft(0, 20, 404, 40);
+            float y = 84;
+            foreach (var (label, action, danger, primary) in items)
+            {
+                Text text;
+                var button = primary ? Ui.PrimaryButton(panel.transform, label, Ui.Body, action, out text) : Ui.FrameButton(panel.transform, label, Ui.Body, action, out text);
+                if (danger)
+                    text.color = Ui.Danger;
+                ((RectTransform)button.transform).TopLeft(32, y, 340, 48);
+                y += 60;
+            }
+            float openedAt = Time.unscaledTime;
+            menu.gameObject.AddComponent<EscapeToClose>().OnEscape = () => { if (Time.unscaledTime - openedAt > 0.15f) onClose(); };
+            return menu;
+        }
+
+        /// <summary>전투 일시정지: 계속 · 설정 · 의뢰 포기(파티 나가기) · 타이틀로. 시간을 멈춘다.</summary>
         private void OpenPause()
         {
             if (settingsOpen || session == null)
                 return;
             settingsOpen = true;
             Time.timeScale = 0f;
-            var pause = Ui.Rect(overlayLayer, "Pause").Fill();
-            Ui.Backdrop(pause, 0.7f, blockClicks: true);
-            var panel = Ui.Frame(pause, "Panel");
-            ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 420, 330);
-            var title = Ui.Heading(panel.transform, L.T("pause.title"), Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
-            title.rectTransform.TopLeft(0, 20, 404, 40);
+            RectTransform pause = null;
             void Close()
             {
                 settingsOpen = false;
                 Time.timeScale = 1f;
-                Destroy(pause.gameObject);
+                if (pause != null)
+                    Destroy(pause.gameObject);
+                pause = null;
             }
-            var resume = Ui.PrimaryButton(panel.transform, L.T("pause.resume"), Ui.Body, Close, out _);
-            ((RectTransform)resume.transform).TopLeft(32, 84, 340, 48);
-            var settings = Ui.FrameButton(panel.transform, L.T("pause.settings"), Ui.Body, () =>
-            {
-                Destroy(pause.gameObject);
-                settingsOpen = false;
-                OpenSettings(OpenPause);
-            }, out _);
-            ((RectTransform)settings.transform).TopLeft(32, 144, 340, 48);
-            var giveUp = Ui.FrameButton(panel.transform, L.T(coop != null ? "pause.leaveParty" : "pause.giveUp"), Ui.Body,
-                () => { Close(); if (coop != null) { LeaveCoop(); ShowHome(); } else ShowSetup(); }, out var giveUpLabel);
-            giveUpLabel.color = Ui.Danger;
-            ((RectTransform)giveUp.transform).TopLeft(32, 204, 340, 48);
-            pause.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;
+            pause = OpenMenu(L.T("pause.title"), Close,
+                (L.T("pause.resume"), Close, false, true),
+                (L.T("pause.settings"), () => { Close(); OpenSettings(OpenPause); }, false, false),
+                (L.T(coop != null ? "pause.leaveParty" : "pause.giveUp"), () => { Close(); if (coop != null) { LeaveCoop(); ShowHome(); } else ShowSetup(); }, true, false),
+                (L.T("lobby.menu.toTitle"), () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, true, false));
         }
 
         private void ShowDeck()
@@ -338,7 +363,7 @@ namespace ChainKnights.Client.Battle
 
             // 왼쪽: 의뢰 정보 (갈바테인 양식). 위에 지역 탭, 아래 그 지역의 의뢰 목록, 그 아래 고른 의뢰의 양식.
             var board = Ui.Frame(overlayLayer, "Board");
-            ((RectTransform)board.transform.parent).TopLeft(24, 124, 600, 860);
+            ((RectTransform)board.transform.parent).TopLeft(24, 124, 600, 540);
             PanelTitle(board.transform, L.T("setup.accepted"), L.F("battle.quest.cleared", profile.ClearedQuests.Count, QuestCatalog.All.Count), 584);
             var current = CurrentQuest;
             var acceptedRow = QuestRow(board.transform, current, true, true, ShowQuestCounter);
@@ -1948,7 +1973,7 @@ namespace ChainKnights.Client.Battle
                     telegraphed.Clear();
                     yield return FadeOutAndDestroy(enemyArea);
                     foreach (Transform child in fxLayer)
-                        if (child.name == "StampAt")
+                        if (child.name == "StampAt" || child.name == "FloatText")
                             Destroy(child.gameObject);
                     yield return Banner($"WAVE {e.Value}", Ui.Gold, 0.5f, e.Message, small: true);
                     BuildEnemies();
@@ -2426,6 +2451,7 @@ namespace ChainKnights.Client.Battle
         private void Float(RectTransform at, string text, Color color, int size, float rise = 0, Color? outline = null)
         {
             var label = Ui.Label(fxLayer, text, size, color, TextAnchor.MiddleCenter, bold: true);
+            label.name = "FloatText";
             var rect = label.rectTransform;
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.sizeDelta = new Vector2(420, size + 24);

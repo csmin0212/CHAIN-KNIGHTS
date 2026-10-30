@@ -380,9 +380,11 @@ namespace ChainKnights.Client.Battle
             var tint = EnemyArtFor(q) == "Enemies/enemy_golem" ? Color.Lerp(Color.white, Ui.ElementColor(first.Element), 0.45f) : Color.white;
             image.color = unlocked ? tint : Color.Lerp(tint, Ui.Hex("#555555"), 0.8f);
             float scale = Mathf.Max(size / sprite.rect.width, size / sprite.rect.height) * 1.05f;
-            image.rectTransform.anchorMin = image.rectTransform.anchorMax = new Vector2(0.5f, 1);
-            image.rectTransform.pivot = new Vector2(0.5f, 1);
-            image.rectTransform.anchoredPosition = new Vector2(0, 2);
+            // 기사·구골은 얼굴이 위에 오게 위를 맞추고, 용은 몸통 가운데를 보여 준다
+            var anchor = q.Kind == QuestKind.Raid ? new Vector2(0.5f, 0.5f) : new Vector2(0.5f, 1);
+            image.rectTransform.anchorMin = image.rectTransform.anchorMax = anchor;
+            image.rectTransform.pivot = anchor;
+            image.rectTransform.anchoredPosition = q.Kind == QuestKind.Raid ? Vector2.zero : new Vector2(0, 2);
             image.rectTransform.sizeDelta = new Vector2(sprite.rect.width * scale, sprite.rect.height * scale);
             return edge.rectTransform;
         }

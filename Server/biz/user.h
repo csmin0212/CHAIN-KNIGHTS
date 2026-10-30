@@ -47,6 +47,9 @@ public:
     std::int8_t get_job() const { return job_; }
     void set_job(std::int8_t job) { job_ = job; }
 
+    std::int16_t get_level() const { return level_; }
+    void set_level(std::int16_t level) { level_ = level; }
+
     State get_state() const { return state_; }
     void set_state(State state) { state_ = state; }
 
@@ -67,6 +70,7 @@ private:
     std::string username_;
     bool logined_{ false };
     std::int8_t job_{ 1 };
+    std::int16_t level_{ 1 };
     State state_{ State::Plaza };
 
     // 광장 기본 위치: 나침반 한가운데 (월드 2560×1440, 원점 왼쪽 아래)

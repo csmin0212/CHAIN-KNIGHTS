@@ -83,6 +83,7 @@ struct C2S_Connect
 
     std::string username = "";
     int8_t job = 0;
+    int16_t level = 0;
 
     static C2S_Connect deserialize(std::span<const std::byte> payload)
     {
@@ -90,6 +91,7 @@ struct C2S_Connect
         C2S_Connect packet;
         packet.username = reader.read_string();
         packet.job = reader.read<int8_t>();
+        packet.level = reader.read<int16_t>();
         return packet;
     }
 
@@ -98,6 +100,7 @@ struct C2S_Connect
         Writer body;
         body.write_string(username);
         body.write<int8_t>(job);
+        body.write<int16_t>(level);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -118,6 +121,7 @@ struct S2C_Connect
     int32_t userid = 0;
     std::string username = "";
     int8_t job = 0;
+    int16_t level = 0;
     bool is_other_user = false;
     float x = 0.0f;
     float y = 0.0f;
@@ -131,6 +135,7 @@ struct S2C_Connect
         packet.userid = reader.read<int32_t>();
         packet.username = reader.read_string();
         packet.job = reader.read<int8_t>();
+        packet.level = reader.read<int16_t>();
         packet.is_other_user = reader.read<bool>();
         packet.x = reader.read<float>();
         packet.y = reader.read<float>();
@@ -145,6 +150,7 @@ struct S2C_Connect
         body.write<int32_t>(userid);
         body.write_string(username);
         body.write<int8_t>(job);
+        body.write<int16_t>(level);
         body.write<bool>(is_other_user);
         body.write<float>(x);
         body.write<float>(y);

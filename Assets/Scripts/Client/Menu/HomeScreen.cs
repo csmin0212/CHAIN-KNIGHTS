@@ -66,7 +66,7 @@ namespace ChainKnights.Client.Menu
             var tiles = new[]
             {
                 new Tile { Eyebrow = "QUEST", Title = L.T("home.solo"), Status = deckProblem != null ? L.F("home.deckProblem", deckProblem) : NextQuestStatus(profile), Icon = "Icons/icon_signal_attack", Primary = true, OnClick = actions.Solo },
-                new Tile { Eyebrow = "PLAZA", Title = L.T("home.plaza"), Status = L.T("home.plazaStatus"), Icon = "Lobby/lobby_quest_board", OnClick = actions.Plaza },
+                new Tile { Eyebrow = "PARTY", Title = L.T("home.plaza"), Status = L.T("home.plazaStatus"), Icon = "Lobby/lobby_quest_board", OnClick = actions.Plaza },
                 new Tile { Eyebrow = "DECK", Title = L.T("home.deck"), Status = L.F("home.deckStatus", CardText.JobName(profile.MainJob)), Icon = "Cards/card_back", OnClick = actions.Deck },
                 new Tile { Eyebrow = "SUPPLY", Title = L.T("home.supply"), Status = L.F("home.supplyStatus", profile.Tokens), Icon = "Gacha/gacha_chest", OnClick = actions.Gacha },
                 new Tile { Eyebrow = "ARCHIVE", Title = L.T("home.archive"), Status = L.F("home.archiveStatus", profile.Cards.Count, CardCatalog.All.Count), Icon = "Icons/icon_signal_chain", OnClick = actions.Collection },
@@ -118,13 +118,13 @@ namespace ChainKnights.Client.Menu
             bubble.rectTransform.TopLeft(470, 150, 380, 128);
             bubble.AddShadow(0.5f, 4);
             var who = Ui.Label(bubble.transform, L.T("home.clerk"), Ui.Caption, Ui.PaperInk, TextAnchor.UpperLeft, bold: true);
-            who.rectTransform.TopLeft(22, 14, 300, 16);
+            who.rectTransform.TopLeft(34, 28, 300, 16);
             var body = Ui.Label(bubble.transform, text, Ui.Small, problem != null ? Ui.Wax : Ui.Hex("#2B2A30"), TextAnchor.UpperLeft);
-            body.rectTransform.Inset(22, 24, 18, 34);
+            body.rectTransform.Inset(34, 24, 18, 48);
             body.lineSpacing = 1.3f;
         }
 
-        private static string NextMemo(PlayerProfile profile)
+        public static string NextMemo(PlayerProfile profile)
         {
             var next = ChainKnights.Core.Battle.QuestCatalog.NextNormal(profile.ClearedQuests);
             if (next == null)

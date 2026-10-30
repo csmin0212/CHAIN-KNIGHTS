@@ -206,6 +206,7 @@ namespace ChainKnights.Client.Battle
                 screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(1280, 900);
                 screen.lobbyMe.Facing = 3;
                 screen.SubmitLobbyChat("빙결룡 중급 가실 분~");
+                screen.TalkToClerk();
                 yield return new WaitForSeconds(0.5f);
                 Shot("00_lobby_door");
                 yield return null;

@@ -26,6 +26,7 @@ namespace ChainKnights.Client.Battle
             public int Facing;
             public bool Moving, Running;
             public int State; // 0 광장 1 파티 2 전투
+            public int Level = 1;
             public LobbyActor Actor;
         }
 
@@ -35,6 +36,7 @@ namespace ChainKnights.Client.Battle
         private float plazaMoveSentAt;
         private bool plazaWasMoving, plazaWasRunning;
         private float plazaRetryAt;
+        private string plazaLastError;
         private readonly Dictionary<int, PlazaPeer> plazaPeers = new Dictionary<int, PlazaPeer>();
 
         private bool PlazaOnline => plaza != null && plaza.Connected && plazaMyId >= 0;
@@ -92,6 +94,7 @@ namespace ChainKnights.Client.Battle
             if (plaza.State == PlazaLink.LinkState.Failed)
             {
                 string reason = plaza.Error;
+                plazaLastError = reason;
                 bool wasOnline = plazaMyId >= 0;
                 plaza = null;
                 plazaMyId = -1;
@@ -113,7 +116,7 @@ namespace ChainKnights.Client.Battle
             if (!plazaHelloSent)
             {
                 plazaHelloSent = true;
-                plaza.Send(new C2S_Connect { username = profile.Name, job = (sbyte)myJob }.Serialize());
+                plaza.Send(new C2S_Connect { username = profile.Name, job = (sbyte)myJob, level = (short)profile.AdventurerLevel }.Serialize());
             }
             int guard = 0;
             while (plaza != null && guard++ < 128 && plaza.TryReceive(out uint id, out byte[] payload))
@@ -130,6 +133,7 @@ namespace ChainKnights.Client.Battle
                     if (!p.is_other_user)
                     {
                         plazaMyId = p.userid;
+                        plazaLastError = null;
                         RefreshLobbyStatus();
                         if (lobbyActive)
                         {
@@ -149,6 +153,7 @@ namespace ChainKnights.Client.Battle
                     }
                     peer.Name = p.username;
                     peer.Job = (Job)p.job;
+                    peer.Level = p.level;
                     peer.Pos = new Vector2(p.x, p.y);
                     peer.Facing = p.facing;
                     peer.State = p.state;
@@ -244,7 +249,7 @@ namespace ChainKnights.Client.Battle
         {
             if (peer.Actor != null || lobbyWorld == null)
                 return;
-            peer.Actor = AddLobbyActor(peer.Name, L.F("lobby.tag", CardText.JobName(peer.Job), 1), peer.Job, peer.Pos);
+            peer.Actor = AddLobbyActor(peer.Name, L.F("lobby.tag", CardText.JobName(peer.Job), peer.Level), peer.Job, peer.Pos);
             peer.Actor.PeerId = peer.Id;
             peer.Actor.Target = peer.Pos;
             peer.Actor.Facing = peer.Facing;
