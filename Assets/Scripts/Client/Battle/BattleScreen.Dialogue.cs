@@ -15,9 +15,8 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Battle
 {
     /// <summary>
-    /// 마을 대화 (Docs/UI_목업_마을.html, 설계_마을.md §4). 탑뷰 맵 위에서 NPC 옆에 일러스트 카드가 「촤라락」 펼쳐지고,
-    /// 반대쪽에 대표 캐릭터 카드가 작게 서며, 말하는 쪽 카드 위에 작은 말풍선이 글자를 한 자씩 찍는다.
-    /// 선택지는 대표 카드 위에. 노드·대사·효과 문자열은 Core.Town.TownScript, 진행 표식은 PlayerProfile.TownFlags.
+    /// 마을 대화 (설계_마을.md §4). 비주얼 노벨처럼 화면 가운데 기준: 맵이 살짝 어두워지고, 가운데에서 NPC 카드(오른쪽, 크게)와
+    /// 대표 캐릭터 카드(왼쪽, 작게)가 「촤라락」 펼쳐진다. 말하는 쪽 카드 위에 말풍선이 글자를 한 자씩 찍고, 선택지는 대표 카드 위에. 노드·대사·효과 문자열은 Core.Town.TownScript, 진행 표식은 PlayerProfile.TownFlags.
     /// </summary>
     public sealed partial class BattleScreen
     {
@@ -68,13 +67,13 @@ namespace ChainKnights.Client.Battle
 
             view.Root = Ui.Rect(lobbyHud, "Dialogue").Fill();
             var catcher = Ui.Rect(view.Root, "Catch").gameObject.AddComponent<Image>();
-            catcher.color = Color.clear;
+            catcher.color = Ui.Ink.WithAlpha(0.42f);
             catcher.rectTransform.Fill(inset: -600);
             Ui.MakeButton(catcher, AdvanceDialogue, hoverScale: 1f, sound: false);
 
             // NPC 카드 (크게) — 기준점 옆, 발끝 높이에서 선다. 뒤에 유령 카드 둘이 펼쳐지는 느낌을 낸다.
-            float cardW = 340, cardH = 470;
-            var npcAt = ClampCard(at + new Vector2(view.Side * 330, -60), cardW, cardH);
+            float cardW = 380, cardH = 520;
+            var npcAt = new Vector2(270, -330);
             if (npc != null)
             {
                 view.Ghosts = new RectTransform[2];
@@ -97,10 +96,8 @@ namespace ChainKnights.Client.Battle
             }
 
             // 대표 카드 (작게) — 반대쪽
-            float heroW = 230, heroH = 320;
-            var heroAt = ClampCard(at + new Vector2(-view.Side * 300, -60), heroW, heroH);
-            if (npc == null)
-                heroAt = ClampCard(at + new Vector2(view.Side * 280, -60), heroW, heroH);
+            float heroW = 290, heroH = 400;
+            var heroAt = npc != null ? new Vector2(-330, -330) : new Vector2(0, -330);
             view.HeroCard = BuildDialogueCard(view.Root, heroW, heroH, null, out view.HeroArt, out view.HeroGroup);
             view.HeroCard.anchoredPosition = heroAt;
             view.HeroAt = heroAt;
@@ -237,7 +234,7 @@ namespace ChainKnights.Client.Battle
             {
                 var card = view.NpcCard;
                 var end = card.anchoredPosition;
-                var start = LobbyScreen(view.Anchor) + new Vector2(0, -40);
+                var start = new Vector2(0, -300); // 화면 가운데에서 펼쳐진다
                 var ghostOffsets = new[] { new Vector2(-24, -6), new Vector2(18, -12) };
                 var ghostAngles = new[] { -11f, 7f };
                 card.anchoredPosition = start;
@@ -377,7 +374,7 @@ namespace ChainKnights.Client.Battle
                 at = view.Bubble.anchoredPosition + new Vector2(0, view.Bubble.sizeDelta.y + 10);
             }
             // 위쪽 HUD(장소판·접속자 목록)와 겹치지 않게 가운데 쪽으로
-            at.x = Mathf.Clamp(at.x, -960 + w / 2 + 420, 960 - w / 2 - 330);
+            at.x = Mathf.Clamp(at.x, -960 + w / 2 + 24, 960 - w / 2 - 24);
             at.y = Mathf.Min(at.y, 540 - view.Choices.sizeDelta.y - 12);
             view.Choices.anchoredPosition = at;
             for (int i = 0; i < choices.Count; i++)
