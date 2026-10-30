@@ -29,7 +29,9 @@ namespace ChainKnights.Client.Battle
             if (args.Contains("-raid"))
                 quest = QuestCatalog.Get(args.Contains("-hard") ? "raid-hard" : "raid-medium");
             int join = Array.IndexOf(args, "-coopjoin");
-            if (args.Contains("-coophost"))
+            if (args.Contains("-plazatest"))
+                runner.BeginPlaza(this, args[index + 1]);
+            else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
                 runner.BeginCoop(this, args[index + 1], false, args[join + 1]);
@@ -49,6 +51,43 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(Run(raid));
+            }
+
+            public void BeginPlaza(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunPlazaTest());
+            }
+
+            /// <summary>광장 동기화 확인: -server 주소에 붙어 조금 걷고 채팅한 뒤 찍는다. 두 창을 함께 띄우면 서로가 보인다.</summary>
+            private IEnumerator RunPlazaTest()
+            {
+                screen.ShowHome();
+                float deadline = Time.realtimeSinceStartup + 15;
+                while (Time.realtimeSinceStartup < deadline && !screen.PlazaOnline)
+                    yield return null;
+                if (!screen.PlazaOnline)
+                {
+                    Debug.LogError("AutoShot plaza: not online (" + (screen.plaza != null ? screen.plaza.Error : "no link") + ")");
+                    Shot("50_plaza_offline");
+                    yield return null;
+                    Application.Quit(1);
+                    yield break;
+                }
+                // 이름마다 다른 쪽으로 걷는다
+                bool left = screen.profile.Name == "가렌";
+                screen.lobbyAutoMove = new Vector2(left ? -1 : 1, 0.3f);
+                yield return new WaitForSeconds(1.6f);
+                screen.lobbyAutoMove = Vector2.zero;
+                yield return new WaitForSeconds(0.3f);
+                screen.SubmitLobbyChat(screen.profile.Name + " 왔어요~");
+                yield return new WaitForSeconds(6f);
+                Shot("50_plaza_online");
+                yield return new WaitForSeconds(2f);
+                Debug.Log("AutoShot plaza: peers=" + screen.plazaPeers.Count);
+                Application.Quit();
             }
 
             public void BeginCoop(BattleScreen target, string outputFolder, bool host, string address)

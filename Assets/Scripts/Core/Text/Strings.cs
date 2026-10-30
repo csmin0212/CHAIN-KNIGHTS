@@ -236,6 +236,9 @@ namespace ChainKnights.Core.Text
             ["lobby.key.move"] = "이동", ["lobby.key.interact"] = "상호작용", ["lobby.key.chat"] = "채팅", ["lobby.key.players"] = "접속자", ["lobby.key.menu"] = "메뉴",
             ["lobby.menu.title"] = "메뉴", ["lobby.menu.resume"] = "계속", ["lobby.menu.desk"] = "접수대 메뉴 (덱 · 보급 · 도감 · 설정)", ["lobby.menu.settings"] = "설정", ["lobby.menu.toTitle"] = "타이틀로",
             ["lobby.tag"] = "{0} · Lv {1}", ["lobby.clerkSub"] = "길드 접수원", ["lobby.me"] = "나", ["desk.back"] = "◀ 광장",
+            ["lobby.connecting"] = "서버에 연결하는 중 · {0}", ["lobby.sysOnline"] = "<color=#7CCF95>· 서버에 연결됐습니다 · {0}</color>", ["lobby.sysJoin"] = "<color=#E0B64A>· {0} 님이 광장에 들어왔습니다</color>",
+            ["lobby.sysLeave"] = "<color=#E0B64A>· {0} 님이 나갔습니다</color>", ["lobby.sysLost"] = "<color=#E2735A>· 서버 연결이 끊어졌습니다 ({0}) · 10초 뒤 다시 시도</color>", ["lobby.lost"] = "서버 연결이 끊어졌습니다",
+            ["lobby.serverError"] = "서버 오류", ["settings.server"] = "광장 서버", ["settings.serverHint"] = "주소:포트 · 다음 광장 입장부터",
         };
     }
 }

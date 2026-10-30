@@ -592,6 +592,7 @@ namespace ChainKnights.Client.Battle
             enemyTarget = TargetRef.None;
             allyTarget = Me;
             session = new BattleSession(setup);
+            SendPlazaStatus(2);
 
             BuildBattleView();
             Log($"<b>{q.Name}</b>");
@@ -1019,6 +1020,7 @@ namespace ChainKnights.Client.Battle
         {
             PulseTelegraphs();
             TickCoop();
+            PumpPlaza();
             UpdateLobby();
             if (session != null && !settingsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 OpenPause();

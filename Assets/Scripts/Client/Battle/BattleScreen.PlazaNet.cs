@@ -1,0 +1,341 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using ChainKnights.Client.Menu;
+using ChainKnights.Client.Net;
+using ChainKnights.Client.UI;
+using ChainKnights.Core.Cards;
+using ChainKnights.Core.Net.Packets;
+using ChainKnights.Core.Text;
+using UnityEngine;
+
+namespace ChainKnights.Client.Battle
+{
+    /// <summary>
+    /// 광장 동기화: 전용 서버(Server/)에 붙어 다른 사람의 입장·이동·채팅·상태를 받고 내 것을 보낸다.
+    /// 서버가 없거나 끊기면 광장은 혼자 모드로 계속 돈다. 연결은 화면을 오가도 유지된다.
+    /// </summary>
+    public sealed partial class BattleScreen
+    {
+        private sealed class PlazaPeer
+        {
+            public int Id;
+            public string Name;
+            public Job Job;
+            public Vector2 Pos;
+            public int Facing;
+            public bool Moving;
+            public int State; // 0 광장 1 파티 2 전투
+            public LobbyActor Actor;
+        }
+
+        private PlazaLink plaza;
+        private bool plazaHelloSent;
+        private int plazaMyId = -1;
+        private float plazaMoveSentAt;
+        private bool plazaWasMoving;
+        private float plazaRetryAt;
+        private readonly Dictionary<int, PlazaPeer> plazaPeers = new Dictionary<int, PlazaPeer>();
+
+        private bool PlazaOnline => plaza != null && plaza.Connected && plazaMyId >= 0;
+
+        private static string PlazaAddress()
+        {
+            var args = Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, "-server");
+            if (at >= 0 && at + 1 < args.Length)
+                return args[at + 1];
+            return GameSettings.ServerAddress;
+        }
+
+        /// <summary>광장에 들어올 때: 아직 연결이 없으면 설정의 주소로 붙는다 (뒤에서, 화면은 멈추지 않는다).</summary>
+        private void ConnectPlaza()
+        {
+            if (plaza != null && (plaza.State == PlazaLink.LinkState.Connecting || plaza.Connected))
+                return;
+            string address = PlazaAddress();
+            if (string.IsNullOrWhiteSpace(address) || address == "-")
+                return;
+            plaza = PlazaLink.Connect(address);
+            plazaHelloSent = false;
+            plazaMyId = -1;
+            plazaPeers.Clear();
+            RefreshLobbyStatus();
+        }
+
+        private void LeavePlaza()
+        {
+            if (plaza != null)
+            {
+                if (plaza.Connected)
+                    plaza.Send(new C2S_Disconnect().Serialize());
+                plaza.Close();
+            }
+            plaza = null;
+            plazaMyId = -1;
+            plazaPeers.Clear();
+        }
+
+        /// <summary>매 프레임: 연결 완료 처리, 들어온 패킷 적용, 끊김 감지.</summary>
+        private void PumpPlaza()
+        {
+            if (plaza == null)
+            {
+                // 끊긴 뒤 광장에 있으면 10초마다 다시 시도
+                if (lobbyActive && Time.unscaledTime > plazaRetryAt && plazaRetryAt > 0)
+                {
+                    plazaRetryAt = 0;
+                    ConnectPlaza();
+                }
+                return;
+            }
+            if (plaza.State == PlazaLink.LinkState.Failed)
+            {
+                string reason = plaza.Error;
+                bool wasOnline = plazaMyId >= 0;
+                plaza = null;
+                plazaMyId = -1;
+                foreach (var peer in plazaPeers.Values.ToList())
+                    RemovePlazaPeer(peer.Id);
+                plazaPeers.Clear();
+                plazaRetryAt = Time.unscaledTime + 10;
+                if (lobbyActive)
+                {
+                    AddLobbyChat(L.F("lobby.sysLost", reason));
+                    RefreshLobbyPlayers();
+                }
+                if (wasOnline)
+                    Toast(L.T("lobby.lost"));
+                return;
+            }
+            if (!plaza.Connected)
+                return;
+            if (!plazaHelloSent)
+            {
+                plazaHelloSent = true;
+                plaza.Send(new C2S_Connect { username = profile.Name, job = (sbyte)myJob }.Serialize());
+            }
+            int guard = 0;
+            while (plaza != null && guard++ < 128 && plaza.TryReceive(out uint id, out byte[] payload))
+                HandlePlazaPacket(id, payload);
+        }
+
+        private void HandlePlazaPacket(uint id, byte[] payload)
+        {
+            switch ((PacketId)id)
+            {
+                case PacketId.Connect:
+                {
+                    var p = S2C_Connect.Deserialize(payload);
+                    if (!p.is_other_user)
+                    {
+                        plazaMyId = p.userid;
+                        RefreshLobbyStatus();
+                        if (lobbyActive)
+                        {
+                            AddLobbyChat(L.F("lobby.sysOnline", plaza.Address));
+                            // 내 자리를 서버에 알린다 (돌아온 위치)
+                            plaza.Send(new C2S_SetPosition { x = lobbyPos.x, y = lobbyPos.y, facing = (sbyte)lobbyFacing }.Serialize());
+                            SendPlazaStatus(0);
+                        }
+                        break;
+                    }
+                    if (!plazaPeers.TryGetValue(p.userid, out var peer))
+                    {
+                        peer = new PlazaPeer { Id = p.userid };
+                        plazaPeers[p.userid] = peer;
+                        if (lobbyActive)
+                            AddLobbyChat(L.F("lobby.sysJoin", p.username));
+                    }
+                    peer.Name = p.username;
+                    peer.Job = (Job)p.job;
+                    peer.Pos = new Vector2(p.x, p.y);
+                    peer.Facing = p.facing;
+                    peer.State = p.state;
+                    if (lobbyActive)
+                    {
+                        EnsurePeerActor(peer);
+                        RefreshLobbyPlayers();
+                    }
+                    break;
+                }
+                case PacketId.Disconnect:
+                {
+                    var p = S2C_Disconnect.Deserialize(payload);
+                    if (plazaPeers.TryGetValue(p.userid, out var peer) && lobbyActive)
+                        AddLobbyChat(L.F("lobby.sysLeave", peer.Name));
+                    RemovePlazaPeer(p.userid);
+                    if (lobbyActive)
+                        RefreshLobbyPlayers();
+                    break;
+                }
+                case PacketId.SetPosition:
+                {
+                    var p = S2C_SetPosition.Deserialize(payload);
+                    if (plazaPeers.TryGetValue(p.userid, out var peer))
+                    {
+                        peer.Pos = new Vector2(p.x, p.y);
+                        peer.Facing = p.facing;
+                        peer.Moving = false;
+                        if (peer.Actor != null)
+                        {
+                            peer.Actor.Pos = peer.Pos;
+                            peer.Actor.Target = peer.Pos;
+                            peer.Actor.Facing = p.facing;
+                        }
+                    }
+                    break;
+                }
+                case PacketId.Move:
+                {
+                    var p = S2C_Move.Deserialize(payload);
+                    if (plazaPeers.TryGetValue(p.userid, out var peer))
+                    {
+                        peer.Pos = new Vector2(p.x, p.y);
+                        peer.Facing = p.facing;
+                        peer.Moving = p.moving;
+                        if (peer.Actor != null)
+                        {
+                            peer.Actor.Target = peer.Pos;
+                            peer.Actor.Facing = p.facing;
+                            peer.Actor.Moving = p.moving;
+                        }
+                    }
+                    break;
+                }
+                case PacketId.Chat:
+                {
+                    var p = S2C_Chat.Deserialize(payload);
+                    bool mine = p.userid == plazaMyId;
+                    if (lobbyActive)
+                    {
+                        AddLobbyChat($"<color=#F4D67B><b>{p.username}</b></color>: {p.message}");
+                        var actor = mine ? lobbyMe : (plazaPeers.TryGetValue(p.userid, out var peer) ? peer.Actor : null);
+                        if (actor != null)
+                            LobbySay(actor, p.message);
+                        if (!mine)
+                            Sound.Play("sfx_memo", "sfx_button", 0.4f);
+                    }
+                    break;
+                }
+                case PacketId.Status:
+                {
+                    var p = S2C_Status.Deserialize(payload);
+                    if (plazaPeers.TryGetValue(p.userid, out var peer))
+                    {
+                        peer.State = p.state;
+                        if (lobbyActive)
+                            RefreshLobbyPlayers();
+                    }
+                    break;
+                }
+                case PacketId.Error:
+                {
+                    var p = S2C_Error.Deserialize(payload);
+                    Toast($"{L.T("lobby.serverError")} · {p.message}");
+                    break;
+                }
+            }
+        }
+
+        private void EnsurePeerActor(PlazaPeer peer)
+        {
+            if (peer.Actor != null || lobbyWorld == null)
+                return;
+            peer.Actor = AddLobbyActor(peer.Name, L.F("lobby.tag", CardText.JobName(peer.Job), 1), peer.Job, peer.Pos);
+            peer.Actor.PeerId = peer.Id;
+            peer.Actor.Target = peer.Pos;
+            peer.Actor.Facing = peer.Facing;
+        }
+
+        private void RemovePlazaPeer(int id)
+        {
+            if (!plazaPeers.TryGetValue(id, out var peer))
+                return;
+            if (peer.Actor != null)
+            {
+                lobbyActors.Remove(peer.Actor);
+                if (peer.Actor.Root != null) Destroy(peer.Actor.Root.gameObject);
+                if (peer.Actor.Shadow != null) Destroy(peer.Actor.Shadow.gameObject);
+                if (peer.Actor.Tag != null) Destroy(peer.Actor.Tag.gameObject);
+                if (peer.Actor.Bubble != null) Destroy(peer.Actor.Bubble.gameObject);
+                peer.Actor = null;
+            }
+            plazaPeers.Remove(id);
+        }
+
+        /// <summary>광장을 다시 그릴 때: 알고 있는 사람들을 다시 세운다.</summary>
+        private void RebuildPlazaActors()
+        {
+            foreach (var peer in plazaPeers.Values)
+            {
+                peer.Actor = null;
+                EnsurePeerActor(peer);
+            }
+        }
+
+        private int PlazaStateOf(LobbyActor actor)
+        {
+            if (actor.PeerId >= 0 && plazaPeers.TryGetValue(actor.PeerId, out var peer))
+                return peer.State;
+            return 0;
+        }
+
+        /// <summary>내 상태 (0 광장, 1 파티, 2 전투)를 서버에 알린다.</summary>
+        private void SendPlazaStatus(int state)
+        {
+            if (PlazaOnline)
+                plaza.Send(new C2S_Status { state = (sbyte)state }.Serialize());
+        }
+
+        /// <summary>걷는 동안 초당 10번, 멈출 때 한 번.</summary>
+        private void SendPlazaMove()
+        {
+            if (!PlazaOnline || lobbyMe == null)
+                return;
+            bool moving = lobbyMe.Moving;
+            if (!moving && !plazaWasMoving)
+                return;
+            if (moving && Time.unscaledTime - plazaMoveSentAt < 0.1f)
+                return;
+            plazaMoveSentAt = Time.unscaledTime;
+            plazaWasMoving = moving;
+            plaza.Send(new C2S_Move
+            {
+                x = lobbyMe.Pos.x, y = lobbyMe.Pos.y,
+                vx = moving ? WalkSpeed : 0, vy = 0,
+                facing = (sbyte)lobbyMe.Facing, moving = moving,
+            }.Serialize());
+        }
+
+        /// <summary>다른 사람의 아바타는 받은 자리로 걸어간다 (보간).</summary>
+        private void InterpolatePeers(float dt)
+        {
+            foreach (var actor in lobbyActors)
+            {
+                if (actor.PeerId < 0)
+                    continue;
+                var delta = actor.Target - actor.Pos;
+                float distance = delta.magnitude;
+                if (distance > 1f)
+                {
+                    float step = Mathf.Min(distance, WalkSpeed * 1.15f * dt);
+                    if (distance > 400) step = distance; // 너무 멀면 순간이동
+                    actor.Pos += delta / distance * step;
+                    actor.Moving = true;
+                    actor.Anim += dt * 8;
+                }
+                else
+                {
+                    actor.Pos = actor.Target;
+                    if (!actor.Moving)
+                        continue;
+                    bool stillMoving = plazaPeers.TryGetValue(actor.PeerId, out var peer) && peer.Moving;
+                    actor.Moving = stillMoving;
+                    if (stillMoving)
+                        actor.Anim += dt * 8;
+                }
+            }
+        }
+    }
+}

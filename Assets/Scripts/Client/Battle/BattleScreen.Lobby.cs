@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ChainKnights.Client.Menu;
+using ChainKnights.Client.Net;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Text;
@@ -46,7 +47,8 @@ namespace ChainKnights.Client.Battle
             public string Name, Sub;
             public Job Job;
             public bool IsMe, IsNpc;
-            public Vector2 Pos;
+            public Vector2 Pos, Target;
+            public int PeerId = -1; // 서버의 다른 사람이면 그 번호
             public int Facing; // 0 아래 1 왼쪽 2 오른쪽 3 위 (시트 줄 순서)
             public bool Moving;
             public float Anim;
@@ -58,7 +60,7 @@ namespace ChainKnights.Client.Battle
         }
 
         private RectTransform lobbyWorld, lobbyHud, lobbyLabels, lobbyPrompt, lobbyPlayers, lobbyMenu;
-        private Text lobbyPromptText, lobbyChatLog, lobbyStatus;
+        private Text lobbyPromptText, lobbyChatLog, lobbyStatus, lobbyChatNote;
         private InputField lobbyChatInput;
         private bool lobbyActive, lobbyPlayersHidden;
         private Vector2 lobbyPos = new Vector2(1280, 560);
@@ -68,6 +70,7 @@ namespace ChainKnights.Client.Battle
         private readonly List<LobbyPoi> lobbyPois = new List<LobbyPoi>();
         private readonly List<string> lobbyChat = new List<string>();
         private LobbyPoi lobbyNear;
+        private Vector2 lobbyAutoMove; // 확인용 실행이 넣는 입력
         private static readonly Dictionary<string, Sprite[]> lobbySheets = new Dictionary<string, Sprite[]>();
 
         /// <summary>메인 화면 = 광장. 접수대 타일 메뉴는 Esc 메뉴의 「접수대 메뉴」로 간다.</summary>
@@ -96,12 +99,20 @@ namespace ChainKnights.Client.Battle
             clerk.Facing = 0;
             lobbyMe = AddLobbyActor(profile.Name, L.F("lobby.tag", CardText.JobName(myJob), profile.AdventurerLevel) + " · " + L.T("lobby.me"), myJob, lobbyPos, isMe: true);
             lobbyMe.Facing = lobbyFacing;
+            ConnectPlaza();
+            RebuildPlazaActors();
             RefreshLobbyPlayers();
+            if (PlazaOnline)
+            {
+                plaza.Send(new ChainKnights.Core.Net.Packets.C2S_SetPosition { x = lobbyPos.x, y = lobbyPos.y, facing = (sbyte)lobbyFacing }.Serialize());
+                SendPlazaStatus(0);
+            }
 
             if (lobbyChat.Count == 0)
             {
                 lobbyChat.Add(L.T("lobby.sysWelcome"));
-                lobbyChat.Add(L.T("lobby.sysOffline"));
+                if (plaza == null)
+                    lobbyChat.Add(L.T("lobby.sysOffline"));
             }
             RefreshLobbyChat();
             UpdateLobby();
@@ -295,6 +306,7 @@ namespace ChainKnights.Client.Battle
                     if (stick.magnitude > 0.25f) move = stick;
                 }
             }
+            if (move == Vector2.zero) move = lobbyAutoMove;
             if (move.sqrMagnitude > 1) move.Normalize();
             lobbyMe.Moving = move != Vector2.zero;
             if (lobbyMe.Moving)
@@ -309,6 +321,8 @@ namespace ChainKnights.Client.Battle
                 lobbyPos = lobbyMe.Pos;
                 lobbyFacing = lobbyMe.Facing;
             }
+            SendPlazaMove();
+            InterpolatePeers(dt);
 
             // 가까운 장소와 E
             LobbyPoi near = null;
@@ -433,9 +447,9 @@ namespace ChainKnights.Client.Battle
             lobbyChatInput.caretColor = Ui.GoldHi;
             lobbyChatInput.selectionColor = Ui.Gold.WithAlpha(0.5f);
             lobbyChatInput.onSubmit.AddListener(SubmitLobbyChat);
-            var commands = Ui.Label(inputBox.transform, L.T("lobby.chatCommands"), Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleRight);
-            commands.rectTransform.Inset(0, 0, 12, 0);
-            commands.raycastTarget = false;
+            lobbyChatNote = Ui.Label(inputBox.transform, PlazaOnline ? "" : L.T("lobby.chatCommands"), Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleRight);
+            lobbyChatNote.rectTransform.Inset(0, 0, 12, 0);
+            lobbyChatNote.raycastTarget = false;
 
             // 오른쪽 아래: 조작
             float x = 0;
@@ -497,7 +511,9 @@ namespace ChainKnights.Client.Battle
                 else face.color = Ui.JobColor(actor.Job);
                 var name = Ui.Label(row.transform, actor.Name, Ui.Small, actor.IsMe ? Ui.GoldHi : Ui.Text, TextAnchor.MiddleLeft, bold: true);
                 name.rectTransform.Inset(44, 0, 90, 0);
-                var state = Ui.Label(row.transform, L.T("lobby.state.plaza"), Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
+                int peerState = PlazaStateOf(actor);
+                var state = Ui.Label(row.transform, L.T(peerState == 2 ? "lobby.state.battle" : peerState == 1 ? "lobby.state.party" : "lobby.state.plaza"), Ui.Caption,
+                    peerState == 2 ? Ui.Wax : peerState == 1 ? Ui.GoldHi : Ui.Dim, TextAnchor.MiddleRight);
                 state.rectTransform.Inset(0, 0, 12, 0);
             }
             lobbyPlayers.gameObject.SetActive(!lobbyPlayersHidden);
@@ -508,9 +524,13 @@ namespace ChainKnights.Client.Battle
         {
             if (lobbyStatus == null)
                 return;
-            lobbyStatus.text = coop != null && !coop.IsHost
-                ? $"<color=#7CCF95>●</color> {L.F("lobby.online", coop.HostAddress, lobbyActors.Count(a => !a.IsNpc))}"
-                : $"<color=#9A9AA6>●</color> {L.T("lobby.offline")}";
+            if (lobbyChatNote != null)
+                lobbyChatNote.text = PlazaOnline ? "" : L.T("lobby.chatCommands");
+            lobbyStatus.text = PlazaOnline
+                ? $"<color=#7CCF95>●</color> {L.F("lobby.online", plaza.Address, plazaPeers.Count + 1)}"
+                : plaza != null && plaza.State == PlazaLink.LinkState.Connecting
+                    ? $"<color=#E0B64A>●</color> {L.F("lobby.connecting", plaza.Address)}"
+                    : $"<color=#9A9AA6>●</color> {L.T("lobby.offline")}";
         }
 
         private void SubmitLobbyChat(string text)
@@ -520,6 +540,13 @@ namespace ChainKnights.Client.Battle
             lobbyChatInput.DeactivateInputField();
             if (text.Length == 0)
                 return;
+            if (PlazaOnline)
+            {
+                // 서버가 모두에게(나 포함) 돌려주면 그때 표시한다
+                plaza.Send(new ChainKnights.Core.Net.Packets.C2S_Chat { message = text }.Serialize());
+                Sound.Play("sfx_button");
+                return;
+            }
             AddLobbyChat($"<color=#F4D67B><b>{lobbyMe.Name}</b></color>: {text}");
             LobbySay(lobbyMe, text);
             Sound.Play("sfx_memo", "sfx_button", 0.5f);
@@ -562,7 +589,7 @@ namespace ChainKnights.Client.Battle
             ((RectTransform)desk.transform).TopLeft(32, 144, 340, 48);
             var settings = Ui.FrameButton(panel.transform, L.T("lobby.menu.settings"), Ui.Body, () => { Close(); OpenSettings(null); }, out _);
             ((RectTransform)settings.transform).TopLeft(32, 204, 340, 48);
-            var toTitle = Ui.FrameButton(panel.transform, L.T("lobby.menu.toTitle"), Ui.Body, () => { Close(); LeaveCoop(); ShowTitle(); }, out var toTitleLabel);
+            var toTitle = Ui.FrameButton(panel.transform, L.T("lobby.menu.toTitle"), Ui.Body, () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, out var toTitleLabel);
             toTitleLabel.color = Ui.Danger;
             ((RectTransform)toTitle.transform).TopLeft(32, 264, 340, 48);
             float openedAt = Time.unscaledTime;

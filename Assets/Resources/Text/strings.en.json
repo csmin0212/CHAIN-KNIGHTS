@@ -169,5 +169,8 @@
   "lobby.prompt.guild": "Enter the guild hall · Quest counter", "lobby.prompt.board": "Read the board · Party up", "lobby.prompt.supply": "Depot · Guild supply", "lobby.prompt.inn": "Inn · Decks",
   "lobby.key.move": "Move", "lobby.key.interact": "Interact", "lobby.key.chat": "Chat", "lobby.key.players": "Players", "lobby.key.menu": "Menu",
   "lobby.menu.title": "Menu", "lobby.menu.resume": "Resume", "lobby.menu.desk": "Desk menu (decks · supply · archive · settings)", "lobby.menu.settings": "Settings", "lobby.menu.toTitle": "To title",
-  "lobby.tag": "{0} · Lv {1}", "lobby.clerkSub": "Guild receptionist", "lobby.me": "you", "desk.back": "◀ Plaza"
+  "lobby.tag": "{0} · Lv {1}", "lobby.clerkSub": "Guild receptionist", "lobby.me": "you", "desk.back": "◀ Plaza",
+  "lobby.connecting": "Connecting to server · {0}", "lobby.sysOnline": "<color=#7CCF95>· Connected to the server · {0}</color>", "lobby.sysJoin": "<color=#E0B64A>· {0} entered the plaza</color>",
+  "lobby.sysLeave": "<color=#E0B64A>· {0} left</color>", "lobby.sysLost": "<color=#E2735A>· Lost the server ({0}) · retrying in 10s</color>", "lobby.lost": "Lost the server connection",
+  "lobby.serverError": "Server error", "settings.server": "Plaza server", "settings.serverHint": "host:port · applies next time you enter"
 }

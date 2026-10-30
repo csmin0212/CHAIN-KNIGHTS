@@ -41,6 +41,7 @@ namespace ChainKnights.Client.Battle
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
             plazaOpen = true;
+            SendPlazaStatus(1);
             Ui.Backdrop(overlayLayer, 0.6f);
             Ui.Header(overlayLayer, L.T("plaza.title"), L.T("plaza.subtitle"), L.T("ui.back"), () => { LeaveCoop(); ShowHome(); });
             if (coop == null)
@@ -391,6 +392,7 @@ namespace ChainKnights.Client.Battle
         private void OnApplicationQuit()
         {
             coop?.Close();
+            LeavePlaza();
         }
 
         // ───────────────────────── 매 프레임 ─────────────────────────

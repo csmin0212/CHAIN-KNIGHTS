@@ -23,6 +23,9 @@ namespace ChainKnights.Client.Menu
         /// <summary>언어 코드 (ko, en). 바꾸면 화면을 다시 그려야 한다.</summary>
         public static string Language { get => PlayerPrefs.GetString("language", "ko"); set => PlayerPrefs.SetString("language", value); }
 
+        /// <summary>광장 서버 주소 ("주소:포트"). 비우면 혼자 광장.</summary>
+        public static string ServerAddress { get => PlayerPrefs.GetString("server.address", "127.0.0.1:8080"); set => PlayerPrefs.SetString("server.address", value); }
+
         public static bool TutorialDone { get => PlayerPrefs.GetInt("tutorial.done", 0) == 1; set => PlayerPrefs.SetInt("tutorial.done", value ? 1 : 0); }
 
         public static readonly (int w, int h)[] Resolutions = { (1280, 720), (1600, 900), (1920, 1080), (2560, 1440), (3840, 2160) };
@@ -187,6 +190,27 @@ namespace ChainKnights.Client.Menu
                 ((RectTransform)chip.transform).TopLeft(rx, y, 110, 34);
                 rx += 116;
             }
+            y += 50;
+            var serverLabel = Ui.Label(panel.transform, L.T("settings.server"), Ui.Body, Ui.Text);
+            serverLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
+            var serverBox = Ui.Box(panel.transform, "ServerField", Ui.Ink.WithAlpha(0.8f), 6);
+            serverBox.rectTransform.TopLeft(220, y, 300, 36);
+            var serverLine = Ui.Rect(serverBox.transform, "Line").gameObject.AddComponent<Image>();
+            serverLine.sprite = UiSprites.Ring(1);
+            serverLine.color = Ui.GoldDark;
+            serverLine.rectTransform.Fill();
+            serverLine.raycastTarget = false;
+            var serverInput = serverBox.gameObject.AddComponent<InputField>();
+            var serverText = Ui.Label(serverBox.transform, "", Ui.Small, Ui.Text, TextAnchor.MiddleLeft);
+            serverText.rectTransform.Inset(12, 0, 12, 0);
+            serverText.supportRichText = false;
+            serverInput.textComponent = serverText;
+            serverInput.characterLimit = 48;
+            serverInput.text = GameSettings.ServerAddress;
+            serverInput.caretColor = Ui.GoldHi;
+            serverInput.onEndEdit.AddListener(value => GameSettings.ServerAddress = value.Trim());
+            var serverHint = Ui.Label(panel.transform, L.T("settings.serverHint"), Ui.Caption, Ui.Dim);
+            serverHint.rectTransform.TopLeft(530, y + 2, 190, 34);
             y += 56;
 
             Ui.Section(panel.transform, L.T("settings.save"), 28, y, 688); y += 34;
