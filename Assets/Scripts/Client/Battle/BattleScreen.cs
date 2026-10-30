@@ -177,6 +177,8 @@ namespace ChainKnights.Client.Battle
             Time.timeScale = 1f;
             settingsOpen = false;
             plazaOpen = false;
+            lobbyActive = false;
+            lobbyMenu = null;
             session = null;
             resolving = false;
             if (toastGroup != null)
@@ -213,11 +215,14 @@ namespace ChainKnights.Client.Battle
             });
         }
 
-        private void ShowHome()
+        /// <summary>접수대 타일 메뉴. 메인은 광장(ShowHome → ShowLobby)이고, 여기는 Esc 메뉴에서 온다.</summary>
+        private void ShowDesk()
         {
             ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
+            var back = Ui.FrameButton(overlayLayer, L.T("desk.back"), Ui.Body, ShowHome, out _);
+            ((RectTransform)back.transform).TopLeft(24, 26, 150, 44);
             HomeScreen.Build(overlayLayer, profile, this, new HomeScreen.Actions
             {
                 Solo = ShowQuestCounter,
@@ -1014,6 +1019,7 @@ namespace ChainKnights.Client.Battle
         {
             PulseTelegraphs();
             TickCoop();
+            UpdateLobby();
             if (session != null && !settingsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 OpenPause();
             if (session == null || resolving || session.Phase != BattlePhase.Planning || settingsOpen)

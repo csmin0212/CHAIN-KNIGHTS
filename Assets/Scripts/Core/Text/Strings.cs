@@ -59,7 +59,7 @@ namespace ChainKnights.Core.Text
             ["effect.damageUp"] = "{0} {3}{1} 피해 +{2}", ["effect.defenseUp"] = "{0} {3}{1} 방어 +{2}", ["effect.damageDown"] = "{0} {3}{1} 피해 −{2}", ["effect.defenseDown"] = "{0} {3}{1} 방어 −{2}",
             ["effect.poison"] = "{0} {3}독 {2}", ["effect.draw"] = "드로우 +{2}", ["effect.critRateUp"] = "크리티컬 {2}", ["effect.stun"] = "{2} 행동 정지", ["effect.lifesteal"] = "흡혈 {2}", ["effect.healBoost"] = "{3}회복량 +{2}",
             // 공통 UI
-            ["ui.back"] = "◀ 접수대", ["ui.close"] = "닫기", ["ui.next"] = "다음", ["ui.ok"] = "알겠어요", ["ui.quit"] = "게임 종료", ["ui.register"] = "등록",
+            ["ui.back"] = "◀ 광장", ["ui.close"] = "닫기", ["ui.next"] = "다음", ["ui.ok"] = "알겠어요", ["ui.quit"] = "게임 종료", ["ui.register"] = "등록",
             // 타이틀
             ["title.tagline"] = "보이지 않는 협동 · 4인 체인 카드 배틀", ["title.press"] = "아무 키나 누르세요", ["title.version"] = "v{0} · 기획 단계 빌드",
             ["title.continue"] = "이어서 · {0} ({1}) · 깬 의뢰 {2} / {3} · 명성 {4:N0}",
@@ -226,6 +226,16 @@ namespace ChainKnights.Core.Text
             ["counter.tip.dungeon"] = "요정은 HP가 많지만 공격이 약해요. 공격 카드를 몰아서 빨리 끝내는 게 이득이에요.", ["counter.tip.raid"] = "빙결룡이에요. 부위를 먼저 부수면 패턴이 끊겨요. <b>풍 속성 카드</b>를 꼭 챙기세요.",
             ["counter.tip.locked"] = "이 의뢰는 아직이에요. 먼저 「{0}」을 끝내고 오세요.", ["counter.tip.done"] = "이미 끝낸 의뢰예요. 다시 받으면 보수를 또 받을 수 있어요.",
             ["setup.accepted"] = "수주한 의뢰", ["setup.change"] = "의뢰 바꾸기",
+            // 공유 로비 (길드 앞 광장)
+            ["lobby.eyebrow"] = "PLAZA", ["lobby.title"] = "길드 앞 광장", ["lobby.offline"] = "오프라인 · 서버 없음 · 혼자 있는 광장", ["lobby.online"] = "서버 연결됨 · {0} · 접속 {1}명",
+            ["lobby.players"] = "접속한 모험가", ["lobby.state.plaza"] = "광장", ["lobby.state.party"] = "파티 모집 중", ["lobby.state.battle"] = "전투 중",
+            ["lobby.chatHint"] = "Enter 를 눌러 채팅…", ["lobby.chatCommands"] = "서버가 생기면 모두에게 보입니다",
+            ["lobby.sysWelcome"] = "<color=#E0B64A>· 길드 앞 광장에 왔습니다. WASD로 걷고, 장소 앞에서 E</color>", ["lobby.sysOffline"] = "<color=#E0B64A>· 서버가 없어 혼자 있는 광장입니다</color>",
+            ["lobby.poi.guild"] = "길드 홀 · 의뢰 접수", ["lobby.poi.board"] = "게시판 · 파티 모집", ["lobby.poi.supply"] = "보급소 · 길드 보급", ["lobby.poi.inn"] = "여관 · 덱 편성",
+            ["lobby.prompt.guild"] = "길드 홀로 들어가기 · 의뢰 접수", ["lobby.prompt.board"] = "게시판 보기 · 파티 모집", ["lobby.prompt.supply"] = "보급소 · 길드 보급", ["lobby.prompt.inn"] = "여관 · 덱 편성",
+            ["lobby.key.move"] = "이동", ["lobby.key.interact"] = "상호작용", ["lobby.key.chat"] = "채팅", ["lobby.key.players"] = "접속자", ["lobby.key.menu"] = "메뉴",
+            ["lobby.menu.title"] = "메뉴", ["lobby.menu.resume"] = "계속", ["lobby.menu.desk"] = "접수대 메뉴 (덱 · 보급 · 도감 · 설정)", ["lobby.menu.settings"] = "설정", ["lobby.menu.toTitle"] = "타이틀로",
+            ["lobby.tag"] = "{0} · Lv {1}", ["lobby.clerkSub"] = "길드 접수원", ["lobby.me"] = "나", ["desk.back"] = "◀ 광장",
         };
     }
 }

@@ -160,6 +160,21 @@ namespace ChainKnights.Client.Battle
                 Shot("00_title");
                 yield return null;
                 screen.ShowHome();
+                yield return new WaitForSeconds(1.0f);
+                Shot("00_lobby");
+                yield return null;
+                // 길드 홀 문 앞으로 걸어간 상태 (E 프롬프트)
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(1280, 900);
+                screen.lobbyMe.Facing = 3;
+                screen.SubmitLobbyChat("빙결룡 중급 가실 분~");
+                yield return new WaitForSeconds(0.5f);
+                Shot("00_lobby_door");
+                yield return null;
+                screen.OpenLobbyMenu();
+                yield return new WaitForSeconds(0.4f);
+                Shot("00_lobby_menu");
+                yield return null;
+                screen.ShowDesk();
                 yield return new WaitForSeconds(1.2f);
                 // 찍기는 그 프레임 끝에 일어나므로, 찍은 다음 한 프레임 넘기고 화면을 바꾼다.
                 Shot("00_home");

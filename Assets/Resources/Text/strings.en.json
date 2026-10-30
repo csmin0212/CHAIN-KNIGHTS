@@ -9,7 +9,7 @@
   "effect.damage": "{0}: {1} damage {2}", "effect.heal": "{0}: heal {2}", "effect.healOverTime": "{0}: heal {2} each turn for {3}",
   "effect.damageUp": "{0}: {3}{1} damage +{2}", "effect.defenseUp": "{0}: {3}{1} defense +{2}", "effect.damageDown": "{0}: {3}{1} damage −{2}", "effect.defenseDown": "{0}: {3}{1} defense −{2}",
   "effect.poison": "{0}: {3}poison {2}", "effect.draw": "Draw +{2}", "effect.critRateUp": "Critical {2}", "effect.stun": "{2} stun", "effect.lifesteal": "Lifesteal {2}", "effect.healBoost": "{3}healing +{2}",
-  "ui.back": "◀ Desk", "ui.close": "Close", "ui.next": "Next", "ui.ok": "Got it", "ui.quit": "Quit", "ui.register": "Register",
+  "ui.back": "◀ Plaza", "ui.close": "Close", "ui.next": "Next", "ui.ok": "Got it", "ui.quit": "Quit", "ui.register": "Register",
   "title.tagline": "Invisible teamwork · 4-player chain card battle", "title.press": "Press any key", "title.version": "v{0} · prototype build",
   "title.continue": "Continue · {0} ({1}) · quests {2} / {3} · renown {4:N0}",
   "name.default": "Adventurer", "name.clerk": "Marguerite · Guild Receptionist", "name.ask": "First time at the guild? Tell me the name for your registration card.",
@@ -160,5 +160,14 @@
   "counter.tip.normal": "{0} golems. Bring <b>{1} cards</b> for double damage. Perfect for chain practice!", "counter.tip.boss": "A {0} knight. Every third turn hits everyone, so save defense and heals for it. <b>{1} cards</b> hit hard.",
   "counter.tip.dungeon": "Fairies have lots of HP but weak attacks. Stack attack cards and finish fast.", "counter.tip.raid": "The frost dragon. Break a part first and its pattern stops. Bring <b>wind cards</b>.",
   "counter.tip.locked": "Not yet. Finish \"{0}\" first and come back.", "counter.tip.done": "You've cleared this one. Take it again for another payout.",
-  "setup.accepted": "Accepted Quest", "setup.change": "Change Quest"
+  "setup.accepted": "Accepted Quest", "setup.change": "Change Quest",
+  "lobby.eyebrow": "PLAZA", "lobby.title": "Guild Plaza", "lobby.offline": "Offline · no server · you alone", "lobby.online": "Connected · {0} · {1} online",
+  "lobby.players": "Adventurers online", "lobby.state.plaza": "Plaza", "lobby.state.party": "Recruiting", "lobby.state.battle": "In battle",
+  "lobby.chatHint": "Press Enter to chat…", "lobby.chatCommands": "Visible to everyone once a server is up",
+  "lobby.sysWelcome": "<color=#E0B64A>· Welcome to the guild plaza. Walk with WASD, press E at a place</color>", "lobby.sysOffline": "<color=#E0B64A>· No server: you have the plaza to yourself</color>",
+  "lobby.poi.guild": "Guild Hall · Quests", "lobby.poi.board": "Board · Party Up", "lobby.poi.supply": "Depot · Guild Supply", "lobby.poi.inn": "Inn · Decks",
+  "lobby.prompt.guild": "Enter the guild hall · Quest counter", "lobby.prompt.board": "Read the board · Party up", "lobby.prompt.supply": "Depot · Guild supply", "lobby.prompt.inn": "Inn · Decks",
+  "lobby.key.move": "Move", "lobby.key.interact": "Interact", "lobby.key.chat": "Chat", "lobby.key.players": "Players", "lobby.key.menu": "Menu",
+  "lobby.menu.title": "Menu", "lobby.menu.resume": "Resume", "lobby.menu.desk": "Desk menu (decks · supply · archive · settings)", "lobby.menu.settings": "Settings", "lobby.menu.toTitle": "To title",
+  "lobby.tag": "{0} · Lv {1}", "lobby.clerkSub": "Guild receptionist", "lobby.me": "you", "desk.back": "◀ Plaza"
 }
