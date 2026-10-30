@@ -23,6 +23,7 @@ namespace ChainKnights.Client.Battle
         private const float LobbyW = 2560, LobbyH = 1440;
         private const float LobbyScale = 1920f / LobbyW;
         private const float WalkSpeed = 260;
+        private const float RunSpeed = 430;
         private const float AvatarW = 128, AvatarH = 192;
         private const float InteractRadius = 170;
 
@@ -50,13 +51,14 @@ namespace ChainKnights.Client.Battle
             public Vector2 Pos, Target;
             public int PeerId = -1; // 서버의 다른 사람이면 그 번호
             public int Facing; // 0 아래 1 왼쪽 2 오른쪽 3 위 (시트 줄 순서)
-            public bool Moving;
+            public bool Moving, Running;
             public float Anim;
             public RectTransform Root, Shadow, Bubble, Tag;
             public Image Image;
             public Text BubbleText;
             public float BubbleUntil;
             public Sprite[] Frames; // 16장: 줄 × 4프레임
+            public Sprite[] RunFrames; // 달리기 시트 (없으면 null)
         }
 
         private RectTransform lobbyWorld, lobbyHud, lobbyLabels, lobbyPrompt, lobbyPlayers, lobbyMenu;
@@ -152,7 +154,8 @@ namespace ChainKnights.Client.Battle
             ring.color = Ui.Gold;
             ring.rectTransform.Fill();
             ring.raycastTarget = false;
-            var icon = Ui.Icon(pin.transform, poi.Icon, 32);
+            string poiIcon = "Icons/icon_poi_" + poi.Key;
+            var icon = Ui.Icon(pin.transform, Art.Get(poiIcon) != null ? poiIcon : poi.Icon, 32);
             if (icon != null)
                 icon.rectTransform.At(0.5f, 0.5f, 0, 0, 32, 32);
             else
@@ -193,6 +196,7 @@ namespace ChainKnights.Client.Battle
         {
             var actor = new LobbyActor { Name = name, Sub = sub, Job = job, IsMe = isMe, IsNpc = isNpc, Pos = pos, Facing = 0 };
             actor.Frames = LobbySheet(isNpc ? "clerk" : Ui.JobKey(job));
+            actor.RunFrames = LobbySheet((isNpc ? "clerk" : Ui.JobKey(job)) + "_run");
             var shadow = Ui.Circle(lobbyWorld, "Shadow", Color.black.WithAlpha(0.35f));
             shadow.rectTransform.anchorMin = shadow.rectTransform.anchorMax = Vector2.zero;
             shadow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -264,7 +268,8 @@ namespace ChainKnights.Client.Battle
             if (actor.Frames != null)
             {
                 int frame = actor.Moving ? (int)actor.Anim % 4 : 1;
-                actor.Image.sprite = actor.Frames[actor.Facing * 4 + frame];
+                var sheet = actor.Moving && actor.Running && actor.RunFrames != null ? actor.RunFrames : actor.Frames;
+                actor.Image.sprite = sheet[actor.Facing * 4 + frame];
             }
         }
 
@@ -309,15 +314,16 @@ namespace ChainKnights.Client.Battle
             if (move == Vector2.zero) move = lobbyAutoMove;
             if (move.sqrMagnitude > 1) move.Normalize();
             lobbyMe.Moving = move != Vector2.zero;
+            lobbyMe.Running = lobbyMe.Moving && !typing && ((keyboard != null && keyboard.leftShiftKey.isPressed) || (pad != null && pad.rightTrigger.ReadValue() > 0.5f));
             if (lobbyMe.Moving)
             {
                 lobbyMe.Facing = Mathf.Abs(move.x) >= Mathf.Abs(move.y) ? (move.x < 0 ? 1 : 2) : (move.y > 0 ? 3 : 0);
-                var step = move * WalkSpeed * dt;
+                var step = move * (lobbyMe.Running ? RunSpeed : WalkSpeed) * dt;
                 var target = lobbyMe.Pos + step;
                 if (InsideFloor(target)) lobbyMe.Pos = target;
                 else if (InsideFloor(lobbyMe.Pos + new Vector2(step.x, 0))) lobbyMe.Pos += new Vector2(step.x, 0);
                 else if (InsideFloor(lobbyMe.Pos + new Vector2(0, step.y))) lobbyMe.Pos += new Vector2(0, step.y);
-                lobbyMe.Anim += dt * 8;
+                lobbyMe.Anim += dt * (lobbyMe.Running ? 12 : 8);
                 lobbyPos = lobbyMe.Pos;
                 lobbyFacing = lobbyMe.Facing;
             }
@@ -453,7 +459,7 @@ namespace ChainKnights.Client.Battle
 
             // 오른쪽 아래: 조작
             float x = 0;
-            var keys = new[] { ("WASD", L.T("lobby.key.move")), ("E", L.T("lobby.key.interact")), ("Enter", L.T("lobby.key.chat")), ("Tab", L.T("lobby.key.players")), ("Esc", L.T("lobby.key.menu")) };
+            var keys = new[] { ("WASD", L.T("lobby.key.move")), ("Shift", L.T("lobby.key.run")), ("E", L.T("lobby.key.interact")), ("Enter", L.T("lobby.key.chat")), ("Tab", L.T("lobby.key.players")), ("Esc", L.T("lobby.key.menu")) };
             var hints = Ui.Rect(lobbyHud, "Keys");
             hints.BottomRight(24, 24, 620, 30);
             for (int i = keys.Length - 1; i >= 0; i--)

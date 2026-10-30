@@ -253,7 +253,12 @@ namespace ChainKnights.Client.UI
             float plateHeight = 56 * s;
             var window = Ui.Rect(body.transform, "Art");
             window.Inset(3 * s, plateHeight + 2 * s, 3 * s, 3 * s);
-            window.gameObject.AddComponent<RectMask2D>();
+            // 기울인 카드(손패 부채꼴)에서도 창 모양대로 잘리게 스텐실 마스크를 쓴다 (RectMask2D는 축 정렬 사각형만 자른다)
+            var windowMask = window.gameObject.AddComponent<Image>();
+            windowMask.sprite = UiSprites.Rounded(Px(6));
+            windowMask.type = Image.Type.Sliced;
+            windowMask.raycastTarget = false;
+            window.gameObject.AddComponent<Mask>().showMaskGraphic = false;
             float windowWidth = w - 12 * s, windowHeight = h - 6 * s - plateHeight - 8 * s;
             Illustration(window, def, windowWidth, windowHeight);
             var fade = Ui.Scrim(window, "Fade", Ui.Ink.WithAlpha(0.85f), Ui.Side.Bottom);

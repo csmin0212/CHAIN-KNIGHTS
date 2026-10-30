@@ -24,7 +24,7 @@ namespace ChainKnights.Client.Battle
             public Job Job;
             public Vector2 Pos;
             public int Facing;
-            public bool Moving;
+            public bool Moving, Running;
             public int State; // 0 광장 1 파티 2 전투
             public LobbyActor Actor;
         }
@@ -33,7 +33,7 @@ namespace ChainKnights.Client.Battle
         private bool plazaHelloSent;
         private int plazaMyId = -1;
         private float plazaMoveSentAt;
-        private bool plazaWasMoving;
+        private bool plazaWasMoving, plazaWasRunning;
         private float plazaRetryAt;
         private readonly Dictionary<int, PlazaPeer> plazaPeers = new Dictionary<int, PlazaPeer>();
 
@@ -194,11 +194,13 @@ namespace ChainKnights.Client.Battle
                         peer.Pos = new Vector2(p.x, p.y);
                         peer.Facing = p.facing;
                         peer.Moving = p.moving;
+                        peer.Running = Mathf.Abs(p.vx) > WalkSpeed + 1;
                         if (peer.Actor != null)
                         {
                             peer.Actor.Target = peer.Pos;
                             peer.Actor.Facing = p.facing;
                             peer.Actor.Moving = p.moving;
+                            peer.Actor.Running = peer.Running;
                         }
                     }
                     break;
@@ -296,14 +298,15 @@ namespace ChainKnights.Client.Battle
             bool moving = lobbyMe.Moving;
             if (!moving && !plazaWasMoving)
                 return;
-            if (moving && Time.unscaledTime - plazaMoveSentAt < 0.1f)
+            if (moving && Time.unscaledTime - plazaMoveSentAt < 0.1f && lobbyMe.Running == plazaWasRunning)
                 return;
+            plazaWasRunning = lobbyMe.Running;
             plazaMoveSentAt = Time.unscaledTime;
             plazaWasMoving = moving;
             plaza.Send(new C2S_Move
             {
                 x = lobbyMe.Pos.x, y = lobbyMe.Pos.y,
-                vx = moving ? WalkSpeed : 0, vy = 0,
+                vx = moving ? (lobbyMe.Running ? RunSpeed : WalkSpeed) : 0, vy = 0,
                 facing = (sbyte)lobbyMe.Facing, moving = moving,
             }.Serialize());
         }
@@ -319,11 +322,11 @@ namespace ChainKnights.Client.Battle
                 float distance = delta.magnitude;
                 if (distance > 1f)
                 {
-                    float step = Mathf.Min(distance, WalkSpeed * 1.15f * dt);
+                    float step = Mathf.Min(distance, (actor.Running ? RunSpeed : WalkSpeed) * 1.15f * dt);
                     if (distance > 400) step = distance; // 너무 멀면 순간이동
                     actor.Pos += delta / distance * step;
                     actor.Moving = true;
-                    actor.Anim += dt * 8;
+                    actor.Anim += dt * (actor.Running ? 12 : 8);
                 }
                 else
                 {

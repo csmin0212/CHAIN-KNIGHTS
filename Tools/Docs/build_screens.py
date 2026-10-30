@@ -1,0 +1,317 @@
+"""
+화면 구성 문서를 만든다 (PRISM 화면구성 v0.3과 같은 꼴): 데이터는 이 파일 하나, 출력은 둘.
+  Docs/화면_구성.md    — 저장소에서 읽는 용
+  Docs/화면_구성.html  — 브라우저로 보는 용 (스크린샷 썸네일 포함)
+사용: python Tools/Docs/build_screens.py   (스크린샷은 Docs/Art/screens/*.jpg)
+"""
+import io, os, html
+
+ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
+VERSION = "v0.1 · 2026-10-30"
+
+# 상태: 구현됨 · 점검 필요 · 설계
+SECTIONS = [
+    {
+        "id": "common", "title": "공통", "lead": "게임을 켜고, 이름을 정하고, 설정을 만지는 화면.",
+        "screens": [
+            {"name": "타이틀", "status": "구현됨", "shot": "title", "code": "TitleScreen.cs",
+             "desc": "로고와 「아무 키」. 저장이 있으면 이름·직업·깬 의뢰·명성 한 줄을 보여 준다.",
+             "items": ["아무 키나 마우스로 시작, 설정은 여기서도 열린다", "첫 실행이면 다음이 모험가 등록, 아니면 광장"],
+             "next": ["모험가 등록", "길드 앞 광장"],
+             "issues": ["패드 안내가 없다 (아무 버튼이 되긴 한다)", "영어에서 계속하기 요약이 길다"]},
+            {"name": "모험가 등록 (이름 입력)", "status": "구현됨", "shot": "name", "code": "NameEntry.cs",
+             "desc": "접수원이 등록증을 내밀고 이름(2~8자)을 묻는다. 첫 실행에 한 번.",
+             "items": ["비우면 「모험가」", "Enter로 등록"],
+             "next": ["길드 앞 광장"],
+             "issues": ["서버가 붙으면 이름 중복·금칙어 검사가 필요하다"]},
+            {"name": "설정", "status": "구현됨", "shot": "settings", "code": "Settings.cs",
+             "desc": "소리 · 화면 · 전투(선택 시간, 연출 속도) · 언어 · 광장 서버 주소 · 저장 초기화 · 종료.",
+             "items": ["어느 화면에서나 모달로 열린다 (전투 중엔 시간이 멈춘다)", "언어는 한국어/English, 다른 화면은 다시 열면 적용"],
+             "next": ["직전 화면"],
+             "issues": ["키 설정이 없다", "서버 주소는 다음 광장 입장부터 적용 (안내 문구로 때움)", "16:10보다 좁은 창은 안전 영역이 잘린다"]},
+            {"name": "메뉴 · 일시정지", "status": "점검 필요", "shot": "lobby_menu", "code": "BattleScreen.Lobby.cs / BattleScreen.cs OpenPause",
+             "desc": "광장 Esc 메뉴(계속 · 접수대 메뉴 · 설정 · 타이틀로)와 전투 일시정지(계속 · 설정 · 의뢰 포기/파티 나가기).",
+             "items": ["둘 다 같은 틀(Frame + 버튼 세로)", "협력 전투에서는 「파티에서 나가기」"],
+             "next": ["직전 화면", "접수대 메뉴", "타이틀"],
+             "issues": ["두 메뉴의 항목·순서가 달라서 하나의 메뉴 틀로 통일할 것", "전투 중 Esc는 타이틀로 못 간다 (의뢰 포기 → 출격 준비만)"]},
+        ],
+    },
+    {
+        "id": "plaza", "title": "광장 (메인)", "lead": "타이틀 다음의 메인. 걸어 다니며 장소로 들어가고, 서버가 있으면 다른 사람이 보인다.",
+        "screens": [
+            {"name": "길드 앞 광장", "status": "점검 필요", "shot": "lobby_online", "code": "BattleScreen.Lobby.cs / PlazaNet.cs · Server/",
+             "desc": "배경 일러스트 위를 도트 아바타가 걷는다. 장소 4곳(길드 홀·게시판·보급소·여관), 접수원 NPC, 채팅, 접속자 목록.",
+             "items": ["WASD 걷기 · Shift 달리기 · E 상호작용 · Enter 채팅 · Tab 접속자 · Esc 메뉴", "서버(설정 주소)에 붙으면 입장·이동·채팅·상태가 동기화, 없으면 혼자 광장", "장소 앞에서 빨간 E 프롬프트"],
+             "next": ["의뢰 접수", "게시판(파티)", "길드 보급", "덱 편성", "메뉴"],
+             "issues": ["접수원 NPC에게 E로 말 걸기가 없다 (오늘 할 일·의뢰 안내 한마디)", "도트 5장과 달리기 4장은 자리표시자 (에셋 목록 9절)", "다른 사람의 Lv이 1로 고정 (서버가 레벨을 보내지 않는다)", "채팅 로그 스크롤·귓속말·명령어 없음", "장소 핀 아이콘이 기존 아이콘 재사용"]},
+            {"name": "접수대 메뉴 (타일)", "status": "점검 필요", "shot": "desk", "code": "HomeScreen.cs (ShowDesk)",
+             "desc": "예전 메인. 접수원 전신 + 말풍선 + 타일 6개(혼자 출격 · 광장 · 덱 편성 · 길드 보급 · 카드 도감 · 설정) + 등록증·지갑.",
+             "items": ["광장 Esc 메뉴 → 「접수대 메뉴」로 들어온다", "「◀ 광장」으로 돌아간다"],
+             "next": ["의뢰 접수", "덱 편성", "길드 보급", "카드 도감", "설정", "광장"],
+             "issues": ["광장과 역할이 겹친다 → 바로가기 모음으로 남길지, 없앨지 결정 필요", "접수원 말풍선의 이름 줄이 말풍선 그림 여백에 걸린다 (말풍선 안쪽 여백을 공통으로)", "「광장」 타일이 P2P 게시판을 연다 (이름 혼동)"]},
+            {"name": "게시판 · 파티 입구", "status": "점검 필요", "shot": "plaza_entry", "code": "BattleScreen.Coop.cs (ShowPlaza)",
+             "desc": "방 열기(내 주소 표시) / 참가(주소 입력). 지금은 직접 연결(P2P).",
+             "items": ["방을 열면 파티방으로", "주소를 적고 참가"],
+             "next": ["파티방"],
+             "issues": ["전용 서버가 생겼으니 서버 방 목록(생성·참가)으로 바꿀 것 (설계: 「방 목록」)", "주소 입력은 서버 방식이 되면 사라진다"]},
+        ],
+    },
+    {
+        "id": "quest", "title": "의뢰와 출격", "lead": "몬스터 헌터식 접수대. 의뢰를 고르고, 직업을 정하고, 출격.",
+        "screens": [
+            {"name": "의뢰 접수", "status": "구현됨", "shot": "counter", "code": "BattleScreen.QuestCounter.cs",
+             "desc": "분류(지역·기사·던전·레이드) → 목록(메달·썸네일·상태) → 의뢰서(대상·내용·목표·조건·추천 속성·보수·도장). 접수원 한마디.",
+             "items": ["등급 칩, 안 깬 것만 필터", "완료 ✓ / NEW / 잠김(선행 의뢰)", "수주 → 출격 준비, 파티 모집 → 게시판"],
+             "next": ["출격 준비", "게시판", "덱 편성"],
+             "issues": ["분류 아이콘 4종이 임시 (에셋 목록 9절 다음 요청)", "레이드 썸네일은 글라키에스 본체 그림을 정사각형으로 잘라 어색할 수 있다"]},
+            {"name": "출격 준비", "status": "점검 필요", "shot": "setup", "code": "BattleScreen.cs (ShowSetup)",
+             "desc": "수주한 의뢰 요약 + 내 직업 고르기(등록증 4장, 나머지는 AI 동료) + 출격.",
+             "items": ["직업마다 HP·방어·평균 코스트·각성 수", "덱이 비면 출격 불가 안내"],
+             "next": ["전투", "의뢰 접수", "덱 편성"],
+             "issues": ["왼쪽 패널 아래가 비어 있다 → 패널을 줄이거나 추천 속성·파티 조언을 넣는다", "직업을 바꾸면 화면 전체를 다시 그린다 (깜빡임)"]},
+        ],
+    },
+    {
+        "id": "battle", "title": "전투", "lead": "괴밀아 배치. 카드를 고르고 확정하면 모두의 카드가 한 번에 공개된다.",
+        "screens": [
+            {"name": "전투 · 카드 고르기", "status": "점검 필요", "shot": "battle_plan", "code": "BattleScreen.cs / BattleWidgets.cs / CardFace.cs",
+             "desc": "위: 의뢰 패·파티·적·예고·상성 바퀴·시간. 아래: 내 흉상·HP·손패 부채꼴·코스트·신호 6개·패스·확정.",
+             "items": ["카드 왼쪽 클릭 고르기, 오른쪽 클릭 상세, 숫자키 1~5, 패드", "적을 눌러 대상, 아군을 눌러 회복 대상", "신호는 턴당 3번, 동료 말풍선"],
+             "next": ["공개 연출", "카드 상세", "일시정지"],
+             "issues": ["기울인 손패 카드에서 그림이 테두리 밖으로 튀어나왔다 → 스텐실 마스크로 수정 (이번 빌드)", "웨이브가 바뀔 때 이전 웨이브의 떠오르는 숫자가 남을 수 있다", "협력에서 호스트 시계를 기다리는 동안 시간이 「…」로만 보인다", "영어에서 신호 버튼 글자가 빠듯하다"]},
+            {"name": "카드 상세", "status": "구현됨", "shot": "battle_detail", "code": "BattleScreen.CardDetail.cs",
+             "desc": "큰 카드 + 통상/각성 효과 전문 + 지금 대상에 대한 상성.",
+             "items": ["오른쪽 클릭 · 패드 Y", "Esc나 바깥 클릭으로 닫기, 시간은 계속 간다"],
+             "next": ["전투"],
+             "issues": []},
+            {"name": "공개 연출", "status": "구현됨", "shot": "battle_resolve", "code": "BattleScreen.cs (PlayResolution)",
+             "desc": "모두의 카드가 뒤집히고 체인·피해·회복·상태·적 행동이 순서대로 연출된다. 보스 컷인.",
+             "items": ["설정의 연출 속도", "웨이브 클리어 띠, 승리/패배 띠"],
+             "next": ["다음 턴", "보수 정산"],
+             "issues": ["긴 턴(4인 × 여러 장)에서 15초를 넘길 때가 있다 → 빠름 기본값 검토"]},
+            {"name": "첫 전투 안내", "status": "구현됨", "shot": "battle_tutorial", "code": "BattleScreen.Tutorial.cs",
+             "desc": "접수원 말풍선 4개로 손패·코스트·대상·신호·확정을 안내하고, 2·3턴에 체인과 예고를 알려 준다.",
+             "items": ["안내 중엔 시간이 멈춘다", "건너뛰기"],
+             "next": ["전투"],
+             "issues": ["협력 전투에서는 끈다 (호스트 시계가 돌아서)"]},
+            {"name": "보수 정산", "status": "구현됨", "shot": "result", "code": "BattleScreen.cs (ShowResult) / Characters.cs",
+             "desc": "양피지 정산서(의뢰·결과·턴·피해) + 보상 타일 + 도장 + 캐릭터 한마디. 패배면 왜 졌는지 힌트.",
+             "items": ["신기록이면 줄이 붙는다", "다음 의뢰 / 다시 하기 / 출격 준비 / 광장", "협력이면 「광장으로」(파티 유지)"],
+             "next": ["출격 준비", "의뢰 접수", "광장", "파티방"],
+             "issues": ["전리품 카드 드랍 연출이 보상 타일 한 줄뿐 (카드가 커지며 나오는 연출 검토)"]},
+        ],
+    },
+    {
+        "id": "cards", "title": "카드", "lead": "덱을 짜고, 뽑고, 강화하는 화면.",
+        "screens": [
+            {"name": "덱 편성", "status": "구현됨", "shot": "deck", "code": "DeckScreen.cs / MiniCard.cs",
+             "desc": "왼쪽 직업 탭, 가운데 덱 10장 + 코스트 곡선 + 속성·체인 준비, 오른쪽 보유 카드(속성·★ 필터). 자동 편성 · 체인 편성 · 비우기 · 저장.",
+             "items": ["같은 이름 1장, 각성 카드 표시", "카드에 마우스를 올리면 크게"],
+             "next": ["광장", "접수대 메뉴"],
+             "issues": ["카드를 덱에서 빼는 조작(클릭)이 안내에 없다", "보유 카드가 많아지면 스크롤 위치가 저장되지 않는다"]},
+            {"name": "길드 보급 (뽑기)", "status": "점검 필요", "shot": "supply_result", "code": "GachaScreen.cs",
+             "desc": "1장/10장 보급 → 상자가 열리고 카드가 날아와 뒤집힌다. 새 카드/명성 정산, 확률 안내.",
+             "items": ["10장은 ★4 이상 1장 보장", "이미 가진 카드는 명성으로", "봉랍 버튼으로 확정"],
+             "next": ["광장", "접수대 메뉴"],
+             "issues": ["왼쪽 아래 접수원 말풍선이 흉상·화면 아래에 걸린다 (위치 조정)", "결과 요약 띠가 두 번째 줄 카드를 가린다 → 위치를 아래 여백으로", "증표가 모자라면 버튼이 빨간 채로 눌리지 않는 이유가 작게만 보인다"]},
+            {"name": "카드 도감 (강화)", "status": "구현됨", "shot": "archive", "code": "CollectionScreen.cs",
+             "desc": "84장 격자(미발견은 ???), 직업·속성 필터, 오른쪽에 고른 카드 큰 그림 + 강화 전후 수치 + 강화/5레벨 한 번에.",
+             "items": ["강화 재료·골드 소모", "강화 연출(빛 + Lv a→b)"],
+             "next": ["광장", "접수대 메뉴"],
+             "issues": ["정렬(번호·★·속성)이 없다"]},
+        ],
+    },
+    {
+        "id": "coop", "title": "협력과 서버", "lead": "같이 하는 화면. 지금은 P2P 파티방, 서버로 옮기는 중.",
+        "screens": [
+            {"name": "파티방", "status": "점검 필요", "shot": "plaza_room", "code": "BattleScreen.Coop.cs / Core/Net/CoopRoom.cs",
+             "desc": "호스트가 의뢰를 고르고, 자리 4칸(이름·직업·HP·준비 도장), 직업 칩, 준비 완료, 출발.",
+             "items": ["빈자리는 AI", "방 주소를 친구에게 알려 주는 방식"],
+             "next": ["협력 전투", "광장"],
+             "issues": ["서버 방으로 옮기면 「방 주소」 대신 방 이름·인원·의뢰가 목록에 보여야 한다", "호스트가 바뀌는 경우(호스트 이탈)는 없다 → 서버 방이면 자연히 해결"]},
+            {"name": "협력 전투", "status": "구현됨", "shot": "coop_battle", "code": "BattleScreen.Coop.cs",
+             "desc": "같은 전투 화면. 내 선택은 호스트(앞으로 서버)에게 보내고, 공개는 호스트가 정한다. 턴마다 지문을 맞춘다.",
+             "items": ["동료는 「선택 완료」만 보인다", "나간 사람 자리는 AI", "시간이 끝나면 고르던 카드를 보낸다"],
+             "next": ["보수 정산"],
+             "issues": ["판정이 호스트 PC에 있다 → 서버 이식(남은 작업 18)"]},
+            {"name": "서버 연결 (설정 · 상태줄)", "status": "구현됨", "shot": "lobby_online", "code": "Settings.cs / PlazaNet.cs",
+             "desc": "설정의 「광장 서버」 주소, 광장 왼쪽 위 상태줄(연결 중/연결됨/오프라인), 끊기면 10초 뒤 재시도.",
+             "items": ["실행 인자 -server 로 덮어쓰기", "서버 오류는 토스트"],
+             "next": ["광장"],
+             "issues": ["연결 실패 이유가 로그에만 있고 화면에는 「오프라인」만 보인다 → 상태줄에 이유 한 단어"]},
+        ],
+    },
+    {
+        "id": "planned", "title": "설계 단계 (아직 없는 화면)", "lead": "서버가 붙으면서 필요해지는 화면과, 완성도용 화면.",
+        "screens": [
+            {"name": "로그인", "status": "설계", "shot": None, "code": "—",
+             "desc": "서버 저장이 생기면 이름 + 토큰(또는 비밀번호)으로 들어간다. 지금은 이름만.",
+             "items": ["이름 중복·금칙어 검사는 서버", "오프라인(혼자) 모드는 계속 둔다"],
+             "next": ["광장"], "issues": []},
+            {"name": "방 목록 (게시판)", "status": "설계", "shot": None, "code": "—",
+             "desc": "서버의 파티방 목록: 방 이름 · 의뢰 · 인원 n/4 · 상태. 만들기/참가/빠른 참가.",
+             "items": ["광장 게시판 E로 열린다", "지금 P2P 입구를 대체"],
+             "next": ["파티방"], "issues": []},
+            {"name": "기록 · 업적", "status": "설계", "shot": None, "code": "—",
+             "desc": "승패, 최대 체인, 의뢰별 최단 턴, 누적 피해를 한 화면에. 지금은 등록증 한 줄과 정산서의 「신기록」뿐.",
+             "items": ["여관 또는 Esc 메뉴에서"],
+             "next": ["광장"], "issues": []},
+            {"name": "재연결 · 오류 안내", "status": "설계", "shot": None, "code": "—",
+             "desc": "서버가 끊겼을 때 모달 안내(다시 시도 / 혼자 계속). 지금은 토스트와 상태줄.",
+             "items": ["전투 중 끊김은 AI가 이어 두고 정산까지 간다"],
+             "next": ["광장"], "issues": []},
+            {"name": "크레딧 · 종료 확인", "status": "설계", "shot": None, "code": "—",
+             "desc": "타이틀의 크레딧(원작 명시, 무료 에셋 출처), 종료 전 확인 한 번.",
+             "items": [],
+             "next": ["타이틀"], "issues": []},
+        ],
+    },
+]
+
+JOURNEYS = [
+    ("혼자", ["타이틀", "광장", "의뢰 접수", "출격 준비", "전투", "정산", "광장"]),
+    ("같이", ["광장", "게시판", "파티방", "협력 전투", "정산", "광장"]),
+    ("카드", ["광장", "여관(덱 편성)", "보급소(길드 보급)", "도감(강화)", "광장"]),
+]
+
+STATUS_CLASS = {"구현됨": "done", "점검 필요": "check", "설계": "plan"}
+
+
+def counts():
+    total = sum(len(s["screens"]) for s in SECTIONS)
+    by = {}
+    for s in SECTIONS:
+        for sc in s["screens"]:
+            by[sc["status"]] = by.get(sc["status"], 0) + 1
+    return total, by
+
+
+def build_md():
+    total, by = counts()
+    out = [f"# CHAIN KNIGHTS · 화면 구성 {VERSION}", "",
+           "> 게임의 모든 화면을 한 곳에 적는다: 역할, 구성, 다음 화면, **점검(고칠 것)**. 상태는 구현됨 · 점검 필요 · 설계.",
+           f"> {len(SECTIONS)}구역 · {total}화면 · 구현됨 {by.get('구현됨', 0)} · 점검 필요 {by.get('점검 필요', 0)} · 설계 {by.get('설계', 0)}.",
+           "> 생성: `python Tools/Docs/build_screens.py` (데이터는 그 파일). 브라우저용: `Docs/화면_구성.html`.", "",
+           "## 여정", ""]
+    for name, steps in JOURNEYS:
+        out.append(f"- **{name}**: " + " → ".join(steps))
+    out += ["", "## 화면 목록", "", "| 구역 | 화면 | 상태 | 점검 |", "|---|---|---|---|"]
+    for s in SECTIONS:
+        for sc in s["screens"]:
+            out.append(f"| {s['title']} | {sc['name']} | {sc['status']} | {len(sc['issues'])} |")
+    for s in SECTIONS:
+        out += ["", f"## {s['title']}", "", s["lead"], ""]
+        for sc in s["screens"]:
+            out.append(f"### {sc['name']} · {sc['status']}")
+            if sc["shot"]:
+                out.append(f"![{sc['name']}](Art/screens/{sc['shot']}.jpg)")
+            out.append("")
+            out.append(sc["desc"] + f"  \n코드: `{sc['code']}`")
+            out.append("")
+            for item in sc["items"]:
+                out.append(f"- {item}")
+            out.append(f"- 다음 화면: {' · '.join(sc['next'])}")
+            if sc["issues"]:
+                out.append("")
+                out.append("**점검**")
+                for issue in sc["issues"]:
+                    out.append(f"- [ ] {issue}")
+            out.append("")
+    return "\n".join(out) + "\n"
+
+
+CSS = """
+:root{--ink:#1d1d22;--line:#dcd8cf;--dim:#6f6a62;--gold:#b88f2d;--gold-bg:#fbf3dc;--check:#b5452b;--check-bg:#fdeae4;--plan:#6f6a62;--plan-bg:#eeece7;--paper:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#efede8;font-family:'Noto Sans KR','Pretendard','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.55}
+.page{background:var(--paper);width:1180px;margin:24px auto;padding:48px 56px;box-shadow:0 6px 30px rgba(0,0,0,.12)}
+.top{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);letter-spacing:.5px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:28px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}
+h1{font-size:30px;font-weight:900;margin:6px 0 10px}
+h2{font-size:22px;font-weight:900;margin:0 0 6px}
+.lead{color:var(--dim);font-size:14px;max-width:720px}
+.stats{display:flex;gap:16px;margin:26px 0}
+.stat{flex:1;border-top:2px solid var(--ink);padding-top:8px}
+.stat b{font-size:28px;font-weight:900}
+.stat small{display:block;color:var(--dim);font-size:12px}
+.journey{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:10px 0;display:flex;gap:16px;align-items:center}
+.journey .who{width:70px;font-weight:700}
+.journey .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.journey .step{border:1px solid var(--line);border-radius:4px;padding:3px 9px;background:#faf9f6}
+.journey .arrow{color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0 30px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500;font-size:12px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;border:1px solid}
+.badge.done{color:var(--gold);background:var(--gold-bg);border-color:var(--gold)}
+.badge.check{color:var(--check);background:var(--check-bg);border-color:var(--check)}
+.badge.plan{color:var(--plan);background:var(--plan-bg);border-color:#c9c5bc}
+.section{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.section .num{font-size:12px;color:var(--dim);letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.card .wire{height:200px;background:repeating-linear-gradient(45deg,#f3f1ec 0 8px,#faf9f6 8px 16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px}
+.card .body{padding:14px 16px 16px}
+.card .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{font-size:16px;font-weight:900}
+.card .code{font-size:11px;color:var(--dim);margin:2px 0 8px;font-family:Consolas,monospace}
+.card p{font-size:13px;margin-bottom:8px}
+.card ul{font-size:12.5px;padding-left:18px;margin-bottom:8px}
+.card ul li{margin:2px 0}
+.card .next{font-size:12px;color:var(--dim)}
+.card .issues{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.card .issues b{font-size:12px;color:var(--check)}
+.card .issues ul{color:#7a3a2b}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:8px;font-size:11px;color:var(--dim);display:flex;justify-content:space-between}
+"""
+
+
+def build_html():
+    total, by = counts()
+    e = html.escape
+    parts = ["<!doctype html><html lang='ko'><head><meta charset='utf-8'><title>CHAIN KNIGHTS 화면 구성</title>",
+             "<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap'>",
+             f"<style>{CSS}</style></head><body><div class='page'>",
+             f"<div class='top'><span>CHAIN KNIGHTS · 화면 구성</span><span>{e(VERSION)}</span></div>",
+             "<div class='eyebrow'>GUILD · PLAZA · QUEST · BATTLE · CARDS · CO-OP</div>",
+             "<h1>체인 나이츠, 화면 구성</h1>",
+             "<p class='lead'>게임의 모든 화면을 역할 · 구성 · 다음 화면 · <b>점검</b>으로 정리한 문서. 금색은 구현된 화면, 빨간색은 구현됐지만 고칠 것이 있는 화면, 회색은 설계 단계.</p>",
+             "<div class='stats'>",
+             f"<div class='stat'><b>{len(SECTIONS)}</b><small>구역</small></div>",
+             f"<div class='stat'><b>{total}</b><small>화면</small></div>",
+             f"<div class='stat'><b>{by.get('구현됨', 0)}</b><small>구현됨</small></div>",
+             f"<div class='stat'><b>{by.get('점검 필요', 0)}</b><small>점검 필요</small></div>",
+             f"<div class='stat'><b>{by.get('설계', 0)}</b><small>설계</small></div>",
+             f"<div class='stat'><b>{sum(len(sc['issues']) for s in SECTIONS for sc in s['screens'])}</b><small>점검 항목</small></div>",
+             "</div><h2>여정</h2>"]
+    for name, steps in JOURNEYS:
+        flow = "<span class='arrow'>→</span>".join(f"<span class='step'>{e(st)}</span>" for st in steps)
+        parts.append(f"<div class='journey'><div class='who'>{e(name)}</div><div class='flow'>{flow}</div></div>")
+    parts.append("<h2 style='margin-top:26px'>화면 목록</h2><table><tr><th>구역</th><th>화면</th><th>상태</th><th>점검</th><th>코드</th></tr>")
+    for s in SECTIONS:
+        for sc in s["screens"]:
+            parts.append(f"<tr><td>{e(s['title'])}</td><td><a href='#{s['id']}' style='color:inherit'>{e(sc['name'])}</a></td><td><span class='badge {STATUS_CLASS[sc['status']]}'>{e(sc['status'])}</span></td><td>{len(sc['issues'])}</td><td style='color:var(--dim);font-family:Consolas,monospace;font-size:11px'>{e(sc['code'])}</td></tr>")
+    parts.append("</table>")
+    for i, s in enumerate(SECTIONS):
+        parts.append(f"<div class='section' id='{s['id']}'><div class='num'>{i}</div><h2>{e(s['title'])}</h2><p class='lead'>{e(s['lead'])}</p><div class='grid'>")
+        for sc in s["screens"]:
+            img = f"<img src='Art/screens/{sc['shot']}.jpg' alt=''>" if sc["shot"] else "<div class='wire'>와이어프레임 없음 · 설계 단계</div>"
+            items = "".join(f"<li>{e(it)}</li>" for it in sc["items"])
+            issues = ""
+            if sc["issues"]:
+                issues = "<div class='issues'><b>점검</b><ul>" + "".join(f"<li>{e(it)}</li>" for it in sc["issues"]) + "</ul></div>"
+            parts.append(f"<div class='card'>{img}<div class='body'><div class='head'><h3>{e(sc['name'])}</h3><span class='badge {STATUS_CLASS[sc['status']]}'>{e(sc['status'])}</span></div>"
+                         f"<div class='code'>{e(sc['code'])}</div><p>{e(sc['desc'])}</p><ul>{items}</ul><div class='next'>다음 화면: {e(' · '.join(sc['next']))}</div>{issues}</div></div>")
+        parts.append("</div></div>")
+    parts.append(f"<div class='foot'><span>CHAIN KNIGHTS 화면 구성 · Tools/Docs/build_screens.py 가 만든다</span><span>{e(VERSION)}</span></div></div></body></html>")
+    return "".join(parts)
+
+
+if __name__ == "__main__":
+    md = build_md()
+    html_text = build_html()
+    io.open(os.path.join(ROOT, "Docs", "화면_구성.md"), "w", encoding="utf-8", newline="\n").write(md)
+    io.open(os.path.join(ROOT, "Docs", "화면_구성.html"), "w", encoding="utf-8", newline="\n").write(html_text)
+    total, by = counts()
+    print("screens", total, by)

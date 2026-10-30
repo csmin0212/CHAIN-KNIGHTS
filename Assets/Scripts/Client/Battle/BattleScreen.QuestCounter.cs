@@ -134,7 +134,8 @@ namespace ChainKnights.Client.Battle
                 var icon = Ui.Box(row.transform, "Icon", Ui.Panel2, 8);
                 icon.rectTransform.At(0, 0.5f, 38, 0, 40, 40);
                 icon.raycastTarget = false;
-                var iconImage = Ui.Icon(icon.transform, glyph, 30);
+                string catIcon = "Icons/icon_cat_" + category.ToString().ToLowerInvariant();
+                var iconImage = Ui.Icon(icon.transform, Art.Get(catIcon) != null ? catIcon : glyph, 30);
                 if (iconImage != null)
                 {
                     iconImage.rectTransform.At(0.5f, 0.5f, 0, 0, 30, 30);
