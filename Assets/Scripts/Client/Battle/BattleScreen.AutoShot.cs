@@ -87,6 +87,11 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(1.2f);
                 Shot("63_town_dialogue_hero");
                 yield return null;
+                screen.ToggleDialogueLog();
+                yield return new WaitForSeconds(0.4f);
+                Shot("63b_town_log");
+                yield return null;
+                screen.ToggleDialogueLog();
                 screen.CloseDialogue();
                 yield return new WaitForSeconds(0.5f);
 

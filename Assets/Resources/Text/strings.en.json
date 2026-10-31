@@ -180,7 +180,8 @@
   "town.npc.cat": "Yellow cat", "town.npc.statue": "Golem statue",
   "quest.spar": "Sparring · {0}", "quest.sparDesc": "A bout with a villager. One wave, no sweeping attacks. A little gold and material if you win.", "enemy.sparHit": "Sparring Blow",
   "town.prompt.chest": "Open chest", "town.prompt.look": "Look", "town.list.hint": "1-4 pick · Esc close", "town.list.only": "{0} only", "town.list.hero": "Hero action",
-  "town.dialog.hint": "E next · Esc leave", "town.dialog.choose": "Pick by number",
+  "town.dialog.hint": "E next · Tab log · Esc leave", "town.dialog.choose": "Pick by number",
+  "town.dialog.log": "Log", "town.dialog.auto": "Auto", "town.dialog.autoOn": "Auto advance on", "town.dialog.autoOff": "Auto advance off", "town.dialog.logTitle": "Backlog", "town.dialog.logHint": "Tab · click to close",
   "town.toast.chest": "Chest · {0}", "town.toast.nothing": "Empty", "town.toast.accepted": "Quest accepted · {0} — depart from the guild hall board", "town.toast.reported": "Quest done · {0} · {1}",
   "town.toast.got": "{0}", "town.toast.needMat": "Needs {0} upgrade materials", "town.toast.hint": "Somewhere nearby started to glint", "town.toast.trade": "Trade · {0}"
 }

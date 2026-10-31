@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>체인 나이츠 · 마을 목업 (카메라 따라다니기 · 상호작용 목록 · 대화 창)</title>
+<title>체인 나이츠 · 마을 목업 (카메라 따라다니기 · 상호작용 목록 · 비주얼 노벨 대화)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&family=Cinzel:wght@700&display=swap">
 <style>
   :root { --ink:#15161B; --panel:#202127; --panel2:#2B2C34; --gold:#E0B64A; --gold-hi:#F4D67B; --gold-dark:#8A6A3A; --paper:#EFE3C8; --memo:#F4EAD2; --paper-ink:#3B3226; --paper-faint:#7A6A50; --wax:#C8352B; --text:#F2EFE8; --dim:#9A9AA6; --good:#7CCF95; --line:rgba(255,255,255,.14); }
@@ -111,47 +111,59 @@
   <div class="note">UI_목업_마을.html · 1920×1080</div>
 </div>
 
-<!-- 장면 2: 탑뷰 그대로, NPC 옆에서 일러스트 카드가 「촤라락」 펼쳐지고 말풍선이 붙는다 -->
+<!-- 장면 2: 대화 — 비주얼 노벨. 맵은 그대로 뒤에 보이고(살짝 어둡게), 전신 입상이 좌우에 서며, 하단에 대사창 -->
 <div class="stage">
-  <div class="map" style="filter:brightness(.62) saturate(.85);"></div>
-  <!-- 사람들 (맵은 그대로, 카메라도 그대로) -->
+  <div class="map" style="filter:brightness(.55) saturate(.8);"></div>
   <div class="shadow" style="left:980px; top:470px;"></div>
   <div class="avatar" style="left:964px; top:422px;"><div class="spr" style="background-image:url('../Assets/Resources/Art/Lobby/lobby_sprite_clerk.png'); background-position:-32px 0;"></div></div>
   <div class="shadow" style="left:800px; top:600px;"></div>
   <div class="avatar" style="left:784px; top:552px;"><div class="spr" style="background-image:url('../Assets/Resources/Art/Lobby/lobby_sprite_warrior.png'); background-position:-32px -96px;"></div></div>
 
-  <!-- NPC 쪽: 펼쳐진 일러스트 카드 (그림자 카드 두 장이 펼쳐지는 궤적을 보여 준다) -->
-  <div class="abs" style="left:1030px; top:120px; width:360px; height:560px; border-radius:10px; background:rgba(20,21,27,.35); border:1px solid rgba(224,182,74,.25); transform:rotate(-10deg) translateX(-40px); transform-origin:left bottom;"></div>
-  <div class="abs" style="left:1030px; top:120px; width:360px; height:560px; border-radius:10px; background:rgba(20,21,27,.5); border:1px solid rgba(224,182,74,.4); transform:rotate(-5deg) translateX(-18px); transform-origin:left bottom;"></div>
-  <div class="abs" style="left:1030px; top:120px; width:360px; height:560px; border-radius:10px; overflow:hidden; background:#1a1b22; border:2px solid var(--gold); box-shadow:0 16px 40px rgba(0,0,0,.65);">
-    <img src="../Assets/Resources/Art/Characters/npc_clerk_full.png" style="position:absolute; left:50%; top:-10px; height:760px; transform:translateX(-50%);">
-    <div style="position:absolute; left:0; right:0; bottom:0; height:120px; background:linear-gradient(transparent, rgba(20,21,27,.95));"></div>
-    <div style="position:absolute; left:16px; bottom:14px;"><div style="font-size:11px; letter-spacing:2px; color:var(--gold); font-family:'Cinzel',serif;">RECEPTIONIST</div><div style="font-size:20px; font-weight:900; color:var(--gold-hi);">마르그리트</div></div>
-  </div>
-  <!-- NPC 말풍선: 카드에서 NPC 쪽으로 꼬리 -->
-  <div class="abs" style="left:1410px; top:170px; width:400px; background:rgba(20,21,27,.94); border:1px solid var(--gold-dark); border-radius:12px; padding:14px 18px 12px; box-shadow:0 10px 30px rgba(0,0,0,.6);">
-    <div style="position:absolute; left:-14px; top:28px; border:12px solid transparent; border-right-color:rgba(20,21,27,.94); border-left:0;"></div>
-    <div style="font-size:19px; line-height:1.6; color:var(--text);">돌아오셨네요. 다친 데는요?<br>…네, 됐어요. 구골 정찰, 접수 완료로 올릴게요.<span style="display:inline-block; width:9px; height:19px; background:var(--wax); vertical-align:-3px; margin-left:6px;"></span></div>
+  <!-- 입상: 말하는 쪽(NPC, 오른쪽)은 밝게, 듣는 쪽(대표, 왼쪽)은 어둡게. 발은 대사창 뒤로 들어간다 -->
+  <img class="bust quiet" src="../Assets/Resources/Art/Characters/arthur_full_warrior.png" style="left:140px; height:860px; bottom:-20px;">
+  <img class="bust" src="../Assets/Resources/Art/Characters/npc_clerk_full.png" style="right:200px; height:940px; bottom:-20px;">
+
+  <!-- 대사창: 어두운 판, 왼쪽에 얼굴 창이 판 위로 걸쳐 올라오고, 이름·본문, 오른쪽 위 ◀ ≡ ▶ ▶▶ -->
+  <div class="abs" style="left:50%; bottom:36px; transform:translateX(-50%); width:1560px; height:210px; background:rgba(20,21,27,.92); border:1px solid var(--gold-dark); border-radius:14px; box-shadow:0 14px 40px rgba(0,0,0,.6);">
+    <div style="position:absolute; inset:6px; border:1px solid rgba(224,182,74,.22); border-radius:10px;"></div>
+    <!-- 얼굴 창 (대사창 위로 솟아 있음) -->
+    <div style="position:absolute; left:22px; bottom:22px; width:240px; height:260px; border-radius:10px; overflow:hidden; background:#0d0e13; border:2px solid var(--gold-dark); box-shadow:0 8px 20px rgba(0,0,0,.6);">
+      <img src="../Assets/Resources/Art/Characters/npc_clerk_bust.png" style="position:absolute; left:50%; top:0; width:120%; transform:translateX(-50%);">
+    </div>
+    <div style="position:absolute; left:300px; top:30px; font-size:22px; font-weight:900; color:var(--gold-hi);">마르그리트 <span style="font-size:13px; color:var(--dim); font-weight:500; margin-left:8px;">길드 접수원</span></div>
+    <div style="position:absolute; left:300px; top:76px; width:1060px; font-size:23px; line-height:1.65; color:var(--text);">돌아오셨네요. 다친 데는요?<br>…네, 됐어요. 구골 정찰, 접수 완료로 올릴게요.<span style="display:inline-block; width:10px; height:22px; background:var(--wax); vertical-align:-3px; margin-left:6px; animation:blink 1s steps(2) infinite;"></span></div>
+    <div style="position:absolute; right:28px; top:22px; display:flex; gap:6px;">
+      <span style="width:40px; height:32px; border-radius:6px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--dim); font-size:14px; display:flex; align-items:center; justify-content:center;">기록</span>
+      <span style="width:40px; height:32px; border-radius:6px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--dim); font-size:14px; display:flex; align-items:center; justify-content:center;">자동</span>
+      <span style="width:40px; height:32px; border-radius:6px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--dim); font-size:14px; display:flex; align-items:center; justify-content:center;">▶▶</span>
+    </div>
+    <div style="position:absolute; right:30px; bottom:14px; font-size:12px; color:rgba(242,239,232,.5);">E · 다음  ·  Esc · 그만  ·  Tab · 기록</div>
+    <div style="position:absolute; right:46px; bottom:40px; width:0; height:0; border:9px solid transparent; border-top:12px solid var(--gold); animation:bob 1.2s ease-in-out infinite;"></div>
   </div>
 
-  <!-- 내 쪽: 대표 캐릭터 카드는 작게, 왼쪽에 (지금은 듣는 중이라 어둡게) -->
-  <div class="abs" style="left:420px; top:260px; width:300px; height:460px; border-radius:10px; overflow:hidden; background:#1a1b22; border:2px solid rgba(224,182,74,.45); box-shadow:0 12px 30px rgba(0,0,0,.6); filter:brightness(.6);">
-    <img src="../Assets/Resources/Art/Characters/arthur_full_warrior.png" style="position:absolute; left:50%; top:-10px; height:640px; transform:translateX(-50%);">
-    <div style="position:absolute; left:0; right:0; bottom:0; height:100px; background:linear-gradient(transparent, rgba(20,21,27,.95));"></div>
-    <div style="position:absolute; left:14px; bottom:12px;"><div style="font-size:11px; letter-spacing:2px; color:var(--gold); font-family:'Cinzel',serif;">HERO</div><div style="font-size:18px; font-weight:900; color:var(--gold-hi);">가렌 <span style="font-size:12px; color:var(--dim); font-weight:500;">대표</span></div></div>
-  </div>
-  <!-- 내 선택지: 내 카드 아래 -->
-  <div class="abs" style="left:420px; top:740px; width:360px; display:flex; flex-direction:column; gap:6px;">
-    <div style="background:var(--ink); border:1px solid var(--gold); color:var(--gold-hi); border-radius:8px; padding:9px 14px; font-size:15px; font-weight:700;">① 괜찮아. 다음 의뢰는?</div>
-    <div style="background:rgba(20,21,27,.85); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:9px 14px; font-size:15px;">② 보수 먼저.</div>
-    <div style="background:rgba(20,21,27,.85); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:9px 14px; font-size:15px;">③ (고개만 끄덕인다)</div>
-  </div>
-
-  <!-- 최소 HUD -->
   <div class="abs plate" style="left:24px; top:24px; padding:8px 14px; font-size:13px; color:var(--dim);">브렌 마을 · 길드 앞 <span style="color:var(--gold-hi); margin-left:8px;">대화 중</span></div>
-  <div class="abs" style="right:28px; top:22px; width:36px; height:36px; border-radius:50%; background:rgba(20,21,27,.7); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--dim); font-size:18px;">⚙</div>
-  <div class="abs" style="right:28px; bottom:18px; font-size:12px; color:rgba(242,239,232,.55);">E · 다음  ·  Esc · 건너뛰기  ·  Tab · 지난 대사</div>
-  <div class="label" style="top:60px;">장면 2 · 대화 — 탑뷰와 카메라는 그대로. NPC 옆에서 일러스트 카드가 「촤라락」 펼쳐지고(0.25초, 뒤에 흐린 카드 두 장이 궤적), 말풍선은 카드에서 나온다. 내 카드는 반대쪽에 작게, 선택지는 그 아래</div>
+  <div class="label" style="top:60px;">장면 2 · 대화 — 비주얼 노벨. 맵은 뒤에 어둡게 그대로, 전신 입상 좌(대표)·우(NPC), 말하는 쪽만 밝다. 하단 대사창: 얼굴 창 + 이름 + 본문, 오른쪽 위 기록·자동·건너뛰기</div>
+</div>
+
+<!-- 장면 3: 선택지 — 대사창 위, 화면 가운데에 세로로 -->
+<div class="stage">
+  <div class="map" style="filter:brightness(.55) saturate(.8);"></div>
+  <img class="bust" src="../Assets/Resources/Art/Characters/arthur_full_warrior.png" style="left:140px; height:860px; bottom:-20px;">
+  <img class="bust quiet" src="../Assets/Resources/Art/Characters/npc_clerk_full.png" style="right:200px; height:940px; bottom:-20px;">
+  <div class="abs" style="left:50%; top:300px; transform:translateX(-50%); width:620px; display:flex; flex-direction:column; gap:10px;">
+    <div style="background:var(--ink); border:1px solid var(--gold); color:var(--gold-hi); border-radius:8px; padding:14px 18px; font-size:19px; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,.5);"><span style="display:inline-block; width:24px; height:24px; line-height:24px; text-align:center; border-radius:4px; background:var(--wax); color:#fff; font-size:13px; margin-right:12px;">1</span>괜찮아. 다음 의뢰는?</div>
+    <div style="background:rgba(20,21,27,.92); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:14px 18px; font-size:19px;"><span style="display:inline-block; width:24px; height:24px; line-height:24px; text-align:center; border-radius:4px; background:var(--wax); color:#fff; font-size:13px; margin-right:12px;">2</span>보수 먼저.</div>
+    <div style="background:rgba(20,21,27,.92); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:14px 18px; font-size:19px;"><span style="display:inline-block; width:24px; height:24px; line-height:24px; text-align:center; border-radius:4px; background:var(--wax); color:#fff; font-size:13px; margin-right:12px;">3</span>(고개만 끄덕인다)</div>
+  </div>
+  <div class="abs" style="left:50%; bottom:36px; transform:translateX(-50%); width:1560px; height:210px; background:rgba(20,21,27,.92); border:1px solid var(--gold-dark); border-radius:14px; box-shadow:0 14px 40px rgba(0,0,0,.6);">
+    <div style="position:absolute; inset:6px; border:1px solid rgba(224,182,74,.22); border-radius:10px;"></div>
+    <div style="position:absolute; left:22px; bottom:22px; width:240px; height:260px; border-radius:10px; overflow:hidden; background:#0d0e13; border:2px solid var(--gold-dark);">
+      <img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" style="position:absolute; left:50%; top:0; width:120%; transform:translateX(-50%);">
+    </div>
+    <div style="position:absolute; left:300px; top:30px; font-size:22px; font-weight:900; color:var(--gold-hi);">가렌 <span style="font-size:13px; color:var(--dim); font-weight:500; margin-left:8px;">전사 · 대표</span></div>
+    <div style="position:absolute; left:300px; top:76px; width:1060px; font-size:23px; line-height:1.65; color:var(--dim);">번호로 고른다</div>
+  </div>
+  <div class="label" style="top:60px;">장면 3 · 선택지 — 가운데 세로 목록(1~4), 대표가 말할 차례라 왼쪽 입상이 밝다</div>
 </div>
 
 </body>

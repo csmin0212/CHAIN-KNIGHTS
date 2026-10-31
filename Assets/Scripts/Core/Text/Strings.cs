@@ -247,7 +247,8 @@ namespace ChainKnights.Core.Text
             ["town.npc.cat"] = "노란 고양이", ["town.npc.statue"] = "구골 동상",
             ["quest.spar"] = "대련 · {0}", ["quest.sparDesc"] = "마을 사람과의 대련. 1무리, 전체 공격 없음. 이기면 골드와 재료를 조금.", ["enemy.sparHit"] = "대련 일격",
             ["town.prompt.chest"] = "상자 열기", ["town.prompt.look"] = "살펴보기", ["town.list.hint"] = "1~4 고르기 · Esc 닫기", ["town.list.only"] = "{0}만", ["town.list.hero"] = "대표 행동",
-            ["town.dialog.hint"] = "E 다음 · Esc 그만", ["town.dialog.choose"] = "번호로 고르기",
+            ["town.dialog.hint"] = "E 다음 · Tab 기록 · Esc 그만", ["town.dialog.choose"] = "번호로 고르기",
+            ["town.dialog.log"] = "기록", ["town.dialog.auto"] = "자동", ["town.dialog.autoOn"] = "자동 진행 켬", ["town.dialog.autoOff"] = "자동 진행 끔", ["town.dialog.logTitle"] = "지난 대사", ["town.dialog.logHint"] = "Tab · 클릭으로 닫기",
             ["town.toast.chest"] = "상자 · {0}", ["town.toast.nothing"] = "비어 있다", ["town.toast.accepted"] = "의뢰 수락 · {0} — 길드 홀 게시판에서 출발", ["town.toast.reported"] = "의뢰 완료 · {0} · {1}",
             ["town.toast.got"] = "{0}", ["town.toast.needMat"] = "강화 재료가 {0}개 필요해요", ["town.toast.hint"] = "어딘가 반짝이는 곳이 생겼다", ["town.toast.trade"] = "거래 · {0}",
         };
