@@ -33,6 +33,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginPlaza(this, args[index + 1]);
             else if (args.Contains("-town"))
                 runner.BeginTown(this, args[index + 1]);
+            else if (args.Contains("-desk"))
+                runner.BeginDesk(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -61,6 +63,26 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunTown());
+            }
+
+            public void BeginDesk(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunDesk());
+            }
+
+            /// <summary>접수대만 빨리 확인 (리링크풍 화면을 목업과 나란히 볼 때).</summary>
+            private IEnumerator RunDesk()
+            {
+                screen.ShowDesk();
+                yield return new WaitForSeconds(0.25f);
+                Shot("70_desk_enter");
+                yield return new WaitForSeconds(1.2f);
+                Shot("71_desk");
+                yield return new WaitForSeconds(0.3f);
+                Application.Quit();
             }
 
             /// <summary>마을 확인: 광장 → 할리 앞 할 일 목록 → 대화 카드 → 들판 → 보른 의뢰 대화·선택지·수락 → 상자.</summary>

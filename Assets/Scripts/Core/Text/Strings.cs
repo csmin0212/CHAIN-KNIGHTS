@@ -110,6 +110,11 @@ namespace ChainKnights.Core.Text
             ["home.memoFirst"] = "어서 오세요. 첫 의뢰 「{0}」가 게시판에 붙어 있어요. 혼자 출격으로 시작해 보세요.",
             ["home.memoBoss"] = "「{0}」 의뢰예요. 기사를 처음 쓰러뜨리면 전리품 카드를 받아요.", ["home.memoNext"] = "다음 의뢰는 「{0}」예요. 보수로 강화 재료를 받아요.",
             ["home.gold"] = "골드", ["home.tokens"] = "길드 증표", ["home.materials"] = "강화 재료", ["home.card"] = "모험가 등록증",
+            ["desk.title"] = "접수대", ["desk.sub"] = "{0} · Lv {1} · 명성 {2:N0}", ["desk.back2"] = "광장으로 돌아가기",
+            ["desk.soloNote"] = "다음 · {0}", ["desk.partyNote"] = "광장 · 최대 4명", ["desk.deckProblem"] = "빈 칸이 있어요", ["desk.supplyNote"] = "증표 {0}", ["desk.archiveNote"] = "{0} / {1}",
+            ["desk.next"] = "다음 의뢰 · {0}", ["desk.allDone"] = "지역 의뢰 완료 · 레이드와 재료 던전", ["desk.chapter"] = "제{0}장 · {1}", ["desk.quests"] = "QUEST {0} / {1}",
+            ["desk.lv"] = "Lv {0}", ["desk.def"] = "방어", ["desk.keySelect"] = "선택", ["desk.keyGo"] = "결정", ["desk.keyBack"] = "광장",
+            ["hero.warrior"] = "가렌", ["hero.guardian"] = "이사", ["hero.mage"] = "뤼미에르", ["hero.priest"] = "셀린",
             // 지역·의뢰·적 (QuestCatalog, Encounters)
             ["region.start"] = "시작의 대지", ["region.coast"] = "꿈과 현실의 해안", ["region.peak"] = "산 너머의 시련",
             ["boss.bors"] = "보어스", ["boss.nadezhda"] = "나제즈다", ["boss.lamorak"] = "라모락",

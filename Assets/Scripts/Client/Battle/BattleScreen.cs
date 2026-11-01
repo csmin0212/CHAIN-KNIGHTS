@@ -225,23 +225,22 @@ namespace ChainKnights.Client.Battle
             });
         }
 
-        /// <summary>접수대 타일 메뉴. 메인은 광장(ShowHome → ShowLobby)이고, 여기는 Esc 메뉴에서 온다.</summary>
+        /// <summary>접수대 (리링크풍 메뉴 띠). 메인은 광장(ShowHome → ShowLobby)이고, 여기는 Esc 메뉴에서 온다.</summary>
         private void ShowDesk()
         {
             ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
-            var back = Ui.FrameButton(overlayLayer, L.T("desk.back"), Ui.Body, ShowHome, out _);
-            ((RectTransform)back.transform).TopLeft(24, 26, 150, 44);
-            HomeScreen.Build(overlayLayer, profile, this, new HomeScreen.Actions
+            DeskScreen.Build(overlayLayer, profile, this, new DeskScreen.Actions
             {
                 Solo = ShowQuestCounter,
-                Plaza = ShowPlaza,
+                Party = ShowPlaza,
                 Deck = ShowDeck,
-                Gacha = ShowGacha,
-                Collection = ShowCollection,
+                Supply = ShowGacha,
+                Archive = ShowCollection,
                 Settings = () => OpenSettings(null),
-                Toast = Toast,
+                Back = ShowHome,
+                Blocked = () => settingsOpen,
             });
         }
 
