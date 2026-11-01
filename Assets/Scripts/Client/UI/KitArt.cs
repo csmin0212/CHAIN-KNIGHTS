@@ -197,6 +197,9 @@ namespace ChainKnights.Client.UI
                         pen.Line(17, 4, 17, 9).Line(17, 25, 17, 30).Line(4, 17, 9, 17).Line(25, 17, 30, 17);
                         pen.Line(8, 8, 11.5f, 11.5f).Line(22.5f, 22.5f, 26, 26).Line(8, 26, 11.5f, 22.5f).Line(22.5f, 11.5f, 26, 8);
                         break;
+                    case "check": // 체크 표시
+                        pen.Width(3.4f).Line(8, 17.5f, 14, 23.5f, 26, 10);
+                        break;
                     case "back": // 되돌아가는 화살표
                         pen.Line(13, 8, 5, 16, 13, 24);
                         var tail = new List<Vector2> { new Vector2(5, 16), new Vector2(21, 16) };
@@ -243,6 +246,25 @@ namespace ChainKnights.Client.UI
             return cache[key] = Bake(pixels, w, h);
         }
 
+        /// <summary>세로 그라데이션. t=0이 아래, 1이 위.</summary>
+        public static Sprite FadeUp(params (float t, float alpha)[] stops)
+        {
+            string key = "fadeup";
+            foreach (var (t, a) in stops)
+                key += $"|{t:0.###},{a:0.###}";
+            if (cache.TryGetValue(key, out var cached))
+                return cached;
+            const int w = 2, h = 256;
+            var pixels = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            {
+                byte alpha = (byte)(Profile(stops, y / (float)(h - 1)) * 255);
+                for (int x = 0; x < w; x++)
+                    pixels[y * w + x] = new Color32(255, 255, 255, alpha);
+            }
+            return cache[key] = Bake(pixels, w, h);
+        }
+
         private static float Profile((float t, float alpha)[] stops, float t)
         {
             if (t <= stops[0].t)
@@ -283,10 +305,10 @@ namespace ChainKnights.Client.UI
             return cache[key] = Bake(pixels, w, h);
         }
 
-        /// <summary>둥근 네모 테두리만 (키 모양, 알약). w×h 실제 크기로 굽는다.</summary>
-        public static Sprite Outline(int w, int h, float radius, float stroke)
+        /// <summary>둥근 네모 테두리 (키 모양, 알약). filled면 속까지 채운다. w×h 실제 크기로 굽는다.</summary>
+        public static Sprite Outline(int w, int h, float radius, float stroke, bool filled = false)
         {
-            string key = $"outline|{w}|{h}|{radius}|{stroke}";
+            string key = $"outline|{w}|{h}|{radius}|{stroke}|{filled}";
             if (cache.TryGetValue(key, out var cached))
                 return cached;
             var pixels = new Color32[w * h];
@@ -299,7 +321,7 @@ namespace ChainKnights.Client.UI
                     var p = new Vector2(Mathf.Abs(x + 0.5f - w / 2f), Mathf.Abs(y + 0.5f - h / 2f));
                     var q = p - half + new Vector2(r, r);
                     float d = Vector2.Max(q, Vector2.zero).magnitude + Mathf.Min(Mathf.Max(q.x, q.y), 0) - r;
-                    float alpha = Mathf.Clamp01(stroke / 2 - Mathf.Abs(d) + 0.5f);
+                    float alpha = filled ? Mathf.Clamp01(stroke / 2 - d + 0.5f) : Mathf.Clamp01(stroke / 2 - Mathf.Abs(d) + 0.5f);
                     pixels[y * w + x] = new Color32(255, 255, 255, (byte)(alpha * 255));
                 }
             }
@@ -334,7 +356,7 @@ namespace ChainKnights.Client.UI
         /// </summary>
         public static Sprite Orb(Color light, Color body, Color edge, bool diamond)
         {
-            string key = $"orb|{ColorUtility.ToHtmlStringRGB(body)}|{diamond}";
+            string key = $"orb|{ColorUtility.ToHtmlStringRGB(light)}|{ColorUtility.ToHtmlStringRGB(body)}|{ColorUtility.ToHtmlStringRGB(edge)}|{diamond}";
             if (cache.TryGetValue(key, out var cached))
                 return cached;
             const int size = 64;

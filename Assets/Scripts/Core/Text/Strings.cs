@@ -115,6 +115,10 @@ namespace ChainKnights.Core.Text
             ["desk.next"] = "다음 의뢰 · {0}", ["desk.allDone"] = "지역 의뢰 완료 · 레이드와 재료 던전", ["desk.chapter"] = "제{0}장 · {1}", ["desk.quests"] = "QUEST {0} / {1}",
             ["desk.lv"] = "Lv {0}", ["desk.def"] = "방어", ["desk.keySelect"] = "선택", ["desk.keyGo"] = "결정", ["desk.keyBack"] = "광장",
             ["hero.warrior"] = "가렌", ["hero.guardian"] = "이사", ["hero.mage"] = "뤼미에르", ["hero.priest"] = "셀린",
+            ["result.turnsShort"] = "{0} 턴", ["result.damage"] = "준 피해", ["result.bestChain"] = "최대 체인", ["result.missions"] = "추가 목표", ["result.down"] = "쓰러짐",
+            ["result.mission.chain"] = "{0}체인 이상 터뜨리기", ["result.mission.alive"] = "아무도 쓰러지지 않기", ["result.mission.turns"] = "{0}턴 안에 끝내기",
+            ["result.contrib.damage"] = "기여 피해", ["result.contrib.heal"] = "회복", ["result.contrib.taken"] = "받아 낸 피해",
+            ["result.kind.normal"] = "FIELD", ["result.kind.dungeon"] = "DUNGEON", ["result.kind.raid"] = "RAID", ["result.kind.spar"] = "SPAR",
             // 지역·의뢰·적 (QuestCatalog, Encounters)
             ["region.start"] = "시작의 대지", ["region.coast"] = "꿈과 현실의 해안", ["region.peak"] = "산 너머의 시련",
             ["boss.bors"] = "보어스", ["boss.nadezhda"] = "나제즈다", ["boss.lamorak"] = "라모락",

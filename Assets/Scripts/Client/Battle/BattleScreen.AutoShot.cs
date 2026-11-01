@@ -1,10 +1,13 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ChainKnights.Client.Menu;
+using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -35,6 +38,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginTown(this, args[index + 1]);
             else if (args.Contains("-desk"))
                 runner.BeginDesk(this, args[index + 1]);
+            else if (args.Contains("-result"))
+                runner.BeginResult(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -71,6 +76,58 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunDesk());
+            }
+
+            public void BeginResult(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunResult());
+            }
+
+            /// <summary>결과 화면만 빨리 확인: 전투 없이 그럴듯한 숫자로 이긴 판과 진 판을 그린다.</summary>
+            private IEnumerator RunResult()
+            {
+                ResultScreen.Data Sample(bool victory) => new ResultScreen.Data
+                {
+                    Victory = victory,
+                    Quest = QuestCatalog.Regions[0].Quests[0].Name,
+                    Kind = L.T("result.kind.normal"),
+                    Turns = victory ? 3 : 7,
+                    Damage = victory ? 14853 : 6210,
+                    BestChain = victory ? 4 : 2,
+                    AllAlive = victory,
+                    Rewards = victory
+                        ? new List<(string, string)> { (L.T("home.gold"), "+600"), (L.T("home.materials"), "+3"), (L.T("home.tokens"), "+1"), (L.F("result.record", L.T("result.turns")), "3") }
+                        : new List<(string, string)>(),
+                    Heroes = new List<ResultScreen.Hero>
+                    {
+                        new ResultScreen.Hero { Job = Job.Warrior, Hp = victory ? 5120 : 0, MaxHp = 6500, ContribLabel = L.T("result.contrib.damage"), Contrib = 6210, Mvp = victory },
+                        new ResultScreen.Hero { Job = Job.Guardian, Hp = 6890, MaxHp = 7200, ContribLabel = L.T("result.contrib.taken"), Contrib = 1140 },
+                        new ResultScreen.Hero { Job = Job.Mage, Hp = victory ? 4300 : 0, MaxHp = 5600, ContribLabel = L.T("result.contrib.damage"), Contrib = 5903 },
+                        new ResultScreen.Hero { Job = Job.Priest, Hp = 6000, MaxHp = 6000, ContribLabel = L.T("result.contrib.heal"), Contrib = 2400 },
+                    },
+                    Hint = victory ? null : L.F("result.hint.element", CardText.ElementName(Element.Fire), CardText.ElementName(Element.Ice), 2) + Environment.NewLine + L.T("result.hint.slow"),
+                    Actions = new[]
+                    {
+                        new Kit.KeyAction { Cap = "Enter", Label = victory ? L.F("result.next", QuestCatalog.Regions[0].Quests[1].Name.Split('·').Last().Trim()) : L.T("result.again"), Primary = true },
+                        new Kit.KeyAction { Cap = "F", Label = L.T("result.setup") },
+                        new Kit.KeyAction { Cap = "Q", Label = L.T("result.home") },
+                    },
+                };
+                foreach (bool victory in new[] { true, false })
+                {
+                    screen.ClearScreens();
+                    ResultScreen.Build(screen.overlayLayer, Sample(victory), screen);
+                    yield return new WaitForSeconds(0.35f);
+                    Shot(victory ? "80_result_enter" : "82_result_fail_enter");
+                    yield return new WaitForSeconds(2.2f);
+                    Shot(victory ? "81_result" : "83_result_fail");
+                    yield return null;
+                }
+                yield return new WaitForSeconds(0.3f);
+                Application.Quit();
             }
 
             /// <summary>접수대만 빨리 확인 (리링크풍 화면을 목업과 나란히 볼 때).</summary>

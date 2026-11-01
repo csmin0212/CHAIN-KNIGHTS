@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -141,6 +142,46 @@ namespace ChainKnights.Client.UI
             image.type = Image.Type.Simple;
             image.color = color;
             image.raycastTarget = false;
+            return image;
+        }
+
+        /// <summary>세로 그라데이션 그림 (t=0이 아래). 카드 아래 글자 받침, 위아래 어둡게 깔기.</summary>
+        public static Image FadeUp(Transform parent, string name, Color color, params (float t, float alpha)[] stops)
+        {
+            var image = Ui.Rect(parent, name).gameObject.AddComponent<Image>();
+            image.sprite = KitArt.FadeUp(stops);
+            image.color = color;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        /// <summary>
+        /// 흐린 배경 (목업 filter: blur + brightness). 그림을 아주 작게 줄였다가 늘려서 흐리게 한다 (셰이더 없이).
+        /// 화면을 채운다. 그림이 없으면 null.
+        /// </summary>
+        public static RawImage Blurred(Transform parent, Sprite art, float brightness)
+        {
+            if (art == null)
+                return null;
+            // 1920 → 240 → 60으로 줄였다가 480으로 다시 키운다 (단계마다 쌍선형 보간이라 계단 없이 번진다)
+            var a = RenderTexture.GetTemporary(240, 135, 0);
+            var b = RenderTexture.GetTemporary(60, 34, 0);
+            a.filterMode = b.filterMode = FilterMode.Bilinear;
+            Graphics.Blit(art.texture, a);
+            Graphics.Blit(a, b);
+            var small = new RenderTexture(480, 270, 0) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            small.Create();
+            Graphics.Blit(b, small);
+            RenderTexture.ReleaseTemporary(a);
+            RenderTexture.ReleaseTemporary(b);
+            var image = Ui.Rect(parent, "Blurred").gameObject.AddComponent<RawImage>();
+            image.texture = small;
+            image.color = new Color(brightness, brightness, brightness, 1);
+            image.raycastTarget = false;
+            image.rectTransform.Fill();
+            // 살짝 키워서 가장자리 번짐을 감춘다
+            image.rectTransform.localScale = Vector3.one * 1.05f;
+            image.gameObject.AddComponent<KitReleaseTexture>().Texture = small;
             return image;
         }
 
@@ -314,6 +355,29 @@ namespace ChainKnights.Client.UI
         /// </summary>
         public static void KeyPrompts(Transform layer, params (string key, string label)[] items)
         {
+            Prompts(layer, items.Select(i => new KeyAction { Cap = i.key, Label = i.label }).ToArray());
+        }
+
+        /// <summary>누를 수 있는 키 안내: 키를 누르거나 글자를 클릭하면 실행. Primary는 키 모양을 하늘색으로 채운다.</summary>
+        public struct KeyAction
+        {
+            public string Cap, Label;
+            public Key Key;
+            public bool Primary;
+            public Action Run;
+        }
+
+        /// <summary>키 안내줄 + 실제 동작. blocked가 참이면 (설정·일시정지 창) 키를 받지 않는다.</summary>
+        public static void KeyActions(Transform layer, Func<bool> blocked, params KeyAction[] items)
+        {
+            var strip = Prompts(layer, items);
+            var hotkeys = strip.gameObject.AddComponent<KitHotkeys>();
+            hotkeys.Blocked = blocked;
+            hotkeys.Items = items;
+        }
+
+        private static RectTransform Prompts(Transform layer, KeyAction[] items)
+        {
             const float h = 62;
             var strip = Fade(layer, "KeyPrompts", Ui.Hex("#0A101C"), (0, 0), (0.4f, 0.75f), (1, 0.85f));
             strip.rectTransform.Fill(0, 0, 1, 0);
@@ -325,21 +389,91 @@ namespace ChainKnights.Client.UI
             float right = 72;
             for (int i = items.Length - 1; i >= 0; i--)
             {
-                var (key, label) = items[i];
-                var text = Label(strip.transform, label, 20, Text, TextAlignmentOptions.MidlineRight, look: Look.Plain);
+                var item = items[i];
+                float start = right;
+                var text = Label(strip.transform, item.Label, 20, Text, TextAlignmentOptions.MidlineRight, look: Look.Plain);
                 float width = Width(text);
                 text.rectTransform.TopRight(right, 0, width + 4, h);
                 right += width + 10;
 
                 var cap = Ui.Rect(strip.transform, "Key").gameObject.AddComponent<Image>();
-                cap.color = Color.white.WithAlpha(0.8f);
+                cap.color = item.Primary ? Sky : Color.white.WithAlpha(0.8f);
                 cap.raycastTarget = false;
-                var capText = Label(cap.transform, key, 14, Text, TextAlignmentOptions.Center, Face.Bold, Look.Plain);
+                var capText = Label(cap.transform, item.Cap, 14, item.Primary ? Ui.Hex("#0F2638") : Text, TextAlignmentOptions.Center, Face.Bold, Look.Plain);
                 int capWidth = Mathf.Max(31, Mathf.CeilToInt(Width(capText) + 16));
-                cap.sprite = KitArt.Outline(capWidth, 31, 15.5f, 2);
+                cap.sprite = KitArt.Outline(capWidth, 31, 15.5f, 2, item.Primary);
                 cap.rectTransform.TopRight(right, (h - 31) / 2f, capWidth, 31);
                 capText.rectTransform.Fill();
-                right += capWidth + 36;
+                right += capWidth;
+
+                if (item.Run != null)
+                {
+                    var hit = Ui.Rect(strip.transform, "Hit").gameObject.AddComponent<Image>();
+                    hit.color = Color.clear;
+                    hit.rectTransform.TopRight(start - 12, 0, right - start + 24, h);
+                    var press = hit.gameObject.AddComponent<KitPress>();
+                    press.Run = item.Run;
+                    press.Label = text;
+                }
+                right += 36;
+            }
+            return strip.rectTransform;
+        }
+    }
+
+    /// <summary>화면이 사라질 때 직접 만든 렌더 텍스처를 놓아준다.</summary>
+    public sealed class KitReleaseTexture : MonoBehaviour
+    {
+        internal RenderTexture Texture;
+
+        private void OnDestroy()
+        {
+            if (Texture != null)
+                Texture.Release();
+            Destroy(Texture);
+        }
+    }
+
+    /// <summary>키 안내 글자: 올리면 하늘색, 누르면 실행.</summary>
+    public sealed class KitPress : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+    {
+        internal Action Run;
+        internal TextMeshProUGUI Label;
+
+        public void OnPointerEnter(PointerEventData eventData) => Label.color = Kit.Cyan;
+
+        public void OnPointerExit(PointerEventData eventData) => Label.color = Kit.Text;
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            Sound.Play("sfx_button");
+            Run?.Invoke();
+        }
+    }
+
+    /// <summary>키 안내줄의 단축키를 받는다.</summary>
+    public sealed class KitHotkeys : MonoBehaviour
+    {
+        internal Func<bool> Blocked;
+        internal Kit.KeyAction[] Items;
+
+        private void Update()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null || Blocked != null && Blocked())
+                return;
+            foreach (var item in Items)
+            {
+                if (item.Run == null || item.Key == Key.None)
+                    continue;
+                bool pressed = keyboard[item.Key].wasPressedThisFrame
+                    || item.Key == Key.Enter && keyboard.numpadEnterKey.wasPressedThisFrame;
+                if (pressed)
+                {
+                    Sound.Play("sfx_button");
+                    item.Run();
+                    return;
+                }
             }
         }
     }

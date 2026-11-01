@@ -85,6 +85,10 @@ namespace ChainKnights.Client.Battle
         private bool shaking;
         private int damageDealt;
         private int bestChainThisBattle;
+        // 결과 화면의 아서별 기여: 준 피해, 회복, 받아 낸 피해
+        private readonly int[] arthurDamage = new int[BattleRules.MaxArthurs];
+        private readonly int[] arthurHealed = new int[BattleRules.MaxArthurs];
+        private readonly int[] arthurTaken = new int[BattleRules.MaxArthurs];
         private RectTransform currentSlot; // 지금 효과를 처리 중인 공개 카드 (투사체 출발점)
 
         // 연출 중에 화면에 보이는 HP. 이벤트를 하나씩 보여주면서 실제 값까지 따라간다.
@@ -611,6 +615,9 @@ namespace ChainKnights.Client.Battle
             resolving = false;
             damageDealt = 0;
             bestChainThisBattle = 0;
+            Array.Clear(arthurDamage, 0, arthurDamage.Length);
+            Array.Clear(arthurHealed, 0, arthurHealed.Length);
+            Array.Clear(arthurTaken, 0, arthurTaken.Length);
             log.Clear();
             picked.Clear();
             enemyTarget = TargetRef.None;
@@ -1794,6 +1801,8 @@ namespace ChainKnights.Client.Battle
                     {
                         shownEnemyHp[e.TargetIndex] = Mathf.Max(0, shownEnemyHp[e.TargetIndex] - e.Value);
                         damageDealt += e.Value;
+                        if (e.ActorSide == BattleSide.Ally && e.ActorIndex >= 0 && e.ActorIndex < arthurDamage.Length)
+                            arthurDamage[e.ActorIndex] += e.Value;
                         var piece = PieceFor(e.TargetIndex, e.PartIndex);
                         if (e.PartIndex >= 0)
                             shownPartHp[e.TargetIndex][e.PartIndex] = Mathf.Max(0, shownPartHp[e.TargetIndex][e.PartIndex] - e.Value);
@@ -1825,6 +1834,8 @@ namespace ChainKnights.Client.Battle
                     else
                     {
                         shownArthurHp[e.TargetIndex] = Mathf.Max(0, shownArthurHp[e.TargetIndex] - e.Value);
+                        if (e.TargetIndex < arthurTaken.Length)
+                            arthurTaken[e.TargetIndex] += e.Value;
                         StartCoroutine(Punch(party[e.TargetIndex].Root, 0.05f, 0.2f));
                         StartCoroutine(Nudge(party[e.TargetIndex].Root, new Vector2(-14, 0), 0.22f));
                         Burst(party[e.TargetIndex].Root, "Effects/fx_hit", Ui.Danger, 150);
@@ -1838,6 +1849,8 @@ namespace ChainKnights.Client.Battle
                 case BattleEventType.Heal:
                 case BattleEventType.HealTick:
                     shownArthurHp[e.TargetIndex] = Mathf.Min(session.Arthurs[e.TargetIndex].MaxHp, shownArthurHp[e.TargetIndex] + e.Value);
+                    if (e.ActorSide == BattleSide.Ally && e.ActorIndex >= 0 && e.ActorIndex < arthurHealed.Length)
+                        arthurHealed[e.ActorIndex] += e.Value;
                     Burst(party[e.TargetIndex].Root, "Effects/fx_heal", Color.white, 150);
                     Particles(party[e.TargetIndex].Root, Ui.Good, 8, 140, rise: true);
                     Sound.Play("sfx_heal", volume: 0.7f);
@@ -2014,87 +2027,58 @@ namespace ChainKnights.Client.Battle
             foreach (var (rname, rvalue) in records)
                 lastReward.Add((L.F("result.record", rname), rvalue));
             ProfileStore.Save(profile);
-            var dim = Ui.Box(overlayLayer, "Dim", Ui.Ink.WithAlpha(0.7f), 1);
-            dim.rectTransform.Fill();
 
-            var sheet = Ui.Rect(overlayLayer, "Settlement");
-            BuildResultCharacters(victory);
-            sheet.SetAsLastSibling();
-            sheet.At(0.5f, 0.5f, 0, 40, 640, 560).Rotate(-1f);
-            var paper = Ui.GuildPaper(sheet, "Paper", "ui_quest_paper", Ui.Paper);
-            paper.rectTransform.Fill();
-            paper.raycastTarget = false;
-            paper.AddShadow(0.6f, 8);
-            Ui.Pin(sheet, 0, -4, 26);
-
-            var verdict = Ui.Banner(overlayLayer, victory ? "QUEST COMPLETE" : "QUEST FAILED", Ui.H2, victory ? Ui.GoldHi : Ui.Danger, TextAnchor.MiddleCenter);
-            verdict.rectTransform.At(0.5f, 0.5f, 0, 364, 800, 40);
-            verdict.AddShadow(0.7f, 2);
-
-            var title = Ui.Heading(paper.transform, L.T("result.title"), Ui.H1 - 4, Ui.PaperInk, TextAnchor.UpperCenter);
-            title.rectTransform.offsetMax = new Vector2(0, -40);
-            var rule = Ui.Box(paper.transform, "Rule", Ui.Hex("#C9B48A"), 1);
-            rule.rectTransform.Fill(0, 1, 1, 1);
-            rule.rectTransform.offsetMin = new Vector2(48, -98);
-            rule.rectTransform.offsetMax = new Vector2(-48, -96);
-
-            int alive = session.Arthurs.Count(a => a.IsAlive);
-            var lines = new List<(string, string)>
+            // 아서별 기여: 사제는 회복, 수호자는 받아 낸 피해, 나머지는 준 피해. MVP는 준 피해가 가장 큰 사람 (이겼을 때만).
+            int mvp = victory ? Enumerable.Range(0, session.Arthurs.Count).OrderByDescending(i => arthurDamage[i]).First() : -1;
+            var heroes = session.Arthurs.Select((a, i) => new ResultScreen.Hero
             {
-                (L.T("result.quest"), q.Name),
-                (L.T("result.result"), victory ? L.T("result.won") : L.T("result.lost")),
-                (L.T("result.turns"), L.F("result.turnsValue", session.Turn, alive, session.Arthurs.Count, damageDealt)),
-            };
-            for (int i = 0; i < lines.Count; i++)
-            {
-                var key = Ui.Label(paper.transform, lines[i].Item1, Ui.Small, Ui.PaperFaint, TextAnchor.MiddleLeft);
-                key.rectTransform.At(0, 1, 130, -128 - i * 36, 160, 30);
-                var value = Ui.Label(paper.transform, lines[i].Item2, Ui.Body, Ui.PaperInk, TextAnchor.MiddleLeft, bold: true);
-                value.rectTransform.At(0, 1, 380, -128 - i * 36, 400, 30);
-            }
-            Ui.Rule(paper.transform, 48, 248, 544, Ui.Hex("#C9B48A"));
-            var rewardTitle = Ui.Label(paper.transform, victory ? L.T("result.reward") : L.T("result.noReward"), Ui.Small, Ui.PaperFaint, TextAnchor.MiddleLeft, bold: true);
-            rewardTitle.rectTransform.TopLeft(50, 258, 300, 24);
-            if (!victory)
-            {
-                var hint = Ui.Label(paper.transform, DefeatHint(), Ui.Small, Ui.Wax, TextAnchor.UpperLeft);
-                hint.rectTransform.TopLeft(70, 290, 500, 120);
-                hint.lineSpacing = 1.3f;
-            }
-            // 보상 항목은 오른쪽 타일(BuildResultCharacters)이 보여 준다. 정산서에는 합계 한 줄만.
-            if (victory && lastReward.Count > 0)
-            {
-                var summary = Ui.Label(paper.transform, string.Join("  ·  ", lastReward.Select(r => $"{r.name} {r.amount}")), Ui.Small, Ui.PaperInk, TextAnchor.UpperLeft);
-                summary.rectTransform.TopLeft(70, 290, 500, 60);
-                summary.lineSpacing = 1.3f;
-            }
+                Job = a.Job,
+                Hp = a.Hp,
+                MaxHp = a.MaxHp,
+                ContribLabel = L.T(a.Job == Job.Priest ? "result.contrib.heal" : a.Job == Job.Guardian ? "result.contrib.taken" : "result.contrib.damage"),
+                Contrib = a.Job == Job.Priest ? arthurHealed[i] : a.Job == Job.Guardian ? arthurTaken[i] : arthurDamage[i],
+                Mvp = i == mvp,
+            }).ToList();
 
-            var stampAt = Ui.Rect(paper.transform, "StampAt");
-            stampAt.At(1, 0, -110, 90, 10, 10);
-            StartCoroutine(SlamStamp(stampAt, victory ? L.T("stamp.done") : L.T("stamp.retry"), victory ? Ui.Wax : Bronze, 170, victory ? 46 : 34, -14, 0.45f));
-
-            // 이겼으면 다음 의뢰로, 졌으면 다시 하기가 주요 버튼
+            Kit.KeyAction[] actions;
             if (coop != null)
             {
                 // 협력: 파티는 그대로 광장으로 돌아간다 (호스트가 다음 의뢰를 고른다)
-                var plaza = Ui.PrimaryButton(overlayLayer, L.T("result.plaza"), Ui.Body, ShowPlaza, out _);
-                ((RectTransform)plaza.transform).At(0.5f, 0.5f, -110, -300, 200, 52);
-                var leave = Ui.FrameButton(overlayLayer, L.T("result.home"), Ui.Body, () => { LeaveCoop(); ShowHome(); }, out _);
-                ((RectTransform)leave.transform).At(0.5f, 0.5f, 110, -300, 200, 52);
-                StartCoroutine(Pop(sheet));
-                return;
+                actions = new[]
+                {
+                    new Kit.KeyAction { Cap = "Enter", Label = L.T("result.plaza"), Key = Key.Enter, Primary = true, Run = ShowPlaza },
+                    new Kit.KeyAction { Cap = "Q", Label = L.T("result.home"), Key = Key.Q, Run = () => { LeaveCoop(); ShowHome(); } },
+                };
             }
-            var next = victory ? QuestCatalog.NextNormal(profile.ClearedQuests) : null;
-            bool hasNext = next != null && next != q && QuestCatalog.IsUnlocked(next, profile.ClearedQuests);
-            var primary = Ui.PrimaryButton(overlayLayer, hasNext ? L.F("result.next", next.Name.Split('·').Last().Trim()) : L.T("result.again"), Ui.Body,
-                hasNext ? (Action)(() => { quest = next; setupRegion = null; ShowSetup(); }) : StartBattle, out _);
-            ((RectTransform)primary.transform).At(0.5f, 0.5f, -236, -300, hasNext ? 320 : 200, 52);
-            var back = Ui.FrameButton(overlayLayer, L.T("result.setup"), Ui.Body, ShowSetup, out _);
-            ((RectTransform)back.transform).At(0.5f, 0.5f, hasNext ? 60 : 0, -300, 200, 52);
-            var home = Ui.FrameButton(overlayLayer, L.T("result.home"), Ui.Body, ShowHome, out _);
-            ((RectTransform)home.transform).At(0.5f, 0.5f, hasNext ? 296 : 236, -300, 200, 52);
+            else
+            {
+                // 이겼으면 다음 의뢰로, 졌으면 다시 하기가 주요 동작
+                var next = victory ? QuestCatalog.NextNormal(profile.ClearedQuests) : null;
+                bool hasNext = next != null && next != q && QuestCatalog.IsUnlocked(next, profile.ClearedQuests);
+                var list = new List<Kit.KeyAction>();
+                if (hasNext)
+                    list.Add(new Kit.KeyAction { Cap = "Enter", Label = L.F("result.next", next.Name.Split('·').Last().Trim()), Key = Key.Enter, Primary = true, Run = () => { quest = next; setupRegion = null; ShowSetup(); } });
+                list.Add(new Kit.KeyAction { Cap = hasNext ? "R" : "Enter", Label = L.T("result.again"), Key = hasNext ? Key.R : Key.Enter, Primary = !hasNext, Run = StartBattle });
+                list.Add(new Kit.KeyAction { Cap = "F", Label = L.T("result.setup"), Key = Key.F, Run = ShowSetup });
+                list.Add(new Kit.KeyAction { Cap = "Q", Label = L.T("result.home"), Key = Key.Q, Run = ShowDesk });
+                actions = list.ToArray();
+            }
 
-            StartCoroutine(Pop(sheet));
+            ResultScreen.Build(overlayLayer, new ResultScreen.Data
+            {
+                Victory = victory,
+                Quest = q.Name,
+                Kind = L.T("result.kind." + q.Kind.ToString().ToLowerInvariant()),
+                Turns = session.Turn,
+                Damage = damageDealt,
+                BestChain = bestChainThisBattle,
+                AllAlive = session.Arthurs.All(a => a.IsAlive),
+                Rewards = lastReward,
+                Heroes = heroes,
+                Hint = victory ? null : DefeatHint(),
+                Actions = actions,
+                Blocked = () => settingsOpen,
+            }, this);
         }
 
         /// <summary>왜 졌는지 한두 줄: 적 속성과 내 덱 속성, 턴 수, 체인 횟수로 짚어 준다.</summary>
