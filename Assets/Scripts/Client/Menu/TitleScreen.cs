@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Text;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -9,21 +10,25 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 타이틀: 로고가 떠오르고 L.T("title.press")가 깜빡인다. 누르면 접수대로.
-    /// 저장이 있으면 "이어서" 한 줄을 보여 준다.
+    /// 타이틀 (리링크풍): 길드 홀 그림 위에 로고가 떠오르고, 아래에 양쪽으로 사라지는 실선 사이 "PRESS ANY KEY"가 숨 쉬듯 깜빡인다.
+    /// 누르면 접수대로. 저장이 있으면 "이어서" 한 줄을 보여 준다.
     /// </summary>
     public static class TitleScreen
     {
         public static void Build(Transform layer, MonoBehaviour host, string saveSummary, Action onStart)
         {
             var root = Ui.Rect(layer, "Title").Fill();
-            var scrim = Ui.Scrim(root, "Scrim", Ui.Ink.WithAlpha(0.92f), Ui.Side.Bottom);
-            scrim.rectTransform.Fill(0, 0, 1, 0.55f);
-            var top = Ui.Scrim(root, "Top", Ui.Ink.WithAlpha(0.5f), Ui.Side.Top);
-            top.rectTransform.Fill(0, 0.6f, 1, 1);
+            // 가장자리와 아래를 어둡게: 로고와 안내 글자가 그림 위에서 읽히게
+            Kit.Fade(root, "Sides", Kit.Night, (0, 0.75f), (0.25f, 0.1f), (0.75f, 0.1f), (1, 0.75f)).rectTransform.Fill();
+            Kit.FadeUp(root, "Floor", Kit.Night, (0, 0.95f), (0.45f, 0.35f), (0.75f, 0f), (1, 0.4f)).rectTransform.Fill();
 
             var logoRect = Ui.Rect(root, "LogoHolder");
-            logoRect.At(0.5f, 0.5f, 0, 120, 900, 300);
+            logoRect.At(0.5f, 0.5f, 0, 130, 900, 300);
+            var halo = Ui.Rect(logoRect, "Halo").gameObject.AddComponent<Image>();
+            halo.sprite = KitArt.Glow;
+            halo.color = Kit.Gold.WithAlpha(0.22f);
+            halo.raycastTarget = false;
+            halo.rectTransform.At(0.5f, 0.5f, 0, 0, 1300, 520);
             var logo = Ui.Icon(logoRect, "UI/logo_chain_knights", 900);
             if (logo != null)
             {
@@ -32,28 +37,40 @@ namespace ChainKnights.Client.Menu
             }
             else
             {
-                Ui.Heading(logoRect, "CHAIN KNIGHTS", 96, Ui.GoldHi, TextAnchor.MiddleCenter);
+                var title = Kit.Label(logoRect, "CHAIN KNIGHTS", 110, Color.white, TextAlignmentOptions.Center, Kit.Face.Title, spacing: 8);
+                title.enableVertexGradient = true;
+                title.colorGradient = new VertexGradient(Ui.Hex("#FFF4CF"), Ui.Hex("#FFF4CF"), Ui.Hex("#B5853E"), Ui.Hex("#B5853E"));
+                title.rectTransform.Fill();
             }
-            var tagline = Ui.Label(root, L.T("title.tagline"), Ui.H3, Ui.Text, TextAnchor.MiddleCenter);
-            tagline.rectTransform.At(0.5f, 0.5f, 0, -60, 900, 36);
-            tagline.AddShadow(0.7f, 2);
+            var tagline = Kit.Label(root, L.T("title.tagline"), 26, Kit.Text, TextAlignmentOptions.Center, spacing: 8);
+            tagline.rectTransform.At(0.5f, 0.5f, 0, -52, 1000, 40);
 
-            var prompt = Ui.Label(root, "아무 키나 누르세요", Ui.Body, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
-            prompt.rectTransform.At(0.5f, 0, 0, 230, 600, 32);
-            prompt.AddShadow(0.7f, 2);
+            // PRESS ANY KEY: 양쪽 실선 사이, 아래에 한국어 한 줄
+            var prompt = Ui.Rect(root, "Prompt");
+            prompt.At(0.5f, 0, 0, 236, 1000, 80);
+            var press = Kit.Label(prompt, "PRESS ANY KEY", 26, Color.white, TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Glow, spacing: 46);
+            press.rectTransform.TopLeft(0, 0, 1000, 40);
+            float half = Kit.Width(press) / 2 + 28;
+            Kit.Hairline(prompt, 500 + half, 20, 260, 0.7f);
+            Kit.Hairline(prompt, 500 - half - 260, 20, 260, 0.7f, toRight: false);
+            Kit.Label(prompt, L.T("title.press"), 18, Kit.Dim, TextAlignmentOptions.Center, look: Kit.Look.Plain).rectTransform.TopLeft(0, 44, 1000, 28);
+            var pressGroup = prompt.gameObject.AddComponent<CanvasGroup>();
             if (!string.IsNullOrEmpty(saveSummary))
-            {
-                var save = Ui.Label(root, saveSummary, Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
-                save.rectTransform.At(0.5f, 0, 0, 196, 800, 24);
-            }
-            var version = Ui.Label(root, L.F("title.version", Application.version), Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.LowerRight);
-            version.rectTransform.BottomRight(Ui.Margin, 12, 400, 18);
+                Kit.Label(root, saveSummary, 19, Kit.Dim, TextAlignmentOptions.Center, look: Kit.Look.Plain).rectTransform.At(0.5f, 0, 0, 168, 1200, 28);
 
-            var quit = Ui.FrameButton(root, L.T("ui.quit"), Ui.Small, () => Application.Quit(), out _);
-            ((RectTransform)quit.transform).BottomLeft(Ui.Margin, 16, 120, 36);
+            Kit.Label(root, L.F("title.version", Application.version), 15, Kit.Dim.WithAlpha(0.7f), TextAlignmentOptions.BottomRight, look: Kit.Look.Plain)
+                .rectTransform.BottomRight(40, 18, 400, 22);
 
-            var hit = Ui.Box(root, "Hit", Color.clear, 1);
+            Kit.Sparkle(root, 520, 330, 0.8f, host);
+            Kit.Sparkle(root, 1420, 260, 0.6f, host);
+            Kit.Sparkle(root, 1300, 700, 0.5f, host);
+            Kit.Sparkle(root, 640, 760, 0.45f, host);
+
+            var hit = Ui.Rect(root, "Hit").gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
             hit.rectTransform.Fill();
+            var quit = QuitBand(root);
+
             var group = root.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0;
             bool started = false;
@@ -65,14 +82,33 @@ namespace ChainKnights.Client.Menu
                 Sound.Play("sfx_stamp", "sfx_button");
                 host.StartCoroutine(FadeOut(group, onStart));
             }
-            Ui.MakeButton(hit, Start, null, 1f, sound: false);
-            hit.transform.SetSiblingIndex(quit.transform.GetSiblingIndex());
+            var click = hit.gameObject.AddComponent<KitPress>();
+            click.Run = Start;
+            click.Label = tagline;
+            click.Rest = click.Hover = tagline.color;
+            quit.SetAsLastSibling();
             var keys = root.gameObject.AddComponent<AnyKey>();
             keys.OnPress = Start;
-            host.StartCoroutine(Intro(group, logoRect, prompt));
+            host.StartCoroutine(Intro(group, logoRect, pressGroup));
         }
 
-        private static IEnumerator Intro(CanvasGroup group, RectTransform logo, Text prompt)
+        /// <summary>왼쪽 아래 작은 남색 띠 "게임 종료".</summary>
+        private static RectTransform QuitBand(Transform root)
+        {
+            const int w = 200, h = 46;
+            var band = Ui.Rect(root, "Quit").gameObject.AddComponent<Image>();
+            band.sprite = KitArt.Chevron(w, h, 16, (0, 0.9f), (1, 0.2f));
+            band.color = Kit.Navy;
+            band.rectTransform.BottomLeft(40, 22, w, h);
+            var label = Kit.Label(band.transform, L.T("ui.quit"), 19, Kit.Text, look: Kit.Look.Plain);
+            label.rectTransform.TopLeft(34, 0, w - 40, h);
+            var press = band.gameObject.AddComponent<KitPress>();
+            press.Label = label;
+            press.Run = Application.Quit;
+            return band.rectTransform;
+        }
+
+        private static IEnumerator Intro(CanvasGroup group, RectTransform logo, CanvasGroup prompt)
         {
             var home = logo.anchoredPosition;
             for (float t = 0; t < 0.9f; t += Time.deltaTime)
@@ -84,10 +120,9 @@ namespace ChainKnights.Client.Menu
             }
             group.alpha = 1;
             logo.anchoredPosition = home;
-            var color = prompt.color;
             while (prompt != null)
             {
-                prompt.color = color.WithAlpha(0.45f + 0.55f * (0.5f + 0.5f * Mathf.Sin(Time.time * 3f)));
+                prompt.alpha = 0.45f + 0.55f * (0.5f + 0.5f * Mathf.Sin(Time.time * 2.4f));
                 yield return null;
             }
         }
@@ -103,7 +138,9 @@ namespace ChainKnights.Client.Menu
         }
     }
 
-    /// <summary>아무 키나 마우스 버튼을 누르면 알린다.</summary>
+    /// <summary>
+    /// 아무 키나 누르면 알린다. 마우스 클릭은 화면을 덮은 투명 판이 받는다 (그래야 "게임 종료" 띠를 누를 때 시작되지 않는다).
+    /// </summary>
     public sealed class AnyKey : MonoBehaviour
     {
         public Action OnPress;
@@ -111,8 +148,8 @@ namespace ChainKnights.Client.Menu
         private void Update()
         {
             var keyboard = Keyboard.current;
-            var mouse = Mouse.current;
-            if ((keyboard != null && keyboard.anyKey.wasPressedThisFrame) || (mouse != null && mouse.leftButton.wasPressedThisFrame))
+            var pad = Gamepad.current;
+            if ((keyboard != null && keyboard.anyKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame))
                 OnPress?.Invoke();
         }
     }
