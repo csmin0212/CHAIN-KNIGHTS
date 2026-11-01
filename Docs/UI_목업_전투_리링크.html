@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전투 화면 리링크풍 목업</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cinzel:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 위에 짧은 설명, 아래에 1600×900 전투 화면 세 장을 폭에 맞춰 줄여서. 게임에서는 숫자에 1.2를 곱해 1920×1080으로 옮긴다. */
+:root {
+  --page: #0d111a; --page-line: #273042; --page-fg: #ece9e2; --page-dim: #a3abb8;
+  --glass: rgba(12, 20, 36, 0.66); --edge: rgba(190, 220, 245, 0.22);
+  --sky: #96dcf5; --cyan: #9fe1f7; --gold: #e9c97f; --text: #f4f1ea; --dim: #b8c0cd;
+  --hp: #9be38f; --atk: #f5b863; --foe: #e2735a; --wax: #c8352b; --navy: rgba(18, 32, 56, 0.9);
+  --font-ko: "Noto Sans KR", "Malgun Gothic", sans-serif; --font-title: "Cinzel", "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--font-ko); font-size: 16px; line-height: 1.7; }
+.doc { max-width: 1180px; margin: 0 auto; padding: 48px max(16px, env(safe-area-inset-left, 0px)) 96px; display: flex; flex-direction: column; gap: 52px; }
+h1, h2 { margin: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 900; }
+h2 { font-size: 22px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font-family: var(--font-title); letter-spacing: 0.2em; font-size: 13px; color: var(--gold); }
+.muted { color: var(--page-dim); }
+section { display: flex; flex-direction: column; gap: 14px; }
+ul.notes { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 74ch; }
+ul.notes b { color: var(--gold); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table.map { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+table.map th, table.map td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--page-line); }
+table.map th { font-size: 13px; color: var(--gold); }
+table.map td:first-child { font-weight: 700; width: 22%; }
+
+.shot-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; border: 1px solid var(--page-line); background: #000; }
+.frame { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; font-family: var(--font-ko); color: var(--text); overflow: hidden; }
+.frame img { max-width: none; display: block; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; pointer-events: none; }
+.abs { position: absolute; }
+.cin { font-family: var(--font-title); }
+
+/* 공통 부품 (리링크 목업과 같은 문법) */
+.emblem { width: 58px; height: 58px; }
+.rule { position: absolute; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.12) 70%, rgba(255,255,255,0)); }
+.rule.rev { background: linear-gradient(270deg, rgba(255,255,255,0.7), rgba(255,255,255,0.12) 70%, rgba(255,255,255,0)); }
+.quest { position: absolute; left: 26px; top: 18px; display: flex; align-items: center; gap: 14px; }
+.quest .t { font-size: 28px; font-weight: 300; line-height: 1.1; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+.quest .s { font-family: var(--font-title); font-size: 12px; letter-spacing: 0.22em; color: var(--gold); margin-top: 4px; }
+.turn { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); text-align: center; }
+.turn .lbl { font-family: var(--font-title); font-size: 12px; letter-spacing: 0.4em; color: var(--dim); }
+.turn .n { font-family: var(--font-title); font-size: 46px; font-weight: 600; line-height: 1; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+.turn .phase { display: inline-block; margin-top: 6px; font-size: 13px; padding: 0 16px; color: #0f2638; background: linear-gradient(90deg, #8fd0ea, #5fb2d6); clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); }
+.turn .phase.red { color: #fff; background: linear-gradient(90deg, #c8352b, #8e2a22); }
+.timer { position: absolute; right: 30px; top: 14px; width: 108px; height: 108px; }
+.timer svg { position: absolute; inset: 0; }
+.timer .n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 44px; font-weight: 500; color: #fff; text-shadow: 0 0 10px rgba(159,225,247,0.6); }
+.timer .lbl { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font-family: var(--font-title); font-size: 11px; letter-spacing: 0.35em; color: var(--dim); }
+.wheel { position: absolute; right: 150px; top: 20px; width: 96px; height: 96px; }
+.wheel img { position: absolute; width: 24px; height: 24px; }
+.wheel .cap { position: absolute; right: 0; bottom: -22px; white-space: nowrap; text-align: right; font-size: 11px; color: var(--dim); text-shadow: 0 1px 4px #000; }
+.log { position: absolute; right: 30px; top: 160px; width: 360px; text-align: right; font-size: 13px; color: var(--dim); }
+.log::after { content: ""; display: block; height: 1px; margin-top: 6px; background: linear-gradient(270deg, rgba(255,255,255,0.45), rgba(255,255,255,0)); }
+.log b { color: var(--text); font-weight: 400; }
+
+/* 파티 (왼쪽) */
+.party { position: absolute; left: 22px; top: 100px; width: 330px; display: flex; flex-direction: column; gap: 14px; }
+.mem { position: relative; height: 70px; display: grid; grid-template-columns: 70px 1fr; align-items: center; }
+.mem .dia { position: relative; width: 46px; height: 46px; margin-left: 12px; transform: rotate(45deg); overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(12,20,36,0.75); background: #1c2840; }
+.mem .dia img { position: absolute; width: 150%; height: 150%; left: -25%; top: -18%; transform: rotate(-45deg); object-fit: cover; }
+.mem.me .dia { border-color: #fff4c8; box-shadow: 0 0 0 3px rgba(12,20,36,0.75), 0 0 16px rgba(255,236,170,0.8); }
+.mem .nm { font-size: 16px; display: flex; align-items: baseline; gap: 8px; }
+.mem .nm small { font-size: 12px; color: var(--dim); }
+.mem .st { position: absolute; right: 0; top: 8px; font-size: 12px; color: var(--dim); }
+.mem .st.ok { color: var(--cyan); }
+.mem .st.me { color: #0f2638; background: linear-gradient(90deg, #8fd0ea, #5fb2d6); padding: 0 10px; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%); }
+.bar { position: relative; height: 5px; margin-top: 5px; background: rgba(190,220,245,0.18); }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--hp); }
+.bar i.ghost { background: rgba(255,255,255,0.7); }
+.mem .hp { font-size: 13px; color: var(--hp); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.mem .hp span { color: #c9eec2; font-size: 11px; }
+.mem .hp .up { color: var(--hp); font-family: var(--font-title); font-size: 15px; font-weight: 700; margin-left: 8px; }
+.sig { position: absolute; right: 0; bottom: 4px; font-size: 12px; padding: 0 10px 0 22px; height: 20px; line-height: 20px; color: #eaf8ff; background: linear-gradient(90deg, rgba(18,32,56,0.95), rgba(18,32,56,0.6)); border-left: 2px solid var(--cyan); }
+.sig img { position: absolute; left: 3px; top: 2px; width: 16px; height: 16px; }
+
+/* 적 */
+.enemy { position: absolute; width: 230px; text-align: center; }
+.enemy .nm { font-size: 17px; display: inline-flex; align-items: center; gap: 6px; text-shadow: 0 2px 6px rgba(0,0,0,0.8); }
+.enemy .nm img { width: 20px; height: 20px; }
+.enemy .ebar { position: relative; height: 6px; margin: 4px 20px 0; background: rgba(0,0,0,0.55); box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
+.enemy .ebar i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #f08a6a, var(--foe)); }
+.enemy .ebar i.ghost { background: rgba(255,255,255,0.85); }
+.enemy .ehp { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.enemy .art { height: 190px; margin: 6px auto 0; filter: drop-shadow(0 12px 14px rgba(0,0,0,0.55)); }
+.intent { position: absolute; left: 50%; transform: translateX(-50%); bottom: -18px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 14px 0 22px; white-space: nowrap; font-size: 13px; color: var(--text); background: linear-gradient(90deg, rgba(8,14,26,0.95), rgba(8,14,26,0.75)); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); border-top: 1px solid rgba(245,184,99,0.6); }
+.intent img { width: 16px; height: 16px; }
+.intent b { color: var(--atk); font-family: var(--font-title); font-size: 15px; }
+.intent .who { display: inline-flex; align-items: center; gap: 4px; }
+.intent .who i { width: 14px; height: 14px; transform: rotate(45deg); border: 1px solid var(--gold); overflow: hidden; display: inline-block; position: relative; }
+.intent .who i img { position: absolute; width: 150%; height: 150%; left: -25%; top: -18%; transform: rotate(-45deg); }
+.reticle { position: absolute; inset: 52px 8px 4px; pointer-events: none; }
+.reticle span { position: absolute; width: 26px; height: 26px; border: 3px solid var(--cyan); filter: drop-shadow(0 0 6px rgba(159,225,247,0.9)); }
+.reticle span:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.reticle span:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.reticle span:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.reticle span:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.reticle em { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); font-style: normal; font-family: var(--font-title); font-size: 11px; letter-spacing: 0.3em; color: #0f2638; background: var(--cyan); padding: 0 8px; }
+
+/* 나 (왼쪽 아래) */
+.self { position: absolute; left: 0; bottom: 44px; width: 330px; height: 250px; }
+.self .bust { position: absolute; left: 10px; bottom: 54px; width: 230px; height: 196px; overflow: hidden; clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+.self .bust img { width: 100%; height: auto; margin-top: -10px; }
+.self .nm { position: absolute; left: 22px; bottom: 88px; font-size: 14px; color: var(--gold); text-shadow: 0 1px 4px #000; }
+.self .hp { position: absolute; left: 22px; bottom: 16px; font-family: var(--font-title); font-size: 38px; font-weight: 500; color: var(--hp); text-shadow: 0 2px 8px rgba(0,0,0,0.8); line-height: 1; }
+.self .hp small { font-size: 16px; color: #c9eec2; }
+.self .bar { position: absolute; left: 22px; bottom: 6px; width: 250px; margin: 0; }
+.self .deck { position: absolute; left: 250px; bottom: 60px; font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+/* 손패 */
+.hand { position: absolute; left: 350px; bottom: 76px; width: 660px; height: 250px; }
+.card { position: absolute; bottom: 0; width: 140px; height: 196px; border-radius: 6px; overflow: visible; transform-origin: 50% 100%; }
+.card .face { position: absolute; inset: 0; border-radius: 6px; overflow: hidden; border: 2px solid #d9c27f; background: #111; box-shadow: 0 10px 18px rgba(0,0,0,0.55); }
+.card .face img.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card .cost { position: absolute; left: 8px; top: 8px; width: 26px; height: 26px; transform: rotate(45deg); background: #0c1424; border: 2px solid #fff; z-index: 2; }
+.card .cost span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-45deg); font-family: var(--font-title); font-weight: 700; font-size: 15px; color: #fff; }
+.card .el { position: absolute; right: 7px; top: 7px; width: 24px; height: 24px; z-index: 2; }
+.card .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 8px 6px; background: linear-gradient(180deg, rgba(8,14,26,0), rgba(8,14,26,0.95) 45%); z-index: 2; }
+.card .foot .name { font-size: 10px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .foot .val { font-family: var(--font-title); font-size: 26px; font-weight: 600; line-height: 1.05; color: #fff; }
+.card .foot .val.sup { color: var(--hp); }
+.card .key { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); font-family: var(--font-title); font-size: 12px; color: var(--dim); }
+.card.sel { bottom: 30px; }
+.card.sel .face { border-color: #dff6ff; box-shadow: 0 0 0 1px #fff, 0 0 26px rgba(159,225,247,0.9); }
+.card .order { position: absolute; left: 50%; top: -18px; width: 30px; height: 30px; margin-left: -15px; transform: rotate(45deg); background: linear-gradient(135deg, #b9f0ff, #4aa9d6); border: 2px solid #fff; z-index: 4; box-shadow: 0 0 12px rgba(159,225,247,0.9); }
+.card .order span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-45deg); font-family: var(--font-title); font-weight: 700; color: #0f2638; }
+.card.off .face { filter: grayscale(0.5) brightness(0.5); }
+.card .strip { position: absolute; left: -2px; right: -2px; top: 44%; height: 22px; line-height: 22px; text-align: center; font-size: 12px; color: #fff; background: rgba(8,14,26,0.85); border-top: 1px solid rgba(243,167,156,0.7); border-bottom: 1px solid rgba(243,167,156,0.7); z-index: 3; }
+.card .awk { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); z-index: 3; font-family: var(--font-title); font-size: 11px; letter-spacing: 0.2em; color: #3a2f22; background: linear-gradient(90deg, #f5dfa3, #d5a856); padding: 0 8px; clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%); white-space: nowrap; }
+
+.costbar { position: absolute; left: 352px; top: 548px; display: flex; align-items: center; gap: 14px; }
+.costbar .lbl { font-family: var(--font-title); font-size: 13px; letter-spacing: 0.3em; color: var(--dim); }
+.costbar .gems { display: flex; gap: 10px; }
+.costbar .gems i { width: 16px; height: 16px; transform: rotate(45deg); border: 2px solid var(--cyan); }
+.costbar .gems i.on { background: linear-gradient(135deg, #e8faff, #5fb2d6); box-shadow: 0 0 8px rgba(159,225,247,0.8); }
+.costbar .num { font-family: var(--font-title); font-size: 20px; color: #fff; }
+
+/* 신호 · 결정 (오른쪽 아래) */
+.signals { position: absolute; right: 236px; bottom: 76px; width: 330px; }
+.signals .h { font-family: var(--font-title); font-size: 12px; letter-spacing: 0.3em; color: var(--dim); margin-bottom: 6px; }
+.signals .h b { color: var(--cyan); font-family: var(--font-ko); letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+.signals .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.sbtn { position: relative; height: 36px; display: flex; align-items: center; gap: 8px; padding-left: 22px; font-size: 14px; background: linear-gradient(90deg, rgba(18,32,56,0.9), rgba(18,32,56,0.45)); clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%); }
+.sbtn::before { content: ""; position: absolute; left: 12px; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(190,220,245,0.45), rgba(190,220,245,0)); }
+.sbtn img { width: 20px; height: 20px; }
+.sbtn.hot { background: linear-gradient(90deg, rgba(150,220,245,0.85), rgba(120,200,235,0.35)); color: #fff; }
+.decide { position: absolute; right: 0; bottom: 78px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.go { position: relative; width: 220px; height: 64px; display: flex; align-items: center; padding-left: 52px; gap: 16px; font-size: 28px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #a42c23, var(--wax)); clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 50%); }
+.go small { font-family: var(--font-title); font-size: 12px; letter-spacing: 0.2em; opacity: 0.8; font-weight: 600; }
+.pass { width: 150px; height: 42px; display: flex; align-items: center; justify-content: center; padding-left: 14px; font-size: 16px; background: var(--navy); clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); }
+
+/* 아래 키 안내줄 */
+.prompts { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 24px; padding-right: 40px; background: linear-gradient(90deg, rgba(10,16,28,0), rgba(10,16,28,0.75) 40%, rgba(10,16,28,0.85)); border-top: 1px solid rgba(255,255,255,0.12); font-size: 14px; }
+.prompts span { display: inline-flex; align-items: center; gap: 6px; }
+.key { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; border: 1.5px solid rgba(255,255,255,0.8); font-size: 11px; font-weight: 700; }
+.key.on { background: var(--sky); color: #0f2638; border-color: var(--sky); }
+
+/* ② 공개 · 체인 */
+.reveal { position: absolute; left: 380px; right: 40px; bottom: 70px; height: 220px; }
+.groups { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 10px; }
+.grp { font-family: var(--font-title); font-size: 11px; letter-spacing: 0.25em; color: var(--dim); border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 2px; }
+.grp.now { color: var(--cyan); border-bottom-color: var(--cyan); }
+.rv { position: absolute; bottom: 24px; width: 104px; height: 146px; }
+.rv .face { position: absolute; inset: 0; border-radius: 5px; overflow: hidden; border: 2px solid #d9c27f; background: #111; }
+.rv .face img { width: 100%; height: 100%; object-fit: cover; }
+.rv .el { position: absolute; right: 5px; top: 5px; width: 20px; height: 20px; z-index: 2; }
+.rv .val { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 6px 4px; font-family: var(--font-title); font-size: 18px; font-weight: 600; color: #fff; background: linear-gradient(180deg, rgba(8,14,26,0), rgba(8,14,26,0.95) 50%); }
+.rv .who { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; font-size: 12px; color: var(--text); }
+.rv.done .face { filter: brightness(0.45); }
+.rv.now { bottom: 44px; }
+.rv.now .face { border-color: #dff6ff; box-shadow: 0 0 0 1px #fff, 0 0 26px rgba(159,225,247,0.9); }
+.rv.chain .face { box-shadow: 0 0 0 1px #ffb27a, 0 0 18px rgba(255,140,80,0.7); }
+.chainbox { position: absolute; left: 30px; top: 470px; width: 460px; }
+.chainbox .h { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.chainbox .h img { align-self: center; }
+.chainbox .h img { width: 46px; height: 46px; filter: drop-shadow(0 0 10px rgba(255,140,80,0.9)); }
+.chainbox .n { font-family: var(--font-title); font-style: italic; font-weight: 700; font-size: 58px; line-height: 1; color: #fff; text-shadow: 0 0 16px rgba(255,150,90,0.8), 0 2px 0 rgba(80,30,10,0.8); }
+.chainbox .x { font-family: var(--font-title); font-size: 20px; color: var(--atk); margin-left: 4px; }
+.chainbox .who { display: flex; gap: 14px; margin-top: 10px; padding-left: 6px; }
+.chainbox .who i { width: 30px; height: 30px; transform: rotate(45deg); border: 2px solid #ffb27a; overflow: hidden; position: relative; box-shadow: 0 0 10px rgba(255,140,80,0.7); }
+.chainbox .who i img { position: absolute; width: 150%; height: 150%; left: -25%; top: -18%; transform: rotate(-45deg); }
+.chainbox .who i.miss { border-color: rgba(255,255,255,0.3); box-shadow: none; filter: grayscale(1) brightness(0.6); }
+.chainbox .note { font-size: 13px; color: var(--dim); margin-top: 8px; }
+.dmg { position: absolute; text-align: center; pointer-events: none; }
+.dmg .v { font-family: var(--font-title); font-style: italic; font-weight: 700; font-size: 60px; line-height: 1; color: var(--atk); text-shadow: 0 0 2px #000, 0 3px 0 #5a2a0a, 0 0 18px rgba(245,184,99,0.6); }
+.dmg .tags { display: flex; gap: 6px; justify-content: center; margin-top: 2px; }
+.dmg .tags span { font-family: var(--font-title); font-size: 11px; letter-spacing: 0.15em; padding: 0 8px; color: #0f2638; background: var(--atk); }
+.dmg .tags span.c { background: var(--cyan); }
+.dmg.heal .v { color: var(--hp); text-shadow: 0 0 2px #000, 0 3px 0 #1d4a14, 0 0 18px rgba(155,227,143,0.6); font-size: 34px; }
+
+/* ③ 레이드 */
+.bossbar { position: absolute; left: 50%; top: 92px; width: 860px; transform: translateX(-50%); }
+.bossbar .row { display: flex; align-items: baseline; justify-content: space-between; }
+.bossbar .nm { font-size: 22px; font-weight: 400; display: flex; align-items: center; gap: 8px; text-shadow: 0 2px 6px #000; }
+.bossbar .nm img { width: 24px; height: 24px; }
+.bossbar .nm small { font-family: var(--font-title); font-size: 12px; letter-spacing: 0.3em; color: var(--gold); }
+.bossbar .pct { font-family: var(--font-title); font-size: 22px; color: #fff; }
+.bossbar .big { position: relative; height: 12px; margin-top: 4px; background: rgba(0,0,0,0.6); box-shadow: 0 0 0 1px rgba(255,255,255,0.25); }
+.bossbar .big i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #f6a07e, var(--foe)); }
+.bossbar .big i.ghost { background: rgba(255,255,255,0.85); }
+.parts { display: flex; gap: 26px; margin-top: 10px; }
+.part { width: 220px; font-size: 13px; }
+.part .t { display: flex; justify-content: space-between; color: var(--text); }
+.part .t em { font-style: normal; font-family: var(--font-title); font-size: 10px; letter-spacing: 0.2em; color: #0f2638; background: var(--cyan); padding: 0 6px; margin-right: 6px; }
+.part .pb { position: relative; height: 4px; margin-top: 3px; background: rgba(0,0,0,0.55); box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
+.part .pb i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--foe); }
+.part.broken { opacity: 0.55; }
+.part.broken .t span { text-decoration: line-through; }
+.warn { position: absolute; left: 330px; right: 330px; top: 214px; height: 52px; display: flex; align-items: center; justify-content: center; gap: 16px; color: #fff; font-size: 20px; background: linear-gradient(90deg, rgba(200,53,43,0), rgba(160,30,26,0.92) 18%, rgba(160,30,26,0.92) 82%, rgba(200,53,43,0)); border-top: 1px solid rgba(255,190,170,0.7); border-bottom: 1px solid rgba(255,190,170,0.7); }
+.warn .bang { width: 28px; height: 28px; transform: rotate(45deg); background: #fff; display: flex; align-items: center; justify-content: center; }
+.warn .bang span { transform: rotate(-45deg); color: #a01e1a; font-weight: 900; font-size: 18px; }
+.warn b { font-family: var(--font-title); font-size: 13px; letter-spacing: 0.25em; opacity: 0.9; font-weight: 600; }
+.warn .dmgv { color: #ffd2a8; font-family: var(--font-title); font-size: 22px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <p class="eyebrow">Chain Knights · Mockup · Battle HUD</p>
+    <h1>전투 화면을 리링크 문법으로</h1>
+    <p class="muted">접수대 · 의뢰 · 출격 준비 · 결과에 쓴 규칙(사라지는 실선, 비스듬한 띠, 마름모, 금빛 영문 + 얇은 한글, 의미 색 숫자, 하늘색 선택, 붉은색은 결정에만, 아래 키 안내줄)을 전투에 그대로 입혔습니다. 그림은 지금 게임에 있는 것만 씁니다. 화면은 1600×900이고 게임에서는 1.2배.</p>
+  </header>
+
+  <section aria-labelledby="map">
+    <h2 id="map">지금 → 바뀌는 것</h2>
+    <div class="table-wrap"><table class="map">
+      <thead><tr><th>자리</th><th>지금</th><th>목업</th></tr></thead>
+      <tbody>
+        <tr><td>의뢰 · 턴</td><td>왼쪽 위 양피지 쪽지, 가운데 위 갈색 「TURN 1」 판</td><td>문장 + 의뢰 이름 + WAVE 줄, 가운데 위 큰 Cinzel 숫자와 단계 알약 (카드 고르기 · 공개 · 적 행동)</td></tr>
+        <tr><td>시간 · 상성</td><td>오른쪽 큰 「20」, 위에 상성 바퀴 그림</td><td>오른쪽 위 하늘색 고리 타이머(남은 시간만큼 줄어듦), 옆에 다섯 속성 고리. 그 아래 일지 한 줄</td></tr>
+        <tr><td>파티</td><td>회색 상자 4개</td><td>상자 없이 마름모 얼굴 · 이름 · 얇은 초록 HP · 상태(고르는 중 / 준비 ✓), 아군 신호는 이름 아래 작은 띠</td></tr>
+        <tr><td>적</td><td>이름 상자 + 굵은 초록 막대, 노란 쪽지 예고</td><td>이름 · 속성 아이콘 · 얇은 붉은 막대(깎인 만큼 흰 잔상), 예고는 비스듬한 어두운 띠에 주황 숫자와 대상 얼굴. 고른 대상은 하늘색 조준 귀퉁이</td></tr>
+        <tr><td>손패 · 코스트</td><td>카드 + 「코스트 부족」 빨간 띠, 금색 COST 글자</td><td>고르면 위로 떠오르며 하늘빛, 순서는 하늘색 마름모. 못 내는 카드는 어둡게 + 얇은 띠. 코스트는 마름모 보석</td></tr>
+        <tr><td>신호 · 결정</td><td>둥근 칩 6개, 파란 「패스」 원, 빨간 「확정」 원</td><td>비스듬한 남색 띠 6개(받은 신호는 하늘색), 남색 「패스」 띠, 붉은 「확정」 띠 (규칙 VIII)</td></tr>
+        <tr><td>공개 · 체인</td><td>가운데 아래 카드가 한 장씩 뒤집힘</td><td>처리 순서 줄(지원 → 방어 → 치유 → 방해 → 공격) 위에 공개, 지금 처리하는 카드가 떠오름. 왼쪽에 「3 CHAIN ×1.4」와 체인에 든 사람 얼굴</td></tr>
+        <tr><td>보스 · 레이드</td><td>적 위 이름 상자, 부위는 따로 막대</td><td>위 가운데 긴 보스 막대 + 부위 막대 줄, 전체 공격 예고는 붉은 경고 띠 (결정이 아니라 위험이라 붉게)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ① 카드 고르기 -->
+  <section class="shot" aria-labelledby="s1">
+    <div class="shot-head"><h2 id="s1">① 카드 고르기 (2턴 · 코스트 4)</h2><span class="muted">아군이 무엇을 냈는지는 보이지 않고, 신호만 보인다</span></div>
+    <div class="viewport"><div class="frame">
+      <img class="bg" src="../Assets/Resources/Art/Backgrounds/bg_field_start.png" alt="시작의 대지">
+      <div class="shade" style="background:linear-gradient(180deg, rgba(8,14,26,0.6) 0%, rgba(8,14,26,0) 22%, rgba(8,14,26,0) 52%, rgba(8,14,26,0.82) 72%, rgba(8,14,26,0.95) 100%)"></div>
+      <div class="shade" style="background:linear-gradient(90deg, rgba(8,14,26,0.65) 0%, rgba(8,14,26,0) 26%)"></div>
+
+      <div class="quest">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.4"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><path d="M50 18 L53 47 L50 50 L47 47 Z" fill="#9fe1f7"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="t">구골 정찰</div><div class="s">시작의 대지 · WAVE 1 / 2</div></div>
+      </div>
+      <div class="rule" style="left:100px;width:480px;top:88px"></div>
+      <div class="turn"><div class="lbl">TURN</div><div class="n">2</div><div class="phase">카드 고르기</div></div>
+      <div class="wheel" aria-label="상성">
+        <svg viewBox="0 0 96 96" style="position:absolute;inset:0"><circle cx="48" cy="48" r="34" fill="none" stroke="rgba(190,220,245,0.35)" stroke-width="1.2" stroke-dasharray="4 4"/></svg>
+        <img src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt="화" style="left:36px;top:2px">
+        <img src="../Assets/Resources/Art/Icons/icon_element_wind.png" alt="풍" style="left:70px;top:52px">
+        <img src="../Assets/Resources/Art/Icons/icon_element_ice.png" alt="빙" style="left:2px;top:52px">
+        <img src="../Assets/Resources/Art/Icons/icon_element_light.png" alt="광" style="left:28px;top:38px;width:18px;height:18px">
+        <img src="../Assets/Resources/Art/Icons/icon_element_dark.png" alt="암" style="left:50px;top:38px;width:18px;height:18px">
+        <div class="cap">화 › 풍 › 빙 › 화 · 광 ⇄ 암</div>
+      </div>
+      <div class="timer">
+        <svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" fill="rgba(8,14,26,0.6)" stroke="rgba(190,220,245,0.2)" stroke-width="4"/><circle cx="54" cy="54" r="46" fill="none" stroke="#9fe1f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="43" transform="rotate(-90 54 54)" style="filter:drop-shadow(0 0 4px rgba(159,225,247,0.8))"/></svg>
+        <div class="n">17</div><div class="lbl">TIME</div>
+      </div>
+      <div class="log">1턴 · 화형 구골 <b>물리 300 → 셀린</b> · <span style="color:var(--hp)">셀린 회복 +508</span></div>
+
+      <div class="party">
+        <div class="mem me"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt=""></div><div><div class="nm">가렌 <small>전사 · 나</small></div><div class="bar"><i style="width:100%"></i></div><div class="hp">6,500 <span>/ 6,500</span></div></div><span class="st me">고르는 중</span></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_guardian.png" alt=""></div><div><div class="nm">이사 <small>수호자</small></div><div class="bar"><i style="width:100%"></i></div><div class="hp">7,200 <span>/ 7,200</span></div></div><span class="st ok">준비 ✓</span><span class="sig"><img src="../Assets/Resources/Art/Icons/icon_signal_attack.png" alt="">공격 갈게</span></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_mage.png" alt=""></div><div><div class="nm">뤼미에르 <small>마법사</small></div><div class="bar"><i style="width:100%"></i></div><div class="hp">5,600 <span>/ 5,600</span></div></div><span class="st">고르는 중 …</span><span class="sig"><img src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt="">화 체인 가자</span></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_priest.png" alt=""></div><div><div class="nm">셀린 <small>사제</small></div><div class="bar"><i style="width:91%"></i><i class="ghost" style="left:91%;width:0"></i></div><div class="hp">5,484 <span>/ 6,000</span></div></div><span class="st">고르는 중 …</span></div>
+      </div>
+
+      <div class="enemy" style="left:470px;top:200px">
+        <div class="nm"><img src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt="">화형 구골 A</div>
+        <div class="ebar"><i style="width:100%"></i></div><div class="ehp">2,000 / 2,000</div>
+        <img class="art" src="../Assets/Resources/Art/Enemies/enemy_golem.png" alt="" style="filter:sepia(1) saturate(3.2) hue-rotate(-38deg) brightness(0.72) drop-shadow(0 12px 14px rgba(0,0,0,0.55))">
+        <div class="intent"><img src="../Assets/Resources/Art/Icons/icon_kind_physical.png" alt="">물리 <b>300</b> → <span class="who"><i><img src="../Assets/Resources/Art/Characters/arthur_bust_priest.png" alt=""></i>셀린</span></div>
+      </div>
+      <div class="enemy" style="left:690px;top:186px">
+        <div class="reticle"><span></span><span></span><span></span><span></span></div>
+        <div class="nm"><img src="../Assets/Resources/Art/Icons/icon_element_wind.png" alt="">풍형 구골</div>
+        <div class="ebar"><i style="width:100%"></i></div><div class="ehp">2,000 / 2,000</div>
+        <img class="art" src="../Assets/Resources/Art/Enemies/enemy_golem.png" alt="" style="filter:sepia(1) saturate(1.8) hue-rotate(55deg) brightness(0.68) drop-shadow(0 12px 14px rgba(0,0,0,0.55))">
+        <div class="intent"><img src="../Assets/Resources/Art/Icons/icon_kind_physical.png" alt="">물리 <b>300</b> → <span class="who"><i><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt=""></i>가렌</span></div>
+      </div>
+      <div class="enemy" style="left:910px;top:200px">
+        <div class="nm"><img src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt="">화형 구골 B</div>
+        <div class="ebar"><i style="width:100%"></i></div><div class="ehp">2,000 / 2,000</div>
+        <img class="art" src="../Assets/Resources/Art/Enemies/enemy_golem.png" alt="" style="filter:sepia(1) saturate(3.2) hue-rotate(-38deg) brightness(0.72) drop-shadow(0 12px 14px rgba(0,0,0,0.55))">
+        <div class="intent"><img src="../Assets/Resources/Art/Icons/icon_kind_physical.png" alt="">물리 <b>300</b> → <span class="who"><i><img src="../Assets/Resources/Art/Characters/arthur_bust_guardian.png" alt=""></i>이사</span></div>
+      </div>
+
+      <div class="self">
+        <div class="bust"><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt="가렌"></div>
+        <div class="nm">가렌 · 전사</div>
+        <div class="deck">덱 3<br>버림 2</div>
+        <div class="hp">6,500 <small>/ 6,500</small></div>
+        <div class="bar"><i style="width:100%"></i></div>
+      </div>
+
+      <div class="hand">
+        <div class="card sel" style="left:0;transform:rotate(-7deg)"><div class="order"><span>1</span></div><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_1.png" alt=""><div class="cost"><span>1</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">제2형 마로스 · 자신 피해 업</div><div class="val sup">+555</div></div></div><div class="key">1</div></div>
+        <div class="card sel" style="left:128px;transform:rotate(-3deg)"><div class="order"><span>2</span></div><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_11.png" alt=""><div class="cost"><span>2</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">제2형 바그데마구스 · 단일 물리</div><div class="val">900</div></div></div><div class="key">2</div></div>
+        <div class="card off" style="left:256px;transform:rotate(0deg)"><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_3.png" alt=""><div class="cost"><span>3</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">제2형 가헤리스 · 단일 물리</div><div class="val">1,350</div></div></div><div class="strip">코스트 부족</div><div class="key">3</div></div>
+        <div class="card off" style="left:384px;transform:rotate(3deg)"><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_171.png" alt=""><div class="cost"><span>4</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_dark.png" alt=""><div class="foot"><div class="name">특이형 아킬레우스 · 단일 물리</div><div class="val">1,800</div></div></div><div class="strip">코스트 부족</div><div class="awk">AWAKEN</div><div class="key">4</div></div>
+        <div class="card off" style="left:512px;transform:rotate(7deg)"><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_221.png" alt=""><div class="cost"><span>2</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">경비용 구골 (화) · 단일 물리</div><div class="val">313</div></div></div><div class="strip">코스트 부족</div><div class="key">5</div></div>
+      </div>
+      <div class="costbar"><span class="lbl">COST</span><span class="gems"><i></i><i></i><i></i><i class="on"></i></span><span class="num">1 / 4</span></div>
+
+      <div class="signals"><div class="h">SIGNAL<b>남은 3</b></div>
+        <div class="grid">
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_attack.png" alt="">공격 갈게</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_defense.png" alt="">방어 부탁</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_heal.png" alt="">회복 부탁</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_buff.png" alt="">버프 걸게</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_part.png" alt="">부위 노리자</div>
+          <div class="sbtn hot"><img src="../Assets/Resources/Art/Icons/icon_signal_chain.png" alt="">화 체인 가자</div>
+        </div>
+      </div>
+      <div class="decide"><div class="go">확정<small>ENTER</small></div><div class="pass">패스</div></div>
+
+      <div class="prompts"><span><span class="key">1</span>~<span class="key">5</span>카드</span><span><span class="key">Q</span><span class="key">E</span>대상</span><span><span class="key">Tab</span>일지</span><span><span class="key">Esc</span>메뉴</span><span><span class="key on">Enter</span>확정</span></div>
+    </div></div>
+  </section>
+
+  <!-- ② 공개 · 체인 -->
+  <section class="shot" aria-labelledby="s2">
+    <div class="shot-head"><h2 id="s2">② 공개 · 체인</h2><span class="muted">세 사람이 화 속성을 냈다 → 3체인 ×1.4. 뤼미에르의 라모락이 풍형 구골(약점)을 친다</span></div>
+    <div class="viewport"><div class="frame">
+      <img class="bg" src="../Assets/Resources/Art/Backgrounds/bg_field_start.png" alt="">
+      <div class="shade" style="background:linear-gradient(180deg, rgba(8,14,26,0.6) 0%, rgba(8,14,26,0) 22%, rgba(8,14,26,0) 56%, rgba(8,14,26,0.85) 76%, rgba(8,14,26,0.95) 100%)"></div>
+      <div class="shade" style="background:linear-gradient(90deg, rgba(8,14,26,0.65) 0%, rgba(8,14,26,0) 26%)"></div>
+      <div class="quest">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.4"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><path d="M50 18 L53 47 L50 50 L47 47 Z" fill="#9fe1f7"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="t">구골 정찰</div><div class="s">시작의 대지 · WAVE 1 / 2</div></div>
+      </div>
+      <div class="rule" style="left:100px;width:480px;top:88px"></div>
+      <div class="turn"><div class="lbl">TURN</div><div class="n">2</div><div class="phase">공개</div></div>
+      <div class="log">셀린 <b>지원형 에베인</b> · <span style="color:var(--hp)">셀린 회복 +516</span></div>
+
+      <div class="party">
+        <div class="mem me"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt=""></div><div><div class="nm">가렌 <small>전사 · 나</small></div><div class="bar"><i style="width:100%"></i></div><div class="hp">6,500 <span>/ 6,500</span></div></div></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_guardian.png" alt=""></div><div><div class="nm">이사 <small>수호자</small></div><div class="bar"><i style="width:100%"></i></div><div class="hp">7,200 <span>/ 7,200</span></div></div></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_mage.png" alt=""></div><div><div class="nm">뤼미에르 <small>마법사</small></div><div class="bar"><i style="width:100%"></i></div><div class="hp">5,600 <span>/ 5,600</span></div></div></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_priest.png" alt=""></div><div><div class="nm">셀린 <small>사제</small></div><div class="bar"><i style="width:100%"></i></div><div class="hp">6,000 <span>/ 6,000</span><span class="up">+516</span></div></div></div>
+      </div>
+
+      <div class="enemy" style="left:470px;top:200px">
+        <div class="nm"><img src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt="">화형 구골 A</div>
+        <div class="ebar"><i style="width:55%"></i></div><div class="ehp">1,100 / 2,000</div>
+        <img class="art" src="../Assets/Resources/Art/Enemies/enemy_golem.png" alt="" style="filter:sepia(1) saturate(3.2) hue-rotate(-38deg) brightness(0.72) drop-shadow(0 12px 14px rgba(0,0,0,0.55))">
+      </div>
+      <div class="enemy" style="left:690px;top:186px">
+        <div class="reticle"><span></span><span></span><span></span><span></span></div>
+        <div class="nm"><img src="../Assets/Resources/Art/Icons/icon_element_wind.png" alt="">풍형 구골</div>
+        <div class="ebar"><i style="width:4%"></i><i class="ghost" style="left:4%;width:96%"></i></div><div class="ehp">87 / 2,000</div>
+        <img class="art" src="../Assets/Resources/Art/Enemies/enemy_golem.png" alt="" style="filter:sepia(1) saturate(1.8) hue-rotate(55deg) brightness(1.05) drop-shadow(0 0 22px rgba(255,160,90,0.9))">
+      </div>
+      <div class="dmg" style="left:700px;top:300px;width:210px"><div class="v">1,913</div><div class="tags"><span>WEAK ×2</span><span class="c">3 CHAIN ×1.4</span></div></div>
+      <div class="enemy" style="left:910px;top:200px">
+        <div class="nm"><img src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt="">화형 구골 B</div>
+        <div class="ebar"><i style="width:100%"></i></div><div class="ehp">2,000 / 2,000</div>
+        <img class="art" src="../Assets/Resources/Art/Enemies/enemy_golem.png" alt="" style="filter:sepia(1) saturate(3.2) hue-rotate(-38deg) brightness(0.72) drop-shadow(0 12px 14px rgba(0,0,0,0.55))">
+      </div>
+
+      <div class="chainbox">
+        <div class="h"><img src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt="화"><span class="n">3 CHAIN</span><span class="x">×1.4</span></div>
+        <div class="who">
+          <i><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt="가렌"></i>
+          <i><img src="../Assets/Resources/Art/Characters/arthur_bust_guardian.png" alt="이사"></i>
+          <i><img src="../Assets/Resources/Art/Characters/arthur_bust_mage.png" alt="뤼미에르"></i>
+          <i class="miss"><img src="../Assets/Resources/Art/Characters/arthur_bust_priest.png" alt="셀린"></i>
+        </div>
+        <div class="note">가렌 · 이사 · 뤼미에르가 화를 냈다 — 화 카드의 피해 ×1.4</div>
+      </div>
+
+      <div class="reveal">
+        <div class="groups"><span class="grp" style="width:102px">SUPPORT</span><span class="grp" style="width:102px">HEAL</span><span class="grp" style="width:102px">HINDER</span><span class="grp now" style="width:440px">ATTACK</span></div>
+        <div class="rv done" style="left:0"><div class="face"><img src="../Assets/Resources/Art/Cards/card_1.png" alt=""></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="val" style="color:var(--hp)">+555</div><div class="who">가렌</div></div>
+        <div class="rv done" style="left:112px"><div class="face"><img src="../Assets/Resources/Art/Cards/card_131.png" alt=""></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_light.png" alt=""><div class="val" style="color:var(--hp)">+516</div><div class="who">셀린</div></div>
+        <div class="rv done" style="left:224px"><div class="face"><img src="../Assets/Resources/Art/Cards/card_28.png" alt=""></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="val">−175</div><div class="who">이사</div></div>
+        <div class="rv done chain" style="left:336px"><div class="face"><img src="../Assets/Resources/Art/Cards/card_11.png" alt=""></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="val">900</div><div class="who">가렌</div></div>
+        <div class="rv now chain" style="left:448px"><div class="face"><img src="../Assets/Resources/Art/Cards/card_16.png" alt=""></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="val">683</div><div class="who" style="color:var(--cyan)">뤼미에르</div></div>
+        <div class="rv chain" style="left:560px"><div class="face"><img src="../Assets/Resources/Art/Cards/card_7.png" alt=""></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="val">683</div><div class="who">이사</div></div>
+        <div class="rv" style="left:672px"><div class="face"><img src="../Assets/Resources/Art/Cards/card_99.png" alt=""></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_wind.png" alt=""><div class="val">900</div><div class="who">셀린</div></div>
+      </div>
+
+      <div class="prompts"><span><span class="key">Space</span>빨리 보기</span><span><span class="key">Tab</span>일지</span><span><span class="key">Esc</span>메뉴</span></div>
+    </div></div>
+  </section>
+
+  <!-- ③ 레이드 -->
+  <section class="shot" aria-labelledby="s3">
+    <div class="shot-head"><h2 id="s3">③ 레이드 · 부위와 전체 공격 예고</h2><span class="muted">빙결룡 글라키에스 중급 2턴. 다음 턴(3의 배수) 「빙결 브레스」 전체 공격, 발톱을 노리는 중</span></div>
+    <div class="viewport"><div class="frame">
+      <img class="bg" src="../Assets/Resources/Art/Backgrounds/bg_raid_ice_cave.png" alt="얼음 동굴">
+      <div class="shade" style="background:linear-gradient(180deg, rgba(8,14,26,0.7) 0%, rgba(8,14,26,0.1) 30%, rgba(8,14,26,0) 52%, rgba(8,14,26,0.82) 72%, rgba(8,14,26,0.95) 100%)"></div>
+      <div class="shade" style="background:linear-gradient(90deg, rgba(8,14,26,0.65) 0%, rgba(8,14,26,0) 26%)"></div>
+      <div class="quest">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.4"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><path d="M50 18 L53 47 L50 50 L47 47 Z" fill="#9fe1f7"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="t">빙결룡 토벌</div><div class="s">RAID · 얼음 동굴</div></div>
+      </div>
+      <div class="turn"><div class="lbl">TURN</div><div class="n">2</div><div class="phase">카드 고르기</div></div>
+      <div class="timer">
+        <svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="46" fill="rgba(8,14,26,0.6)" stroke="rgba(190,220,245,0.2)" stroke-width="4"/><circle cx="54" cy="54" r="46" fill="none" stroke="#9fe1f7" stroke-width="4" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="130" transform="rotate(-90 54 54)"/></svg>
+        <div class="n">11</div><div class="lbl">TIME</div>
+      </div>
+
+      <div class="bossbar">
+        <div class="row"><div class="nm"><img src="../Assets/Resources/Art/Icons/icon_element_ice.png" alt="빙">빙결룡 글라키에스 <small>BOSS</small></div><div class="pct">71%</div></div>
+        <div class="big"><i style="width:71%"></i><i class="ghost" style="left:71%;width:4%"></i></div>
+        <div class="parts">
+          <div class="part"><div class="t"><span><em>PART</em>얼음 발톱</span><span>2,140 / 5,000</span></div><div class="pb"><i style="width:43%"></i></div></div>
+          <div class="part"><div class="t"><span><em>PART</em>본체</span><span>21,300 / 30,000</span></div><div class="pb"><i style="width:71%"></i></div></div>
+        </div>
+      </div>
+      <div class="warn"><div class="bang"><span>!</span></div><b>NEXT TURN</b>빙결 브레스 · 전체 공격 <span class="dmgv">1,200</span><span style="font-size:14px;opacity:0.85">발톱을 부수면 약해진다</span></div>
+
+      <img src="../Assets/Resources/Art/Enemies/boss_glacies_body.png" alt="글라키에스" style="position:absolute;left:640px;top:250px;height:390px;filter:drop-shadow(0 0 26px rgba(159,225,247,0.9)) drop-shadow(0 18px 20px rgba(0,0,0,0.6))">
+      <div style="position:absolute;left:400px;top:350px;width:230px;height:190px">
+        <img src="../Assets/Resources/Art/Enemies/boss_glacies_claw.png" alt="얼음 발톱" style="position:absolute;left:12px;top:8px;height:170px">
+        <div class="reticle" style="inset:0"><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="party">
+        <div class="mem me"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt=""></div><div><div class="nm">가렌 <small>전사 · 나</small></div><div class="bar"><i style="width:78%"></i></div><div class="hp">5,070 <span>/ 6,500</span></div></div><span class="st me">고르는 중</span></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_guardian.png" alt=""></div><div><div class="nm">이사 <small>수호자</small></div><div class="bar"><i style="width:92%"></i></div><div class="hp">6,620 <span>/ 7,200</span></div></div><span class="st ok">준비 ✓</span><span class="sig"><img src="../Assets/Resources/Art/Icons/icon_signal_buff.png" alt="">버프 걸게</span></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_mage.png" alt=""></div><div><div class="nm">뤼미에르 <small>마법사</small></div><div class="bar"><i style="width:64%"></i></div><div class="hp">3,590 <span>/ 5,600</span></div></div><span class="st">고르는 중 …</span><span class="sig"><img src="../Assets/Resources/Art/Icons/icon_signal_part.png" alt="">발톱 노리자</span></div>
+        <div class="mem"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_priest.png" alt=""></div><div><div class="nm">셀린 <small>사제</small></div><div class="bar"><i style="width:85%"></i></div><div class="hp">5,100 <span>/ 6,000</span></div></div><span class="st ok">준비 ✓</span><span class="sig"><img src="../Assets/Resources/Art/Icons/icon_signal_heal.png" alt="">회복 부탁</span></div>
+      </div>
+
+      <div class="self">
+        <div class="bust"><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior_trouble.png" alt="가렌"></div>
+        <div class="nm">가렌 · 전사</div>
+        <div class="deck">덱 1<br>버림 4</div>
+        <div class="hp" style="color:#d9e9a0">5,070 <small>/ 6,500</small></div>
+        <div class="bar"><i style="width:78%;background:#d9e9a0"></i></div>
+      </div>
+
+      <div class="hand">
+        <div class="card sel" style="left:0;transform:rotate(-7deg)"><div class="order"><span>1</span></div><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_171.png" alt=""><div class="cost"><span>4</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_dark.png" alt=""><div class="foot"><div class="name">특이형 아킬레우스 · 단일 물리</div><div class="val">1,800</div></div></div><div class="awk">AWAKEN</div><div class="key">1</div></div>
+        <div class="card" style="left:128px;transform:rotate(-3deg)"><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_1.png" alt=""><div class="cost"><span>1</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">제2형 마로스 · 자신 피해 업</div><div class="val sup">+555</div></div></div><div class="key">2</div></div>
+        <div class="card off" style="left:256px;transform:rotate(0deg)"><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_3.png" alt=""><div class="cost"><span>3</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">제2형 가헤리스 · 단일 물리</div><div class="val">1,350</div></div></div><div class="strip">코스트 부족</div><div class="key">3</div></div>
+        <div class="card off" style="left:384px;transform:rotate(3deg)"><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_221.png" alt=""><div class="cost"><span>2</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">경비용 구골 (화) · 단일 물리</div><div class="val">313</div></div></div><div class="strip">코스트 부족</div><div class="key">4</div></div>
+        <div class="card off" style="left:512px;transform:rotate(7deg)"><div class="face"><img class="art" src="../Assets/Resources/Art/Cards/card_11.png" alt=""><div class="cost"><span>2</span></div><img class="el" src="../Assets/Resources/Art/Icons/icon_element_fire.png" alt=""><div class="foot"><div class="name">제2형 바그데마구스 · 단일 물리</div><div class="val">900</div></div></div><div class="strip">코스트 부족</div><div class="key">5</div></div>
+      </div>
+      <div class="costbar"><span class="lbl">COST</span><span class="gems"><i></i><i></i><i></i><i></i><i class="on"></i></span><span class="num">1 / 5</span></div>
+
+      <div class="signals"><div class="h">SIGNAL<b>남은 2</b></div>
+        <div class="grid">
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_attack.png" alt="">공격 갈게</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_defense.png" alt="">방어 부탁</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_heal.png" alt="">회복 부탁</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_buff.png" alt="">버프 걸게</div>
+          <div class="sbtn hot"><img src="../Assets/Resources/Art/Icons/icon_signal_part.png" alt="">발톱 노리자</div>
+          <div class="sbtn"><img src="../Assets/Resources/Art/Icons/icon_signal_chain.png" alt="">체인 가자</div>
+        </div>
+      </div>
+      <div class="decide"><div class="go">확정<small>ENTER</small></div><div class="pass">패스</div></div>
+      <div class="prompts"><span><span class="key">1</span>~<span class="key">5</span>카드</span><span><span class="key">Q</span><span class="key">E</span>대상 · 부위</span><span><span class="key">Tab</span>일지</span><span><span class="key">Esc</span>메뉴</span><span><span class="key on">Enter</span>확정</span></div>
+    </div></div>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">정할 것</h2>
+    <ul class="notes">
+      <li><b>카드 앞면</b>은 이번에 건드리지 않았습니다. 지금 카드 틀(금 테두리 · 속성 · 수치)을 그대로 두고, 고른 카드의 하늘빛 · 순서 마름모 · 못 내는 카드의 어두운 처리만 바꿉니다.</li>
+      <li><b>적 HP 막대</b>는 아군 초록과 헷갈리지 않게 붉은 주황으로 갈랐습니다 (깎인 만큼 흰 잔상이 따라 줄어듦).</li>
+      <li><b>전체 공격 예고</b>만 붉은 경고 띠를 씁니다. 붉은색이 "결정"과 "위험" 두 뜻이 되는데, 띠 모양이 달라 헷갈리지 않는다고 봤습니다.</li>
+      <li><b>내 반신</b>(왼쪽 아래)은 HP가 낮아지면 곤란한 얼굴, 높으면 기본 얼굴 (③). 숫자도 초록 → 노랑 → 빨강.</li>
+      <li>스크롤 일지, 카드 상세(오른쪽 클릭), 첫 전투 안내 말풍선은 같은 문법으로 따라 바꿉니다 (목업 생략).</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.viewport').forEach(function (vp) {
+      var f = vp.querySelector('.frame');
+      if (f) f.style.transform = 'scale(' + (vp.clientWidth / 1600) + ')';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+})();
+</script>
+</body>
+</html>

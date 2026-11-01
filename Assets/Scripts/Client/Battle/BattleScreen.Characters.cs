@@ -12,8 +12,9 @@ namespace ChainKnights.Client.Battle
         private void BuildCharacterHud(Transform parent)
         {
             var me = session.Arthurs[Me];
-            var figure = Ui.Figure(parent, me.Job, 280, 280, out myBust, bust: true);
-            figure.BottomLeft(24, 144, 280, 280);
+            // 리링크풍 전투: 왼쪽 아래 반신은 조금 작게 (체인 표시와 파티 줄 아래에 들어가게)
+            var figure = Ui.Figure(parent, me.Job, 250, 250, out myBust, bust: true);
+            figure.BottomLeft(24, 150, 250, 250);
             myBust.AddShadow(0.35f, 3);
         }
 

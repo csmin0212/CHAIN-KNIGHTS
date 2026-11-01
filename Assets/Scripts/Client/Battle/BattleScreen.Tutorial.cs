@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -47,8 +48,8 @@ namespace ChainKnights.Client.Battle
                 case 1:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1b"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1c"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 1, AnchorY = 0, X = -520, Y = 180 });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1c"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 1, AnchorY = 0, X = -520, Y = 330, Highlight = "Controls/Actions/Confirm" });
                     break;
                 case 2:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
@@ -83,44 +84,51 @@ namespace ChainKnights.Client.Battle
             if (tip.Highlight != null)
                 Highlight(tip.Highlight);
 
+            // 리링크풍 안내: 어두운 유리 판 + 위 하늘빛 실선, 왼쪽에 접수원 마름모 얼굴, 아래 「안내 건너뛰기」와 하늘색 「다음」 띠
             tutorialBox = Ui.Rect(overlayLayer, "Tutorial");
             bool wide = L.Language != "ko";
-            tutorialBox.At(tip.AnchorX, tip.AnchorY, tip.X, tip.Y, wide ? 760 : 640, wide ? 176 : 150);
-            var bubble = Ui.Bubble(tutorialBox, "Bubble");
-            bubble.rectTransform.Fill();
-            bubble.raycastTarget = true;
-            bubble.AddShadow(0.6f, 6);
-            var portrait = Ui.Rect(bubble.transform, "Clerk").gameObject.AddComponent<Image>();
-            portrait.rectTransform.At(0, 0.5f, 52, 0, 72, 72);
-            portrait.raycastTarget = false;
-            var face = Art.Get("Characters/npc_clerk_bust") ?? Art.Get("Arthurs/arthur_portrait_priest");
-            if (face != null)
-            {
-                portrait.sprite = face;
-                portrait.preserveAspect = true;
-            }
-            else
-            {
-                portrait.color = Ui.Gold;
-            }
-            var who = Ui.Label(bubble.transform, L.T("tut.clerk"), Ui.Caption, Ui.PaperInk, TextAnchor.UpperLeft, bold: true);
-            who.rectTransform.TopLeft(104, 12, 400, 16);
-            var text = Ui.Label(bubble.transform, tip.Text, Ui.Small, Ui.Hex("#2B2A30"), TextAnchor.UpperLeft);
-            text.rectTransform.Inset(104, 40, 20, 32);
-            text.lineSpacing = 1.3f;
-            var next = Ui.PrimaryButton(bubble.transform, tutorialQueue.Count > 0 ? L.T("tut.next") : L.T("tut.ok"), Ui.Small, ShowNextTip, out _);
-            ((RectTransform)next.transform).BottomRight(16, 10, 110, 30);
-            var skip = Ui.Label(bubble.transform, L.T("tut.skip"), Ui.Caption, Ui.PaperFaint, TextAnchor.MiddleLeft);
-            skip.rectTransform.BottomLeft(104, 12, 160, 24);
-            var skipHit = Ui.Box(bubble.transform, "SkipHit", Color.clear, 1);
-            skipHit.rectTransform.BottomLeft(100, 8, 140, 30);
-            Ui.MakeButton(skipHit, () =>
+            float w = wide ? 820 : 760, h = wide ? 236 : 210;
+            tutorialBox.At(tip.AnchorX, tip.AnchorY, tip.X, tip.Y, w, h);
+            var panel = Kit.Glass(tutorialBox, "Panel", w, h);
+            panel.color = Ui.Hex("#0C1424").WithAlpha(0.94f);
+            panel.raycastTarget = true;
+            panel.rectTransform.Fill();
+            Kit.Fade(panel.transform, "Top", Kit.Cyan, (0, 0.9f), (0.7f, 0.2f), (1, 0)).rectTransform.TopLeft(0, 0, w, 2);
+            var face = Kit.DiamondPortrait(panel.transform, Art.Get("Characters/npc_clerk_bust_smile") ?? Art.Get("Characters/npc_clerk_bust"), 62, true);
+            face.TopLeft(30, 30, 62, 62);
+            Kit.Label(panel.transform, L.T("tut.clerk"), 17, Kit.Gold).rectTransform.TopLeft(122, 12, w - 140, 26);
+            var text = Kit.Label(panel.transform, tip.Text, 19, Kit.Text, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
+            text.textWrappingMode = TextWrappingModes.Normal;
+            text.lineSpacing = 12;
+            text.rectTransform.TopLeft(122, 40, w - 146, h - 84);
+
+            var next = Ui.Rect(panel.transform, "Next").gameObject.AddComponent<Image>();
+            next.sprite = KitArt.Chevron(150, 36, 12, (0, 0.95f), (1, 0.95f));
+            next.color = Ui.Hex("#7CC4E2");
+            next.rectTransform.BottomRight(0, 12, 150, 36);
+            var nextLabel = Kit.Label(next.transform, tutorialQueue.Count > 0 ? L.T("tut.next") : L.T("tut.ok"), 17, Ui.Hex("#0F2638"), TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
+            nextLabel.rectTransform.TopLeft(12, 0, 138, 36);
+            var nextPress = next.gameObject.AddComponent<KitPress>();
+            nextPress.Label = nextLabel;
+            nextPress.Rest = nextPress.Hover = nextLabel.color;
+            nextPress.Run = ShowNextTip;
+
+            var skip = Ui.Rect(panel.transform, "Skip").gameObject.AddComponent<Image>();
+            skip.color = Color.clear;
+            skip.rectTransform.BottomLeft(118, 12, 180, 36);
+            var skipLabel = Kit.Label(skip.transform, L.T("tut.skip"), 15, Kit.Dim, look: Kit.Look.Plain);
+            skipLabel.rectTransform.Fill();
+            skipLabel.rectTransform.offsetMin = new Vector2(4, 0);
+            var skipPress = skip.gameObject.AddComponent<KitPress>();
+            skipPress.Label = skipLabel;
+            skipPress.Rest = Kit.Dim;
+            skipPress.Run = () =>
             {
                 tutorialQueue.Clear();
                 tutorialActive = false;
                 MarkTutorialDone();
                 ShowNextTip();
-            }, null, 1f);
+            };
             StartCoroutine(Pop(tutorialBox));
         }
 
@@ -137,9 +145,10 @@ namespace ChainKnights.Client.Battle
         private void Highlight(string name)
         {
             var target = battleLayer.Find(name) as RectTransform;
+            // 화면을 통째로 채운 층(Controls 등)은 틀을 그려도 의미가 없다
             if (target == null)
                 return;
-            // 네 변의 가는 금선으로 된 틀 (안은 비친다)
+            // 네 변의 하늘색 실선으로 된 틀 (안은 비친다)
             var ring = Ui.Rect(overlayLayer, "Highlight").gameObject.AddComponent<Image>();
             ring.color = Color.clear;
             ring.raycastTarget = false;
@@ -148,7 +157,7 @@ namespace ChainKnights.Client.Battle
                 ("Top", 0f, 1f, 1f, 1f, 0f, 3f), ("Bottom", 0f, 0f, 1f, 0f, 0f, 3f), ("Left", 0f, 0f, 0f, 1f, 3f, 0f), ("Right", 1f, 0f, 1f, 1f, 3f, 0f),
             })
             {
-                var bar = Ui.Box(ring.transform, name2, Ui.GoldHi.WithAlpha(0.95f), 1);
+                var bar = Ui.Box(ring.transform, name2, Kit.Cyan.WithAlpha(0.95f), 1);
                 bar.rectTransform.anchorMin = new Vector2(xMin, yMin);
                 bar.rectTransform.anchorMax = new Vector2(xMax, yMax);
                 bar.rectTransform.offsetMin = new Vector2(xMin == xMax && xMin == 1 ? -w : 0, yMin == yMax && yMin == 1 ? -h : 0);

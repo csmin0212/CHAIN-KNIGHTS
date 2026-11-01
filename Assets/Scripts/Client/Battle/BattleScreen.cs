@@ -9,6 +9,7 @@ using ChainKnights.Core.Cards;
 using ChainKnights.Core.Net;
 using ChainKnights.Core.Text;
 using ChainKnights.Core.Profile;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -46,26 +47,34 @@ namespace ChainKnights.Client.Battle
         private Image background;
 
         // 전투 화면 조각
-        private Text turnLabel, timerLabel, costLabel, deckLabel, logLabel, signalHeader, confirmLabel, toastLabel;
+        private TextMeshProUGUI turnLabel, timerLabel, costLabel, deckLabel, logLabel, signalHeader, confirmLabel;
+        private Text toastLabel;
         private Image timerFill;
-        private Text handHint;
+        private TextMeshProUGUI handHint;
         private CanvasGroup handHintGroup;
-        private Text myHpLabel;
-        private Text waveLabel;
+        private TextMeshProUGUI myHpLabel;
+        private TextMeshProUGUI waveLabel;
+        // 리링크풍 전투 머리: 단계 알약(카드 고르기 · 공개 · 적 행동), 보스 막대, 전체 공격 경고 띠
+        private TextMeshProUGUI phaseLabel;
+        private Image phasePill;
+        private RectTransform bossBar, warnBand;
+        private TextMeshProUGUI bossPct, warnLabel;
+        private GhostBar bossGhost;
+        private readonly List<(int part, GhostBar bar, TextMeshProUGUI label)> bossParts = new List<(int, GhostBar, TextMeshProUGUI)>();
         private Image myHpFill;
         private RectTransform elementWheel;
         private readonly Dictionary<Element, RectTransform> wheelGlyphs = new Dictionary<Element, RectTransform>();
         private RectTransform journalFull, journalCompact;
-        private Text journalLast;
+        private TextMeshProUGUI journalLast;
         private bool journalOpen;
         private RectTransform handArea, enemyArea, coinRow;
-        private CanvasGroup handGroup, controlsGroup;
+        private CanvasGroup handGroup, controlsGroup, actionsGroup;
         private Button confirmButton, passButton;
         private readonly List<Button> signalButtons = new List<Button>();
         private readonly List<PartyWidget> party = new List<PartyWidget>();
         private readonly List<RectTransform> partyFloatAt = new List<RectTransform>();
         private readonly List<RectTransform> bubbles = new List<RectTransform>();
-        private readonly List<Text> bubbleLabels = new List<Text>();
+        private readonly List<TextMeshProUGUI> bubbleLabels = new List<TextMeshProUGUI>();
         private readonly List<Image> bubbleIcons = new List<Image>();
         private readonly Dictionary<(int enemy, int part), PieceWidget> pieces = new Dictionary<(int, int), PieceWidget>();
         private readonly HashSet<(int enemy, int part)> telegraphed = new HashSet<(int, int)>();
@@ -172,9 +181,10 @@ namespace ChainKnights.Client.Battle
         private void BuildToast()
         {
             var layer = Ui.Rect(root, "Toast").Fill();
-            var plate = Ui.Plate(layer, "Plate", 0.94f, 4, Ui.Ink, Ui.Gold.WithAlpha(0.7f));
-            plate.rectTransform.At(0.5f, 0, 0, 440, 720, 44);
-            plate.raycastTarget = false;
+            // 알림: 가운데 아래 유리 띠 (양끝이 사라진다)
+            var plate = Kit.Fade(layer, "Plate", Kit.Night, (0, 0), (0.15f, 0.92f), (0.85f, 0.92f), (1, 0));
+            plate.rectTransform.At(0.5f, 0, 0, 440, 900, 48);
+            Kit.Fade(plate.transform, "Top", Kit.Cyan, (0, 0), (0.2f, 0.7f), (0.8f, 0.7f), (1, 0)).rectTransform.TopLeft(0, 0, 900, 1);
             toastLabel = Ui.Label(plate.transform, "", Ui.Body, Ui.Paper, TextAnchor.MiddleCenter, bold: true);
             toastGroup = plate.gameObject.AddComponent<CanvasGroup>();
             toastGroup.alpha = 0;
@@ -637,19 +647,9 @@ namespace ChainKnights.Client.Battle
             pieces.Clear();
             signalButtons.Clear();
 
-            // 배경은 살짝 어둡게, 아래쪽 손패 자리는 더 어둡게 깔아서 글씨가 잘 보이게 한다.
-            var shade = Ui.Box(battleLayer, "Shade", Ui.Ink.WithAlpha(background.sprite != null ? 0.38f : 0f), 1);
-            shade.rectTransform.Fill();
-            shade.raycastTarget = false;
-            var floor = Ui.Box(battleLayer, "Floor", Ui.Hex("#101116").WithAlpha(0.9f), 1);
-            floor.rectTransform.Fill(0, 0, 1, 0.3f);
-            floor.raycastTarget = false;
-            var floorFade = Ui.Scrim(battleLayer, "FloorFade", Ui.Hex("#101116").WithAlpha(0.9f), Ui.Side.Bottom);
-            floorFade.rectTransform.Fill(0, 0.3f, 1, 0.42f);
-            var floorLine = Ui.Box(battleLayer, "FloorLine", Ui.GoldDark.WithAlpha(0.5f), 1);
-            floorLine.rectTransform.Fill(0, 0.3f, 1, 0.3f);
-            floorLine.rectTransform.offsetMax = new Vector2(0, 1);
-            floorLine.raycastTarget = false;
+            // 리링크풍 (Docs/UI_목업_전투_리링크.html): 상자 없이 그림 위에 어둠만 깐다. 위(제목·시간), 아래(손패), 왼쪽(파티).
+            Kit.FadeUp(battleLayer, "Floor", Kit.Night, (0, 0.95f), (0.28f, 0.82f), (0.48f, 0f), (0.78f, 0f), (1, 0.6f)).rectTransform.Fill();
+            Kit.Fade(battleLayer, "Left", Kit.Night, (0, 0.65f), (0.26f, 0f), (1, 0f)).rectTransform.Fill();
 
             BuildTopBar();
             BuildEnemies();
@@ -661,85 +661,128 @@ namespace ChainKnights.Client.Battle
 
         private void BuildTopBar()
         {
-            // 의뢰서: 압정에 꽂힌 양피지 + 랭크 도장
-            var plate = Ui.Rect(battleLayer, "Quest");
-            plate.TopLeft(Ui.Margin, Ui.Margin, 330, 74);
-            plate.Rotate(-1f);
-            var paper = Ui.GuildPaper(plate, "Paper", "ui_quest_paper", Ui.Paper);
-            paper.rectTransform.Fill();
-            paper.raycastTarget = false;
-            paper.AddShadow(0.5f, 4);
+            // 왼쪽 위: 문장 + 의뢰 이름 + 지역 · WAVE (Cinzel), 아래 사라지는 실선
             var q = CurrentQuest;
-            bool raid = q.Kind == QuestKind.Raid;
-            string kindText = raid ? L.T("battle.kind.raidQuest") : q.Kind == QuestKind.Dungeon ? L.T("battle.kind.dungeon") : q.IsBoss ? L.T("battle.kind.boss") : L.T("battle.kind.normal");
-            var kind = Ui.Label(paper.transform, kindText, Ui.Caption, raid ? Ui.Wax : Bronze, TextAnchor.UpperLeft, bold: true);
-            kind.rectTransform.TopLeft(22, 12, 220, 16);
-            waveLabel = Ui.Label(paper.transform, "", Ui.Caption, Ui.PaperFaint, TextAnchor.UpperRight, bold: true);
-            waveLabel.rectTransform.TopRight(70, 12, 120, 16);
-            string shortName = q.Name.Contains(" · ") ? q.Name.Substring(q.Name.IndexOf(" · ", StringComparison.Ordinal) + 3) : q.Name;
-            var name = Ui.Heading(paper.transform, shortName, Ui.H3, Ui.PaperInk, TextAnchor.UpperLeft);
-            name.rectTransform.TopLeft(22, 32, 240, 28);
-            var stamp = Ui.Stamp(paper.transform, q.Rank, raid ? Ui.Wax : Bronze, 50, 20);
-            stamp.At(1, 0.5f, -36, 0, 50, 50).Rotate(12);
-            Ui.Pin(plate, 0, -2, 18);
+            Kit.Emblem(battleLayer, 70).rectTransform.TopLeft(31, 22, 70, 70);
+            // 지역 의뢰는 지역 이름을 떼고 (아래 줄에 따로), 레이드 · 던전은 이름 그대로
+            var region = QuestCatalog.RegionOf(q);
+            string shortName = region != null && q.Name.StartsWith(region.Name + " · ") ? q.Name.Substring(region.Name.Length + 3) : q.Name;
+            Kit.Label(battleLayer, shortName, 34, Kit.Text).rectTransform.TopLeft(116, 20, 560, 46);
+            waveLabel = Kit.Label(battleLayer, "", 14, Kit.Gold, face: Kit.Face.Title, look: Kit.Look.Shadow, spacing: 22);
+            waveLabel.rectTransform.TopLeft(118, 66, 600, 24);
+            Kit.Hairline(battleLayer, 120, 106, 576, 0.7f);
 
-            // 턴 명판 + 그 아래 남은 시간 띠
-            var turnPlate = Ui.Plate(battleLayer, "Turn", 0.9f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.8f));
-            turnPlate.rectTransform.At(0.5f, 1, 0, -46, 220, 54);
-            turnPlate.raycastTarget = false;
-            turnLabel = Ui.Banner(turnPlate.transform, "TURN 1", Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
-            var timerGroove = Ui.Box(turnPlate.transform, "TimerGroove", Ui.Hex("#0B0C10"), 2);
-            timerGroove.rectTransform.Fill(0, 0, 1, 0, 10);
-            timerGroove.rectTransform.offsetMin = new Vector2(10, 4);
-            timerGroove.rectTransform.offsetMax = new Vector2(-10, 8);
-            timerGroove.raycastTarget = false;
-            timerFill = Ui.Box(timerGroove.transform, "TimerFill", Ui.Gold, 2);
-            timerFill.rectTransform.Fill();
+            // 가운데 위: TURN · 큰 숫자 · 단계 알약
+            Kit.Label(battleLayer, "TURN", 14, Kit.Dim, TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Shadow, spacing: 45)
+                .rectTransform.At(0.5f, 1, 0, -26, 200, 20);
+            turnLabel = Kit.Label(battleLayer, "1", 56, Color.white, TextAlignmentOptions.Center, Kit.Face.Title);
+            turnLabel.rectTransform.At(0.5f, 1, 0, -70, 200, 64);
+            phasePill = Ui.Rect(battleLayer, "Phase").gameObject.AddComponent<Image>();
+            phasePill.sprite = KitArt.Draw("hexpill", 128, 100, pen => pen.Fill(1f, 8, 0, 92, 0, 100, 50, 92, 100, 8, 100, 0, 50));
+            phasePill.raycastTarget = false;
+            phasePill.rectTransform.At(0.5f, 1, 0, -118, 140, 26);
+            phaseLabel = Kit.Label(phasePill.transform, "", 15, Ui.Hex("#0F2638"), TextAlignmentOptions.Center, look: Kit.Look.Plain);
+            phaseLabel.rectTransform.Fill();
+            SetPhase(L.T("battle.phase.plan"), false);
+
+            // 오른쪽 위: 남은 시간 고리 (하늘색, 5초 아래면 붉게) + 큰 숫자 + TIME
+            var ring = Ui.Rect(battleLayer, "Timer");
+            ring.TopRight(36, 17, 130, 130);
+            var back = ring.gameObject.AddComponent<Image>();
+            back.sprite = KitArt.Draw("timerDisc", 128, 100, pen => pen.Fill(1f, Disc(50, 50, 46)));
+            back.color = Kit.Night.WithAlpha(0.6f);
+            back.raycastTarget = false;
+            var groove = Ui.Rect(ring, "Groove").gameObject.AddComponent<Image>();
+            groove.sprite = KitArt.Draw("timerRing", 160, 100, pen => pen.Width(4).Circle(50, 50, 45));
+            groove.color = Kit.Edge.WithAlpha(0.22f);
+            groove.raycastTarget = false;
+            groove.rectTransform.Fill();
+            timerFill = Ui.Rect(ring, "Fill").gameObject.AddComponent<Image>();
+            timerFill.sprite = groove.sprite;
             timerFill.type = Image.Type.Filled;
-            timerFill.fillMethod = Image.FillMethod.Horizontal;
-            timerFill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            timerFill.fillMethod = Image.FillMethod.Radial360;
+            timerFill.fillOrigin = (int)Image.Origin360.Top;
+            timerFill.fillClockwise = false;
+            timerFill.color = Kit.Cyan;
             timerFill.raycastTarget = false;
-
-            // TIME: 오른쪽 큰 숫자 (괴밀아)
-            var timeCaption = Ui.Label(battleLayer, "TIME", Ui.Small, Ui.Gold, TextAnchor.LowerRight, bold: true);
-            timeCaption.rectTransform.TopRight(40, 386, 200, 22);
-            timeCaption.AddShadow(0.7f, 1);
-            timerLabel = Ui.Number(battleLayer, "20", 64, Ui.Memo, TextAnchor.UpperRight);
-            timerLabel.rectTransform.TopRight(36, 404, 240, 70);
-            timerLabel.AddOutline(0.8f, 2);
-
-            // 오른쪽 위: 설정 단추, 속성 상성 바퀴
-            var menu = Ui.FrameButton(battleLayer, "≡", Ui.H3, OpenPause, out _);
-            ((RectTransform)menu.transform).TopRight(24, 24, 44, 44);
+            timerFill.rectTransform.Fill();
+            timerLabel = Kit.Label(ring, "20", 52, Color.white, TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Glow);
+            timerLabel.rectTransform.Fill();
+            Kit.Label(battleLayer, "TIME", 13, Kit.Dim, TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Shadow, spacing: 40)
+                .rectTransform.TopRight(36, 152, 130, 20);
             BuildElementWheel();
         }
 
-        /// <summary>속성 상성 바퀴: 다섯 속성 글자를 둥글게. 고른 대상의 속성은 흰 테, 그것에 강한 속성은 밝게 커진다.</summary>
+        /// <summary>다각형으로 쓴 원 (Pen.Fill용 좌표 배열).</summary>
+        private static float[] Disc(float cx, float cy, float r)
+        {
+            var points = new float[64 * 2];
+            for (int i = 0; i < 64; i++)
+            {
+                float a = i / 64f * Mathf.PI * 2;
+                points[i * 2] = cx + r * Mathf.Cos(a);
+                points[i * 2 + 1] = cy + r * Mathf.Sin(a);
+            }
+            return points;
+        }
+
+        /// <summary>가운데 위 단계 알약: 카드 고르기 · 공개는 하늘색, 적 행동은 붉은색.</summary>
+        private void SetPhase(string text, bool danger)
+        {
+            if (phaseLabel == null)
+                return;
+            phaseLabel.text = text;
+            phaseLabel.color = danger ? Color.white : Ui.Hex("#0F2638");
+            phasePill.color = danger ? Ui.Hex("#B42A22") : Ui.Hex("#7CC4E2");
+            phasePill.rectTransform.sizeDelta = new Vector2(Kit.Width(phaseLabel) + 44, 26);
+        }
+
+        /// <summary>
+        /// 속성 상성 고리 (시간 왼쪽): 점선 원 위에 화 · 풍 · 빙, 가운데에 광 · 암. 아래에 「화 › 풍 › 빙 › 화 · 광 ⇄ 암」.
+        /// 고른 대상의 속성은 흰 테, 그것에 강한 속성은 커지며 빛난다.
+        /// </summary>
         private void BuildElementWheel()
         {
             wheelGlyphs.Clear();
             elementWheel = Ui.Rect(battleLayer, "ElementWheel");
-            elementWheel.TopRight(80, 14, 96, 96);
-            var back = Ui.Circle(elementWheel, "Back", Ui.Ink.WithAlpha(0.6f));
-            Art.TryApply(back, "UI/ui_element_wheel", Color.white);
-            back.rectTransform.Fill();
-            back.raycastTarget = false;
-            var elements = new[] { Element.Fire, Element.Wind, Element.Ice, Element.Light, Element.Dark };
-            for (int i = 0; i < elements.Length; i++)
+            elementWheel.TopRight(186, 22, 116, 116);
+            var dash = Ui.Rect(elementWheel, "Ring").gameObject.AddComponent<Image>();
+            dash.sprite = KitArt.Draw("wheelRing", 128, 100, pen =>
             {
-                float angle = Mathf.PI / 2 - i * Mathf.PI * 2 / elements.Length;
-                var glyph = Ui.Circle(elementWheel, elements[i].ToString(), Ui.ElementColor(elements[i]));
-                glyph.rectTransform.At(0.5f, 0.5f, Mathf.Cos(angle) * 32, Mathf.Sin(angle) * 32, 26, 26);
-                glyph.raycastTarget = false;
-                var ring = Ui.Rect(glyph.transform, "Ring").gameObject.AddComponent<Image>();
-                ring.sprite = UiSprites.Ring(6);
-                ring.color = Color.white.WithAlpha(0);
-                ring.rectTransform.Fill(inset: -3);
-                ring.raycastTarget = false;
-                var letter = Ui.Number(glyph.transform, CardText.ElementGlyph(elements[i]), 12, Color.white, TextAnchor.MiddleCenter);
-                letter.AddOutline(0.7f, 1);
-                wheelGlyphs[elements[i]] = glyph.rectTransform;
+                pen.Width(1.2f);
+                for (int i = 0; i < 24; i++)
+                {
+                    float a0 = i / 24f * Mathf.PI * 2, a1 = a0 + Mathf.PI / 24;
+                    pen.Line(50 + 36 * Mathf.Cos(a0), 50 + 36 * Mathf.Sin(a0), 50 + 36 * Mathf.Cos(a1), 50 + 36 * Mathf.Sin(a1));
+                }
+            });
+            dash.color = Kit.Edge.WithAlpha(0.5f);
+            dash.raycastTarget = false;
+            dash.rectTransform.Fill();
+            var spots = new (Element element, Vector2 at, float size)[]
+            {
+                (Element.Fire, new Vector2(0, 41), 32), (Element.Wind, new Vector2(36, -21), 32), (Element.Ice, new Vector2(-36, -21), 32),
+                (Element.Light, new Vector2(-12, 2), 24), (Element.Dark, new Vector2(12, 2), 24),
+            };
+            foreach (var (element, at, size) in spots)
+            {
+                var holder = Ui.Rect(elementWheel, element.ToString());
+                holder.At(0.5f, 0.5f, at.x, at.y, size, size);
+                var glow = Ui.Rect(holder, "Ring").gameObject.AddComponent<Image>();
+                glow.sprite = KitArt.Glow;
+                glow.color = Color.clear;
+                glow.raycastTarget = false;
+                glow.rectTransform.At(0.5f, 0.5f, 0, 0, size * 2.2f, size * 2.2f);
+                var icon = Ui.Icon(holder, $"Icons/icon_element_{Ui.ElementKey(element)}", size);
+                if (icon != null)
+                    icon.rectTransform.Fill();
+                else
+                    Kit.Label(holder, CardText.ElementGlyph(element), 15, Ui.ElementColor(element), TextAlignmentOptions.Center, Kit.Face.Bold).rectTransform.Fill();
+                holder.gameObject.AddComponent<CanvasGroup>();
+                wheelGlyphs[element] = holder;
             }
+            Kit.Label(battleLayer, L.T("battle.wheelCaption"), 13, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Shadow)
+                .rectTransform.TopRight(186, 142, 300, 20);
         }
 
         /// <summary>어떤 속성에 강한지 (화 → 풍 → 빙 → 화, 광 ⇄ 암).</summary>
@@ -759,18 +802,18 @@ namespace ChainKnights.Client.Battle
         {
             if (elementWheel == null || session == null)
                 return;
-            var enemy = enemyTarget.Side == BattleSide.Enemy && enemyTarget.Index >= 0 ? session.Enemies[enemyTarget.Index] : null;
+            // 무리가 바뀌는 사이에는 대상이 지금 무리에 없을 수 있다
+            var enemy = enemyTarget.Side == BattleSide.Enemy && enemyTarget.Index >= 0 && enemyTarget.Index < session.Enemies.Count ? session.Enemies[enemyTarget.Index] : null;
             Element? target = enemy?.Element;
             Element? strong = target.HasValue ? StrongAgainst(target.Value) : (Element?)null;
             foreach (var pair in wheelGlyphs)
             {
                 bool isTarget = target == pair.Key;
                 bool isStrong = strong == pair.Key;
-                pair.Value.localScale = Vector3.one * (isStrong ? 1.3f : isTarget ? 1.1f : 0.85f);
-                var image = pair.Value.GetComponent<Image>();
-                image.color = Ui.ElementColor(pair.Key).WithAlpha(isStrong || isTarget ? 1f : 0.45f);
-                var ring = pair.Value.Find("Ring").GetComponent<Image>();
-                ring.color = isStrong ? Ui.GoldHi : isTarget ? Color.white.WithAlpha(0.9f) : Color.clear;
+                pair.Value.localScale = Vector3.one * (isStrong ? 1.3f : isTarget ? 1.08f : 0.9f);
+                pair.Value.GetComponent<CanvasGroup>().alpha = isStrong || isTarget || !target.HasValue ? 1f : 0.45f;
+                var glow = pair.Value.Find("Ring").GetComponent<Image>();
+                glow.color = isStrong ? Kit.Gold.WithAlpha(0.85f) : isTarget ? Color.white.WithAlpha(0.45f) : Color.clear;
             }
         }
 
@@ -800,6 +843,7 @@ namespace ChainKnights.Client.Battle
                 var labels = Ui.Rect(enemyArea, "Labels").Fill();
                 foreach (var piece in pieces.Values)
                     piece.LiftLabels(labels);
+                BuildBossBar();
                 return;
             }
 
@@ -812,15 +856,111 @@ namespace ChainKnights.Client.Battle
                     name += " " + (char)('A' + enemies.Take(i).Count(e => e.Name == enemy.Name));
                 var color = Color.Lerp(Ui.ElementColor(enemy.Element), Ui.Ink, 0.3f);
                 var tint = Color.Lerp(Color.white, Ui.ElementColor(enemy.Element), 0.45f);
-                AddPiece(i, -1, name, color, "Enemies/enemy_golem", tint, new Vector2((i - (enemies.Count - 1) / 2f) * 320, -55), 240, 240);
+                AddPiece(i, -1, name, color, "Enemies/enemy_golem", tint, new Vector2((i - (enemies.Count - 1) / 2f) * 320, -55), 240, 240, element: enemy.Element);
+            }
+            BuildBossBar();
+        }
+
+        /// <summary>
+        /// 적이 하나뿐이면 (기사 · 레이드) 위 가운데에 긴 보스 막대: 이름 · BOSS · 남은 % · 굵은 붉은 막대(흰 잔상), 그 아래 부위 막대.
+        /// 그림 옆 이름표는 숨긴다. 무리가 바뀌면 다시 그린다.
+        /// </summary>
+        private void BuildBossBar()
+        {
+            if (bossBar != null)
+                Destroy(bossBar.gameObject);
+            bossBar = null;
+            bossParts.Clear();
+            if (session.Enemies.Count != 1)
+                return;
+            var boss = session.Enemies[0];
+            foreach (var piece in pieces.Values)
+                piece.HideLabels();
+
+            const float w = 880;
+            bossBar = Ui.Rect(battleLayer, "BossBar");
+            bossBar.At(0.5f, 1, 0, -192, w, 100);
+            var icon = Ui.Icon(bossBar, $"Icons/icon_element_{Ui.ElementKey(boss.Element)}", 29);
+            if (icon != null)
+                icon.rectTransform.TopLeft(0, 4, 29, 29);
+            var name = Kit.Label(bossBar, boss.Name, 26, Kit.Text);
+            name.rectTransform.TopLeft(38, 0, 600, 38);
+            Kit.Label(bossBar, "BOSS", 14, Kit.Gold, face: Kit.Face.Title, look: Kit.Look.Shadow, spacing: 36)
+                .rectTransform.TopLeft(38 + Kit.Width(name) + 14, 8, 140, 26);
+            bossPct = Kit.Label(bossBar, "", 26, Color.white, TextAlignmentOptions.MidlineRight, Kit.Face.Title);
+            bossPct.rectTransform.TopRight(0, 0, 160, 38);
+            bossGhost = Bar(bossBar, 0, 42, w, 14, Ui.Hex("#E2735A"));
+            float x = 0;
+            foreach (var part in boss.Parts)
+            {
+                var tag = Kit.Label(bossBar, "PART", 12, Ui.Hex("#0F2638"), TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Plain, spacing: 20);
+                var tagBack = Ui.Rect(bossBar, "PartTag").gameObject.AddComponent<Image>();
+                tagBack.color = Kit.Cyan;
+                tagBack.raycastTarget = false;
+                tagBack.rectTransform.TopLeft(x, 66, 54, 18);
+                tag.transform.SetParent(tagBack.transform, false);
+                tag.rectTransform.Fill();
+                Kit.Label(bossBar, part.Name, 16, Kit.Text, look: Kit.Look.Shadow).rectTransform.TopLeft(x + 60, 62, 160, 26);
+                var label = Kit.Label(bossBar, "", 15, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Shadow);
+                label.rectTransform.TopLeft(x + 60, 62, 200, 26);
+                var bar = Bar(bossBar, x, 90, 264, 5, Ui.Hex("#E2735A"));
+                bossParts.Add((part.Index, bar, label));
+                x += 300;
+            }
+        }
+
+        /// <summary>얇은 막대 (검은 길 · 옅은 테두리 · 흰 잔상 · 색 채움). 잔상 막대를 돌려준다.</summary>
+        private static GhostBar Bar(Transform parent, float x, float y, float w, float h, Color color)
+        {
+            var track = Ui.Rect(parent, "Bar").gameObject.AddComponent<Image>();
+            track.color = Color.black.WithAlpha(0.6f);
+            track.raycastTarget = false;
+            track.rectTransform.TopLeft(x, y, w, h);
+            var edge = Ui.Rect(track.transform, "Edge").gameObject.AddComponent<Image>();
+            edge.sprite = KitArt.Outline(Mathf.RoundToInt(w) + 2, Mathf.RoundToInt(h) + 2, 0.5f, 1);
+            edge.color = Color.white.WithAlpha(0.25f);
+            edge.raycastTarget = false;
+            edge.rectTransform.Fill(inset: -1);
+            var ghost = Ui.Rect(track.transform, "Ghost").gameObject.AddComponent<Image>();
+            ghost.color = Color.white.WithAlpha(0.85f);
+            ghost.raycastTarget = false;
+            var fill = Ui.Rect(track.transform, "Fill").gameObject.AddComponent<Image>();
+            fill.color = color;
+            fill.raycastTarget = false;
+            foreach (var r in new[] { ghost.rectTransform, fill.rectTransform })
+            {
+                r.anchorMin = Vector2.zero;
+                r.anchorMax = Vector2.one;
+                r.offsetMin = r.offsetMax = Vector2.zero;
+            }
+            var bar = track.gameObject.AddComponent<GhostBar>();
+            bar.Fill = fill.rectTransform;
+            bar.Ghost = ghost.rectTransform;
+            return bar;
+        }
+
+        private void RefreshBossBar()
+        {
+            if (bossBar == null || session.Enemies.Count != 1 || shownEnemyHp.Length != 1)
+                return;
+            var boss = session.Enemies[0];
+            float ratio = Mathf.Clamp01(shownEnemyHp[0] / (float)boss.MaxHp);
+            bossGhost.Set(ratio);
+            bossPct.text = $"{Mathf.CeilToInt(ratio * 100)}%";
+            foreach (var (part, bar, label) in bossParts)
+            {
+                var p = boss.Parts[part];
+                int hp = shownPartHp[0][part];
+                bar.Set(Mathf.Clamp01(hp / (float)p.MaxHp));
+                label.text = hp <= 0 ? L.T("widget.destroyed") : $"{hp:N0} / {p.MaxHp:N0}";
             }
         }
 
         /// <summary>적 그림 하나를 놓는다. center는 그림(Shape)의 중심 위치 (적 구역 중심 기준).</summary>
         private void AddPiece(int enemyIndex, int partIndex, string name, Color color, string art, Color artTint, Vector2 center, float w, float h,
-            bool flip = false, LabelSide side = LabelSide.Above, float tokensAt = 0.5f)
+            bool flip = false, LabelSide side = LabelSide.Above, float tokensAt = 0.5f, Element? element = null)
         {
-            var piece = PieceWidget.Build(enemyArea, name, color, art, artTint, w, h, () => OnPieceClicked(enemyIndex, partIndex), flip, side, tokensAt);
+            var piece = PieceWidget.Build(enemyArea, name, color, art, artTint, w, h, () => OnPieceClicked(enemyIndex, partIndex), flip, side, tokensAt, element);
             if (partIndex < 0)
                 piece.DestroyedText = "쓰러짐";
             // 위젯 바닥에서 그림 중심까지 h/2, 위젯 높이는 h+70이라 그림 중심은 위젯 중심보다 35 아래에 있다.
@@ -835,25 +975,30 @@ namespace ChainKnights.Client.Battle
                 int index = i;
                 var arthur = session.Arthurs[i];
                 var widget = PartyWidget.Build(battleLayer, arthur, i == Me, () => OnPartyClicked(index));
-                float y = -158 - i * 104;
-                widget.Root.At(0, 1, 24 + 150, y, 300, 92);
+                // 목업 ①: 왼쪽 위 파티 줄 (1.2배), 줄 사이 17
+                widget.Root.TopLeft(26, 124 + i * (PartyWidget.Height + 17), PartyWidget.Width, PartyWidget.Height);
                 party.Add(widget);
-                // 아군 위의 숫자는 카드 글자를 가리지 않게 카드 오른쪽 바깥에서 떠오른다.
+                // 아군 위의 숫자는 줄 오른쪽 바깥에서 떠오른다.
                 var floatAt = Ui.Rect(widget.Root, "FloatAt");
-                floatAt.At(1, 0.5f, 70, -10, 10, 10);
+                floatAt.At(1, 0.5f, 70, 0, 10, 10);
                 partyFloatAt.Add(floatAt);
 
-                // 신호 말풍선: 등록증 오른쪽에서 왼쪽을 가리킨다 (괴밀아의 "상단 갑니다").
-                var note = Ui.Bubble(battleLayer, "Bubble");
-                note.rectTransform.At(0, 1, 336 + 104, y + 12, 208, 54);
-                note.AddShadow(0.45f, 3);
+                // 신호: 줄 오른쪽 아래의 작은 띠 (하늘색 왼쪽 선 + 아이콘 + 글자). 아군이 낸 카드는 보이지 않고 신호만 보인다.
+                var note = Ui.Rect(widget.Root, "Signal").gameObject.AddComponent<Image>();
+                note.sprite = KitArt.Fade((0, 0.95f), (1, 0.55f));
+                note.color = Ui.Hex("#122038");
+                note.raycastTarget = false;
+                note.rectTransform.BottomRight(0, 4, 170, 24);
+                var edge = Ui.Rect(note.transform, "Edge").gameObject.AddComponent<Image>();
+                edge.color = Kit.Cyan;
+                edge.raycastTarget = false;
+                edge.rectTransform.TopLeft(0, 0, 2, 24);
                 var icon = Ui.Rect(note.transform, "Icon").gameObject.AddComponent<Image>();
-                icon.rectTransform.At(0, 0.5f, 24, 2, 24, 24);
+                icon.rectTransform.TopLeft(6, 3, 18, 18);
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
-                var text = Ui.Label(note.transform, "", Ui.Small, Ui.Hex("#2B2A30"), TextAnchor.MiddleLeft, bold: true);
-                text.rectTransform.offsetMin = new Vector2(42, 4);
-                text.rectTransform.offsetMax = new Vector2(-8, 0);
+                var text = Kit.Label(note.transform, "", 15, Ui.Hex("#EAF8FF"), look: Kit.Look.Plain);
+                text.rectTransform.TopLeft(28, 0, 140, 24);
                 note.gameObject.SetActive(false);
                 bubbles.Add(note.rectTransform);
                 bubbleLabels.Add(text);
@@ -863,36 +1008,33 @@ namespace ChainKnights.Client.Battle
 
         private void BuildLog()
         {
-            // 모험 일지: 평소에는 마지막 한 줄만 보이는 탭, 누르면 양피지 전체가 펼쳐진다.
+            // 일지: 평소에는 시간 아래 오른쪽 정렬 한 줄 + 사라지는 실선, 누르면(Tab) 유리 판에 지난 줄이 펼쳐진다.
             journalCompact = Ui.Rect(battleLayer, "JournalTab");
-            journalCompact.TopRight(24, 110, 300, 40);
-            var tabPlate = Ui.Plate(journalCompact, "Plate", 0.9f, 5);
-            tabPlate.rectTransform.Fill();
-            var tabTitle = Ui.Label(tabPlate.transform, L.T("battle.journal"), Ui.Caption, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
-            tabTitle.rectTransform.Inset(12, 0, 0, 0);
-            journalLast = Ui.Label(tabPlate.transform, "", Ui.Caption, Ui.Text, TextAnchor.MiddleLeft);
-            journalLast.rectTransform.Inset(46, 0, 28, 0);
-            journalLast.horizontalOverflow = HorizontalWrapMode.Overflow;
-            journalLast.gameObject.AddComponent<RectMask2D>();
-            var arrow = Ui.Label(tabPlate.transform, "▾", Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
-            arrow.rectTransform.Inset(0, 0, 10, 0);
-            Ui.MakeButton(tabPlate, ToggleJournal, null, 1.02f);
+            journalCompact.TopRight(36, 182, 420, 30);
+            var hit = journalCompact.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            journalLast = Kit.Label(journalCompact, "", 16, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Shadow);
+            journalLast.rectTransform.Fill();
+            journalLast.overflowMode = TextOverflowModes.Ellipsis;
+            Kit.Hairline(journalCompact, 0, 30, 420, 0.45f, toRight: false);
+            var press = journalCompact.gameObject.AddComponent<KitPress>();
+            press.Label = journalLast;
+            press.Rest = Kit.Dim;
+            press.Run = ToggleJournal;
 
             journalFull = Ui.Rect(battleLayer, "Journal");
-            journalFull.TopRight(24, 156, 300, 300);
-            var paper = Ui.PaperBox(journalFull, "Paper", 4);
-            paper.rectTransform.Fill();
-            paper.raycastTarget = false;
-            paper.color = paper.color.WithAlpha(0.96f);
-            paper.AddShadow(0.5f, 4);
-            var title = Ui.Heading(paper.transform, L.T("battle.journalFull"), Ui.Body, Ui.PaperInk, TextAnchor.UpperLeft);
-            title.rectTransform.TopLeft(18, 12, 200, 22);
-            Ui.Rule(paper.transform, 18, 40, 264, Ui.Hex("#C9B48A"));
-            var page = Ui.Rect(paper.transform, "Page");
-            page.Inset(18, 14, 14, 48);
+            journalFull.TopRight(36, 222, 420, 340);
+            var panel = Kit.Glass(journalFull, "Panel", 420, 340);
+            panel.color = Ui.Hex("#0C1424").WithAlpha(0.9f);
+            panel.rectTransform.Fill();
+            Kit.Label(panel.transform, L.T("battle.journalFull"), 20, Kit.Cyan).rectTransform.TopLeft(18, 10, 300, 30);
+            Kit.Hairline(panel.transform, 18, 44, 384, 0.4f);
+            var page = Ui.Rect(panel.transform, "Page");
+            page.Inset(18, 12, 14, 54);
             page.gameObject.AddComponent<RectMask2D>();
-            logLabel = Ui.Label(page, "", 13, Ui.PaperInk, TextAnchor.LowerLeft);
-            logLabel.lineSpacing = 1.15f;
+            logLabel = Kit.Label(page, "", 15, Kit.Text, TextAlignmentOptions.BottomLeft, look: Kit.Look.Plain);
+            logLabel.textWrappingMode = TextWrappingModes.Normal;
+            logLabel.rectTransform.Fill();
             journalFull.gameObject.SetActive(journalOpen);
         }
 
@@ -905,58 +1047,60 @@ namespace ChainKnights.Client.Battle
 
         private void BuildControls()
         {
-            // 손패
+            // 손패 (카드 앞면은 그대로, 0.86배): 목업 ①의 아래 가운데에서 조금 왼쪽
             handArea = Ui.Rect(battleLayer, "Hand");
-            handArea.At(0.5f, 0, -80, 282, 1200, 340);
+            handArea.At(0.5f, 0, -150, 252, 1200, 340);
+            handArea.localScale = Vector3.one * HandScale;
             handGroup = handArea.gameObject.AddComponent<CanvasGroup>();
 
             // 손패 위 효과 설명: 카드에 마우스를 올리면 전문이 뜬다 (카드에는 숫자만 있으므로).
-            var hintPlate = Ui.Plate(battleLayer, "HandHint", 0.94f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.6f));
-            hintPlate.rectTransform.At(0.5f, 0, -80, 524, 720, 44);
-            hintPlate.raycastTarget = false;
-            handHint = Ui.Label(hintPlate.transform, "", Ui.Small, Ui.Text, TextAnchor.MiddleCenter, bold: true);
-            handHint.rectTransform.Fill(inset: 6);
+            var hintPlate = Kit.Fade(battleLayer, "HandHint", Kit.Night, (0, 0), (0.12f, 0.92f), (0.88f, 0.92f), (1, 0));
+            hintPlate.rectTransform.At(0.5f, 0, -150, 566, 900, 44);
+            Kit.Fade(hintPlate.transform, "Top", Kit.Cyan, (0, 0), (0.2f, 0.6f), (0.8f, 0.6f), (1, 0)).rectTransform.TopLeft(0, 0, 900, 1);
+            handHint = Kit.Label(hintPlate.transform, "", 18, Kit.Text, TextAlignmentOptions.Center, look: Kit.Look.Plain);
+            handHint.rectTransform.Fill();
             handHintGroup = hintPlate.gameObject.AddComponent<CanvasGroup>();
             handHintGroup.alpha = 0;
 
             var controls = Ui.Rect(battleLayer, "Controls").Fill();
             controlsGroup = controls.gameObject.AddComponent<CanvasGroup>();
+            // 고르는 동안만 보이는 것 (코스트 · 신호 · 확정 · 패스): 공개 연출 중에는 통째로 숨긴다
+            var actions = Ui.Rect(controls, "Actions").Fill();
+            actionsGroup = actions.gameObject.AddComponent<CanvasGroup>();
 
-            // 왼쪽 아래: 내 아서 얼굴 + 큰 HP 숫자 (괴밀아)
+            // 왼쪽 아래: 내 반신 + 이름 + 큰 HP (Cinzel, 초록 → 노랑 → 빨강)
             var me = session.Arthurs[Me];
             BuildCharacterHud(controls);
-            var myName = Ui.Label(controls, me.Name, Ui.Small, Ui.GoldHi, TextAnchor.LowerLeft, bold: true);
-            myName.text = $"{Ui.CharacterName(me.Job)} · {CardText.JobName(me.Job)}";
-            myName.rectTransform.BottomLeft(24, 404, 280, 20);
-            myName.AddShadow(0.7f, 1);
-            myHpLabel = Ui.Number(controls, "", 40, Ui.Memo, TextAnchor.LowerLeft);
-            myHpLabel.rectTransform.BottomLeft(24, 88, 280, 48);
-            myHpLabel.AddOutline(0.8f, 2);
-            var myBar = Ui.Rect(controls, "MyHp");
-            myBar.BottomLeft(24, 72, 280, 12);
-            myHpFill = Ui.Bar(myBar, Ui.HpGreen);
-            deckLabel = Ui.Label(controls, "", Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
-            deckLabel.rectTransform.BottomLeft(24, 44, 280, 18);
-            var keyHint = Ui.Label(controls, L.T("battle.keys"), Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleLeft);
-            keyHint.rectTransform.BottomLeft(40, 28, 520, 18);
+            var myName = Kit.Label(controls, $"{L.T("hero." + Ui.JobKey(me.Job))} · {CardText.JobName(me.Job)}", 18, Kit.Gold, look: Kit.Look.Shadow);
+            myName.rectTransform.BottomLeft(30, 136, 280, 26);
+            myHpLabel = Kit.Label(controls, "", 46, Kit.Hp, face: Kit.Face.Title);
+            myHpLabel.rectTransform.BottomLeft(26, 74, 360, 58);
+            var myBar = Ui.Rect(controls, "MyHp").gameObject.AddComponent<Image>();
+            myBar.color = Kit.Edge.WithAlpha(0.18f);
+            myBar.raycastTarget = false;
+            myBar.rectTransform.BottomLeft(30, 66, 300, 6);
+            myHpFill = Ui.Rect(myBar.transform, "Fill").gameObject.AddComponent<Image>();
+            myHpFill.color = Kit.Hp;
+            myHpFill.raycastTarget = false;
+            myHpFill.rectTransform.anchorMin = Vector2.zero;
+            myHpFill.rectTransform.anchorMax = Vector2.one;
+            myHpFill.rectTransform.offsetMin = myHpFill.rectTransform.offsetMax = Vector2.zero;
+            deckLabel = Kit.Label(controls, "", 15, Kit.Dim, look: Kit.Look.Shadow);
+            deckLabel.textWrappingMode = TextWrappingModes.Normal;
+            deckLabel.rectTransform.BottomLeft(300, 140, 90, 44);
 
-            // 아래 가운데: COST n / m + 주화 열
-            costLabel = Ui.Number(controls, "", Ui.H3, Ui.GoldHi, TextAnchor.MiddleLeft);
-            costLabel.rectTransform.BottomLeft(600, 40, 180, 32);
-            coinRow = Ui.Rect(controls, "Coins");
-            coinRow.anchorMin = coinRow.anchorMax = new Vector2(0, 0);
-            coinRow.pivot = new Vector2(0, 0.5f);
-            coinRow.anchoredPosition = new Vector2(790, 56);
-            coinRow.sizeDelta = new Vector2(400, 36);
-            var row = coinRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            row.spacing = 3;
-            row.childAlignment = TextAnchor.MiddleLeft;
-            row.childControlWidth = row.childControlHeight = false;
-            row.childForceExpandWidth = row.childForceExpandHeight = false;
+            // 손패 위 왼쪽: COST + 마름모 보석 + 남은 / 전체
+            Kit.Label(actions, "COST", 16, Kit.Dim, face: Kit.Face.Title, look: Kit.Look.Shadow, spacing: 20).rectTransform.TopLeft(422, 566, 100, 30);
+            coinRow = Ui.Rect(actions, "Coins");
+            coinRow.TopLeft(500, 566, 300, 30);
+            costLabel = Kit.Label(actions, "", 24, Color.white, face: Kit.Face.Title);
+            costLabel.rectTransform.TopLeft(522, 564, 300, 34);
 
-            // 신호: 아이콘 + 글자 칩 2×3 (오른쪽 아래, 확정 왼쪽)
-            signalHeader = Ui.Label(controls, "", Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
-            signalHeader.rectTransform.BottomRight(160, 304, 316, 22);
+            // 오른쪽 아래: 신호 (비스듬한 남색 띠 2×3) + 결정 (붉은 확정, 남색 패스)
+            // 첫 전투 안내가 가리킬 자리 (신호 묶음)
+            Ui.Rect(actions, "SignalArea").BottomRight(283, 92, 396, 186);
+            signalHeader = Kit.Label(actions, "", 14, Kit.Dim, face: Kit.Face.Title, look: Kit.Look.Shadow, spacing: 30);
+            signalHeader.rectTransform.BottomRight(283, 248, 396, 24);
             var signals = new[]
             {
                 (SignalKind.Attack, L.T("signal.attack")), (SignalKind.NeedDefense, L.T("signal.defense")), (SignalKind.NeedHeal, L.T("signal.heal")),
@@ -965,24 +1109,52 @@ namespace ChainKnights.Client.Battle
             for (int i = 0; i < signals.Length; i++)
             {
                 var kind = signals[i].Item1;
-                var chip = Ui.FrameButton(controls, signals[i].Item2, Ui.Small, () => SendMySignal(kind), out var chipLabel);
-                ((RectTransform)chip.transform).BottomRight(160 + (1 - i % 2) * 158, 252 - (i / 2) * 48, 150, 42);
-                var icon = Ui.Icon(chip.transform, SignalIcon(kind), 24);
+                var band = Ui.Rect(actions, "Signal").gameObject.AddComponent<Image>();
+                band.sprite = KitArt.Chevron(194, 43, 14, (0, 0.92f), (1, 0.45f));
+                band.color = Ui.Hex("#122038");
+                band.rectTransform.BottomRight(283 + (1 - i % 2) * 202, 194 - (i / 2) * 51, 194, 43);
+                Kit.Fade(band.transform, "Top", Kit.Edge, (0, 0.45f), (1, 0)).rectTransform.TopLeft(14, 0, 180, 1);
+                var icon = Ui.Icon(band.transform, SignalIcon(kind), 24);
                 if (icon != null)
-                {
-                    icon.rectTransform.At(0, 0.5f, 22, 0, 24, 24);
-                    chipLabel.alignment = TextAnchor.MiddleLeft;
-                    chipLabel.rectTransform.offsetMin = new Vector2(40, 4);
-                }
-                signalButtons.Add(chip);
+                    icon.rectTransform.At(0, 0.5f, 38, 0, 24, 24);
+                Kit.Label(band.transform, signals[i].Item2, 17, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(58, 0, 136, 43);
+                var button = Ui.MakeButton(band, () => SendMySignal(kind), null, 1.02f, sound: false);
+                var colors = button.colors;
+                colors.highlightedColor = colors.selectedColor = new Color(1.6f, 1.9f, 2.2f, 1);
+                colors.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
+                button.colors = colors;
+                signalButtons.Add(button);
             }
 
-            // 둥근 패스(파랑)와 확정(빨강)
-            confirmButton = Ui.RoundButton(controls, L.T("battle.confirm"), 34, Ui.Wax, Confirm, out confirmLabel);
-            ((RectTransform)confirmButton.transform).BottomRight(44, 84, 150, 150);
-            passButton = Ui.RoundButton(controls, L.T("battle.pass"), Ui.Body, Ui.Hex("#2F6FB5"), Pass, out _);
-            ((RectTransform)passButton.transform).BottomRight(44, 254, 92, 92);
+            // 확정: 붉은 밀랍색 띠 (규칙 VIII), 패스: 남색 띠
+            var go = Ui.Rect(actions, "Confirm").gameObject.AddComponent<Image>();
+            go.sprite = KitArt.Chevron(264, 77, 28, (0, 0.9f), (1, 1));
+            go.color = Kit.Wax;
+            go.rectTransform.BottomRight(0, 154, 264, 77);
+            Kit.Fade(go.transform, "Top", Color.white, (0, 0.6f), (1, 0.2f)).rectTransform.TopLeft(28, 0, 236, 1);
+            confirmLabel = Kit.Label(go.transform, L.T("battle.confirm"), 34, Color.white, face: Kit.Face.Bold);
+            confirmLabel.rectTransform.TopLeft(62, 0, 130, 77);
+            Kit.Label(go.transform, "ENTER", 14, Color.white.WithAlpha(0.8f), TextAlignmentOptions.MidlineRight, Kit.Face.Title, Kit.Look.Plain, spacing: 24)
+                .rectTransform.TopRight(30, 0, 100, 77);
+            confirmButton = Ui.MakeButton(go, Confirm, null, 1.02f);
+            var pass = Ui.Rect(actions, "Pass").gameObject.AddComponent<Image>();
+            pass.sprite = KitArt.Chevron(180, 50, 18, (0, 0.95f), (1, 0.95f));
+            pass.color = Ui.Hex("#122038");
+            pass.rectTransform.BottomRight(0, 94, 180, 50);
+            Kit.Label(pass.transform, L.T("battle.pass"), 19, Kit.Text, TextAlignmentOptions.Center, look: Kit.Look.Plain).rectTransform.TopLeft(18, 0, 162, 50);
+            passButton = Ui.MakeButton(pass, Pass, null, 1.02f);
+
+            // 맨 아래 키 안내줄 (누를 수도 있다). 실제 키는 HandleKeys가 받는다.
+            Kit.KeyActions(controls, null,
+                new Kit.KeyAction { Cap = "1~5", Label = L.T("battle.key.cards") },
+                new Kit.KeyAction { Cap = "Q" },
+                new Kit.KeyAction { Cap = "E", Label = L.T("battle.key.target"), Run = () => CycleTarget(1) },
+                new Kit.KeyAction { Cap = "Tab", Label = L.T("battle.key.journal"), Run = ToggleJournal },
+                new Kit.KeyAction { Cap = "Esc", Label = L.T("battle.key.menu"), Run = OpenPause },
+                new Kit.KeyAction { Cap = "Enter", Label = L.T("battle.confirm"), Primary = true, Run = Confirm });
         }
+
+        private const float HandScale = 0.86f;
 
         private static string SignalIcon(SignalKind kind)
         {
@@ -1031,14 +1203,16 @@ namespace ChainKnights.Client.Battle
                 bubble.gameObject.SetActive(false);
 
             Log(L.F("battle.turnLog", session.Turn, session.Cost));
+            SetPhase(L.T("battle.phase.plan"), false);
             SyncShown();
             RebuildIntents();
             RebuildHand();
             RefreshView();
             StartCoroutine(FadeGroup(handGroup, 1, 0.25f));
             StartCoroutine(FadeGroup(controlsGroup, 1, 0.25f));
+            StartCoroutine(FadeGroup(actionsGroup, 1, 0.25f));
             handGroup.interactable = controlsGroup.interactable = true;
-            StartCoroutine(Banner(L.F("battle.turnBanner", session.Turn), Ui.Gold, 0.45f, L.F("battle.costSub", session.Cost), small: true));
+            StartCoroutine(Banner(L.F("battle.turnBanner", session.Turn), Kit.Gold, 0.45f, L.F("battle.costSub", session.Cost), small: true));
             TutorialOnTurn(session.Turn);
         }
 
@@ -1083,9 +1257,9 @@ namespace ChainKnights.Client.Battle
             }
 
             timerFill.fillAmount = clockRunning ? Mathf.Clamp01(timeLeft / PlanSeconds) : 1f;
-            timerFill.color = clockRunning && timeLeft < 5 ? Ui.Wax : Ui.Gold;
+            timerFill.color = clockRunning && timeLeft < 5 ? Ui.Hex("#F07A6A") : Kit.Cyan;
             timerLabel.text = clockRunning ? Mathf.CeilToInt(Mathf.Max(timeLeft, 0)).ToString() : "…";
-            timerLabel.color = clockRunning && timeLeft < 5 ? Ui.Danger : Ui.Memo;
+            timerLabel.color = clockRunning && timeLeft < 5 ? Ui.Hex("#FFB4A8") : Color.white;
 
             HandleKeys();
             HandleGamepad();
@@ -1124,6 +1298,12 @@ namespace ChainKnights.Client.Battle
             }
             if (keyboard.enterKey.wasPressedThisFrame || (keyboard.spaceKey.wasPressedThisFrame && padCursor < 0))
                 Confirm();
+            if (keyboard.qKey.wasPressedThisFrame)
+                CycleTarget(-1);
+            if (keyboard.eKey.wasPressedThisFrame)
+                CycleTarget(1);
+            if (keyboard.tabKey.wasPressedThisFrame)
+                ToggleJournal();
         }
 
         private bool MyTurnLocked => resolving || session == null || session.Phase != BattlePhase.Planning
@@ -1157,6 +1337,8 @@ namespace ChainKnights.Client.Battle
             handGroup.interactable = controlsGroup.interactable = false;
             timerFill.fillAmount = 0;
             timerLabel.text = "";
+            SetPhase(L.T("battle.phase.reveal"), false);
+            ShowWarning(null);
             SyncShown();
             var events = session.ResolveTurn();
             StartCoroutine(PlayResolution(events));
@@ -1383,7 +1565,7 @@ namespace ChainKnights.Client.Battle
             }
             var signal = session.Signals[session.Signals.Count - 1];
             string text = SignalText(signal);
-            Log($"<color=#7A6A50>{session.Arthurs[index].Name} ▸ {text}</color>");
+            Log($"<color=#7A6A50>{session.Arthurs[index].Name} › {text}</color>");
 
             var bubble = bubbles[index];
             bubbleLabels[index].text = text;
@@ -1437,10 +1619,13 @@ namespace ChainKnights.Client.Battle
         {
             bool planning = session.Phase == BattlePhase.Planning && !resolving;
             for (int i = 0; i < party.Count; i++)
-                party[i].Refresh(session.Arthurs[i], shownArthurHp[i], Ready(i), planning, i == allyTarget);
+                party[i].Refresh(session.Arthurs[i], shownArthurHp[i], Ready(i), planning, i == allyTarget && allyTarget != Me);
 
             foreach (var pair in pieces)
             {
+                // 무리가 바뀌는 사이(전 무리의 그림이 아직 남아 있을 때)에는 지금 무리에 없는 적을 건너뛴다
+                if (pair.Key.enemy >= session.Enemies.Count || pair.Key.enemy >= shownEnemyHp.Length)
+                    continue;
                 var enemy = session.Enemies[pair.Key.enemy];
                 bool isTarget = planning && enemyTarget.Index == pair.Key.enemy && enemyTarget.Part == pair.Key.part;
                 if (pair.Key.part < 0)
@@ -1457,20 +1642,28 @@ namespace ChainKnights.Client.Battle
                 }
             }
 
-            turnLabel.text = $"TURN {session.Turn}";
+            turnLabel.text = session.Turn.ToString();
             if (waveLabel != null)
-                waveLabel.text = session.WaveCount > 1 ? L.F("battle.wave", session.Wave, session.WaveCount) : "";
+            {
+                var region = QuestCatalog.RegionOf(CurrentQuest);
+                string place = region != null ? region.Name : L.T("result.kind." + CurrentQuest.Kind.ToString().ToLowerInvariant());
+                waveLabel.text = session.WaveCount > 1 ? $"{place}  ·  WAVE {session.Wave} / {session.WaveCount}" : place;
+            }
             int remaining = session.Cost - PickedCost;
-            costLabel.text = $"COST  {remaining} / {session.Cost}";
             RebuildCoins(remaining, session.Cost);
             var me = session.Arthurs[Me];
-            deckLabel.text = L.F("battle.deckCount", me.DrawPileCount, me.DiscardCount);
-            myHpLabel.text = shownArthurHp[Me].ToString("N0");
-            Ui.SetBar(myHpFill, shownArthurHp[Me] / (float)me.MaxHp);
+            deckLabel.text = L.F("battle.deckCount", me.DrawPileCount, me.DiscardCount).Replace(" · ", "\n");
+            float myRatio = Mathf.Clamp01(shownArthurHp[Me] / (float)me.MaxHp);
+            var myColor = myRatio > 0.5f ? Kit.Hp : myRatio > 0.25f ? Ui.Hex("#E9D27A") : Ui.Hex("#F3A79C");
+            myHpLabel.text = $"{shownArthurHp[Me]:N0} <size=40%><color=#C9EEC2>/ {me.MaxHp:N0}</color></size>";
+            myHpLabel.color = myColor;
+            myHpFill.color = myColor;
+            myHpFill.rectTransform.anchorMax = new Vector2(myRatio, 1);
+            RefreshBossBar();
             RefreshCharacterHud();
             RefreshElementWheel();
             int signalsLeft = BattleRules.SignalsPerTurn - session.Signals.Count(s => s.ArthurIndex == Me);
-            signalHeader.text = L.F("battle.signals", signalsLeft);
+            signalHeader.text = $"SIGNAL  <color=#9FE1F7>{L.F("battle.signalsLeft", signalsLeft)}</color>";
 
             bool locked = MyTurnLocked;
             confirmButton.interactable = !locked;
@@ -1482,20 +1675,40 @@ namespace ChainKnights.Client.Battle
                 : L.T("battle.confirm");
         }
 
-        /// <summary>남은 코스트만큼 밝은 주화, 고른 카드에 쓴 만큼은 흐린 주화.</summary>
+        /// <summary>코스트: 마름모 보석 (남은 만큼 하늘색으로 차고, 고른 카드에 쓴 만큼은 테두리만) + 남은 / 전체.</summary>
         private void RebuildCoins(int remaining, int cost)
         {
             Ui.Clear(coinRow);
-            float size = cost > 8 ? 30 : 36;
+            float step = cost > 7 ? 26 : 34;
             for (int i = 0; i < cost; i++)
             {
-                Ui.Coin(coinRow, size, i < remaining);
+                bool on = i >= cost - remaining;
+                var gem = Kit.Diamond(coinRow, "Gem", on ? Ui.Hex("#BFEFFF") : Kit.Cyan.WithAlpha(0.9f), 19);
+                gem.rectTransform.anchorMin = gem.rectTransform.anchorMax = new Vector2(0, 0.5f);
+                gem.rectTransform.anchoredPosition = new Vector2(12 + i * step, 0);
+                if (!on)
+                {
+                    var hole = Kit.Diamond(gem.transform, "Hole", Kit.Night, 14);
+                    hole.rectTransform.localEulerAngles = Vector3.zero;
+                }
+                else
+                {
+                    var glow = Ui.Rect(gem.transform, "Glow").gameObject.AddComponent<Image>();
+                    glow.sprite = KitArt.Glow;
+                    glow.color = Kit.Cyan.WithAlpha(0.6f);
+                    glow.raycastTarget = false;
+                    glow.rectTransform.At(0.5f, 0.5f, 0, 0, 40, 40);
+                    glow.transform.SetAsFirstSibling();
+                }
             }
+            costLabel.text = $"{remaining} / {cost}";
+            costLabel.rectTransform.TopLeft(500 + 12 + cost * step + 4, 564, 200, 34);
         }
 
         /// <summary>적이 이번 턴에 할 행동을 부위 위에 꼬리표로 꽂는다. 전체 공격과 강화는 봉랍 테두리에 부위 발밑이 빛난다.</summary>
         private void RebuildIntents()
         {
+            EnemyAction warning = null;
             telegraphed.Clear();
             foreach (var piece in pieces.Values)
                 piece.ClearTokens();
@@ -1515,8 +1728,41 @@ namespace ChainKnights.Client.Battle
                     pieces[key].AddToken(IntentText(action, intent.TargetArthurIndex), strong);
                     if (strong)
                         telegraphed.Add(key);
+                    if (action.TargetsAll && warning == null)
+                        warning = action;
                 }
             }
+            ShowWarning(warning);
+        }
+
+        /// <summary>
+        /// 전체 공격 경고 띠 (목업 ③): 위 가운데 붉은 띠에 「! THIS TURN · 기술 이름 · 전체 공격 위력」.
+        /// 붉은색은 결정 버튼과 같은 계열이지만 띠 모양이 달라 헷갈리지 않는다. null이면 숨긴다.
+        /// </summary>
+        private void ShowWarning(EnemyAction action)
+        {
+            if (warnBand == null)
+            {
+                warnBand = Ui.Rect(battleLayer, "Warning");
+                warnBand.At(0.5f, 1, 0, -210, 1100, 50);
+                var band = warnBand.gameObject.AddComponent<Image>();
+                band.sprite = KitArt.Fade((0, 0), (0.18f, 0.94f), (0.82f, 0.94f), (1, 0));
+                band.color = Ui.Hex("#A01E1A");
+                band.raycastTarget = false;
+                foreach (float y in new[] { 0f, 49f })
+                    Kit.Fade(warnBand, "Line", Ui.Hex("#FFBEAA"), (0, 0), (0.2f, 0.7f), (0.8f, 0.7f), (1, 0)).rectTransform.TopLeft(0, y, 1100, 1);
+                var bang = Kit.Diamond(warnBand, "Bang", Color.white, 22);
+                bang.rectTransform.At(0.5f, 0.5f, -330, 0, 26, 26);
+                Kit.Label(bang.transform, "!", 20, Ui.Hex("#A01E1A"), TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain).rectTransform.localEulerAngles = new Vector3(0, 0, -45);
+                warnLabel = Kit.Label(warnBand, "", 22, Color.white, TextAlignmentOptions.Center);
+                warnLabel.rectTransform.Fill();
+                warnLabel.rectTransform.offsetMin = new Vector2(40, 0);
+            }
+            // 보스 막대가 있으면 그 아래, 없으면 적 이름 위
+            warnBand.anchoredPosition = new Vector2(0, bossBar != null ? -272 : -210);
+            warnBand.gameObject.SetActive(action != null);
+            if (action != null)
+                warnLabel.text = $"<size=60%>THIS TURN</size>   {action.Name} · {L.T("battle.warn.all")}  <color=#FFD2A8><b>{action.Power:N0}</b></color>";
         }
 
         private string IntentText(EnemyAction action, int targetIndex)
@@ -1586,18 +1832,36 @@ namespace ChainKnights.Client.Battle
 
                 if (selected)
                 {
-                    var badge = Ui.Circle(rect, "Order", Ui.Wax);
-                    badge.rectTransform.At(1, 1, -2, -2, 38, 38);
-                    badge.raycastTarget = false;
-                    var rim = Ui.Circle(badge.transform, "Rim", Ui.WaxDark);
-                    rim.rectTransform.Fill(inset: -3);
-                    rim.transform.SetAsFirstSibling();
-                    rim.raycastTarget = false;
-                    Ui.Number(badge.transform, (order + 1).ToString(), 20, Ui.Memo, TextAnchor.MiddleCenter);
+                    // 고른 카드: 하늘빛 후광 + 흰 테두리, 위 가운데 하늘색 순서 마름모 (규칙 VIII)
+                    var halo = Ui.Rect(rect, "Halo").gameObject.AddComponent<Image>();
+                    halo.sprite = KitArt.Glow;
+                    halo.color = Kit.Cyan.WithAlpha(0.85f);
+                    halo.raycastTarget = false;
+                    halo.rectTransform.Fill();
+                    halo.rectTransform.offsetMin = new Vector2(-70, -70);
+                    halo.rectTransform.offsetMax = new Vector2(70, 70);
+                    halo.transform.SetAsFirstSibling();
+                    var ring = Ui.Rect(rect, "Ring").gameObject.AddComponent<Image>();
+                    ring.sprite = KitArt.Outline((int)CardWidget.Width + 8, (int)CardWidget.Height + 8, 14, 3);
+                    ring.color = Ui.Hex("#DFF6FF");
+                    ring.raycastTarget = false;
+                    ring.rectTransform.Fill();
+                    ring.rectTransform.offsetMin = new Vector2(-4, -4);
+                    ring.rectTransform.offsetMax = new Vector2(4, 4);
+                    var badge = Ui.Rect(rect, "Order");
+                    badge.At(0.5f, 1, 0, 6, 44, 44);
+                    var glow = Ui.Rect(badge, "Glow").gameObject.AddComponent<Image>();
+                    glow.sprite = KitArt.Glow;
+                    glow.color = Kit.Cyan.WithAlpha(0.9f);
+                    glow.raycastTarget = false;
+                    glow.rectTransform.At(0.5f, 0.5f, 0, 0, 90, 90);
+                    Kit.Diamond(badge, "Edge", Color.white, 32);
+                    var gem = Kit.Diamond(badge, "Gem", Ui.Hex("#7CC4E2"), 28);
+                    Kit.Label(badge, (order + 1).ToString(), 22, Ui.Hex("#0F2638"), TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Plain).rectTransform.Fill();
                 }
-                var key = Ui.Label(rect, (i + 1).ToString(), Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.LowerCenter);
+                var key = Kit.Label(rect, (i + 1).ToString(), 18, Kit.Dim, TextAlignmentOptions.Bottom, Kit.Face.Title, Kit.Look.Shadow);
                 key.rectTransform.Fill();
-                key.rectTransform.offsetMin = new Vector2(0, -22);
+                key.rectTransform.offsetMin = new Vector2(0, -30);
             }
 
             // 고른 카드는 이웃 카드에 가려지지 않게 맨 위로
@@ -1653,7 +1917,7 @@ namespace ChainKnights.Client.Battle
         {
             Time.timeScale = GameSettings.BattleSpeed;
             StartCoroutine(FadeGroup(handGroup, 0, 0.2f));
-            StartCoroutine(FadeGroup(controlsGroup, 0.45f, 0.2f));
+            StartCoroutine(FadeGroup(actionsGroup, 0, 0.2f));
             telegraphed.Clear();
             RefreshView();
 
@@ -1663,7 +1927,7 @@ namespace ChainKnights.Client.Battle
             if (played.Count > 0)
             {
                 row = Ui.Rect(fxLayer, "Reveal");
-                row.At(0.5f, 0, -80, 200, 10, 10);
+                row.At(0.5f, 0, -150, 200, 10, 10);
                 float spacing = Mathf.Min(RevealWidth + 14, 1500f / played.Count);
                 float mid = (played.Count - 1) / 2f;
                 var faces = new List<(GameObject back, GameObject face)>();
@@ -1681,6 +1945,24 @@ namespace ChainKnights.Client.Battle
                     slot.gameObject.AddComponent<CanvasGroup>().alpha = 0;
                     slots.Add(slot);
                     faces.Add((back.gameObject, face.gameObject));
+                }
+
+                // 처리 순서 줄: 같은 갈래(지원 · 방어 · 치유 · 방해 · 공격)가 이어지는 칸 위에 영문 이름과 실선
+                revealGroups.Clear();
+                for (int i = 0; i < played.Count;)
+                {
+                    string group = GroupName(played[i].CardId);
+                    int j = i;
+                    while (j + 1 < played.Count && GroupName(played[j + 1].CardId) == group)
+                        j++;
+                    float left = (i - mid) * spacing - RevealWidth / 2, right = (j - mid) * spacing + RevealWidth / 2;
+                    var label = Kit.Label(row, group, 14, Kit.Dim, TextAlignmentOptions.BottomLeft, Kit.Face.Title, Kit.Look.Shadow, spacing: 30);
+                    label.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 40, right - left, 24);
+                    var line = Kit.Fade(row, "GroupLine", Color.white, (0, 0.35f), (1, 0.35f));
+                    line.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 26, right - left, 1);
+                    for (int k = i; k <= j; k++)
+                        revealGroups[k] = (label, line);
+                    i = j + 1;
                 }
 
                 // 봉투가 차례로 내려앉는다
@@ -1707,7 +1989,8 @@ namespace ChainKnights.Client.Battle
                 }
                 yield return new WaitForSeconds(0.25f);
 
-                // 체인: 같은 속성 카드마다 "연계" 도장이 쾅
+                // 체인: 같은 속성 카드가 불빛 테두리로 이어지고, 왼쪽에 「n CHAIN ×1.x」와 체인에 든 사람 얼굴 (목업 ②)
+                int chainRow = 0;
                 foreach (var chain in events.Where(e => e.Type == BattleEventType.Chain))
                 {
                     Sound.Play("sfx_chain");
@@ -1716,13 +1999,14 @@ namespace ChainKnights.Client.Battle
                         StartCoroutine(ChainLinks(row, slots[linked[k]], slots[linked[k + 1]], Ui.ElementColor(chain.Element)));
                     foreach (int i in linked)
                     {
-                        StartCoroutine(SlamStamp(slots[i], L.T("stamp.chain"), Ui.Wax, 104, 28, UnityEngine.Random.Range(-14f, 14f)));
-                        yield return new WaitForSeconds(0.12f);
+                        ChainGlow(slots[i], chain.Element);
+                        yield return new WaitForSeconds(0.1f);
                     }
                     bestChainThisBattle = Mathf.Max(bestChainThisBattle, chain.Chain);
                     Log(L.F("battle.chainLog", CardText.ElementName(chain.Element), chain.Chain, BattleRules.ChainMultiplier(chain.Chain)));
-                    yield return Banner(L.F("battle.chainBanner", CardText.ElementName(chain.Element), chain.Chain), Ui.ElementColor(chain.Element), 0.75f,
-                        L.F("battle.chainSub", BattleRules.ChainMultiplier(chain.Chain)), fx: "Effects/fx_chain");
+                    var members = played.Where(p => p.Element == chain.Element).Select(p => p.ActorIndex).Distinct().ToList();
+                    chainBoxes.Add(ChainBox(chain.Element, chain.Chain, members, chainRow++));
+                    yield return new WaitForSeconds(0.55f);
                 }
             }
 
@@ -1732,6 +2016,10 @@ namespace ChainKnights.Client.Battle
                 if (row != null && IsAfterPlayerPhase(e.Type))
                 {
                     currentSlot = null;
+                    SetPhase(L.T("battle.phase.enemy"), true);
+                    foreach (var box in chainBoxes)
+                        StartCoroutine(FadeOutAndDestroy(box));
+                    chainBoxes.Clear();
                     yield return FadeOutAndDestroy(row);
                     row = null;
                 }
@@ -1741,6 +2029,15 @@ namespace ChainKnights.Client.Battle
                     if (current >= 0)
                         slots[current].GetComponent<CanvasGroup>().alpha = 0.4f;
                     current++;
+                    // 지금 처리하는 갈래 이름은 하늘색
+                    foreach (var pair in revealGroups)
+                    {
+                        bool now = pair.Key == current;
+                        if (pair.Value.label != null)
+                            pair.Value.label.color = now ? Kit.Cyan : Kit.Dim;
+                        if (pair.Value.line != null)
+                            pair.Value.line.color = now ? Kit.Cyan : Color.white;
+                    }
                     var slot = slots[current];
                     currentSlot = slot;
                     slot.SetAsLastSibling();
@@ -1759,6 +2056,9 @@ namespace ChainKnights.Client.Battle
             }
             if (row != null)
                 yield return FadeOutAndDestroy(row);
+            foreach (var box in chainBoxes)
+                StartCoroutine(FadeOutAndDestroy(box));
+            chainBoxes.Clear();
 
             SyncShown();
             RefreshView();
@@ -1778,6 +2078,64 @@ namespace ChainKnights.Client.Battle
             }
             else
                 BeginTurn();
+        }
+
+        private readonly Dictionary<int, (TextMeshProUGUI label, Image line)> revealGroups = new Dictionary<int, (TextMeshProUGUI, Image)>();
+        private readonly List<RectTransform> chainBoxes = new List<RectTransform>();
+
+        /// <summary>처리 순서 갈래의 영문 이름 (BattleRules.ResolvePriority 순서: 지원 → 방어 → 치유 → 방해 → 공격).</summary>
+        private static string GroupName(int cardId)
+        {
+            switch (CardCatalog.Get(cardId).Category)
+            {
+                case SkillCategory.Support: return "SUPPORT";
+                case SkillCategory.Defense: return "DEFENSE";
+                case SkillCategory.Heal: return "HEAL";
+                case SkillCategory.Hinder: return "HINDER";
+                default: return "ATTACK";
+            }
+        }
+
+        /// <summary>체인에 든 공개 카드: 속성 색 후광이 카드 뒤에 켜진다.</summary>
+        private void ChainGlow(RectTransform slot, Element element)
+        {
+            var glow = Ui.Rect(slot, "ChainGlow").gameObject.AddComponent<Image>();
+            glow.sprite = KitArt.Glow;
+            glow.color = Color.Lerp(Ui.ElementColor(element), Color.white, 0.25f).WithAlpha(0.9f);
+            glow.raycastTarget = false;
+            glow.rectTransform.Fill();
+            glow.rectTransform.offsetMin = new Vector2(-60, -60);
+            glow.rectTransform.offsetMax = new Vector2(60, 60);
+            glow.transform.SetAsFirstSibling();
+            StartCoroutine(Pop(slot));
+        }
+
+        /// <summary>
+        /// 왼쪽 체인 표시 (목업 ②): 속성 아이콘 · 「n CHAIN」 기울임 · 주황 「×1.4」, 아래에 네 사람 마름모 얼굴 (체인에 든 사람만 밝게).
+        /// 여러 속성이 동시에 터지면 아래로 쌓는다.
+        /// </summary>
+        private RectTransform ChainBox(Element element, int chain, List<int> members, int index)
+        {
+            var box = Ui.Rect(fxLayer, "ChainBox");
+            // 첫 체인은 왼쪽 (목업 ②), 같은 턴에 더 터지면 오른쪽으로 나란히 (아래의 내 반신을 가리지 않게)
+            box.TopLeft(36 + index * 440, 556, 430, 140);
+            var icon = Ui.Icon(box, $"Icons/icon_element_{Ui.ElementKey(element)}", 56);
+            if (icon != null)
+                icon.rectTransform.TopLeft(0, 8, 56, 56);
+            var title = Kit.Label(box, $"{chain} CHAIN", 70, Color.white, face: Kit.Face.Title, look: Kit.Look.Glow);
+            title.fontStyle = FontStyles.Italic;
+            title.rectTransform.TopLeft(66, -6, 420, 84);
+            Kit.Label(box, $"×{BattleRules.ChainMultiplier(chain):0.0}", 26, Kit.Atk, face: Kit.Face.Title)
+                .rectTransform.TopLeft(66 + Kit.Width(title) + 12, 26, 120, 40);
+            for (int i = 0; i < session.Arthurs.Count; i++)
+            {
+                bool inChain = members.Contains(i);
+                var face = Kit.DiamondPortrait(box, Art.Get($"Characters/arthur_bust_{Ui.JobKey(session.Arthurs[i].Job)}"), 34, inChain);
+                face.TopLeft(8 + i * 56, 92, 34, 34);
+                face.gameObject.AddComponent<CanvasGroup>().alpha = inChain ? 1f : 0.35f;
+            }
+            StartCoroutine(Pop(box));
+            return box;
         }
 
         private static bool IsAfterPlayerPhase(BattleEventType type)
@@ -1817,11 +2175,11 @@ namespace ChainKnights.Client.Battle
                             Sound.Play("sfx_critical");
                             StartCoroutine(Shake(10, 0.25f));
                             yield return HitStop(0.09f);
-                            Float(piece.Shape, L.F("battle.crit", e.Value), Ui.GoldHi, 46);
+                            Float(piece.Shape, L.F("battle.crit", e.Value), Kit.Gold, 58);
                         }
                         else
                         {
-                            Float(piece.Shape, e.Value.ToString("N0"), Color.white, 38, outline: Color.Lerp(elementColor, Color.black, 0.45f));
+                            Float(piece.Shape, e.Value.ToString("N0"), Kit.Atk, 52);
                         }
                         Log(e.Message);
                         yield return new WaitForSeconds(e.IsCritical ? 0.32f : 0.2f);
@@ -1908,7 +2266,7 @@ namespace ChainKnights.Client.Battle
                     StartCoroutine(Shake(16, 0.4f));
                     yield return HitStop(0.12f);
                     Sound.Play("sfx_part_break");
-                    StartCoroutine(SlamStamp(StampAnchor(piece.Shape), L.T("stamp.break"), Ui.Wax, 150, 40, -12));
+                    StartCoroutine(DownMark(StampAnchor(piece.Shape), "BREAK", L.T("stamp.break"), Kit.Cyan));
                     Float(piece.Shape, "BREAK!", Ui.GoldHi, 60, 110);
                     Log($"<color=#8A5A1A><b>{e.Message}</b></color>");
                     yield return new WaitForSeconds(0.8f);
@@ -1925,7 +2283,7 @@ namespace ChainKnights.Client.Battle
                     }
                     RefreshView();
                     var piece = PieceFor(e.TargetIndex, -1);
-                    StartCoroutine(SlamStamp(StampAnchor(piece.Shape), L.T("stamp.kill"), Ui.Wax, 140, 38, 10));
+                    StartCoroutine(DownMark(StampAnchor(piece.Shape), "DEFEATED", L.T("stamp.kill"), Color.white));
                     Log($"<b>{e.Message}</b>");
                     yield return new WaitForSeconds(0.5f);
                     break;
@@ -2160,6 +2518,31 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>고무 도장이 위에서 쾅 찍힌다: 크게 → 제자리, 살짝 기울어진 채로 남는다.</summary>
+        /// <summary>
+        /// 쓰러뜨림 · 부위 파괴 표시 (리링크풍): 양끝이 사라지는 어두운 띠 위에 Cinzel 영문(DEFEATED · BREAK)과 작은 한글.
+        /// 붉은 도장은 결정 버튼 색과 겹쳐서 쓰지 않는다.
+        /// </summary>
+        private IEnumerator DownMark(Transform parent, string english, string korean, Color color)
+        {
+            var mark = Kit.Fade(parent, "DownMark", Kit.Night, (0, 0), (0.2f, 0.85f), (0.8f, 0.85f), (1, 0));
+            var rect = mark.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(360, 70);
+            rect.anchoredPosition = Vector2.zero;
+            foreach (float y in new[] { 0f, 69f })
+                Kit.Fade(rect, "Line", color, (0, 0), (0.25f, 0.8f), (0.75f, 0.8f), (1, 0)).rectTransform.TopLeft(0, y, 360, 1);
+            var title = Kit.Label(rect, english, 30, color, TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Glow, spacing: 16);
+            title.rectTransform.TopLeft(0, 2, 360, 42);
+            Kit.Label(rect, korean.Replace("\n", " "), 15, Kit.Dim, TextAlignmentOptions.Center, look: Kit.Look.Plain).rectTransform.TopLeft(0, 42, 360, 24);
+            var group = mark.gameObject.AddComponent<CanvasGroup>();
+            Sound.Play("sfx_stamp", "sfx_card_play", 0.7f);
+            yield return Tween(0.16f, t =>
+            {
+                rect.localScale = new Vector3(Mathf.Lerp(1.6f, 1f, t), Mathf.Lerp(0.2f, 1f, t), 1);
+                group.alpha = t;
+            });
+        }
+
         private IEnumerator SlamStamp(Transform parent, string text, Color color, float size, int fontSize, float angle, float delay = 0)
         {
             if (delay > 0)
@@ -2431,22 +2814,21 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>피해·회복 숫자가 대상 위에서 떠오르며 사라진다.</summary>
+        /// <summary>떠오르는 숫자 (리링크풍): Cinzel 기울임 굵게, 아래로 번지는 그림자. 피해는 주황, 회복은 초록.</summary>
         private void Float(RectTransform at, string text, Color color, int size, float rise = 0, Color? outline = null)
         {
-            var label = Ui.Label(fxLayer, text, size, color, TextAnchor.MiddleCenter, bold: true);
+            var label = Kit.Label(fxLayer, text, size * 1.15f, color, TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Shadow);
             label.name = "FloatText";
+            label.fontStyle = FontStyles.Italic | FontStyles.Bold;
             var rect = label.rectTransform;
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(420, size + 24);
+            rect.sizeDelta = new Vector2(520, size + 40);
             rect.position = at.position;
             rect.anchoredPosition += new Vector2(UnityEngine.Random.Range(-36f, 36f), rise + UnityEngine.Random.Range(-10f, 10f));
-            var edge = label.AddOutline();
-            if (outline != null)
-                edge.effectColor = outline.Value;
             StartCoroutine(FloatUp(label));
         }
 
-        private static IEnumerator FloatUp(Text label)
+        private static IEnumerator FloatUp(TextMeshProUGUI label)
         {
             var rect = label.rectTransform;
             var start = rect.anchoredPosition;
@@ -2460,20 +2842,17 @@ namespace ChainKnights.Client.Battle
             Destroy(label.gameObject);
         }
 
-        /// <summary>화면을 가로지르는 띠 배너 (턴 시작, 체인, 적의 큰 기술). fx는 글자 뒤에 깔 이펙트 그림.</summary>
+        /// <summary>
+        /// 화면을 가로지르는 띠 (턴 시작, 웨이브, 승패): 양끝이 사라지는 남색 띠, 위아래 stripe 색 실선, 가운데 Cinzel 큰 글자 + 작은 한 줄.
+        /// fx는 글자 뒤에 깔 이펙트 그림.
+        /// </summary>
         private IEnumerator Banner(string text, Color stripe, float hold, string sub = null, bool small = false, string fx = null)
         {
-            float height = small ? 96 : 136;
-            var band = Ui.Box(fxLayer, "Banner", Ui.Ink.WithAlpha(0.88f), 1);
-            band.rectTransform.At(0.5f, 0.5f, 0, 70, 2400, height);
-            band.raycastTarget = false;
-            var top = Ui.Box(band.transform, "Top", stripe, 1);
-            top.rectTransform.Fill(0, 1, 1, 1);
-            top.rectTransform.offsetMin = new Vector2(0, -4);
-            var bottom = Ui.Box(band.transform, "Bottom", stripe, 1);
-            bottom.rectTransform.Fill(0, 0, 1, 0);
-            bottom.rectTransform.offsetMax = new Vector2(0, 4);
-            top.raycastTarget = bottom.raycastTarget = false;
+            float height = small ? 104 : 150;
+            var band = Kit.Fade(fxLayer, "Banner", Kit.Night, (0, 0), (0.22f, 0.9f), (0.78f, 0.9f), (1, 0));
+            band.rectTransform.At(0.5f, 0.5f, 0, 70, 2000, height);
+            foreach (float y in new[] { 0f, height - 1 })
+                Kit.Fade(band.transform, "Line", stripe, (0, 0), (0.25f, 0.85f), (0.75f, 0.85f), (1, 0)).rectTransform.TopLeft(0, y, 2000, 1);
 
             if (fx != null)
             {
@@ -2485,14 +2864,13 @@ namespace ChainKnights.Client.Battle
                 }
             }
 
-            var label = Ui.Heading(band.transform, text, small ? 38 : 56, Ui.GoldHi, TextAnchor.MiddleCenter);
+            var label = Kit.Label(band.transform, text, small ? 50 : 72, Color.white, TextAlignmentOptions.Center, Kit.Face.Title, spacing: 8);
+            label.enableVertexGradient = true;
+            var top = Color.Lerp(stripe, Color.white, 0.75f);
+            label.colorGradient = new VertexGradient(top, top, stripe, stripe);
             label.rectTransform.Fill(0, sub != null ? 0.32f : 0, 1, 1);
-            label.AddOutline(0.7f);
             if (sub != null)
-            {
-                var subLabel = Ui.Label(band.transform, sub, small ? Ui.Body : 22, Ui.Text, TextAnchor.MiddleCenter);
-                subLabel.rectTransform.Fill(0, 0.04f, 1, 0.36f);
-            }
+                Kit.Label(band.transform, sub, small ? 20 : 24, Kit.Text, TextAlignmentOptions.Center).rectTransform.Fill(0, 0.04f, 1, 0.38f);
 
             var group = band.gameObject.AddComponent<CanvasGroup>();
             var rect = band.rectTransform;

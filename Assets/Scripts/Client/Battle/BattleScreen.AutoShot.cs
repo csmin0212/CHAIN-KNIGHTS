@@ -48,6 +48,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginTransition(this, args[index + 1]);
             else if (args.Contains("-menus"))
                 runner.BeginMenus(this, args[index + 1]);
+            else if (args.Contains("-battle"))
+                runner.BeginBattle(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -84,6 +86,64 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunDesk());
+            }
+
+            public void BeginBattle(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunBattle());
+            }
+
+            /// <summary>
+            /// 전투 화면만 확인: 출격 → 카드 고르기 (두 장 고르고 대상 바꾸기) → 확정 → 공개 · 체인을 0.3초마다 → 다음 턴.
+            /// -raid와 함께 쓰면 레이드 (보스 막대 · 부위 · 전체 공격 경고).
+            /// </summary>
+            private IEnumerator RunBattle()
+            {
+                if (!Environment.GetCommandLineArgs().Contains("-raid"))
+                    screen.quest = QuestCatalog.Regions[0].Quests[1];
+                screen.StartBattle();
+                while (screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(0.8f);
+                while (screen.tutorialHold)
+                {
+                    screen.ShowNextTip();
+                    yield return null;
+                }
+                for (int turn = 1; turn <= 3 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
+                {
+                    yield return new WaitForSeconds(0.6f);
+                    Shot($"b{turn}_0_plan");
+                    foreach (var card in screen.session.Arthurs[screen.Me].Hand.ToList())
+                    {
+                        if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
+                            screen.ToggleCard(card.InstanceId);
+                    }
+                    screen.CycleTarget(1);
+                    yield return new WaitForSeconds(0.5f);
+                    Shot($"b{turn}_1_picked");
+                    screen.Confirm();
+                    while (!screen.resolving)
+                        yield return null;
+                    for (int i = 0; screen.resolving && i < 24; i++)
+                    {
+                        yield return new WaitForSeconds(0.3f);
+                        Shot($"b{turn}_2_resolve_{i:00}");
+                    }
+                    while (screen.resolving)
+                        yield return null;
+                    yield return new WaitForSeconds(0.8f);
+                    while (screen.tutorialHold)
+                    {
+                        screen.ShowNextTip();
+                        yield return null;
+                    }
+                }
+                yield return new WaitForSeconds(0.5f);
+                Application.Quit();
             }
 
             public void BeginMenus(BattleScreen target, string outputFolder)
