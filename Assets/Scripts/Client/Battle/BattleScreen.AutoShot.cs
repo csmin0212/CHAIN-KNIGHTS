@@ -97,21 +97,22 @@ namespace ChainKnights.Client.Battle
             /// <summary>메뉴 화면들만 빨리 확인 (덱 편성 · 길드 보급 · 카드 도감 · 타이틀 · 이름 · 설정 · 광장).</summary>
             private IEnumerator RunMenus()
             {
-                var steps = new (string name, System.Action show)[]
+                var steps = new (string name, System.Action show, float wait)[]
                 {
-                    ("m1_deck", () => screen.ShowDeck()),
-                    ("m2_gacha", () => screen.ShowGacha()),
-                    ("m3_collection", () => screen.ShowCollection()),
-                    ("m4_title", () => screen.ShowTitle()),
-                    ("m5_name", () => { screen.ShowDesk(); NameEntry.Build(screen.overlayLayer, "모험가", _ => { }); }),
-                    ("m6_settings", () => { screen.ShowDesk(); screen.OpenSettings(null); }),
-                    ("m7_plaza", () => screen.ShowHome()),
-                    ("m8_plaza_menu", () => screen.OpenLobbyMenu()),
+                    ("m1_deck", () => screen.ShowDeck(), 1.3f),
+                    ("m2_gacha", () => screen.ShowGacha(), 1.3f),
+                    ("m2b_gacha_open", () => screen.gacha.Pull(10), 6.5f),
+                    ("m3_collection", () => screen.ShowCollection(), 1.3f),
+                    ("m4_title", () => screen.ShowTitle(), 1.3f),
+                    ("m5_name", () => { screen.ShowDesk(); NameEntry.Build(screen.overlayLayer, "모험가", _ => { }); }, 1.3f),
+                    ("m6_settings", () => { screen.ShowDesk(); screen.OpenSettings(null); }, 1.3f),
+                    ("m7_plaza", () => screen.ShowHome(), 1.3f),
+                    ("m8_plaza_menu", () => screen.OpenLobbyMenu(), 1.3f),
                 };
-                foreach (var (name, show) in steps)
+                foreach (var (name, show, wait) in steps)
                 {
                     show();
-                    yield return new WaitForSeconds(1.3f);
+                    yield return new WaitForSeconds(wait);
                     Shot(name);
                     yield return null;
                 }

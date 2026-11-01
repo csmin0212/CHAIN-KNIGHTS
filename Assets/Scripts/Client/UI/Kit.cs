@@ -344,7 +344,7 @@ namespace ChainKnights.Client.UI
 
         // ───────────── 재화 줄, 키 안내줄 ─────────────
 
-        public enum Coin { Gold, Token, Material }
+        public enum Coin { Gold, Token, Material, Renown }
 
         public static Image CoinMark(Transform parent, Coin coin, float size)
         {
@@ -357,6 +357,9 @@ namespace ChainKnights.Client.UI
                 case Coin.Token:
                     image.sprite = KitArt.Orb(Ui.Hex("#FFD0C8"), Wax, Ui.Hex("#6D1F18"), true);
                     break;
+                case Coin.Renown:
+                    image.sprite = KitArt.Orb(Ui.Hex("#FFF6D8"), Ui.Hex("#E9C97F"), Ui.Hex("#8A6A3A"), true);
+                    break;
                 default:
                     image.sprite = KitArt.Orb(Ui.Hex("#E8FAFF"), Ui.Hex("#5FB2D6"), Ui.Hex("#1F4E6B"), true);
                     break;
@@ -368,19 +371,14 @@ namespace ChainKnights.Client.UI
 
         /// <summary>
         /// 오른쪽 위 재화 띠 (목업 .wallet): 왼쪽이 뾰족하고 오른쪽으로 짙어지는 띠, 위에 가는 선, 주화 + 숫자를 오른쪽부터 나란히.
-        /// value가 금색이면 gold=true.
+        /// value가 금색이면 gold=true. 돌려준 띠를 지우고 다시 부르면 수치가 바뀐다.
         /// </summary>
-        public static void Wallet(Transform layer, params (Coin coin, string value, bool gold)[] items)
+        public static RectTransform Wallet(Transform layer, params (Coin coin, string value, bool gold)[] items)
         {
-            const int w = 720, h = 65;
+            // 띠 폭은 항목에 맞춘다: 오른쪽 여백 72부터 숫자 · 주화를 왼쪽으로 쌓고, 뾰족한 머리 34만큼 더한다.
+            const int h = 65;
             var band = Ui.Rect(layer, "Wallet").gameObject.AddComponent<Image>();
-            band.sprite = KitArt.Chevron(w, h, 34, (0, 0.55f), (1, 0.9f));
-            band.color = Ui.Hex("#0E182A");
             band.raycastTarget = false;
-            band.rectTransform.TopRight(0, 31, w, h);
-            var edge = Fade(band.transform, "Edge", Edge, (0, 0.22f), (1, 0.22f));
-            edge.rectTransform.TopLeft(34, 0, w - 34, 1);
-
             float right = 72;
             for (int i = items.Length - 1; i >= 0; i--)
             {
@@ -390,8 +388,15 @@ namespace ChainKnights.Client.UI
                 number.rectTransform.TopRight(right, 0, width + 4, h);
                 right += width + 14;
                 CoinMark(band.transform, coin, 31).rectTransform.TopRight(right, (h - 31) / 2f, 31, 31);
-                right += 31 + 55;
+                right += 31 + (i > 0 ? 55 : 0);
             }
+            int w = Mathf.Max(280, Mathf.CeilToInt(right + 34 + 56));
+            band.sprite = KitArt.Chevron(w, h, 34, (0, 0.55f), (1, 0.9f));
+            band.color = Ui.Hex("#0E182A");
+            band.rectTransform.TopRight(0, 31, w, h);
+            var edge = Fade(band.transform, "Edge", Edge, (0, 0.22f), (1, 0.22f));
+            edge.rectTransform.TopLeft(34, 0, w - 34, 1);
+            return band.rectTransform;
         }
 
         /// <summary>

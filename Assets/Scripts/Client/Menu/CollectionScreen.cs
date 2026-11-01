@@ -7,33 +7,39 @@ using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
 using ChainKnights.Core.Text;
+using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 카드 도감과 강화. 왼쪽 열은 수집 현황과 필터, 가운데는 84장 전부 (못 얻은 카드는 실루엣),
-    /// 오른쪽은 고른 카드의 실제 모습과 강화. 강화하면 무엇이 얼마나 오르는지(통상·각성) 미리 보여 준다.
-    /// 뼈대는 Docs/UI_스타일.md "덱 편성 / 도감 / 보급".
+    /// 카드 도감과 강화 리링크풍. 왼쪽 열은 수집 현황과 필터(직업 띠 · 속성 알약), 가운데는 84장 전부 (못 얻은 카드는 실루엣),
+    /// 오른쪽은 고른 카드의 실제 모습과 강화. 강화하면 무엇이 얼마나 오르는지(통상·각성) 미리 보여 주고,
+    /// 강화는 붉은 띠(결정), 5레벨 한 번에는 남색 띠.
     /// </summary>
     public sealed class CollectionScreen
     {
         private const float GridWidth = 148, GridHeight = 208;
-        private const float ColumnX = 24, ColumnWidth = 260, Top = 124;
+        private const float ColumnX = 41, ColumnWidth = 300, Top = 176;
+        private const float GridX = 372, GridPanelWidth = 990, PanelTop = 168, PanelHeight = 836;
+        private const float DetailX = 1386, DetailWidth = 494;
+        private const float CardScale = 0.85f;
 
         private readonly PlayerProfile profile;
         private readonly MonoBehaviour host;
         private readonly Action<string> toast;
         private readonly Action onBack;
 
+        private Transform layer;
         private Job? jobFilter;
         private Element? elementFilter;
         private int selectedId;
 
-        private RectTransform gridContent, detail, jobColumn, elementRows;
-        private Text countLabel, goldLabel, materialLabel;
-        private Image countFill;
+        private RectTransform gridContent, detail, jobColumn, elementRows, wallet;
+        private TextMeshProUGUI countLabel;
+        private RectTransform countFill;
 
         public CollectionScreen(PlayerProfile profile, MonoBehaviour host, Action<string> toast, Action onBack)
         {
@@ -51,15 +57,22 @@ namespace ChainKnights.Client.Menu
 
         public void Build(Transform layer)
         {
-            Ui.Backdrop(layer, 0.82f);
-            Ui.Header(layer, L.T("archive.title"), L.T("archive.subtitle"), L.T("ui.back"), onBack);
+            this.layer = layer;
+            Kit.Blurred(layer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.42f);
+            Kit.TitleBlock(layer, L.T("archive.title"), L.T("archive.subtitle"));
 
             BuildColumn(layer);
             BuildGrid(layer);
 
-            var panel = Ui.Frame(layer, "Detail");
-            ((RectTransform)panel.transform.parent).TopRight(24, Top, 564, 916);
-            detail = (RectTransform)panel.transform;
+            var panel = Kit.Glass(layer, "Detail", DetailWidth, PanelHeight);
+            panel.rectTransform.TopLeft(DetailX, PanelTop, DetailWidth, PanelHeight);
+            detail = Ui.Rect(panel.transform, "Content");
+            detail.Fill();
+
+            Kit.KeyActions(layer, null,
+                new Kit.KeyAction { Cap = "F", Label = L.T("archive.upgradeFive"), Key = Key.F, Run = () => Upgrade(5) },
+                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = onBack },
+                new Kit.KeyAction { Cap = "Enter", Label = L.T("archive.upgrade"), Key = Key.Enter, Primary = true, Run = () => Upgrade(1) });
 
             Refresh();
         }
@@ -68,41 +81,36 @@ namespace ChainKnights.Client.Menu
 
         private void BuildColumn(Transform layer)
         {
-            Ui.Section(layer, L.T("archive.collected"), ColumnX, Top, ColumnWidth);
-            countLabel = Ui.Number(layer, "", Ui.H3, Ui.GoldHi);
-            countLabel.rectTransform.TopLeft(ColumnX, Top + 26, ColumnWidth, 30);
-            var total = Ui.Label(layer, $"/ {CardCatalog.All.Count}", Ui.Small, Ui.Dim, TextAnchor.MiddleRight);
-            total.rectTransform.TopLeft(ColumnX, Top + 26, ColumnWidth, 30);
-            var barRect = Ui.Rect(layer, "Progress");
-            barRect.TopLeft(ColumnX, Top + 62, ColumnWidth, 10);
-            countFill = Ui.Bar(barRect, Ui.Gold);
+            Kit.Label(layer, L.T("archive.collected"), 18, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(ColumnX, Top, ColumnWidth, 26);
+            countLabel = Kit.Label(layer, "", 52, Color.white, face: Kit.Face.Title);
+            countLabel.rectTransform.TopLeft(ColumnX - 2, Top + 20, ColumnWidth, 64);
+            // 진행 막대: 옅은 길 위에 하늘색
+            var track = Ui.Rect(layer, "Progress").gameObject.AddComponent<Image>();
+            track.color = Kit.Edge.WithAlpha(0.18f);
+            track.raycastTarget = false;
+            track.rectTransform.TopLeft(ColumnX, Top + 90, ColumnWidth, 4);
+            var fill = Ui.Rect(track.transform, "Fill").gameObject.AddComponent<Image>();
+            fill.color = Kit.Cyan;
+            fill.raycastTarget = false;
+            countFill = fill.rectTransform;
+            countFill.anchorMin = Vector2.zero;
+            countFill.anchorMax = new Vector2(0, 1);
+            countFill.offsetMin = countFill.offsetMax = Vector2.zero;
 
-            goldLabel = WalletRow(layer, L.T("archive.gold"), "UI/ui_cost_coin", Top + 88);
-            materialLabel = WalletRow(layer, L.T("archive.materials"), "Icons/icon_skill_support", Top + 136);
-
-            Ui.Section(layer, L.T("archive.job"), ColumnX, Top + 192, ColumnWidth);
+            Heading(layer, L.T("archive.job"), ColumnX, Top + 116, ColumnWidth);
             jobColumn = Ui.Rect(layer, "Jobs");
-            jobColumn.TopLeft(ColumnX, Top + 218, ColumnWidth, 6 * 72);
+            jobColumn.TopLeft(ColumnX, Top + 160, ColumnWidth, 6 * 64);
 
-            Ui.Section(layer, L.T("archive.element"), ColumnX, Top + 666, ColumnWidth);
+            Heading(layer, L.T("archive.element"), ColumnX, Top + 564, ColumnWidth);
             elementRows = Ui.Rect(layer, "Elements");
-            elementRows.TopLeft(ColumnX, Top + 692, ColumnWidth, 80);
+            elementRows.TopLeft(ColumnX, Top + 608, ColumnWidth, 80);
         }
 
-        /// <summary>재화 한 줄: 플레이트에 아이콘, 이름, 수량.</summary>
-        private static Text WalletRow(Transform layer, string name, string icon, float y)
+        /// <summary>소제목: 하늘색 글자 + 아래 사라지는 실선.</summary>
+        private static void Heading(Transform parent, string text, float x, float y, float width)
         {
-            var row = Ui.Plate(layer, name, 0.9f, 4);
-            row.rectTransform.TopLeft(ColumnX, y, ColumnWidth, 40);
-            row.raycastTarget = false;
-            var mark = Ui.Icon(row.transform, icon, 24);
-            if (mark != null)
-                mark.rectTransform.At(0, 0.5f, 22, 0, 24, 24);
-            var label = Ui.Label(row.transform, name, Ui.Small, Ui.Dim);
-            label.rectTransform.Inset(42, 0, 12, 0);
-            var amount = Ui.Number(row.transform, "", Ui.Body, Ui.Paper, TextAnchor.MiddleRight);
-            amount.rectTransform.Inset(42, 0, 14, 0);
-            return amount;
+            Kit.Label(parent, text, 20, Kit.Cyan).rectTransform.TopLeft(x, y, width, 30);
+            Kit.Hairline(parent, x, y + 34, width, 0.45f);
         }
 
         private void RefreshFilters()
@@ -110,86 +118,79 @@ namespace ChainKnights.Client.Menu
             Ui.Clear(jobColumn);
             float y = 0;
             JobRow(jobColumn, L.T("archive.all"), null, jobFilter == null, y, () => jobFilter = null);
-            y += 72;
+            y += 64;
             foreach (var job in PlayerProfile.Jobs.Concat(new[] { Job.None }))
             {
                 var value = job;
                 JobRow(jobColumn, CardText.JobName(job), job, jobFilter == job, y, () => jobFilter = value);
-                y += 72;
+                y += 64;
             }
 
             Ui.Clear(elementRows);
-            var all = Ui.Chip(elementRows, L.T("archive.allElements"), elementFilter == null, () => PickElement(null), ColumnWidth);
-            ((RectTransform)all.transform).TopLeft(0, 0, ColumnWidth, 32);
-            float chipWidth = (ColumnWidth - 4 * 8) / 5f;
-            int i = 0;
-            foreach (Element element in Enum.GetValues(typeof(Element)))
+            float x = 0, row = 0;
+            void Pill(string text, bool on, Element? value)
             {
-                var value = element;
-                var chip = Ui.Chip(elementRows, CardText.ElementName(element), elementFilter == element, () => PickElement(value), chipWidth);
-                ((RectTransform)chip.transform).TopLeft(i * (chipWidth + 8), 40, chipWidth, 32);
-                // 선택한 속성 칩은 황동 대신 그 속성 색으로
-                if (elementFilter == element)
+                var tab = Kit.PillTab(elementRows, text, on, () => PickElement(value));
+                if (x > 0 && x + tab.sizeDelta.x > ColumnWidth)
                 {
-                    var fill = chip.transform.Find("Fill")?.GetComponent<Image>();
-                    if (fill != null)
-                        fill.color = Ui.ElementColor(element);
-                    var label = chip.GetComponentInChildren<Text>();
-                    if (label != null)
-                        label.color = Ui.Memo;
+                    x = 0;
+                    row += 40;
                 }
-                i++;
+                tab.TopLeft(x, row, tab.sizeDelta.x, tab.sizeDelta.y);
+                x += tab.sizeDelta.x + 4;
             }
+            Pill(L.T("archive.allElements"), elementFilter == null, null);
+            foreach (Element element in Enum.GetValues(typeof(Element)))
+                Pill(CardText.ElementName(element), elementFilter == element, element);
         }
 
-        /// <summary>직업 필터 한 줄: 플레이트에 초상화(없으면 마름모·구골)와 이름. 선택은 황동 선.</summary>
+        /// <summary>직업 필터 한 줄: 왼쪽이 뾰족한 띠에 마름모 얼굴(없으면 작은 마름모 · 구골)과 이름, 오른쪽에 모은 수. 고르면 하늘색.</summary>
         private void JobRow(Transform parent, string name, Job? job, bool on, float y, Action pick)
         {
-            var row = Ui.Plate(parent, name, on ? 0.98f : 0.86f, 4, on ? Ui.Panel2 : null, on ? Ui.Gold : null);
-            row.rectTransform.TopLeft(0, y, ColumnWidth, 64);
-            var glow = Ui.Box(row.transform, "Glow", Ui.GoldHi, 4);
-            glow.rectTransform.Fill();
-            glow.raycastTarget = false;
-            glow.color = Ui.GoldHi.WithAlpha(0);
-            glow.transform.SetSiblingIndex(0);
+            const int h = 56;
+            var band = Ui.Rect(parent, name).gameObject.AddComponent<Image>();
+            band.sprite = KitArt.Chevron((int)ColumnWidth, h, 18, (0, 1f), (0.6f, 0.7f), (1, 0.15f));
+            band.color = on ? Kit.Sky.WithAlpha(0.85f) : Kit.Navy.WithAlpha(0.88f);
+            band.rectTransform.TopLeft(0, y, ColumnWidth, h);
+            Kit.Fade(band.transform, "Top", on ? Color.white : Kit.Edge.WithAlpha(0.45f), (0, 1), (1, 0)).rectTransform.TopLeft(18, 0, ColumnWidth - 18, 1);
 
             if (job == null)
             {
-                Ui.Diamond(row.transform, on ? Ui.GoldHi : Ui.GoldDark, 12).rectTransform.At(0, 0.5f, 32, 0, 12, 12).Rotate(45);
+                Kit.Diamond(band.transform, "Mark", on ? Color.white : Kit.Gold, 12).rectTransform.At(0, 0.5f, 46, 0, 12, 12);
             }
             else if (job == Job.None)
             {
-                var golem = Ui.Icon(row.transform, "Enemies/enemy_golem", 44);
+                var golem = Ui.Icon(band.transform, "Enemies/enemy_golem", 40);
                 if (golem != null)
-                {
-                    golem.rectTransform.At(0, 0.5f, 32, 0, 44, 44);
-                    golem.color = on ? Color.white : new Color(0.75f, 0.75f, 0.75f);
-                }
-                else
-                    Ui.Diamond(row.transform, Ui.GoldDark, 12).rectTransform.At(0, 0.5f, 32, 0, 12, 12).Rotate(45);
+                    golem.rectTransform.At(0, 0.5f, 46, 0, 40, 40);
             }
             else
             {
-                var portrait = Ui.Portrait(row.transform, job.Value, 44, 3);
-                portrait.rectTransform.At(0, 0.5f, 32, 0, 44, 44);
+                Kit.DiamondPortrait(band.transform, Art.Get($"Characters/arthur_bust_{Ui.JobKey(job.Value)}"), 32, on).At(0, 0.5f, 46, 0, 32, 32);
             }
-            var label = Ui.Heading(row.transform, name, Ui.H3, on ? Ui.GoldHi : Ui.Text);
-            label.rectTransform.Inset(64, 0, 12, 0);
+            var label = Kit.Label(band.transform, name, 23, Color.white, look: on ? Kit.Look.Glow : Kit.Look.Shadow);
+            label.rectTransform.TopLeft(80, 0, 160, h);
             int count = job == null ? profile.Cards.Count : profile.Cards.Count(c => CardCatalog.Get(c.CardId).Job == job);
             int total = job == null ? CardCatalog.All.Count : CardCatalog.All.Count(c => c.Job == job);
-            var tally = Ui.Number(row.transform, $"{count}/{total}", Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
-            tally.rectTransform.Inset(64, 0, 14, 0);
+            Kit.Label(band.transform, $"{count} / {total}", 17, on ? Ui.Hex("#EAF8FF") : Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain)
+                .rectTransform.TopRight(20, 0, 100, h);
 
-            Ui.MakeButton(row, () =>
+            var press = band.gameObject.AddComponent<KitPress>();
+            press.Label = label;
+            press.Rest = label.color;
+            press.Hover = on ? label.color : Kit.Cyan;
+            press.Run = () =>
             {
                 pick();
                 RefreshFilters();
                 RefreshGrid();
-            }, glow, 1.01f);
+            };
         }
 
         private void PickElement(Element? element)
         {
+            if (elementFilter == element)
+                return;
             elementFilter = element;
             RefreshFilters();
             RefreshGrid();
@@ -199,11 +200,11 @@ namespace ChainKnights.Client.Menu
 
         private void BuildGrid(Transform layer)
         {
-            var panel = Ui.Frame(layer, "Cards");
-            ((RectTransform)panel.transform.parent).TopLeft(308, Top, 1000, 916);
+            var panel = Kit.Glass(layer, "Cards", GridPanelWidth, PanelHeight);
+            panel.rectTransform.TopLeft(GridX, PanelTop, GridPanelWidth, PanelHeight);
 
             var viewport = Ui.Rect(panel.transform, "Viewport");
-            viewport.Fill();
+            viewport.Fill(inset: 1);
             var hit = viewport.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -216,7 +217,7 @@ namespace ChainKnights.Client.Menu
             var grid = gridContent.gameObject.AddComponent<GridLayoutGroup>();
             grid.cellSize = new Vector2(GridWidth, GridHeight);
             grid.spacing = new Vector2(12, 12);
-            grid.padding = new RectOffset(10, 10, 10, 10);
+            grid.padding = new RectOffset(14, 14, 14, 14);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
             grid.childAlignment = TextAnchor.UpperCenter;
@@ -234,10 +235,13 @@ namespace ChainKnights.Client.Menu
 
         private void Refresh()
         {
-            countLabel.text = profile.Cards.Count.ToString();
-            countFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(profile.Cards.Count / (float)CardCatalog.All.Count), 1);
-            goldLabel.text = profile.Gold.ToString("N0");
-            materialLabel.text = profile.Materials.ToString("N0");
+            countLabel.text = $"{profile.Cards.Count}<size=45%><color=#B8C0CD>  / {CardCatalog.All.Count}</color></size>";
+            countFill.anchorMax = new Vector2(Mathf.Clamp01(profile.Cards.Count / (float)CardCatalog.All.Count), 1);
+            if (wallet != null)
+                UnityEngine.Object.Destroy(wallet.gameObject);
+            wallet = Kit.Wallet(layer,
+                (Kit.Coin.Material, profile.Materials.ToString("N0"), false),
+                (Kit.Coin.Gold, profile.Gold.ToString("N0"), true));
             RefreshFilters();
             RefreshGrid();
             RefreshDetail();
@@ -260,15 +264,29 @@ namespace ChainKnights.Client.Menu
                     : MiniCard.BuildUnknown(gridContent, def, GridWidth, GridHeight);
                 if (id == selectedId)
                 {
-                    var ring = Ui.Box(card, "Selected", Ui.GoldHi, 6);
-                    ring.rectTransform.Fill(inset: -3);
+                    // 고른 카드: 하늘빛 후광 + 흰 테두리 (규칙 VIII)
+                    var halo = Ui.Rect(card, "Halo").gameObject.AddComponent<Image>();
+                    halo.sprite = KitArt.Glow;
+                    halo.color = Kit.Cyan.WithAlpha(0.7f);
+                    halo.raycastTarget = false;
+                    halo.rectTransform.Fill();
+                    halo.rectTransform.offsetMin = new Vector2(-40, -40);
+                    halo.rectTransform.offsetMax = new Vector2(40, 40);
+                    halo.transform.SetAsFirstSibling();
+                    var ring = Ui.Rect(card, "Selected").gameObject.AddComponent<Image>();
+                    ring.sprite = KitArt.Outline((int)GridWidth + 6, (int)GridHeight + 6, 8, 2);
+                    ring.color = Color.white;
                     ring.raycastTarget = false;
-                    ring.transform.SetAsFirstSibling();
+                    ring.rectTransform.Fill();
+                    ring.rectTransform.offsetMin = new Vector2(-3, -3);
+                    ring.rectTransform.offsetMax = new Vector2(3, 3);
                 }
                 if (owned != null && owned.Level >= def.MaxLevel)
                     MiniCard.Badge(card, "MAX");
                 MiniCard.MakeInteractive(card, () =>
                 {
+                    if (selectedId == id)
+                        return;
                     selectedId = id;
                     RefreshGrid();
                     RefreshDetail();
@@ -276,20 +294,20 @@ namespace ChainKnights.Client.Menu
             }
             if (cards.Count == 0)
             {
-                var empty = Ui.Label(gridContent, L.T("archive.noMatch"), Ui.Small, Ui.Dim, TextAnchor.UpperCenter);
+                var empty = Kit.Label(gridContent, L.T("archive.noMatch"), 19, Kit.Dim, TextAlignmentOptions.Top, look: Kit.Look.Plain);
                 empty.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 empty.rectTransform.Fill(0, 1, 1, 1);
                 empty.rectTransform.offsetMin = new Vector2(0, -60);
             }
         }
 
-        /// <summary>오른쪽: 실제 카드, 정보, 강화하면 오르는 수치, 비용, 강화 버튼.</summary>
+        /// <summary>오른쪽: 실제 카드, 정보, 강화하면 오르는 수치, 비용, 강화 띠.</summary>
         private void RefreshDetail()
         {
             Ui.Clear(detail);
             if (selectedId == 0 || !CardCatalog.TryGet(selectedId, out var def))
             {
-                var empty = Ui.Label(detail, L.T("archive.pick"), Ui.Small, Ui.Dim, TextAnchor.MiddleCenter);
+                var empty = Kit.Label(detail, L.T("archive.pick"), 19, Kit.Dim, TextAlignmentOptions.Center, look: Kit.Look.Plain);
                 empty.rectTransform.Fill();
                 return;
             }
@@ -299,8 +317,9 @@ namespace ChainKnights.Client.Menu
             var cardHolder = Ui.Rect(detail, "Card");
             cardHolder.anchorMin = cardHolder.anchorMax = new Vector2(0.5f, 1);
             cardHolder.pivot = new Vector2(0.5f, 1);
-            cardHolder.anchoredPosition = new Vector2(0, -24);
+            cardHolder.anchoredPosition = new Vector2(0, -18);
             cardHolder.sizeDelta = new Vector2(CardWidget.Width, CardWidget.Height);
+            cardHolder.localScale = Vector3.one * CardScale;
             var card = CardWidget.Build(cardHolder, new CardInstance(0, def, level), def.Job, false, true, () => { });
             card.anchorMin = card.anchorMax = new Vector2(0.5f, 0.5f);
             card.anchoredPosition = Vector2.zero;
@@ -309,7 +328,7 @@ namespace ChainKnights.Client.Menu
             if (owned == null)
             {
                 MiniCard.Shade(card, 0.7f);
-                var stamp = Ui.Stamp(card, L.T("archive.unknown"), Ui.Wax, 140, 28);
+                var stamp = Ui.Stamp(card, L.T("archive.unknown"), Kit.Dim, 140, 28);
                 stamp.At(0.5f, 0.5f, 0, 0, 140, 140).Rotate(-14);
             }
 
@@ -318,133 +337,126 @@ namespace ChainKnights.Client.Menu
             BuildCosts(def, owned);
         }
 
-        /// <summary>정보 플레이트: 이름, 분류, 번호·획득, 보유, 레벨 바.</summary>
+        /// <summary>정보: 이름 · 성 · 레벨, 분류 · 획득 · 보유, 레벨 막대.</summary>
         private void BuildInfo(CardDefinition def, OwnedCard owned, int level)
         {
-            var plate = Ui.Plate(detail, "Info", 0.9f, 4);
-            plate.rectTransform.TopLeft(16, 366, 516, 150);
-            plate.raycastTarget = false;
-            var t = plate.transform;
+            const float y = 306, w = DetailWidth - 40;
+            var t = detail;
+            Kit.Label(t, def.NameKo, 28, Kit.Text).rectTransform.TopLeft(20, y, w - 160, 40);
+            string stars = owned != null ? $"{CardText.Stars(def.Rarity)}  <color=#9FE1F7>Lv {level} / {def.MaxLevel}</color>" : CardText.Stars(def.Rarity);
+            Kit.Label(t, stars, 18, def.Rarity >= 4 ? Kit.Gold : Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain).rectTransform.TopLeft(20, y, w, 40);
+            Kit.Hairline(t, 20, y + 44, w, 0.5f);
 
-            var name = Ui.Heading(t, def.NameKo, Ui.H3, Ui.GoldHi);
-            name.rectTransform.TopLeft(16, 10, 360, 30);
-            var stars = Ui.Label(t, owned != null ? $"{CardText.Stars(def.Rarity)} · Lv {level} / {def.MaxLevel}" : CardText.Stars(def.Rarity), Ui.Small, def.Rarity >= 4 ? Ui.GoldHi : Ui.Dim, TextAnchor.MiddleRight, bold: true);
-            stars.rectTransform.TopRight(16, 10, 200, 30);
-
-            Row(t, L.T("archive.category"), L.F("archive.meta", CardText.JobName(def.Job), CardText.ElementName(def.Element), CategoryName(def.Category), def.Cost), 46);
-            Row(t, L.T("archive.source"), L.F("archive.sourceLine", def.Id, SourceName(def.Source)), 70);
+            Row(t, L.T("archive.category"), L.F("archive.meta", CardText.JobName(def.Job), CardText.ElementName(def.Element), CardText.CategoryName(def.Category), def.Cost), y + 54);
+            Row(t, L.T("archive.source"), L.F("archive.sourceLine", def.Id, SourceName(def.Source)), y + 82);
             if (owned != null)
             {
-                Row(t, L.T("archive.owned"), owned.Copies > 1 ? L.F("archive.copies", owned.Copies, owned.Copies - 1) : L.T("archive.oneCopy"), 94);
-                var barRect = Ui.Rect(t, "Level");
-                barRect.TopLeft(16, 126, 484, 10);
-                var fill = Ui.Bar(barRect, Ui.Gold);
+                Row(t, L.T("archive.owned"), owned.Copies > 1 ? L.F("archive.copies", owned.Copies, owned.Copies - 1) : L.T("archive.oneCopy"), y + 110);
+                var track = Ui.Rect(t, "Level").gameObject.AddComponent<Image>();
+                track.color = Kit.Edge.WithAlpha(0.18f);
+                track.raycastTarget = false;
+                track.rectTransform.TopLeft(20, y + 144, w, 4);
+                var fill = Ui.Rect(track.transform, "Fill").gameObject.AddComponent<Image>();
+                fill.color = Kit.Cyan;
+                fill.raycastTarget = false;
+                fill.rectTransform.anchorMin = Vector2.zero;
                 fill.rectTransform.anchorMax = new Vector2(level / (float)def.MaxLevel, 1);
+                fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
             }
             else
             {
-                var missing = Ui.Label(t, L.T("archive.notOwned"), Ui.Small, Ui.Danger, TextAnchor.MiddleLeft, bold: true);
-                missing.rectTransform.TopLeft(16, 94, 200, 22);
+                Kit.Label(t, L.T("archive.notOwned"), 19, Ui.Hex("#F3A79C"), face: Kit.Face.Bold, look: Kit.Look.Plain).rectTransform.TopLeft(20, y + 110, 200, 28);
                 string how = def.Source == CardSource.Gacha ? L.T("archive.fromSupply") : def.Source == CardSource.RaidDrop ? L.T("archive.fromRaid") : "";
-                var hint = Ui.Label(t, how, Ui.Caption, Ui.Dim);
-                hint.rectTransform.TopLeft(16, 118, 484, 20);
+                Kit.Label(t, how, 17, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(20, y + 136, w, 24);
             }
         }
 
         /// <summary>이름표 / 값 한 줄.</summary>
         private static void Row(Transform parent, string key, string value, float y)
         {
-            var label = Ui.Label(parent, key, Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft, bold: true);
-            label.rectTransform.TopLeft(16, y, 44, 22);
-            var text = Ui.Label(parent, value, Ui.Small, Ui.Text);
-            text.rectTransform.TopLeft(64, y, 436, 22);
+            Kit.Label(parent, key, 17, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(20, y, 60, 26);
+            Kit.Label(parent, value, 19, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(84, y, DetailWidth - 104, 26);
         }
 
-        /// <summary>강화하면 (Lv n → n+1) 통상과 각성 효과가 각각 얼마나 오르는지.</summary>
+        /// <summary>강화하면 (Lv n → n+1) 통상과 각성 효과가 각각 얼마나 오르는지. 오르는 값은 초록.</summary>
         private void BuildUpgradePreview(CardDefinition def, OwnedCard owned)
         {
-            var plate = Ui.Plate(detail, "Preview", 0.9f, 4);
-            plate.rectTransform.TopLeft(16, 532, 516, 190);
-            plate.raycastTarget = false;
-            var t = plate.transform;
-
+            const float top = 476, w = DetailWidth - 40;
+            var t = detail;
             int level = owned?.Level ?? 1;
             bool maxed = owned != null && level >= def.MaxLevel;
             string head = owned == null ? L.T("archive.level1") : maxed ? L.F("archive.maxLevel", level) : L.F("archive.nextLevel", level, level + 1);
-            var title = Ui.Label(t, head, Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
-            title.rectTransform.TopLeft(16, 10, 484, 22);
-            Ui.Rule(t, 16, 38, 484);
+            Kit.Label(t, head, 20, Kit.Cyan).rectTransform.TopLeft(20, top, w, 30);
+            Kit.Hairline(t, 20, top + 34, w, 0.45f);
 
-            var rows = new List<(string label, Color color, CardSkill skill)> { (L.T("archive.normal"), Ui.Dim, def.Normal) };
+            var rows = new List<(string label, Color color, CardSkill skill)> { (L.T("archive.normal"), Kit.Dim, def.Normal) };
             if (def.Awakened != null)
-                rows.Add((L.F("archive.awakenedBy", CardText.JobName(def.Job)), Ui.GoldHi, def.Awakened));
+                rows.Add((L.F("archive.awakenedBy", CardText.JobName(def.Job)), Kit.Gold, def.Awakened));
 
-            float y = 48;
+            float y = top + 44;
             foreach (var (label, color, skill) in rows)
             {
-                var name = Ui.Label(t, label, Ui.Caption, color, TextAnchor.MiddleLeft, bold: true);
-                name.rectTransform.TopLeft(16, y, 110, 22);
+                Kit.Label(t, label, 17, color, face: Kit.Face.Bold, look: Kit.Look.Plain).rectTransform.TopLeft(20, y, 110, 26);
                 foreach (var effect in skill.Effects)
                 {
                     int now = effect.ValueAt(level, def.MaxLevel);
                     int next = effect.ValueAt(Math.Min(level + 1, def.MaxLevel), def.MaxLevel);
-                    var text = Ui.Label(t, CardText.Describe(effect, now), Ui.Small, Ui.Text);
-                    text.rectTransform.TopLeft(130, y, 260, 22);
+                    Kit.Label(t, CardText.Describe(effect, now), 19, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(132, y, 240, 26);
                     if (owned != null && !maxed && next != now)
-                    {
-                        var up = Ui.Number(t, $"→ {next:N0}", Ui.Small, Ui.Good, TextAnchor.MiddleRight);
-                        up.rectTransform.TopRight(16, y, 100, 22);
-                    }
-                    y += 24;
+                        Kit.Label(t, $"→ {next:N0}", 20, Kit.Hp, TextAlignmentOptions.MidlineRight).rectTransform.TopLeft(20, y, w, 26);
+                    y += 28;
                 }
                 y += 6;
             }
-            if (def.Awakened != null)
-            {
-                var note = Ui.Label(t, L.F("archive.awakenNote", CardText.JobName(def.Job)), Ui.Caption, Ui.Dim);
-                note.rectTransform.anchorMin = new Vector2(0, 0);
-                note.rectTransform.anchorMax = new Vector2(1, 0);
-                note.rectTransform.offsetMin = new Vector2(16, 8);
-                note.rectTransform.offsetMax = new Vector2(-16, 28);
-            }
+            // 각성 안내는 아래 "필요한 것"과 겹치지 않을 때만
+            if (def.Awakened != null && y + 28 < 648)
+                Kit.Label(t, L.F("archive.awakenNote", CardText.JobName(def.Job)), 16, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(20, y + 2, w, 24);
         }
 
+        /// <summary>필요한 것 (재료 · 골드: 모자라면 붉게) + 아래 강화 띠 두 개.</summary>
         private void BuildCosts(CardDefinition def, OwnedCard owned)
         {
-            var plate = Ui.Plate(detail, "Costs", 0.9f, 4);
-            plate.rectTransform.TopLeft(16, 738, 516, 92);
-            plate.raycastTarget = false;
-            var t = plate.transform;
-            var title = Ui.Label(t, L.T("archive.needs"), Ui.Small, Ui.Gold, TextAnchor.MiddleLeft, bold: true);
-            title.rectTransform.TopLeft(16, 8, 200, 22);
-            var source = Ui.Label(t, L.T("archive.dungeonNote"), Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
-            source.rectTransform.TopRight(16, 8, 330, 22);
+            const float top = 652, w = DetailWidth - 40;
+            var t = detail;
+            Kit.Label(t, L.T("archive.needs"), 20, Kit.Cyan).rectTransform.TopLeft(20, top, 200, 30);
+            Kit.Label(t, L.T("archive.dungeonShort"), 16, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain).rectTransform.TopLeft(140, top, w - 120, 30);
+            Kit.Hairline(t, 20, top + 34, w, 0.45f);
 
             bool canLevel = owned != null && owned.Level < def.MaxLevel;
             int materials = canLevel ? CardUpgrade.MaterialCost(def, owned.Level) : 0;
             int gold = canLevel ? CardUpgrade.GoldCost(owned.Level) : 0;
-            CostRow(t, L.T("archive.materials"), "Icons/icon_skill_support", canLevel ? $"× {materials}" : "—", profile.Materials, !canLevel || profile.Materials >= materials, 36);
-            CostRow(t, L.T("archive.gold"), "UI/ui_cost_coin", canLevel ? gold.ToString("N0") : "—", profile.Gold, !canLevel || profile.Gold >= gold, 60);
+            CostRow(t, L.T("archive.materials"), Kit.Coin.Material, canLevel ? $"× {materials}" : "—", profile.Materials, !canLevel || profile.Materials >= materials, top + 42);
+            CostRow(t, L.T("archive.gold"), Kit.Coin.Gold, canLevel ? gold.ToString("N0") : "—", profile.Gold, !canLevel || profile.Gold >= gold, top + 70);
 
-            var many = Ui.FrameButton(detail, L.T("archive.upgradeFive"), Ui.Body, () => Upgrade(5), out _);
-            ((RectTransform)many.transform).BottomLeft(16, 16, 180, 48);
-            var once = Ui.PrimaryButton(detail, L.T("archive.upgrade"), Ui.Body, () => Upgrade(1), out _);
-            ((RectTransform)once.transform).BottomRight(16, 16, 200, 48);
             bool enabled = CardUpgrade.CanUpgrade(profile, def.Id) == null;
-            many.interactable = once.interactable = enabled;
+            ActionBand(L.T("archive.upgradeFive"), false, enabled, () => Upgrade(5), 20, 196);
+            ActionBand(L.T("archive.upgrade"), true, enabled, () => Upgrade(1), 230, DetailWidth - 230);
         }
 
-        private static void CostRow(Transform parent, string name, string icon, string need, int have, bool enough, float y)
+        /// <summary>판 아래 띠 하나. 결정(강화)은 붉은 밀랍색, 아니면 남색. 못 하면 흐리게.</summary>
+        private void ActionBand(string text, bool decision, bool enabled, Action run, float x, float width)
         {
-            var mark = Ui.Icon(parent, icon, 20);
-            if (mark != null)
-                mark.rectTransform.TopLeft(16, y + 1, 20, 20);
-            var label = Ui.Label(parent, name, Ui.Small, Ui.Text);
-            label.rectTransform.TopLeft(44, y, 140, 22);
-            var needLabel = Ui.Number(parent, need, Ui.Small, enough ? Ui.Good : Ui.Danger, TextAnchor.MiddleRight);
-            needLabel.rectTransform.TopRight(130, y, 120, 22);
-            var haveLabel = Ui.Label(parent, L.F("archive.have", have), Ui.Caption, Ui.Dim, TextAnchor.MiddleRight);
-            haveLabel.rectTransform.TopRight(16, y, 100, 22);
+            const int h = 60;
+            var band = Ui.Rect(detail, "Action").gameObject.AddComponent<Image>();
+            band.sprite = KitArt.Chevron((int)width, h, 20, (0, 0.85f), (1, 1));
+            band.color = !enabled ? Ui.Hex("#2A2F3A") : decision ? Kit.Wax : Kit.Navy;
+            band.rectTransform.TopLeft(x, PanelHeight - h - 16, width, h);
+            Kit.Fade(band.transform, "Top", Color.white, (0, enabled ? 0.5f : 0.15f), (1, 0.1f)).rectTransform.TopLeft(20, 0, width - 20, 1);
+            var label = Kit.Label(band.transform, text, decision ? 26 : 21, enabled ? Color.white : Kit.Dim, TextAlignmentOptions.Center, decision ? Kit.Face.Bold : Kit.Face.Regular);
+            label.rectTransform.TopLeft(16, 0, width - 16, h);
+            var press = band.gameObject.AddComponent<KitPress>();
+            press.Label = label;
+            press.Rest = label.color;
+            press.Hover = enabled ? (decision ? Ui.Hex("#FFE6B0") : Kit.Cyan) : label.color;
+            press.Run = run;
+        }
+
+        private static void CostRow(Transform parent, string name, Kit.Coin coin, string need, int have, bool enough, float y)
+        {
+            Kit.CoinMark(parent, coin, 20).rectTransform.TopLeft(20, y + 3, 20, 20);
+            Kit.Label(parent, name, 19, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(48, y, 160, 26);
+            Kit.Label(parent, need, 21, enough ? Kit.Hp : Ui.Hex("#F3A79C"), TextAlignmentOptions.MidlineRight).rectTransform.TopRight(150, y, 140, 26);
+            Kit.Label(parent, L.F("archive.have", have), 16, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain).rectTransform.TopRight(20, y, 120, 26);
         }
 
         private static System.Collections.IEnumerator FloatUp(RectTransform rect)
@@ -481,21 +493,19 @@ namespace ChainKnights.Client.Menu
                 var burst = Ui.Icon(detail, "Effects/fx_critical", 380);
                 if (burst != null)
                 {
-                    burst.rectTransform.position = holder.position;
-                    host.StartCoroutine(Anim.Burst(burst, Ui.GoldHi, 0.5f));
+                    burst.rectTransform.position = holder.position + new Vector3(0, -CardWidget.Height * CardScale / 2, 0) * holder.lossyScale.y;
+                    host.StartCoroutine(Anim.Burst(burst, Kit.Gold, 0.5f));
                 }
                 // "Lv 19 → 24" 가 위로 떠오른다
                 int after = profile.Find(selectedId).Level;
-                var rise = Ui.Number(detail, L.F("archive.leveled", before, after), Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
-                rise.rectTransform.sizeDelta = new Vector2(400, 48);
-                rise.rectTransform.position = holder.position;
-                rise.AddOutline(0.9f, 2);
+                var rise = Kit.Label(detail, L.F("archive.leveled", before, after), 44, Kit.Gold, TextAlignmentOptions.Center, Kit.Face.Bold);
+                rise.rectTransform.anchorMin = rise.rectTransform.anchorMax = new Vector2(0.5f, 1);
+                rise.rectTransform.sizeDelta = new Vector2(420, 56);
+                rise.rectTransform.anchoredPosition = new Vector2(0, -170);
                 host.StartCoroutine(FloatUp(rise.rectTransform));
             }
             toast(gained < times ? L.F("archive.leveledShort", before, before + gained) : L.F("archive.leveled", before, before + gained));
         }
-
-        private static string CategoryName(SkillCategory category) => CardText.CategoryName(category);
 
         private static string SourceName(CardSource source) => L.T("source." + char.ToLowerInvariant(source.ToString()[0]) + source.ToString().Substring(1));
     }

@@ -8,18 +8,23 @@ using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Text;
 using ChainKnights.Core.Profile;
+using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 카드 뽑기 (길드 보급). 상자가 흔들리고(★5가 있으면 금빛으로 더 세게) 열리면, 카드가 뒷면으로 날아가 자리 잡고
-    /// 한 장씩 뒤집힌다. ★4 이상은 빛이 터진다. 화면 규칙은 Docs/UI_스타일.md.
+    /// 카드 뽑기 (길드 보급) 리링크풍. 상자가 흔들리고(★5가 있으면 금빛으로 더 세게) 열리면, 카드가 뒷면으로 날아가 자리 잡고
+    /// 한 장씩 뒤집힌다. ★4 이상은 빛이 터진다. 왼쪽은 수량 띠와 접수원 한마디, 오른쪽은 보급 안내 유리 판,
+    /// 오른쪽 아래 붉은 띠가 결정 (규칙 VIII), 맨 아래 키 안내줄.
     /// </summary>
     public sealed class GachaScreen
     {
         private const float CardWidth = 160, CardHeight = 224;
+        private const float LeftX = 41, LeftWidth = 320, PanelX = 1480, PanelWidth = 400, PanelHeight = 700;
+        private const int GoWidth = 440, GoHeight = 74;
 
         private readonly PlayerProfile profile;
         private readonly MonoBehaviour host;
@@ -27,15 +32,13 @@ namespace ChainKnights.Client.Menu
         private readonly Action onBack;
         private readonly IBattleRandom random = new SeededBattleRandom(Environment.TickCount);
 
-        private RectTransform chest, glow, table, fx;
-        private Image glowImage;
-        private CanvasGroup buttons;
-        private Button pullButton;
+        private Transform layer;
+        private RectTransform chest, glow, table, fx, wallet;
+        private Image glowImage, goBand;
         private RectTransform tabs;
         private int pullCount = GuildSupply.TenPull;
-        private Text tokensLabel, renownLabel;
-        private Text pullHint, receipt, receiptSummary;
-        private Text hint;
+        private TextMeshProUGUI goLabel, goDetail, receipt, receiptSummary;
+        private TextMeshProUGUI hint;
         private bool busy;
         public bool IsBusy => busy;
 
@@ -49,39 +52,17 @@ namespace ChainKnights.Client.Menu
 
         public void Build(Transform layer)
         {
-            Ui.Backdrop(layer, 0.7f);
-            Ui.Header(layer, L.T("supply.title"), L.T("supply.subtitle"),
-                L.T("ui.back"), () => { if (!busy) onBack(); });
+            this.layer = layer;
+            Kit.Blurred(layer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.5f);
+            // 상자와 카드가 놓이는 바닥: 아래쪽을 어둡게
+            Kit.FadeUp(layer, "Stage", Kit.Night, (0, 0.85f), (0.6f, 0f), (1, 0)).rectTransform.Fill();
+            Kit.TitleBlock(layer, L.T("supply.title"), L.T("supply.subtitle"));
 
-            // 오른쪽 위 재화 한 줄
-            var wallet = Ui.Plate(layer, "Wallet", 0.92f, 4);
-            wallet.rectTransform.TopRight(24, 30, 380, 44);
-            wallet.raycastTarget = false;
-            tokensLabel = WalletItem(wallet.transform, L.T("supply.tokens"), "UI/ui_wax_seal", Ui.Wax, 0, 190);
-            var divider = Ui.Box(wallet.transform, "Divider", Ui.Line, 1);
-            divider.rectTransform.At(0, 0.5f, 190, 0, 1, 26);
-            divider.raycastTarget = false;
-            renownLabel = WalletItem(wallet.transform, L.T("supply.renown"), "UI/ui_stamp_ring", Ui.Gold, 190, 190);
-
-            // 무대: 아래쪽이 어두워지는 스크림. 상자와 카드가 그 위에 놓인다.
-            var stage = Ui.Scrim(layer, "Stage", Ui.Ink.WithAlpha(0.85f), Ui.Side.Bottom);
-            stage.rectTransform.Fill(0, 0, 1, 0);
-            stage.rectTransform.offsetMax = new Vector2(0, 680);
-
-            Ui.Section(layer, L.T("supply.request"), 24, 124, 240);
+            // 왼쪽: 수량 띠 + 접수원 한마디
             tabs = Ui.Rect(layer, "SupplyTabs");
-            tabs.TopLeft(24, 160, 240, 112);
+            tabs.TopLeft(LeftX, 176, LeftWidth, 170);
             RefreshTabs();
-            var instructions = Ui.Label(layer, L.T("supply.instructions"), Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
-            instructions.rectTransform.TopLeft(24, 296, 240, 160);
-            instructions.lineSpacing = 1.3f;
-            var clerk = Ui.Figure(layer, Job.None, 240, 240, out _, bust: true, clerk: true);
-            clerk.TopLeft(24, 500, 240, 240);
-            var advice = Ui.Bubble(layer, "ClerkAdvice");
-            advice.rectTransform.TopLeft(24, 748, 240, 112);
-            Ui.Label(advice.transform, L.T("tut.clerk").Split('·')[0].Trim(), Ui.Caption, Ui.PaperInk, bold: true).rectTransform.TopLeft(28, 24, 200, 18);
-            Ui.Label(advice.transform, L.T("supply.tenNote"), Ui.Small, Ui.PaperInk, TextAnchor.UpperLeft).rectTransform.Inset(28, 18, 16, 44);
-            Ui.Section(layer, L.T("supply.chest"), 288, 124, 1184);
+            Clerk(layer);
 
             // 가운데: 보급 상자와 뒤의 빛
             glow = Ui.Rect(layer, "Glow");
@@ -90,8 +71,8 @@ namespace ChainKnights.Client.Menu
             glowImage.raycastTarget = false;
             if (!Art.TryApply(glowImage, "Gacha/gacha_glow", Color.white.WithAlpha(0.55f)))
             {
-                glowImage.sprite = UiSprites.Circle;
-                glowImage.color = Ui.GoldHi.WithAlpha(0.25f);
+                glowImage.sprite = KitArt.Glow;
+                glowImage.color = Kit.Gold.WithAlpha(0.35f);
             }
             chest = Ui.Rect(layer, "Chest");
             chest.At(0.5f, 0.5f, -80, 60, 320, 320);
@@ -108,109 +89,146 @@ namespace ChainKnights.Client.Menu
             Rates(layer);
 
             table = Ui.Rect(layer, "Table");
-            table.TopLeft(288, 200, 1184, 640);
-            hint = Ui.Heading(table, L.T("supply.hint"), Ui.H3, Ui.Dim, TextAnchor.MiddleCenter);
+            table.TopLeft(400, 200, 1040, 640);
+            hint = Kit.Label(table, L.T("supply.hint"), 24, Kit.Dim, TextAlignmentOptions.Center);
             hint.rectTransform.Fill(0, 0, 1, 0);
             hint.rectTransform.offsetMin = new Vector2(0, -72);
             hint.rectTransform.offsetMax = new Vector2(0, -32);
-            hint.AddShadow(0.6f, 2);
 
-            // 오른쪽 아래: 선택한 수량을 봉랍으로 확정한다.
-            var row = Ui.Rect(layer, "Buttons");
-            row.BottomRight(24, 24, 132, 132);
-            buttons = row.gameObject.AddComponent<CanvasGroup>();
-            pullButton = Ui.SealButton(row, L.T("supply.confirm"), Ui.H3, () => Pull(pullCount), out _);
-            ((RectTransform)pullButton.transform).Fill();
-            pullHint = Ui.Label(layer, "", Ui.Body, Ui.Text, TextAnchor.MiddleRight, bold: true);
-            pullHint.rectTransform.BottomRight(172, 64, 600, 64);
-
+            GoBand(layer);
             fx = Ui.Rect(layer, "Fx").Fill();
+
+            Kit.KeyActions(layer, () => busy,
+                new Kit.KeyAction { Cap = "Q", Key = Key.Q, Run = () => PickCount(1) },
+                new Kit.KeyAction { Cap = "E", Label = L.T("supply.keyCount"), Key = Key.E, Run = () => PickCount(GuildSupply.TenPull) },
+                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = () => { if (!busy) onBack(); } },
+                new Kit.KeyAction { Cap = "Enter", Label = L.T("supply.go"), Key = Key.Enter, Primary = true, Run = () => Pull(pullCount) });
             RefreshWallet();
         }
 
+        private void PickCount(int count)
+        {
+            if (busy || pullCount == count)
+                return;
+            pullCount = count;
+            Sound.Play("sfx_card_flip", "sfx_button", 0.3f);
+            RefreshTabs();
+            RefreshWallet();
+        }
+
+        /// <summary>수량 띠 두 개 (덱 편성의 직업 띠와 같은 모양): 고른 것은 하늘색.</summary>
         private void RefreshTabs()
         {
             Ui.Clear(tabs);
+            int row = 0;
             foreach (int count in new[] { 1, GuildSupply.TenPull })
             {
                 int value = count;
-                var tab = Ui.Chip(tabs, L.F("supply.count", count), pullCount == count, () =>
-                {
-                    if (busy) return;
-                    pullCount = value;
-                    RefreshTabs();
-                    RefreshWallet();
-                }, 240, 48);
-                ((RectTransform)tab.transform).TopLeft(0, count == 1 ? 0 : 56, 240, 48);
-                tab.interactable = !busy;
+                bool on = pullCount == count;
+                var band = Ui.Rect(tabs, "Count").gameObject.AddComponent<Image>();
+                band.sprite = KitArt.Chevron((int)LeftWidth, 74, 22, (0, 1f), (0.6f, 0.7f), (1, 0.15f));
+                band.color = on ? Kit.Sky.WithAlpha(0.85f) : Kit.Navy.WithAlpha(0.88f);
+                band.rectTransform.TopLeft(0, row * 84, LeftWidth, 74);
+                Kit.Fade(band.transform, "Top", on ? Color.white : Kit.Edge.WithAlpha(0.45f), (0, 1), (1, 0)).rectTransform.TopLeft(22, 0, LeftWidth - 22, 1);
+                var title = Kit.Label(band.transform, L.F("supply.count", count), 28, Color.white, look: on ? Kit.Look.Glow : Kit.Look.Shadow);
+                title.rectTransform.TopLeft(48, 0, 200, 74);
+                string note = count == GuildSupply.TenPull ? L.T("supply.tenShort") : L.F("supply.costShort", count * GuildSupply.TokensPerPull);
+                Kit.Label(band.transform, note, 17, on ? Ui.Hex("#EAF8FF") : Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain)
+                    .rectTransform.TopRight(24, 0, 200, 74);
+                var press = band.gameObject.AddComponent<KitPress>();
+                press.Label = title;
+                press.Rest = title.color;
+                press.Hover = on ? title.color : Kit.Cyan;
+                press.Run = () => PickCount(value);
+                row++;
             }
         }
 
-        /// <summary>재화 한 칸: 아이콘, 이름(작게), 수치(오른쪽). 수치 글자를 돌려준다.</summary>
-        private static Text WalletItem(Transform plate, string name, string icon, Color color, float x, float width)
+        /// <summary>접수원 한마디 (유리 판 + 마름모 얼굴).</summary>
+        private void Clerk(Transform layer)
         {
-            var item = Ui.Rect(plate, name);
-            item.anchorMin = new Vector2(0, 0);
-            item.anchorMax = new Vector2(0, 1);
-            item.pivot = new Vector2(0, 0.5f);
-            item.anchoredPosition = new Vector2(x, 0);
-            item.sizeDelta = new Vector2(width, 0);
-            var mark = Ui.Icon(item, icon, 26);
-            if (mark == null)
-            {
-                mark = Ui.Circle(item, "Mark", color);
-                mark.raycastTarget = false;
-            }
-            mark.rectTransform.At(0, 0.5f, 24, 0, 26, 26);
-            var label = Ui.Label(item, name, Ui.Caption, Ui.Dim, TextAnchor.MiddleLeft);
-            label.rectTransform.Inset(44, 0, 0, 0);
-            var amount = Ui.Number(item, "", Ui.Body, Ui.Paper, TextAnchor.MiddleRight);
-            amount.rectTransform.Inset(44, 0, 16, 0);
-            return amount;
+            const float y = 370, h = 150;
+            var note = Kit.Glass(layer, "ClerkNote", LeftWidth, h);
+            note.rectTransform.TopLeft(LeftX, y, LeftWidth, h);
+            var face = Kit.DiamondPortrait(note.transform, Art.Get("Characters/npc_clerk_bust_smile") ?? Art.Get("Characters/npc_clerk_bust"), 58, false);
+            face.TopLeft(24, 22, 58, 58);
+            Kit.Label(note.transform, L.T("name.clerk").Split('·')[0].Trim(), 20, Kit.Gold).rectTransform.TopLeft(110, 14, LeftWidth - 124, 30);
+            var text = Kit.Label(note.transform, L.T("supply.tenNote").Replace("\n", " "), 19, Kit.Text, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
+            text.textWrappingMode = TextWrappingModes.Normal;
+            text.lineSpacing = 10;
+            text.rectTransform.TopLeft(110, 48, LeftWidth - 128, h - 56);
+        }
+
+        /// <summary>오른쪽 아래 결정 띠 (붉은 밀랍색) + 그 왼쪽에 수량 · 비용 · 보장 한 줄. 증표가 모자라면 흐리게.</summary>
+        private void GoBand(Transform layer)
+        {
+            goBand = Ui.Rect(layer, "GoBand").gameObject.AddComponent<Image>();
+            goBand.sprite = KitArt.Chevron(GoWidth, GoHeight, 30, (0, 0.85f), (1, 1));
+            goBand.rectTransform.BottomRight(0, 102, GoWidth, GoHeight);
+            Kit.Fade(goBand.transform, "Top", Color.white, (0, 0.6f), (1, 0.2f)).rectTransform.TopLeft(30, 0, GoWidth - 30, 1);
+            goLabel = Kit.Label(goBand.transform, L.T("supply.go"), 34, Color.white, face: Kit.Face.Bold);
+            goLabel.rectTransform.TopLeft(80, 0, 260, GoHeight);
+            Kit.Label(goBand.transform, "SUPPLY", 20, Color.white.WithAlpha(0.75f), TextAlignmentOptions.MidlineRight, Kit.Face.Title, Kit.Look.Plain, spacing: 24)
+                .rectTransform.TopRight(56, 0, 160, GoHeight);
+            var press = goBand.gameObject.AddComponent<KitPress>();
+            press.Label = goLabel;
+            press.Rest = Color.white;
+            press.Hover = Ui.Hex("#FFE6B0");
+            press.Run = () => Pull(pullCount);
+            goDetail = Kit.Label(layer, "", 21, Kit.Text, TextAlignmentOptions.MidlineRight);
+            goDetail.rectTransform.BottomRight(GoWidth + 16, 102, 760, GoHeight);
         }
 
         private void RefreshWallet()
         {
-            tokensLabel.text = profile.Tokens.ToString("N0");
-            renownLabel.text = profile.Renown.ToString("N0");
+            if (wallet != null)
+                UnityEngine.Object.Destroy(wallet.gameObject);
+            wallet = Kit.Wallet(layer,
+                (Kit.Coin.Renown, profile.Renown.ToString("N0"), false),
+                (Kit.Coin.Token, profile.Tokens.ToString("N0"), true));
             int cost = pullCount * GuildSupply.TokensPerPull;
-            pullButton.interactable = !busy && profile.Tokens >= cost;
-            pullHint.text = L.F("supply.pullLine", pullCount, cost) +
-                (profile.Tokens < cost ? L.T("supply.short") : pullCount == GuildSupply.TenPull ? L.T("supply.guarantee") : L.T("supply.single"));
-            pullHint.color = profile.Tokens < cost ? Ui.Danger : Ui.Text;
+            bool enough = profile.Tokens >= cost;
+            goBand.color = enough && !busy ? Kit.Wax : Ui.Hex("#4A3433");
+            string line = L.F("supply.pullLine", pullCount, cost).Trim();
+            goDetail.text = enough
+                ? $"{line}  <color=#B8C0CD>·  {(pullCount == GuildSupply.TenPull ? L.T("supply.guarantee") : L.T("supply.single"))}</color>"
+                : $"{line}  <color=#F3A79C>·  {L.T("supply.short")}</color>";
         }
 
-        /// <summary>오른쪽 목록 패널: 보급 확률과 이번에 지급받은 카드 정산.</summary>
+        /// <summary>오른쪽 유리 판: 보급 확률과 이번에 지급받은 카드 정산.</summary>
         private void Rates(Transform layer)
         {
-            var plate = Ui.Frame(layer, "SupplyLedger");
-            ((RectTransform)plate.transform.parent).TopRight(24, 124, 400, 776);
-            plate.raycastTarget = false;
-            var title = Ui.Heading(plate.transform, L.T("supply.guide"), Ui.H2, Ui.GoldHi);
-            title.rectTransform.TopLeft(16, 16, 352, 40);
-            Ui.Section(plate.transform, L.T("supply.rates"), 16, 72, 352);
+            var plate = Kit.Glass(layer, "SupplyLedger", PanelWidth, PanelHeight);
+            plate.rectTransform.TopLeft(PanelX, 168, PanelWidth, PanelHeight);
+            Kit.Label(plate.transform, L.T("supply.guide"), 28, Kit.Text).rectTransform.TopLeft(20, 10, PanelWidth - 40, 44);
+            Heading(plate.transform, L.T("supply.rates"), 64);
             var rows = new[]
             {
-                ("★★★★★", $"{GuildSupply.FiveStarRate:P0}", Ui.GoldHi),
-                ("★★★★", $"{GuildSupply.FourStarRate:P0}", Ui.Gold),
-                ("★★★", $"{1 - GuildSupply.FiveStarRate - GuildSupply.FourStarRate:P0}", Ui.Text),
+                ("★★★★★", $"{GuildSupply.FiveStarRate:P0}", Ui.Hex("#FFE9A8")),
+                ("★★★★", $"{GuildSupply.FourStarRate:P0}", Kit.Gold),
+                ("★★★", $"{1 - GuildSupply.FiveStarRate - GuildSupply.FourStarRate:P0}", Kit.Dim),
             };
             for (int i = 0; i < rows.Length; i++)
             {
-                var stars = Ui.Label(plate.transform, rows[i].Item1, Ui.Small, rows[i].Item3);
-                stars.rectTransform.TopLeft(16, 104 + i * 32, 220, 24);
-                var rate = Ui.Number(plate.transform, rows[i].Item2, Ui.Body, Ui.Text, TextAnchor.MiddleRight);
-                rate.rectTransform.TopRight(16, 104 + i * 32, 100, 24);
+                Kit.Label(plate.transform, rows[i].Item1, 22, rows[i].Item3).rectTransform.TopLeft(20, 112 + i * 38, 220, 34);
+                Kit.Label(plate.transform, rows[i].Item2, 24, Kit.Text, TextAlignmentOptions.MidlineRight).rectTransform.TopRight(20, 112 + i * 38, 140, 34);
             }
-            int pool = GuildSupply.Pool.Count;
-            var rule = Ui.Label(plate.transform, L.F("supply.pool", pool), Ui.Caption, Ui.Dim);
-            rule.rectTransform.TopLeft(16, 208, 352, 24);
-            Ui.Section(plate.transform, L.T("supply.receipt"), 16, 256, 352);
-            receiptSummary = Ui.Label(plate.transform, "", Ui.Small, Ui.GoldHi, TextAnchor.MiddleLeft, bold: true);
-            receiptSummary.rectTransform.TopLeft(16, 290, 352, 24);
-            receipt = Ui.Label(plate.transform, L.T("supply.receiptEmpty"), Ui.Small, Ui.Dim, TextAnchor.UpperLeft);
-            receipt.rectTransform.TopLeft(16, 318, 352, 410);
-            receipt.lineSpacing = 1.4f;
+            var pool = Kit.Label(plate.transform, L.F("supply.pool", GuildSupply.Pool.Count), 17, Kit.Dim, look: Kit.Look.Plain);
+            pool.rectTransform.TopLeft(20, 232, PanelWidth - 40, 28);
+            Heading(plate.transform, L.T("supply.receipt"), 284);
+            receiptSummary = Kit.Label(plate.transform, "", 21, Kit.Gold);
+            receiptSummary.rectTransform.TopLeft(20, 330, PanelWidth - 40, 32);
+            receipt = Kit.Label(plate.transform, L.T("supply.receiptEmpty"), 19, Kit.Dim, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
+            receipt.textWrappingMode = TextWrappingModes.Normal;
+            receipt.lineSpacing = 14;
+            receipt.rectTransform.TopLeft(20, 368, PanelWidth - 40, PanelHeight - 380);
+        }
+
+        /// <summary>판 안 소제목: 하늘색 글자 + 아래 사라지는 실선.</summary>
+        private static void Heading(Transform parent, string text, float y)
+        {
+            Kit.Label(parent, text, 20, Kit.Cyan).rectTransform.TopLeft(20, y, PanelWidth - 40, 30);
+            Kit.Hairline(parent, 20, y + 34, PanelWidth - 40, 0.45f);
         }
 
         // ───────────────────────── 뽑기 ─────────────────────────
@@ -234,8 +252,6 @@ namespace ChainKnights.Client.Menu
         {
             busy = true;
             RefreshTabs();
-            buttons.interactable = false;
-            buttons.alpha = 0.4f;
             Ui.Clear(table);
             RefreshWallet();
 
@@ -309,13 +325,11 @@ namespace ChainKnights.Client.Menu
             receiptSummary.text = renown > 0 ? L.F("supply.summaryBoth", newCount, renown) : L.F("supply.summaryNew", newCount);
             glow.localScale = Vector3.one;
             glowImage.color = Color.white.WithAlpha(0.55f);
-            buttons.interactable = true;
-            buttons.alpha = 1;
             busy = false;
             RefreshTabs();
             receipt.text = string.Join("\n", results.Select(r =>
                 $"{CardCatalog.Get(r.CardId).NameKo}  ·  {(r.IsNew ? L.T("supply.newCard") : L.F("supply.dup", r.Renown))}"));
-            receipt.color = Ui.Text;
+            receipt.color = Kit.Text;
             RefreshWallet();
         }
 
@@ -343,10 +357,9 @@ namespace ChainKnights.Client.Menu
             card.At(0.5f, 0.5f, 0, 0, CardWidth, CardHeight);
             if (result.IsNew)
                 MiniCard.Badge(card, "NEW");
-            var note = Ui.Label(slot, result.IsNew ? $"{CardText.JobName(def.Job)} · {CardText.ElementName(def.Element)}" : L.F("supply.dup", result.Renown), Ui.Small,
-                result.IsNew ? Ui.GoldHi : Ui.Dim, TextAnchor.MiddleCenter, bold: true);
-            note.rectTransform.At(0.5f, 0, 0, -18, 200, 24);
-            note.AddOutline(0.8f, 1);
+            var note = Kit.Label(slot, result.IsNew ? $"{CardText.JobName(def.Job)} · {CardText.ElementName(def.Element)}" : L.F("supply.dup", result.Renown), 18,
+                result.IsNew ? Kit.Gold : Kit.Dim, TextAlignmentOptions.Center, Kit.Face.Bold);
+            note.rectTransform.At(0.5f, 0, 0, -20, 220, 28);
         }
 
         private void Burst(RectTransform at, string path, Color tint, float size)
