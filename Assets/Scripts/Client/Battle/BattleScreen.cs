@@ -283,29 +283,39 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>
-        /// 공통 메뉴 틀: 제목 + 세로 버튼. 광장 Esc 메뉴와 전투 일시정지가 같이 쓴다.
-        /// (primary는 금색 버튼, danger는 빨간 글씨.) 연출 트윈은 Time.deltaTime이라 일시정지 중엔 쓰지 않는다.
+        /// 공통 메뉴 틀 (리링크풍): 어두운 유리 판에 문장 + 제목, 접수대와 같은 메뉴 띠를 세로로. 광장 Esc 메뉴와 전투 일시정지가 같이 쓴다.
+        /// 첫 항목이 골라진 채로 열리고 ↑↓ · Enter · Esc. danger는 옅은 붉은 글씨. 연출은 실제 시간이라 일시정지 중에도 움직인다.
         /// </summary>
         private RectTransform OpenMenu(string title, Action onClose, params (string label, Action action, bool danger, bool primary)[] items)
         {
             var menu = Ui.Rect(overlayLayer, "Menu").Fill();
-            Ui.Backdrop(menu, 0.7f, blockClicks: true);
-            var panel = Ui.Frame(menu, "Panel");
-            ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 420, 84 + items.Length * 60 + 20);
-            var heading = Ui.Heading(panel.transform, title, Ui.H2, Ui.GoldHi, TextAnchor.MiddleCenter);
-            heading.rectTransform.TopLeft(0, 20, 404, 40);
-            float y = 84;
+            var dim = Ui.Rect(menu, "Dim").gameObject.AddComponent<Image>();
+            dim.color = Kit.Night.WithAlpha(0.7f);
+            dim.rectTransform.Fill();
+            float h = 120 + items.Length * (KitBand.Height + 10) + 30;
+            float w = KitBand.Width + 100;
+            var panel = Kit.Glass(menu, "Panel", w, h);
+            panel.color = Ui.Hex("#0C1424").WithAlpha(0.9f);
+            panel.rectTransform.At(0.5f, 0.5f, 0, 0, w, h);
+            Kit.Emblem(panel.transform, 56).rectTransform.TopLeft(34, 22, 56, 56);
+            Kit.Label(panel.transform, title, 34, Kit.Text).rectTransform.TopLeft(104, 22, w - 140, 56);
+            Kit.Hairline(panel.transform, 34, 94, w - 68, 0.6f);
+
+            var list = Ui.Rect(panel.transform, "List");
+            list.TopLeft(50, 116, KitBand.Width, h - 130);
+            var kit = list.gameObject.AddComponent<KitMenu>();
+            float openedAt = Time.unscaledTime;
+            kit.Back = () => { if (Time.unscaledTime - openedAt > 0.15f) onClose(); };
+            float y = 0;
             foreach (var (label, action, danger, primary) in items)
             {
-                Text text;
-                var button = primary ? Ui.PrimaryButton(panel.transform, label, Ui.Body, action, out text) : Ui.FrameButton(panel.transform, label, Ui.Body, action, out text);
+                var band = KitBand.Create(list, "", label, null, null, action);
+                ((RectTransform)band.transform).TopLeft(0, y, KitBand.Width, KitBand.Height);
                 if (danger)
-                    text.color = Ui.Danger;
-                ((RectTransform)button.transform).TopLeft(32, y, 340, 48);
-                y += 60;
+                    band.Tint(Ui.Hex("#F3A79C"));
+                kit.Add(band);
+                y += KitBand.Height + 10;
             }
-            float openedAt = Time.unscaledTime;
-            menu.gameObject.AddComponent<EscapeToClose>().OnEscape = () => { if (Time.unscaledTime - openedAt > 0.15f) onClose(); };
             return menu;
         }
 

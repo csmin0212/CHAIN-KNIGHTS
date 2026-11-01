@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Text;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -85,17 +86,20 @@ namespace ChainKnights.Client.Menu
     }
 
     /// <summary>
-    /// 설정 화면 (모달). 접수대의 설정 타일과 전투의 ≡ 버튼에서 연다.
-    /// 소리 · 화면 · 전투 · 저장 네 묶음. 바꾸면 바로 적용되고 닫을 때 저장한다.
+    /// 설정 화면 (모달) 리링크풍. 접수대의 설정 띠와 전투 일시정지에서 연다.
+    /// 어두운 유리 판에 소리 · 화면 · 전투 · 저장 네 묶음 (하늘색 소제목 + 사라지는 실선). 고르는 칸은 육각 알약,
+    /// 음량은 하늘색 막대와 마름모 손잡이. 바꾸면 바로 적용되고 닫을 때 저장한다.
     /// </summary>
     public sealed class SettingsScreen
     {
+        private const float W = 880, H = 900, LabelX = 52, ControlX = 300;
+
         private readonly Action onClose;
         private readonly Action onResetSave;
         private readonly Action<string> toast;
         private RectTransform root;
         private bool confirmingReset;
-        private Transform resetRow;
+        private RectTransform resetRow;
 
         public SettingsScreen(Action<string> toast, Action onClose, Action onResetSave = null)
         {
@@ -107,154 +111,197 @@ namespace ChainKnights.Client.Menu
         public RectTransform Build(Transform layer)
         {
             root = Ui.Rect(layer, "Settings").Fill();
-            Ui.Backdrop(root, 0.72f, blockClicks: true);
-            var panel = Ui.Frame(root, "Panel");
-            ((RectTransform)panel.transform.parent).At(0.5f, 0.5f, 0, 0, 760, 760);
-            var title = Ui.Heading(panel.transform, L.T("settings.title"), Ui.H2, Ui.GoldHi);
-            title.rectTransform.TopLeft(28, 18, 300, 36);
-            var close = Ui.FrameButton(panel.transform, L.T("settings.closeEsc"), Ui.Small, Close, out _);
-            ((RectTransform)close.transform).TopRight(24, 22, 120, 36);
-            Ui.Rule(panel.transform, 28, 66, 688);
+            var dim = Ui.Rect(root, "Dim").gameObject.AddComponent<Image>();
+            dim.color = Kit.Night.WithAlpha(0.75f);
+            dim.rectTransform.Fill();
+            var panel = Kit.Glass(root, "Panel", W, H);
+            panel.color = Ui.Hex("#0C1424").WithAlpha(0.94f);
+            panel.rectTransform.At(0.5f, 0.5f, 0, 0, W, H);
+            var t = panel.transform;
 
-            float y = 84;
-            Ui.Section(panel.transform, L.T("settings.sound"), 28, y, 688); y += 34;
-            Slider(panel.transform, L.T("settings.master"), y, GameSettings.MasterVolume, v => { GameSettings.MasterVolume = v; ApplyVolumes(); }); y += 46;
-            Slider(panel.transform, L.T("settings.music"), y, GameSettings.MusicVolume, v => { GameSettings.MusicVolume = v; ApplyVolumes(); }); y += 46;
-            Slider(panel.transform, L.T("settings.sfx"), y, GameSettings.SfxVolume, v => { GameSettings.SfxVolume = v; ApplyVolumes(); Sound.Play("sfx_button"); }); y += 56;
+            // 머리: 작은 문장 + 제목 + 영문 + 오른쪽 닫기 키
+            Kit.Emblem(t, 52).rectTransform.TopLeft(30, 18, 52, 52);
+            Kit.Label(t, L.T("settings.title"), 34, Kit.Text).rectTransform.TopLeft(96, 18, 300, 52);
+            Kit.Label(t, "OPTIONS", 16, Kit.Gold, face: Kit.Face.Title, spacing: 30).rectTransform.TopLeft(96 + 110, 30, 200, 30);
+            CloseKey(t);
+            Kit.Hairline(t, 30, 82, W - 60, 0.6f);
 
-            Ui.Section(panel.transform, L.T("settings.screen"), 28, y, 688); y += 34;
-            Row(panel.transform, L.T("settings.fullscreen"), y, () =>
+            float y = 100;
+            Heading(t, L.T("settings.sound"), y); y += 46;
+            Slider(t, L.T("settings.master"), y, GameSettings.MasterVolume, v => { GameSettings.MasterVolume = v; ApplyVolumes(); }); y += 48;
+            Slider(t, L.T("settings.music"), y, GameSettings.MusicVolume, v => { GameSettings.MusicVolume = v; ApplyVolumes(); }); y += 48;
+            Slider(t, L.T("settings.sfx"), y, GameSettings.SfxVolume, v => { GameSettings.SfxVolume = v; ApplyVolumes(); Sound.Play("sfx_button"); }); y += 58;
+
+            Heading(t, L.T("settings.screen"), y); y += 46;
+            Pills(t, L.T("settings.fullscreen"), y, new[] { (L.T("settings.on"), GameSettings.Fullscreen, (Action)(() => SetFullscreen(true))), (L.T("settings.off"), !GameSettings.Fullscreen, (Action)(() => SetFullscreen(false))) });
+            y += 48;
+            var resolutions = GameSettings.Resolutions.Select((r, i) =>
             {
-                var toggle = Ui.Chip(panel.transform, GameSettings.Fullscreen ? L.T("settings.on") : L.T("settings.off"), GameSettings.Fullscreen, () =>
-                {
-                    GameSettings.Fullscreen = !GameSettings.Fullscreen;
-                    GameSettings.ApplyScreen();
-                    Rebuild();
-                }, 100, 34);
-                return (RectTransform)toggle.transform;
-            });
-            y += 46;
-            var resLabel = Ui.Label(panel.transform, L.T("settings.resolution"), Ui.Body, Ui.Text);
-            resLabel.rectTransform.TopLeft(40, y + 4, 160, 30);
-            float rx = 220;
-            for (int i = 0; i < GameSettings.Resolutions.Length; i++)
-            {
+                bool on = GameSettings.ResolutionIndex == i || (GameSettings.ResolutionIndex < 0 && Screen.width == r.w && Screen.height == r.h);
                 int index = i;
-                var (w, h) = GameSettings.Resolutions[i];
-                bool on = GameSettings.ResolutionIndex == i || (GameSettings.ResolutionIndex < 0 && Screen.width == w && Screen.height == h);
-                var chip = Ui.Chip(panel.transform, $"{w}×{h}", on, () =>
+                // 짧은 이름 (720p · 1080p · 4K): 다섯 개가 판 폭에 들어가게
+                string name = r.h >= 2160 ? "4K" : $"{r.h}p";
+                return (name, on, (Action)(() =>
                 {
                     GameSettings.ResolutionIndex = index;
                     GameSettings.ApplyScreen();
                     Rebuild();
-                }, 96, 34);
-                ((RectTransform)chip.transform).TopLeft(rx, y, 96, 34);
-                rx += 102;
-            }
-            y += 56;
+                }));
+            }).ToArray();
+            Pills(t, L.T("settings.resolution"), y, resolutions);
+            y += 58;
 
-            Ui.Section(panel.transform, L.T("settings.battle"), 28, y, 688); y += 34;
-            var timeLabel = Ui.Label(panel.transform, L.T("settings.planTime"), Ui.Body, Ui.Text);
-            timeLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
-            rx = 220;
-            foreach (int seconds in new[] { 20, 30, 45, 90 })
-            {
-                int captured = seconds;
-                var chip = Ui.Chip(panel.transform, L.F("settings.seconds", seconds), GameSettings.PlanSeconds == seconds, () => { GameSettings.PlanSeconds = captured; Rebuild(); }, 80, 34);
-                ((RectTransform)chip.transform).TopLeft(rx, y, 80, 34);
-                rx += 86;
-            }
-            y += 46;
-            var speedLabel = Ui.Label(panel.transform, L.T("settings.speed"), Ui.Body, Ui.Text);
-            speedLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
-            rx = 220;
-            foreach (var (name, speed) in new[] { (L.T("settings.speed.normal"), 1f), (L.T("settings.speed.fast"), 1.5f), (L.T("settings.speed.faster"), 2f) })
-            {
-                float captured = speed;
-                var chip = Ui.Chip(panel.transform, name, Mathf.Approximately(GameSettings.BattleSpeed, speed), () => { GameSettings.BattleSpeed = captured; Rebuild(); }, 100, 34);
-                ((RectTransform)chip.transform).TopLeft(rx, y, 100, 34);
-                rx += 106;
-            }
-            y += 46;
-            var langLabel = Ui.Label(panel.transform, L.T("settings.language"), Ui.Body, Ui.Text);
-            langLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
-            rx = 220;
-            foreach (var (code, name) in new[] { ("ko", "한국어"), ("en", "English") })
-            {
-                string captured = code;
-                var chip = Ui.Chip(panel.transform, name, GameSettings.Language == code, () =>
+            Heading(t, L.T("settings.battle"), y); y += 46;
+            Pills(t, L.T("settings.planTime"), y, new[] { 20, 30, 45, 90 }.Select(seconds =>
+                (L.F("settings.seconds", seconds), GameSettings.PlanSeconds == seconds, (Action)(() => { GameSettings.PlanSeconds = seconds; Rebuild(); }))).ToArray());
+            y += 48;
+            Pills(t, L.T("settings.speed"), y, new[] { ("settings.speed.normal", 1f), ("settings.speed.fast", 1.5f), ("settings.speed.faster", 2f) }.Select(s =>
+                (L.T(s.Item1), Mathf.Approximately(GameSettings.BattleSpeed, s.Item2), (Action)(() => { GameSettings.BattleSpeed = s.Item2; Rebuild(); }))).ToArray());
+            y += 48;
+            Pills(t, L.T("settings.language"), y, new[] { ("ko", "한국어"), ("en", "English") }.Select(lang =>
+                (lang.Item2, GameSettings.Language == lang.Item1, (Action)(() =>
                 {
-                    GameSettings.Language = captured;
+                    GameSettings.Language = lang.Item1;
                     GameSettings.ApplyLanguage();
                     Rebuild();
-                    toast?.Invoke(captured == "ko" ? "한국어로 바꿨습니다. 다른 화면은 다시 열면 적용됩니다." : "Switched to English. Other screens update when reopened.");
-                }, 110, 34);
-                ((RectTransform)chip.transform).TopLeft(rx, y, 110, 34);
-                rx += 116;
-            }
-            y += 50;
-            var serverLabel = Ui.Label(panel.transform, L.T("settings.server"), Ui.Body, Ui.Text);
-            serverLabel.rectTransform.TopLeft(40, y + 4, 180, 30);
-            var serverBox = Ui.Box(panel.transform, "ServerField", Ui.Ink.WithAlpha(0.8f), 6);
-            serverBox.rectTransform.TopLeft(220, y, 300, 36);
-            var serverLine = Ui.Rect(serverBox.transform, "Line").gameObject.AddComponent<Image>();
-            serverLine.sprite = UiSprites.Ring(1);
-            serverLine.color = Ui.GoldDark;
-            serverLine.rectTransform.Fill();
-            serverLine.raycastTarget = false;
-            var serverInput = serverBox.gameObject.AddComponent<InputField>();
-            var serverText = Ui.Label(serverBox.transform, "", Ui.Small, Ui.Text, TextAnchor.MiddleLeft);
-            serverText.rectTransform.Inset(12, 0, 12, 0);
-            serverText.supportRichText = false;
-            serverInput.textComponent = serverText;
-            serverInput.characterLimit = 48;
-            serverInput.text = GameSettings.ServerAddress;
-            serverInput.caretColor = Ui.GoldHi;
-            serverInput.onEndEdit.AddListener(value =>
-            {
-                if (value.Trim() == GameSettings.ServerAddress) return;
-                GameSettings.ServerAddress = value.Trim();
-                GameSettings.ServerAddressChanged?.Invoke();
-            });
-            var serverHint = Ui.Label(panel.transform, L.T("settings.serverHint"), Ui.Caption, Ui.Dim);
-            serverHint.rectTransform.TopLeft(530, y + 2, 190, 34);
-            y += 56;
+                    toast?.Invoke(L.T("settings.languageChanged"));
+                }))).ToArray());
+            y += 48;
+            ServerField(t, y);
+            y += 60;
 
-            Ui.Section(panel.transform, L.T("settings.save"), 28, y, 688); y += 34;
-            var saveNote = Ui.Label(panel.transform, L.T("settings.resetNote"), Ui.Small, Ui.Dim);
-            saveNote.rectTransform.TopLeft(40, y + 6, 420, 24);
-            resetRow = Ui.Rect(panel.transform, "ResetRow");
-            ((RectTransform)resetRow).TopRight(28, y, 260, 40);
+            Heading(t, L.T("settings.save"), y); y += 46;
+            var note = Kit.Label(t, L.T("settings.resetNote"), 19, Kit.Dim, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
+            note.textWrappingMode = TextWrappingModes.Normal;
+            note.rectTransform.TopLeft(LabelX, y + 4, 470, 56);
+            resetRow = Ui.Rect(t, "ResetRow");
+            resetRow.TopRight(30, y, 320, 50);
             BuildResetButton();
-            y += 52;
-            var quit = Ui.FrameButton(panel.transform, L.T("ui.quit"), Ui.Small, () => { GameSettings.Save(); Application.Quit(); }, out var quitLabel);
-            quitLabel.color = Ui.Danger;
-            ((RectTransform)quit.transform).BottomRight(28, 34, 120, 36);
-            var hint = Ui.Label(panel.transform, L.T("settings.hint"), Ui.Caption, Ui.Dim.WithAlpha(0.8f), TextAnchor.LowerLeft);
-            hint.rectTransform.Inset(28, 18, 28, 0);
-            hint.rectTransform.anchorMax = new Vector2(1, 0);
-            hint.rectTransform.offsetMax = new Vector2(-28, 40);
+
+            // 아래: 안내 한 줄 + 게임 종료
+            Kit.Hairline(t, 30, H - 74, W - 60, 0.3f);
+            Kit.Label(t, L.T("settings.hint"), 16, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(LabelX, H - 62, 520, 44);
+            Band(t, L.T("ui.quit"), Kit.Navy, Ui.Hex("#F3A79C"), () => { GameSettings.Save(); Application.Quit(); }).TopRight(30, H - 64, 200, 46);
 
             root.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;
             return root;
         }
 
+        private void SetFullscreen(bool on)
+        {
+            if (GameSettings.Fullscreen == on)
+                return;
+            GameSettings.Fullscreen = on;
+            GameSettings.ApplyScreen();
+            Rebuild();
+        }
+
+        /// <summary>오른쪽 위 "Esc 닫기": 누를 수 있는 키 모양.</summary>
+        private void CloseKey(Transform t)
+        {
+            var holder = Ui.Rect(t, "Close").gameObject.AddComponent<Image>();
+            holder.color = Color.clear;
+            holder.rectTransform.TopRight(30, 26, 140, 40);
+            var cap = Ui.Rect(holder.transform, "Cap").gameObject.AddComponent<Image>();
+            cap.sprite = KitArt.Outline(48, 31, 15.5f, 2);
+            cap.color = Color.white.WithAlpha(0.8f);
+            cap.raycastTarget = false;
+            cap.rectTransform.TopLeft(0, 4, 48, 31);
+            Kit.Label(cap.transform, "Esc", 14, Kit.Text, TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain).rectTransform.Fill();
+            var label = Kit.Label(holder.transform, L.T("settings.close"), 20, Kit.Text, look: Kit.Look.Plain);
+            label.rectTransform.TopLeft(58, 0, 82, 40);
+            var press = holder.gameObject.AddComponent<KitPress>();
+            press.Label = label;
+            press.Run = Close;
+        }
+
+        /// <summary>판 안 소제목: 하늘색 글자 + 아래 사라지는 실선.</summary>
+        private static void Heading(Transform t, string text, float y)
+        {
+            Kit.Label(t, text, 21, Kit.Cyan).rectTransform.TopLeft(30, y, 300, 30);
+            Kit.Hairline(t, 30, y + 34, W - 60, 0.4f);
+        }
+
+        /// <summary>이름 + 육각 알약 여러 개 (고른 것은 하늘색).</summary>
+        private static void Pills(Transform t, string label, float y, (string text, bool on, Action run)[] items)
+        {
+            Kit.Label(t, label, 21, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(LabelX, y, 240, 38);
+            float x = ControlX;
+            foreach (var (text, on, run) in items)
+            {
+                var pill = Kit.PillTab(t, text, on, on ? null : run, height: 36);
+                pill.TopLeft(x, y + 1, pill.sizeDelta.x, 36);
+                x += pill.sizeDelta.x + 6;
+            }
+        }
+
+        /// <summary>광장 서버 주소: 유리 칸에 밑줄, TMP 입력. 바꾸면 바로 다시 연결.</summary>
+        private static void ServerField(Transform t, float y)
+        {
+            Kit.Label(t, L.T("settings.server"), 21, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(LabelX, y, 240, 38);
+            var box = Ui.Rect(t, "ServerField").gameObject.AddComponent<Image>();
+            box.color = Kit.Night.WithAlpha(0.8f);
+            box.rectTransform.TopLeft(ControlX, y, 300, 38);
+            var line = Ui.Rect(box.transform, "Line").gameObject.AddComponent<Image>();
+            line.color = Kit.Cyan.WithAlpha(0.6f);
+            line.raycastTarget = false;
+            line.rectTransform.Fill(0, 0, 1, 0);
+            line.rectTransform.offsetMax = new Vector2(0, 1);
+            var area = Ui.Rect(box.transform, "Area");
+            area.Inset(12, 2, 12, 2);
+            area.gameObject.AddComponent<RectMask2D>();
+            var text = Kit.Label(area, "", 19, Kit.Text, look: Kit.Look.Plain);
+            text.rectTransform.Fill();
+            text.richText = false;
+            var input = box.gameObject.AddComponent<TMP_InputField>();
+            input.textViewport = area;
+            input.textComponent = text;
+            input.fontAsset = text.font;
+            input.pointSize = 19;
+            input.characterLimit = 48;
+            input.caretColor = Kit.Cyan;
+            input.customCaretColor = true;
+            input.selectionColor = Kit.Sky.WithAlpha(0.4f);
+            input.text = GameSettings.ServerAddress;
+            input.onEndEdit.AddListener(value =>
+            {
+                if (value.Trim() == GameSettings.ServerAddress) return;
+                GameSettings.ServerAddress = value.Trim();
+                GameSettings.ServerAddressChanged?.Invoke();
+            });
+            Kit.Label(t, L.T("settings.serverHint"), 16, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(ControlX + 316, y, W - ControlX - 346, 38);
+        }
+
+        /// <summary>왼쪽이 뾰족한 작은 띠 버튼 (남색, 결정이면 붉은 밀랍색).</summary>
+        private static RectTransform Band(Transform t, string text, Color fill, Color ink, Action run)
+        {
+            var band = Ui.Rect(t, "Band").gameObject.AddComponent<Image>();
+            band.sprite = KitArt.Chevron(200, 46, 16, (0, 0.95f), (1, 0.6f));
+            band.color = fill;
+            var label = Kit.Label(band.transform, text, 19, ink, TextAlignmentOptions.Center, look: Kit.Look.Plain);
+            label.rectTransform.Fill();
+            label.rectTransform.offsetMin = new Vector2(14, 0);
+            var press = band.gameObject.AddComponent<KitPress>();
+            press.Label = label;
+            press.Rest = ink;
+            press.Hover = Color.white;
+            press.Run = run;
+            return band.rectTransform;
+        }
+
+        /// <summary>저장 초기화: 남색 띠 → 누르면 붉은 "정말 지우기"와 남색 "취소" 두 띠로.</summary>
         private void BuildResetButton()
         {
             Ui.Clear(resetRow);
             if (!confirmingReset)
             {
-                var reset = Ui.FrameButton(resetRow, L.T("settings.reset"), Ui.Small, () => { confirmingReset = true; BuildResetButton(); }, out _);
-                ((RectTransform)reset.transform).Fill();
-                reset.interactable = onResetSave != null;
+                var reset = Band(resetRow, L.T("settings.reset"), onResetSave != null ? Kit.Navy : Ui.Hex("#2A2F3A"), onResetSave != null ? Kit.Text : Kit.Dim,
+                    () => { if (onResetSave == null) return; confirmingReset = true; BuildResetButton(); });
+                reset.TopRight(0, 2, 200, 46);
                 return;
             }
-            var yes = Ui.PrimaryButton(resetRow, L.T("settings.resetConfirm"), Ui.Small, () => { onResetSave?.Invoke(); }, out var yesLabel);
-            yesLabel.color = Ui.Memo;
-            yes.GetComponent<Image>().color = Ui.Wax;
-            ((RectTransform)yes.transform).Fill(0, 0, 0.52f, 1);
-            var no = Ui.FrameButton(resetRow, L.T("settings.cancel"), Ui.Small, () => { confirmingReset = false; BuildResetButton(); }, out _);
-            ((RectTransform)no.transform).Fill(0.56f, 0, 1, 1);
+            Band(resetRow, L.T("settings.cancel"), Kit.Navy, Kit.Text, () => { confirmingReset = false; BuildResetButton(); }).TopRight(0, 2, 140, 46);
+            Band(resetRow, L.T("settings.resetConfirm"), Kit.Wax, Color.white, () => onResetSave?.Invoke()).TopRight(150, 2, 170, 46);
         }
 
         private void Rebuild()
@@ -273,42 +320,48 @@ namespace ChainKnights.Client.Menu
             onClose?.Invoke();
         }
 
-        private static void Row(Transform panel, string label, float y, Func<RectTransform> control)
+        /// <summary>음량 한 줄: 이름 · 옅은 홈 위 하늘색 막대 · 흰 마름모 손잡이 · 퍼센트.</summary>
+        private static void Slider(Transform t, string label, float y, float value, Action<float> onChange)
         {
-            var text = Ui.Label(panel, label, Ui.Body, Ui.Text);
-            text.rectTransform.TopLeft(40, y + 4, 160, 30);
-            control().TopLeft(220, y, 100, 34);
-        }
-
-        /// <summary>슬라이더 한 줄: 이름 · 홈 · 손잡이 · 퍼센트.</summary>
-        private static void Slider(Transform panel, string label, float y, float value, Action<float> onChange)
-        {
-            var text = Ui.Label(panel, label, Ui.Body, Ui.Text);
-            text.rectTransform.TopLeft(40, y + 4, 160, 30);
-            var slider = Ui.Rect(panel, label + "Slider").gameObject.AddComponent<Slider>();
-            slider.GetComponent<RectTransform>().TopLeft(220, y + 8, 400, 22);
-            var groove = Ui.Box(slider.transform, "Groove", Ui.Hex("#0B0C10"), 3);
-            groove.rectTransform.Fill(0, 0.3f, 1, 0.7f);
-            var line = Ui.Box(groove.transform, "Line", Ui.Line, 3);
-            line.rectTransform.Fill();
-            line.raycastTarget = false;
+            Kit.Label(t, label, 21, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(LabelX, y, 240, 38);
+            var slider = Ui.Rect(t, label + "Slider").gameObject.AddComponent<Slider>();
+            ((RectTransform)slider.transform).TopLeft(ControlX + 6, y + 8, 440, 22);
+            var hit = slider.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            var groove = Ui.Rect(slider.transform, "Groove").gameObject.AddComponent<Image>();
+            groove.color = Kit.Edge.WithAlpha(0.2f);
+            groove.raycastTarget = false;
+            groove.rectTransform.Fill(0, 0.5f, 1, 0.5f);
+            groove.rectTransform.offsetMin = new Vector2(0, -2);
+            groove.rectTransform.offsetMax = new Vector2(0, 2);
             var fillArea = Ui.Rect(slider.transform, "FillArea");
-            fillArea.Fill(0, 0.3f, 1, 0.7f, 1);
-            var fill = Ui.Box(fillArea, "Fill", Ui.Gold, 2);
-            fill.rectTransform.Fill();
+            fillArea.Fill(0, 0.5f, 1, 0.5f);
+            fillArea.offsetMin = new Vector2(0, -2);
+            fillArea.offsetMax = new Vector2(0, 2);
+            var fill = Ui.Rect(fillArea, "Fill").gameObject.AddComponent<Image>();
+            fill.color = Kit.Cyan;
             fill.raycastTarget = false;
+            fill.rectTransform.Fill();
             var handleArea = Ui.Rect(slider.transform, "HandleArea");
             handleArea.Fill();
-            var handle = Ui.Circle(handleArea, "Handle", Ui.GoldHi);
-            handle.rectTransform.sizeDelta = new Vector2(22, 22);
+            var handle = Ui.Rect(handleArea, "Handle").gameObject.AddComponent<Image>();
+            handle.color = Color.white;
+            handle.rectTransform.sizeDelta = new Vector2(16, 16);
+            handle.rectTransform.localEulerAngles = new Vector3(0, 0, 45);
+            var glow = Ui.Rect(handle.transform, "Glow").gameObject.AddComponent<Image>();
+            glow.sprite = KitArt.Glow;
+            glow.color = Kit.Cyan.WithAlpha(0.6f);
+            glow.raycastTarget = false;
+            glow.rectTransform.At(0.5f, 0.5f, 0, 0, 46, 46);
+            glow.transform.SetAsFirstSibling();
             slider.fillRect = fill.rectTransform;
             slider.handleRect = handle.rectTransform;
             slider.targetGraphic = handle;
             slider.minValue = 0;
             slider.maxValue = 1;
             slider.value = value;
-            var percent = Ui.Number(panel, $"{Mathf.RoundToInt(value * 100)}%", Ui.Body, Ui.GoldHi, TextAnchor.MiddleRight);
-            percent.rectTransform.TopLeft(636, y + 4, 80, 30);
+            var percent = Kit.Label(t, $"{Mathf.RoundToInt(value * 100)}%", 22, Kit.Text, TextAlignmentOptions.MidlineRight);
+            percent.rectTransform.TopLeft(ControlX + 460, y, 90, 38);
             slider.onValueChanged.AddListener(v =>
             {
                 percent.text = $"{Mathf.RoundToInt(v * 100)}%";

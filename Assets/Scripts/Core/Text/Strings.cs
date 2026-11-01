@@ -123,6 +123,7 @@ namespace ChainKnights.Core.Text
             ["counter.chip.boss"] = "보스", ["counter.chip.raid"] = "레이드", ["counter.pv.goal"] = "목적", ["counter.pv.waves"] = "적", ["counter.pv.wavesLine"] = "{0}무리 · {1}마리", ["counter.pv.reward"] = "보수", ["counter.pv.clerk"] = "접수원",
             ["supply.keyCount"] = "수량", ["supply.go"] = "보급 받기", ["supply.tenShort"] = "★4 이상 1장 보장", ["supply.costShort"] = "증표 {0}",
             ["archive.dungeonShort"] = "재료 · 골드는 재료 던전에서",
+            ["settings.close"] = "닫기", ["settings.languageChanged"] = "한국어로 바꿨습니다. 다른 화면은 다시 열면 적용됩니다.",
             ["deck.keyJob"] = "직업",
             ["transition.kicker"] = "{0} QUEST",
             ["setup.keyPick"] = "고르기", ["setup.keyDeck"] = "덱 고치기", ["setup.keyBack"] = "돌아가기", ["setup.waves"] = "{0}무리", ["setup.deck"] = "덱", ["setup.cost"] = "코스트", ["setup.element"] = "주속성",

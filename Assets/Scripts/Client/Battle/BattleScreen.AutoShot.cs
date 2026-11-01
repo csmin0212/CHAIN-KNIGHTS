@@ -108,11 +108,14 @@ namespace ChainKnights.Client.Battle
                     ("m6_settings", () => { screen.ShowDesk(); screen.OpenSettings(null); }, 1.3f),
                     ("m7_plaza", () => screen.ShowHome(), 1.3f),
                     ("m8_plaza_menu", () => screen.OpenLobbyMenu(), 1.3f),
+                    ("m9_battle", () => screen.StartBattle(), 3.4f),
+                    ("m9b_pause", () => screen.OpenPause(), 0.8f),
                 };
                 foreach (var (name, show, wait) in steps)
                 {
                     show();
-                    yield return new WaitForSeconds(wait);
+                    // 일시정지는 시간을 멈추므로 실제 시간으로 기다린다
+                    yield return new WaitForSecondsRealtime(wait);
                     Shot(name);
                     yield return null;
                 }

@@ -554,6 +554,14 @@ namespace ChainKnights.Client.UI
         private RectTransform body;
         private float selected, target;
         private Color noteColor;
+        private Color titleTint = Color.white;
+
+        /// <summary>글자 색 (공통 메뉴의 위험한 항목은 옅은 붉은색).</summary>
+        public void Tint(Color color)
+        {
+            titleTint = color;
+            Apply(Anim.Ease(selected));
+        }
 
         public static KitBand Create(Transform parent, string iconName, string titleText, string noteText, Color? noteTint, Action onClick)
         {
@@ -576,13 +584,19 @@ namespace ChainKnights.Client.UI
             var bottom = Kit.Fade(band.body, "Bottom", Kit.Edge, (0, 0.25f), (1, 0));
             bottom.rectTransform.TopLeft(Point, Height - 1, Width - Point, 1);
 
-            band.icon = Ui.Rect(band.body, "Icon").gameObject.AddComponent<Image>();
-            band.icon.sprite = KitArt.Icon(iconName);
-            band.icon.raycastTarget = false;
-            band.icon.rectTransform.TopLeft(48, (Height - 41) / 2f, 41, 41);
+            // 아이콘이 없으면 글자를 왼쪽으로 당긴다 (공통 메뉴 틀)
+            float textX = 64;
+            if (!string.IsNullOrEmpty(iconName))
+            {
+                band.icon = Ui.Rect(band.body, "Icon").gameObject.AddComponent<Image>();
+                band.icon.sprite = KitArt.Icon(iconName);
+                band.icon.raycastTarget = false;
+                band.icon.rectTransform.TopLeft(48, (Height - 41) / 2f, 41, 41);
+                textX = 113;
+            }
 
             band.title = Kit.Label(band.body, titleText, 32, Kit.Text);
-            band.title.rectTransform.TopLeft(113, 0, 360, Height);
+            band.title.rectTransform.TopLeft(textX, 0, Width - textX - 40, Height);
             band.noteColor = noteTint ?? Kit.Dim;
             if (!string.IsNullOrEmpty(noteText))
             {
@@ -612,8 +626,9 @@ namespace ChainKnights.Client.UI
             // 보통: 남색 0.88 → 고름: 하늘색 0.85 (목업 .bar / .bar.sel)
             fill.color = Color.Lerp(Kit.Navy.WithAlpha(0.88f), Kit.Sky.WithAlpha(0.85f), k);
             topLine.color = Color.Lerp(Kit.Edge.WithAlpha(0.45f), Color.white, k);
-            icon.color = Color.Lerp(Ui.Hex("#DDFFFF"), Color.white, k);
-            title.color = Color.white;
+            if (icon != null)
+                icon.color = Color.Lerp(Ui.Hex("#DDFFFF"), Color.white, k);
+            title.color = titleTint;
             var look = k > 0.5f ? Kit.Look.Glow : Kit.Look.Shadow;
             title.fontSharedMaterial = Kit.Material(Kit.Face.Regular, look);
             if (note != null)
