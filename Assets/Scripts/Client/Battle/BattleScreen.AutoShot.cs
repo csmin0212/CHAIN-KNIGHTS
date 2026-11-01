@@ -46,6 +46,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginCounter(this, args[index + 1]);
             else if (args.Contains("-transition"))
                 runner.BeginTransition(this, args[index + 1]);
+            else if (args.Contains("-menus"))
+                runner.BeginMenus(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -82,6 +84,39 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunDesk());
+            }
+
+            public void BeginMenus(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunMenus());
+            }
+
+            /// <summary>메뉴 화면들만 빨리 확인 (덱 편성 · 길드 보급 · 카드 도감 · 타이틀 · 이름 · 설정 · 광장).</summary>
+            private IEnumerator RunMenus()
+            {
+                var steps = new (string name, System.Action show)[]
+                {
+                    ("m1_deck", () => screen.ShowDeck()),
+                    ("m2_gacha", () => screen.ShowGacha()),
+                    ("m3_collection", () => screen.ShowCollection()),
+                    ("m4_title", () => screen.ShowTitle()),
+                    ("m5_name", () => { screen.ShowDesk(); NameEntry.Build(screen.overlayLayer, "모험가", _ => { }); }),
+                    ("m6_settings", () => { screen.ShowDesk(); screen.OpenSettings(null); }),
+                    ("m7_plaza", () => screen.ShowHome()),
+                    ("m8_plaza_menu", () => screen.OpenLobbyMenu()),
+                };
+                foreach (var (name, show) in steps)
+                {
+                    show();
+                    yield return new WaitForSeconds(1.3f);
+                    Shot(name);
+                    yield return null;
+                }
+                yield return new WaitForSeconds(0.3f);
+                Application.Quit();
             }
 
             public void BeginTransition(BattleScreen target, string outputFolder)

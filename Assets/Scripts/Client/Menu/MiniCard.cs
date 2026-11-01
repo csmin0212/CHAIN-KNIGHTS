@@ -61,16 +61,17 @@ namespace ChainKnights.Client.Menu
         /// <summary>오른쪽 위 작은 딱지 ("덱" 같은).</summary>
         public static void Badge(RectTransform card, string text)
         {
-            var badge = Ui.Box(card, "Badge", Ui.Wax, 3);
+            // 리링크풍: 붉은 밀랍은 결정 버튼에만 쓰므로 표시 딱지는 하늘색
+            var badge = Ui.Box(card, "Badge", Kit.Sky, 3);
             badge.rectTransform.At(1, 1, -18, -13, 30, 20);
             badge.raycastTarget = false;
-            Ui.Label(badge.transform, text, 12, Ui.Memo, TextAnchor.MiddleCenter, bold: true);
+            Ui.Label(badge.transform, text, 12, Ui.Hex("#0F2638"), TextAnchor.MiddleCenter, bold: true);
         }
 
         /// <summary>어둡게 덮는다 (덱에 이미 든 보유 카드).</summary>
         public static void Shade(RectTransform card, float alpha = 0.5f)
         {
-            var shade = Ui.Box(card, "Shade", Ui.Ink.WithAlpha(alpha), 6);
+            var shade = Ui.Box(card, "Shade", Kit.Night.WithAlpha(alpha), 6);
             shade.rectTransform.Fill();
             shade.raycastTarget = false;
         }
@@ -80,7 +81,7 @@ namespace ChainKnights.Client.Menu
         {
             var hit = Ui.Box(card, "Hit", Color.clear, 6);
             hit.rectTransform.Fill();
-            var highlight = Ui.Box(hit.transform, "Highlight", Ui.GoldHi.WithAlpha(0), 6);
+            var highlight = Ui.Box(hit.transform, "Highlight", Kit.Cyan.WithAlpha(0), 6);
             highlight.rectTransform.Fill();
             highlight.raycastTarget = false;
             Ui.MakeButton(hit, onClick, highlight, 1.05f, feedbackTarget: card);

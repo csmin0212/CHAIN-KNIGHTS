@@ -55,6 +55,7 @@
   "result.contrib.damage": "Damage", "result.contrib.heal": "Healed", "result.contrib.taken": "Damage taken",
   "counter.board": "Quest Board", "counter.keyTab": "Category", "counter.keyPick": "Pick", "counter.tab.region": "FIELD", "counter.tab.boss": "KNIGHT", "counter.tab.dungeon": "DUNGEON", "counter.tab.raid": "RAID",
   "counter.chip.boss": "Boss", "counter.chip.raid": "Raid", "counter.pv.goal": "Goal", "counter.pv.waves": "Foes", "counter.pv.wavesLine": "{0} waves · {1} foes", "counter.pv.reward": "Reward", "counter.pv.clerk": "Desk",
+  "deck.keyJob": "Job",
   "transition.kicker": "{0} QUEST",
   "setup.keyPick": "Pick", "setup.keyDeck": "Edit deck", "setup.keyBack": "Back", "setup.waves": "{0} waves", "setup.deck": "Deck", "setup.cost": "Cost", "setup.element": "Main",
   "result.kind.normal": "FIELD", "result.kind.dungeon": "DUNGEON", "result.kind.raid": "RAID", "result.kind.spar": "SPAR",

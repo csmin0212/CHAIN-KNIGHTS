@@ -121,6 +121,7 @@ namespace ChainKnights.Core.Text
             ["result.kind.normal"] = "FIELD", ["result.kind.dungeon"] = "DUNGEON", ["result.kind.raid"] = "RAID", ["result.kind.spar"] = "SPAR",
             ["counter.board"] = "의뢰 게시판", ["counter.keyTab"] = "분류", ["counter.keyPick"] = "고르기", ["counter.tab.region"] = "FIELD", ["counter.tab.boss"] = "KNIGHT", ["counter.tab.dungeon"] = "DUNGEON", ["counter.tab.raid"] = "RAID",
             ["counter.chip.boss"] = "보스", ["counter.chip.raid"] = "레이드", ["counter.pv.goal"] = "목적", ["counter.pv.waves"] = "적", ["counter.pv.wavesLine"] = "{0}무리 · {1}마리", ["counter.pv.reward"] = "보수", ["counter.pv.clerk"] = "접수원",
+            ["deck.keyJob"] = "직업",
             ["transition.kicker"] = "{0} QUEST",
             ["setup.keyPick"] = "고르기", ["setup.keyDeck"] = "덱 고치기", ["setup.keyBack"] = "돌아가기", ["setup.waves"] = "{0}무리", ["setup.deck"] = "덱", ["setup.cost"] = "코스트", ["setup.element"] = "주속성",
             // 지역·의뢰·적 (QuestCatalog, Encounters)

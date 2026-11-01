@@ -198,6 +198,50 @@ namespace ChainKnights.Client.UI
             return line;
         }
 
+        /// <summary>
+        /// 유리 판 (목업 --glass): 짙은 남색 반투명 + 아주 옅은 테두리 + 위쪽에 사라지는 하늘빛 실선.
+        /// 상자를 꼭 써야 하는 곳(분석 표, 목록 창)에만 쓴다. 크기를 정한 뒤에 부르면 테두리가 맞는다.
+        /// </summary>
+        public static Image Glass(Transform parent, string name, float w, float h)
+        {
+            var glass = Ui.Rect(parent, name).gameObject.AddComponent<Image>();
+            glass.color = Ui.Hex("#0C1424").WithAlpha(0.66f);
+            glass.raycastTarget = false;
+            var edge = Ui.Rect(glass.transform, "Edge").gameObject.AddComponent<Image>();
+            edge.sprite = KitArt.Outline(Mathf.RoundToInt(w), Mathf.RoundToInt(h), 1, 1);
+            edge.color = Edge.WithAlpha(0.16f);
+            edge.raycastTarget = false;
+            edge.rectTransform.Fill();
+            var top = Fade(glass.transform, "Top", Edge, (0, 0.5f), (0.6f, 0.12f), (1, 0));
+            top.rectTransform.TopLeft(0, 0, w, 1);
+            return glass;
+        }
+
+        /// <summary>
+        /// 육각 알약 탭 (의뢰 게시판 분류 탭과 같은 모양). 고르면 하늘색, 아니면 남색. 폭은 글자에 맞추고 돌려준다.
+        /// title이면 Cinzel 대문자, 아니면 프리텐다드.
+        /// </summary>
+        public static RectTransform PillTab(Transform parent, string text, bool on, Action onClick, bool title = false, float height = 34)
+        {
+            var tab = Ui.Rect(parent, "Tab").gameObject.AddComponent<Image>();
+            tab.sprite = KitArt.Draw("hexpill", 128, 100, pen => pen.Fill(1f, 8, 0, 92, 0, 100, 50, 92, 100, 8, 100, 0, 50));
+            tab.color = on ? Ui.Hex("#7CC4E2") : Ui.Hex("#1B2A44").WithAlpha(0.92f);
+            var label = Label(tab.transform, text, title ? 17 : 18, on ? Ui.Hex("#0F2638") : Text, TextAlignmentOptions.Center,
+                title ? Face.Title : Face.Regular, Look.Plain, spacing: title ? 12 : 0);
+            float width = Width(label) + (title ? 56 : 44);
+            tab.rectTransform.sizeDelta = new Vector2(width, height);
+            label.rectTransform.Fill();
+            if (onClick != null)
+            {
+                var press = tab.gameObject.AddComponent<KitPress>();
+                press.Run = onClick;
+                press.Label = label;
+                press.Rest = label.color;
+                press.Hover = on ? label.color : Cyan;
+            }
+            return tab.rectTransform;
+        }
+
         /// <summary>제목 앞 길드 문장 (규칙 III). 하늘색 선 그림.</summary>
         public static Image Emblem(Transform parent, float size)
         {
