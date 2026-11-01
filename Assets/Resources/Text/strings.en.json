@@ -53,6 +53,7 @@
   "result.turnsShort": "{0} turns", "result.damage": "Damage dealt", "result.bestChain": "Best chain", "result.missions": "Bonus goals", "result.down": "Down",
   "result.mission.chain": "Set off a {0}+ chain", "result.mission.alive": "Nobody goes down", "result.mission.turns": "Finish within {0} turns",
   "result.contrib.damage": "Damage", "result.contrib.heal": "Healed", "result.contrib.taken": "Damage taken",
+  "setup.keyPick": "Pick", "setup.keyDeck": "Edit deck", "setup.keyBack": "Back", "setup.waves": "{0} waves", "setup.deck": "Deck", "setup.cost": "Cost", "setup.element": "Main",
   "result.kind.normal": "FIELD", "result.kind.dungeon": "DUNGEON", "result.kind.raid": "RAID", "result.kind.spar": "SPAR",
   "hero.warrior": "Garen", "hero.guardian": "Isa", "hero.mage": "Lumière", "hero.priest": "Céline",
   "home.solo": "Solo Quest", "home.plaza": "Party Up", "home.plazaStatus": "Board · direct-connect rooms (server list coming)", "home.plazaSoon": "The plaza (multiplayer) is not ready yet",

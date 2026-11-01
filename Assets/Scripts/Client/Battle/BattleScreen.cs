@@ -239,7 +239,7 @@ namespace ChainKnights.Client.Battle
             {
                 Solo = ShowQuestCounter,
                 Party = ShowPlaza,
-                Deck = ShowDeck,
+                Deck = () => ShowDeck(ShowDesk),
                 Supply = ShowGacha,
                 Archive = ShowCollection,
                 Settings = () => OpenSettings(null),
@@ -328,12 +328,15 @@ namespace ChainKnights.Client.Battle
                 (L.T("lobby.menu.toTitle"), () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, true, false));
         }
 
-        private void ShowDeck()
+        private void ShowDeck() => ShowDeck(ShowHome);
+
+        /// <summary>덱 편성. back은 돌아갈 곳 (출격 준비에서 왔으면 출격 준비로).</summary>
+        private void ShowDeck(Action back)
         {
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
-            new DeckScreen(profile, Toast, ShowHome).Build(overlayLayer);
+            new DeckScreen(profile, Toast, back).Build(overlayLayer);
         }
 
         private void ShowGacha()
@@ -360,56 +363,20 @@ namespace ChainKnights.Client.Battle
             ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
-
-            Ui.Backdrop(overlayLayer, 0.6f);
-            Ui.Header(overlayLayer, L.T("battle.quest.title"), L.T("battle.quest.subtitle"), L.T("ui.back"), ShowHome);
-
-            // 왼쪽: 의뢰 정보 (갈바테인 양식). 위에 지역 탭, 아래 그 지역의 의뢰 목록, 그 아래 고른 의뢰의 양식.
-            var board = Ui.Frame(overlayLayer, "Board");
-            ((RectTransform)board.transform.parent).TopLeft(24, 124, 600, 540);
-            PanelTitle(board.transform, L.T("setup.accepted"), L.F("battle.quest.cleared", profile.ClearedQuests.Count, QuestCatalog.All.Count), 584);
-            var current = CurrentQuest;
-            var acceptedRow = QuestRow(board.transform, current, true, true, ShowQuestCounter);
-            acceptedRow.TopLeft(16, 72, 552, 60);
-            QuestForm(board.transform, 16, 148, 552, current);
-            var change = Ui.FrameButton(board.transform, L.T("setup.change"), Ui.Small, ShowQuestCounter, out _);
-            ((RectTransform)change.transform).BottomRight(16, 16, 140, 36);
-
-            // 가운데: 내 아서 (직업을 바꾸면 사람이 바뀐다)
-            var figure = Ui.Figure(overlayLayer, myJob, 560, 700, out var figureImage);
-            figure.At(0.5f, 0, 0, 390, 560, 700);
-            figureImage.AddShadow(0.5f, 6);
-            var myTag = Ui.Plate(overlayLayer, "MyTag", 0.92f, 5, Ui.Ink, Ui.Gold.WithAlpha(0.8f));
-            myTag.rectTransform.At(0.5f, 0, -110, 62, 280, 44);
-            myTag.raycastTarget = false;
-            Ui.Label(myTag.transform, L.F("battle.myJob", CardText.JobName(myJob)), Ui.Body, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
-
-            // 오른쪽: 모험가 등록증 4장
-            var partyPanel = Ui.Frame(overlayLayer, "Party");
-            ((RectTransform)partyPanel.transform.parent).TopRight(24, 124, 600, 860);
-            PanelTitle(partyPanel.transform, L.T("battle.party.title"), L.T("battle.party.subtitle"), 584);
-            for (int i = 0; i < Jobs.Length; i++)
+            SetupScreen.Build(overlayLayer, profile, CurrentQuest, myJob, this, new SetupScreen.Actions
             {
-                var job = Jobs[i];
-                var card = RegistrationChoice(partyPanel.transform, job, job == myJob, profile, () =>
+                Pick = job =>
                 {
                     myJob = job;
                     profile.MainJob = job;
                     ProfileStore.Save(profile);
-                    ShowSetup();
-                });
-                card.TopLeft(16, 72 + i * 174, 552, 166);
-            }
-            string problem = DeckRules.ValidateAll(profile);
-            var deckNote = Ui.Label(partyPanel.transform, problem != null ? L.F("battle.party.problem", problem) : L.T("battle.party.ready"),
-                Ui.Small, problem != null ? Ui.Danger : Ui.Good, TextAnchor.MiddleLeft, bold: true);
-            deckNote.rectTransform.TopLeft(20, 776, 540, 24);
-            var deck = Ui.FrameButton(partyPanel.transform, L.T("battle.party.deck"), Ui.Small, ShowDeck, out _);
-            ((RectTransform)deck.transform).TopRight(16, 770, 120, 36);
-
-            // 출격: 큰 둥근 빨간 버튼 (갈바테인의 Approve 자리)
-            var go = Ui.RoundButton(overlayLayer, L.T("battle.go"), 36, Ui.Wax, StartBattle, out _);
-            ((RectTransform)go.transform).At(0.5f, 0, 222, 118, 150, 150);
+                },
+                Go = StartBattle,
+                EditDeck = () => ShowDeck(ShowSetup),
+                ChangeQuest = ShowQuestCounter,
+                Back = ShowHome,
+                Blocked = () => settingsOpen,
+            });
         }
 
         /// <summary>의뢰 목록 한 줄: 랭크 메달 + 종류 + 이름 + 깼음/잠김. 고른 것은 금선.</summary>

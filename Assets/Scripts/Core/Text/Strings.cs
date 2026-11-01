@@ -119,6 +119,7 @@ namespace ChainKnights.Core.Text
             ["result.mission.chain"] = "{0}체인 이상 터뜨리기", ["result.mission.alive"] = "아무도 쓰러지지 않기", ["result.mission.turns"] = "{0}턴 안에 끝내기",
             ["result.contrib.damage"] = "기여 피해", ["result.contrib.heal"] = "회복", ["result.contrib.taken"] = "받아 낸 피해",
             ["result.kind.normal"] = "FIELD", ["result.kind.dungeon"] = "DUNGEON", ["result.kind.raid"] = "RAID", ["result.kind.spar"] = "SPAR",
+            ["setup.keyPick"] = "고르기", ["setup.keyDeck"] = "덱 고치기", ["setup.keyBack"] = "돌아가기", ["setup.waves"] = "{0}무리", ["setup.deck"] = "덱", ["setup.cost"] = "코스트", ["setup.element"] = "주속성",
             // 지역·의뢰·적 (QuestCatalog, Encounters)
             ["region.start"] = "시작의 대지", ["region.coast"] = "꿈과 현실의 해안", ["region.peak"] = "산 너머의 시련",
             ["boss.bors"] = "보어스", ["boss.nadezhda"] = "나제즈다", ["boss.lamorak"] = "라모락",

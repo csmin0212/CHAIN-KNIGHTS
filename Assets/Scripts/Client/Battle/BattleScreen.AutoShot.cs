@@ -40,6 +40,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginDesk(this, args[index + 1]);
             else if (args.Contains("-result"))
                 runner.BeginResult(this, args[index + 1]);
+            else if (args.Contains("-setup"))
+                runner.BeginSetup(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -76,6 +78,24 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunDesk());
+            }
+
+            public void BeginSetup(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunSetup());
+            }
+
+            /// <summary>출격 준비만 빨리 확인.</summary>
+            private IEnumerator RunSetup()
+            {
+                screen.ShowSetup();
+                yield return new WaitForSeconds(1.2f);
+                Shot("90_setup");
+                yield return new WaitForSeconds(0.3f);
+                Application.Quit();
             }
 
             public void BeginResult(BattleScreen target, string outputFolder)
