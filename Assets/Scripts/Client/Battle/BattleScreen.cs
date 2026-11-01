@@ -2045,6 +2045,7 @@ namespace ChainKnights.Client.Battle
                 Hint = victory ? null : DefeatHint(),
                 Actions = actions,
                 Blocked = () => settingsOpen,
+                Backdrop = QuestArt.Get(q),
             }, this);
         }
 

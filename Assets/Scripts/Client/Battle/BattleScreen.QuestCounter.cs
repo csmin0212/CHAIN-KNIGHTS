@@ -374,7 +374,9 @@ namespace ChainKnights.Client.Battle
             frame.color = Ui.Hex("#1A140E");
             frame.rectTransform.TopLeft(0, 0, PreviewW, imageH);
             frame.gameObject.AddComponent<RectMask2D>();
-            var scene = Art.Get(q.Background);
+            // 의뢰 일러스트가 있으면 그 한 장, 없으면 지역 배경 위에 대표 적을 세운다
+            var illustration = QuestArt.Get(q);
+            var scene = illustration ?? Art.Get(q.Background);
             if (scene != null)
             {
                 var sceneImage = Ui.Rect(frame.transform, "Field").gameObject.AddComponent<Image>();
@@ -383,7 +385,7 @@ namespace ChainKnights.Client.Battle
                 float scale = Mathf.Max(PreviewW / scene.rect.width, imageH / scene.rect.height);
                 sceneImage.rectTransform.At(0.5f, 0.5f, 0, 0, scene.rect.width * scale, scene.rect.height * scale);
             }
-            var enemy = Art.Get(EnemyArtFor(q));
+            var enemy = illustration == null ? Art.Get(EnemyArtFor(q)) : null;
             if (enemy != null)
             {
                 var enemyImage = Ui.Rect(frame.transform, "Enemy").gameObject.AddComponent<Image>();

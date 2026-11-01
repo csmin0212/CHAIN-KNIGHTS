@@ -36,7 +36,8 @@ namespace ChainKnights.Client.Battle
 
         public static void Build(Transform layer, PlayerProfile profile, QuestDef quest, Job mine, MonoBehaviour host, Actions actions)
         {
-            Kit.Blurred(layer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.55f);
+            // 흐린 배경: 수주한 의뢰의 일러스트, 없으면 길드 접수대
+            Kit.Blurred(layer, QuestArt.Get(quest) ?? Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.55f);
             Kit.TitleBlock(layer, L.T("battle.quest.title"), L.T("battle.quest.subtitle"));
             string problem = DeckRules.ValidateAll(profile);
             GoBand(layer, problem, actions.Go);
@@ -191,7 +192,8 @@ namespace ChainKnights.Client.Battle
         private CanvasGroup tag;
         private TextMeshProUGUI role;
         private Sprite plain, smile;
-        private float selected, target, hover;
+        // 고름(0~1)과 마우스 올림(0~1)을 따로 움직인다: PLAYER 표는 고름에만 따른다
+        private float selected, target, lit, hover;
 
         public static SetupCard Create(Transform parent, PlayerProfile profile, Job job, float w, float h)
         {
@@ -301,7 +303,7 @@ namespace ChainKnights.Client.Battle
             card.tag = tagRect.gameObject.AddComponent<CanvasGroup>();
 
             card.SetSelected(false);
-            card.Apply(0);
+            card.Apply();
             return card;
         }
 
@@ -322,19 +324,22 @@ namespace ChainKnights.Client.Battle
 
         private void Update()
         {
+            float step = Time.unscaledDeltaTime / 0.15f;
             float goal = Mathf.Max(target, hover * 0.25f);
-            if (Mathf.Approximately(selected, goal))
+            if (Mathf.Approximately(selected, target) && Mathf.Approximately(lit, goal))
                 return;
-            selected = Mathf.MoveTowards(selected, goal, Time.unscaledDeltaTime / 0.15f);
-            Apply(Anim.Ease(selected));
+            selected = Mathf.MoveTowards(selected, target, step);
+            lit = Mathf.MoveTowards(lit, goal, step);
+            Apply();
         }
 
-        private void Apply(float k)
+        private void Apply()
         {
+            float k = Anim.Ease(lit);
             skyFill.color = Kit.Sky.WithAlpha(k);
             edge.color = Color.Lerp(Color.white.WithAlpha(0.35f), Ui.Hex("#DFF6FF"), k);
-            glow.color = Kit.Cyan.WithAlpha(0.45f * k);
-            tag.alpha = Mathf.Clamp01(k * 2 - 1);
+            glow.color = Kit.Cyan.WithAlpha(0.45f * Anim.Ease(selected));
+            tag.alpha = Mathf.Clamp01(Anim.Ease(selected) * 2 - 1);
         }
     }
 }

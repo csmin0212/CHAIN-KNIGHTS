@@ -141,6 +141,7 @@ namespace ChainKnights.Client.Battle
                 {
                     Victory = victory,
                     Quest = QuestCatalog.Regions[0].Quests[0].Name,
+                    Backdrop = QuestArt.Get(QuestCatalog.Regions[0].Quests[0]),
                     Kind = L.T("result.kind.normal"),
                     Turns = victory ? 3 : 7,
                     Damage = victory ? 14853 : 6210,

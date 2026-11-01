@@ -43,6 +43,8 @@ namespace ChainKnights.Client.Battle
             public string Hint;
             public Kit.KeyAction[] Actions;
             public Func<bool> Blocked;
+            /// <summary>흐린 배경 (의뢰 일러스트). null이면 길드 홀 저녁(bg_result).</summary>
+            public Sprite Backdrop;
         }
 
         public static void Build(Transform layer, Data data, MonoBehaviour host)
@@ -50,7 +52,7 @@ namespace ChainKnights.Client.Battle
             var dark = Ui.Rect(layer, "Night").gameObject.AddComponent<Image>();
             dark.color = Kit.Night;
             dark.rectTransform.Fill();
-            Kit.Blurred(layer, Art.Get("Backgrounds/bg_result") ?? Art.Get("Backgrounds/bg_title"), 0.45f);
+            Kit.Blurred(layer, data.Backdrop ?? Art.Get("Backgrounds/bg_result") ?? Art.Get("Backgrounds/bg_title"), 0.45f);
 
             int grade = ResultGrade.Grade(data.Victory, data.Turns, data.AllAlive, data.BestChain);
             Title(layer, data, host);
