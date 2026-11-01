@@ -119,6 +119,8 @@ namespace ChainKnights.Core.Text
             ["result.mission.chain"] = "{0}체인 이상 터뜨리기", ["result.mission.alive"] = "아무도 쓰러지지 않기", ["result.mission.turns"] = "{0}턴 안에 끝내기",
             ["result.contrib.damage"] = "기여 피해", ["result.contrib.heal"] = "회복", ["result.contrib.taken"] = "받아 낸 피해",
             ["result.kind.normal"] = "FIELD", ["result.kind.dungeon"] = "DUNGEON", ["result.kind.raid"] = "RAID", ["result.kind.spar"] = "SPAR",
+            ["counter.board"] = "의뢰 게시판", ["counter.keyTab"] = "분류", ["counter.keyPick"] = "고르기", ["counter.tab.region"] = "FIELD", ["counter.tab.boss"] = "KNIGHT", ["counter.tab.dungeon"] = "DUNGEON", ["counter.tab.raid"] = "RAID",
+            ["counter.chip.boss"] = "보스", ["counter.chip.raid"] = "레이드", ["counter.pv.goal"] = "목적", ["counter.pv.waves"] = "적", ["counter.pv.wavesLine"] = "{0}무리 · {1}마리", ["counter.pv.reward"] = "보수", ["counter.pv.clerk"] = "접수원",
             ["setup.keyPick"] = "고르기", ["setup.keyDeck"] = "덱 고치기", ["setup.keyBack"] = "돌아가기", ["setup.waves"] = "{0}무리", ["setup.deck"] = "덱", ["setup.cost"] = "코스트", ["setup.element"] = "주속성",
             // 지역·의뢰·적 (QuestCatalog, Encounters)
             ["region.start"] = "시작의 대지", ["region.coast"] = "꿈과 현실의 해안", ["region.peak"] = "산 너머의 시련",

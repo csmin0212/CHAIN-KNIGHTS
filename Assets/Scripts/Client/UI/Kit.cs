@@ -358,7 +358,7 @@ namespace ChainKnights.Client.UI
             Prompts(layer, items.Select(i => new KeyAction { Cap = i.key, Label = i.label }).ToArray());
         }
 
-        /// <summary>누를 수 있는 키 안내: 키를 누르거나 글자를 클릭하면 실행. Primary는 키 모양을 하늘색으로 채운다.</summary>
+        /// <summary>누를 수 있는 키 안내: 키를 누르거나 글자를 클릭하면 실행. Primary는 키 모양을 하늘색으로 채운다. Cap이 null이면 단축키만.</summary>
         public struct KeyAction
         {
             public string Cap, Label;
@@ -390,11 +390,18 @@ namespace ChainKnights.Client.UI
             for (int i = items.Length - 1; i >= 0; i--)
             {
                 var item = items[i];
+                // Cap이 없으면 단축키만 받고 줄에는 그리지 않는다 (W/S처럼 같은 일을 하는 두 번째 키)
+                if (item.Cap == null)
+                    continue;
                 float start = right;
-                var text = Label(strip.transform, item.Label, 20, Text, TextAlignmentOptions.MidlineRight, look: Look.Plain);
-                float width = Width(text);
-                text.rectTransform.TopRight(right, 0, width + 4, h);
-                right += width + 10;
+                // 설명이 없는 키는 오른쪽 키와 짝으로 붙인다 (Q E 분류)
+                var text = Label(strip.transform, item.Label ?? "", 20, Text, TextAlignmentOptions.MidlineRight, look: Look.Plain);
+                if (!string.IsNullOrEmpty(item.Label))
+                {
+                    float width = Width(text);
+                    text.rectTransform.TopRight(right, 0, width + 4, h);
+                    right += width + 10;
+                }
 
                 var cap = Ui.Rect(strip.transform, "Key").gameObject.AddComponent<Image>();
                 cap.color = item.Primary ? Sky : Color.white.WithAlpha(0.8f);
@@ -415,7 +422,10 @@ namespace ChainKnights.Client.UI
                     press.Run = item.Run;
                     press.Label = text;
                 }
-                right += 36;
+                int left = i - 1;
+                while (left >= 0 && items[left].Cap == null)
+                    left--;
+                right += left >= 0 && string.IsNullOrEmpty(items[left].Label) ? 8 : 36;
             }
             return strip.rectTransform;
         }
@@ -439,10 +449,11 @@ namespace ChainKnights.Client.UI
     {
         internal Action Run;
         internal TextMeshProUGUI Label;
+        internal Color Rest = Kit.Text, Hover = Kit.Cyan;
 
-        public void OnPointerEnter(PointerEventData eventData) => Label.color = Kit.Cyan;
+        public void OnPointerEnter(PointerEventData eventData) => Label.color = Hover;
 
-        public void OnPointerExit(PointerEventData eventData) => Label.color = Kit.Text;
+        public void OnPointerExit(PointerEventData eventData) => Label.color = Rest;
 
         public void OnPointerClick(PointerEventData eventData)
         {

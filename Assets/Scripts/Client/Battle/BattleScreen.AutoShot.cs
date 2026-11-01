@@ -42,6 +42,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginResult(this, args[index + 1]);
             else if (args.Contains("-setup"))
                 runner.BeginSetup(this, args[index + 1]);
+            else if (args.Contains("-counter"))
+                runner.BeginCounter(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -78,6 +80,32 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunDesk());
+            }
+
+            public void BeginCounter(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunCounter());
+            }
+
+            /// <summary>의뢰 게시판만 빨리 확인: 지역 의뢰, 다음 줄로 옮긴 뒤, 레이드 분류.</summary>
+            private IEnumerator RunCounter()
+            {
+                screen.ShowQuestCounter();
+                yield return new WaitForSeconds(1.0f);
+                Shot("91_counter");
+                yield return null;
+                screen.ShiftQuest(1);
+                yield return new WaitForSeconds(0.5f);
+                Shot("92_counter_next");
+                yield return null;
+                screen.OpenCategory(QuestCategory.Raid);
+                yield return new WaitForSeconds(0.5f);
+                Shot("93_counter_raid");
+                yield return new WaitForSeconds(0.3f);
+                Application.Quit();
             }
 
             public void BeginSetup(BattleScreen target, string outputFolder)
