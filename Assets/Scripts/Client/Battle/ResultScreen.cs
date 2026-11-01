@@ -23,9 +23,11 @@ namespace ChainKnights.Client.Battle
         {
             public Job Job;
             public int Hp, MaxHp;
-            /// <summary>카드 왼쪽 위 기여 이름 (기여 피해 / 회복 / 받아 낸 피해)과 값.</summary>
-            public string ContribLabel;
-            public int Contrib;
+            /// <summary>준 피해 (모두 같은 잣대라 MVP도 이것으로 정한다).</summary>
+            public int Damage;
+            /// <summary>역할 기여 한 줄 (사제 회복, 수호자 받아 낸 피해). 없으면 null.</summary>
+            public string RoleLabel;
+            public int RoleValue;
             public bool Mvp;
         }
 
@@ -297,10 +299,17 @@ namespace ChainKnights.Client.Battle
                 band.rectTransform.TopLeft(0, 0, w, 38);
                 Kit.Label(window.transform, L.T("hero." + key), 23, Kit.Text, TextAlignmentOptions.Center).rectTransform.TopLeft(0, 0, w, 38);
 
-                Kit.Label(window.transform, hero.ContribLabel, 17, Kit.Gold).rectTransform.TopLeft(17, 77, 300, 24);
+                Kit.Label(window.transform, L.T("result.contrib.damage"), 17, Kit.Gold).rectTransform.TopLeft(17, 77, 300, 24);
                 var contrib = Kit.Label(window.transform, "0", 26, Color.white);
                 contrib.rectTransform.TopLeft(17, 101, 300, 34);
-                host.StartCoroutine(CountUp(contrib, hero.Contrib, 0.3f + 0.08f * i));
+                host.StartCoroutine(CountUp(contrib, hero.Damage, 0.3f + 0.08f * i));
+                if (hero.RoleLabel != null)
+                {
+                    Kit.Label(window.transform, hero.RoleLabel, 17, Kit.Hp).rectTransform.TopLeft(17, 143, 300, 24);
+                    var role = Kit.Label(window.transform, "0", 22, Ui.Hex("#D9F5D3"));
+                    role.rectTransform.TopLeft(17, 165, 300, 30);
+                    host.StartCoroutine(CountUp(role, hero.RoleValue, 0.4f + 0.08f * i));
+                }
 
                 var foot = Kit.FadeUp(window.transform, "Foot", Kit.Night, (0, 0.95f), (0.6f, 0.95f), (1, 0));
                 foot.rectTransform.Fill(0, 0, 1, 0);

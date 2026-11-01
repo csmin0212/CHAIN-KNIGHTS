@@ -123,6 +123,7 @@ namespace ChainKnights.Client.Battle
             fxLayer = Ui.Rect(root, "Fx").Fill();
             overlayLayer = Ui.Rect(root, "Overlay").Fill();
             BuildToast();
+            transition = ScreenTransition.Create(canvasRect);
 
             // 확인용 실행(-autoshot)은 내 저장을 건드리지 않고 새 데이터로 돈다.
             ProfileStore.ReadOnly = Environment.GetCommandLineArgs().Contains("-autoshot");
@@ -151,21 +152,20 @@ namespace ChainKnights.Client.Battle
             StartAutoShotIfRequested();
         }
 
-        /// <summary>화면이 바뀔 때 검정에서 밝아진다.</summary>
-        private IEnumerator FadeInScreen()
+        // 화면 전환: 다음 ClearScreens가 쓸 연출. 보통은 Fade, 출격은 Slash + 의뢰 카드 (LaunchBattle이 정한다).
+        private ScreenTransition transition;
+        private ScreenTransition.Kind nextTransition = ScreenTransition.Kind.Fade;
+        private ScreenTransition.Card nextCard;
+        // 출격 카드가 떠 있는 동안 전투를 멈춰 두고, 카드가 걷히면 afterIntro(첫 턴 시작)를 부른다.
+        private bool introHold;
+        private Action afterIntro;
+
+        private void EndIntro()
         {
-            var veil = Ui.Box(root, "Veil", Ui.Ink, 1);
-            screenVeil = veil;
-            veil.rectTransform.Fill(inset: -600);
-            veil.raycastTarget = false;
-            veil.transform.SetAsLastSibling();
-            for (float t = 0; t < 0.28f; t += Time.unscaledDeltaTime)
-            {
-                veil.color = Ui.Ink.WithAlpha(1 - t / 0.28f);
-                yield return null;
-            }
-            screenVeil = null;
-            Destroy(veil.gameObject);
+            introHold = false;
+            var start = afterIntro;
+            afterIntro = null;
+            start?.Invoke();
         }
 
         /// <summary>모든 화면 위에 뜨는 짧은 알림 (플레이트 위 글씨).</summary>
@@ -180,14 +180,18 @@ namespace ChainKnights.Client.Battle
             toastGroup.alpha = 0;
         }
 
-        private Image screenVeil;
 
         private void ClearScreens()
         {
             StopAllCoroutines();
-            if (screenVeil != null)
-                Destroy(screenVeil.gameObject);
-            StartCoroutine(FadeInScreen());
+            // 지금 화면을 떠나는 화면으로 넘기고 연출을 건다. 아래에서 층을 비우고 부른 쪽이 새 화면을 그린다.
+            var card = nextCard;
+            var kind = nextTransition;
+            nextCard = null;
+            nextTransition = ScreenTransition.Kind.Fade;
+            afterIntro = null;
+            introHold = card != null;
+            transition.Change(kind, background, root, new[] { battleLayer, fxLayer, overlayLayer }, card, card != null ? (Action)EndIntro : null);
             Time.timeScale = 1f;
             settingsOpen = false;
             plazaOpen = false;
@@ -573,9 +577,17 @@ namespace ChainKnights.Client.Battle
         /// <summary>혼자 출격과 협력이 같이 쓰는 전투 시작. 세션을 만들고 화면을 짓고 1턴을 시작한다.</summary>
         private void LaunchBattle(BattleSetup setup)
         {
+            var q = CurrentQuest;
+            nextTransition = ScreenTransition.Kind.Slash;
+            nextCard = new ScreenTransition.Card
+            {
+                Art = QuestArt.Get(q) ?? Art.Get(q.Background),
+                Kicker = L.F("transition.kicker", L.T("result.kind." + q.Kind.ToString().ToLowerInvariant())),
+                Title = q.Name,
+                Detail = q.Description,
+            };
             ClearScreens();
             ApplyBackground();
-            var q = CurrentQuest;
             Sound.Music(q.Music);
             battleLayer.anchoredPosition = Vector2.zero;
             shaking = false;
@@ -594,9 +606,15 @@ namespace ChainKnights.Client.Battle
 
             BuildBattleView();
             Log($"<b>{q.Name}</b>");
-            if (coop == null)
-                BeginTutorialIfNeeded();
-            BeginTurn();
+            // 첫 턴(손패·안내)은 출격 카드가 걷힌 뒤에 시작한다
+            afterIntro = () =>
+            {
+                if (coop == null)
+                    BeginTutorialIfNeeded();
+                BeginTurn();
+            };
+            if (!introHold)
+                EndIntro();
         }
 
         private void BuildBattleView()
@@ -1020,9 +1038,9 @@ namespace ChainKnights.Client.Battle
             TickCoop();
             PumpPlaza();
             UpdateLobby();
-            if (session != null && !settingsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (session != null && !settingsOpen && !introHold && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 OpenPause();
-            if (session == null || resolving || session.Phase != BattlePhase.Planning || settingsOpen)
+            if (session == null || resolving || introHold || session.Phase != BattlePhase.Planning || settingsOpen)
                 return;
             if (tutorialHold)
                 return;
@@ -1984,7 +2002,10 @@ namespace ChainKnights.Client.Battle
 
         // ───────────────────────── 결과: 보수 정산서 ─────────────────────────
 
-        private void ShowResult()
+        /// <summary>전투 → 결과: 띠가 전투 화면을 덮은 사이에 결과를 얹고 걷어 낸다.</summary>
+        private void ShowResult() => transition.Sweep(ShowResultNow);
+
+        private void ShowResultNow()
         {
             bool victory = session.Outcome == BattleOutcome.Victory;
             resolving = false;
@@ -1995,15 +2016,16 @@ namespace ChainKnights.Client.Battle
                 lastReward.Add((L.F("result.record", rname), rvalue));
             ProfileStore.Save(profile);
 
-            // 아서별 기여: 사제는 회복, 수호자는 받아 낸 피해, 나머지는 준 피해. MVP는 준 피해가 가장 큰 사람 (이겼을 때만).
+            // 아서별 기여: 모두 준 피해를 보이고, 사제는 회복 · 수호자는 받아 낸 피해를 한 줄 더. MVP는 준 피해가 가장 큰 사람 (이겼을 때만).
             int mvp = victory ? Enumerable.Range(0, session.Arthurs.Count).OrderByDescending(i => arthurDamage[i]).First() : -1;
             var heroes = session.Arthurs.Select((a, i) => new ResultScreen.Hero
             {
                 Job = a.Job,
                 Hp = a.Hp,
                 MaxHp = a.MaxHp,
-                ContribLabel = L.T(a.Job == Job.Priest ? "result.contrib.heal" : a.Job == Job.Guardian ? "result.contrib.taken" : "result.contrib.damage"),
-                Contrib = a.Job == Job.Priest ? arthurHealed[i] : a.Job == Job.Guardian ? arthurTaken[i] : arthurDamage[i],
+                Damage = arthurDamage[i],
+                RoleLabel = a.Job == Job.Priest ? L.T("result.contrib.heal") : a.Job == Job.Guardian ? L.T("result.contrib.taken") : null,
+                RoleValue = a.Job == Job.Priest ? arthurHealed[i] : a.Job == Job.Guardian ? arthurTaken[i] : 0,
                 Mvp = i == mvp,
             }).ToList();
 

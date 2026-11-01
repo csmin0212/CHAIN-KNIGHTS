@@ -44,6 +44,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginSetup(this, args[index + 1]);
             else if (args.Contains("-counter"))
                 runner.BeginCounter(this, args[index + 1]);
+            else if (args.Contains("-transition"))
+                runner.BeginTransition(this, args[index + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -80,6 +82,76 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunDesk());
+            }
+
+            public void BeginTransition(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunTransition());
+            }
+
+            /// <summary>화면 전환을 프레임 단위로 찍는다: 접수대 → 출격 준비 (Fade), 출격 (Slash + QUEST START), 결과 (Sweep).</summary>
+            private IEnumerator RunTransition()
+            {
+                screen.ShowDesk();
+                yield return new WaitForSeconds(1.2f);
+                screen.ShowSetup();
+                float t0 = Time.unscaledTime;
+                foreach (float at in new[] { 0.03f, 0.1f, 0.18f, 0.28f, 0.4f, 0.6f })
+                {
+                    yield return WaitUntil(t0 + at);
+                    Shot($"a_fade_{at:0.00}");
+                }
+                yield return new WaitForSeconds(0.8f);
+                screen.StartBattle();
+                t0 = Time.unscaledTime;
+                foreach (float at in new[] { 0.05f, 0.12f, 0.2f, 0.3f, 0.45f, 0.7f, 1.3f, 1.95f, 2.1f, 2.25f, 2.6f })
+                {
+                    yield return WaitUntil(t0 + at);
+                    Shot($"b_slash_{at:0.00}");
+                }
+                while (screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(1.0f);
+                Shot("c_battle");
+                yield return null;
+                while (screen.tutorialHold)
+                {
+                    screen.ShowNextTip();
+                    yield return null;
+                }
+                screen.resolving = true;
+                screen.transition.Sweep(() =>
+                {
+                    screen.resolving = false;
+                    ResultScreen.Build(screen.overlayLayer, new ResultScreen.Data
+                    {
+                        Victory = true,
+                        Quest = screen.CurrentQuest.Name,
+                        Kind = L.T("result.kind.normal"),
+                        Turns = 3, Damage = 14853, BestChain = 3, AllAlive = true,
+                        Heroes = screen.session.Arthurs.Select((a, i) => new ResultScreen.Hero { Job = a.Job, Hp = a.Hp, MaxHp = a.MaxHp, Damage = 1000 * (i + 1), Mvp = i == 3 }).ToList(),
+                        Actions = new[] { new Kit.KeyAction { Cap = "Enter", Label = L.T("result.again"), Primary = true } },
+                        Backdrop = QuestArt.Get(screen.CurrentQuest),
+                    }, screen);
+                });
+                t0 = Time.unscaledTime;
+                foreach (float at in new[] { 0.12f, 0.25f, 0.4f, 0.55f, 0.75f, 0.95f, 1.6f })
+                {
+                    yield return WaitUntil(t0 + at);
+                    Shot($"d_result_{at:0.00}");
+                }
+                yield return new WaitForSeconds(0.5f);
+                Application.Quit();
+            }
+
+            /// <summary>실제 시간이 time이 될 때까지 기다린다 (연출은 timeScale과 상관없이 돈다).</summary>
+            private static IEnumerator WaitUntil(float time)
+            {
+                while (Time.unscaledTime < time)
+                    yield return null;
             }
 
             public void BeginCounter(BattleScreen target, string outputFolder)
@@ -152,10 +224,10 @@ namespace ChainKnights.Client.Battle
                         : new List<(string, string)>(),
                     Heroes = new List<ResultScreen.Hero>
                     {
-                        new ResultScreen.Hero { Job = Job.Warrior, Hp = victory ? 5120 : 0, MaxHp = 6500, ContribLabel = L.T("result.contrib.damage"), Contrib = 6210, Mvp = victory },
-                        new ResultScreen.Hero { Job = Job.Guardian, Hp = 6890, MaxHp = 7200, ContribLabel = L.T("result.contrib.taken"), Contrib = 1140 },
-                        new ResultScreen.Hero { Job = Job.Mage, Hp = victory ? 4300 : 0, MaxHp = 5600, ContribLabel = L.T("result.contrib.damage"), Contrib = 5903 },
-                        new ResultScreen.Hero { Job = Job.Priest, Hp = 6000, MaxHp = 6000, ContribLabel = L.T("result.contrib.heal"), Contrib = 2400 },
+                        new ResultScreen.Hero { Job = Job.Warrior, Hp = victory ? 5120 : 0, MaxHp = 6500, Damage = 6210, Mvp = victory },
+                        new ResultScreen.Hero { Job = Job.Guardian, Hp = 6890, MaxHp = 7200, Damage = 2380, RoleLabel = L.T("result.contrib.taken"), RoleValue = 1140 },
+                        new ResultScreen.Hero { Job = Job.Mage, Hp = victory ? 4300 : 0, MaxHp = 5600, Damage = 5903 },
+                        new ResultScreen.Hero { Job = Job.Priest, Hp = 6000, MaxHp = 6000, Damage = 360, RoleLabel = L.T("result.contrib.heal"), RoleValue = 2400 },
                     },
                     Hint = victory ? null : L.F("result.hint.element", CardText.ElementName(Element.Fire), CardText.ElementName(Element.Ice), 2) + Environment.NewLine + L.T("result.hint.slow"),
                     Actions = new[]
@@ -490,6 +562,10 @@ namespace ChainKnights.Client.Battle
                 Shot("01_setup");
                 yield return new WaitForSeconds(0.3f);
                 screen.StartBattle();
+                yield return new WaitForSeconds(1.0f);
+                Shot("01_quest_start");
+                while (screen.introHold)
+                    yield return null;
 
                 for (int turn = 1; turn <= 3 && screen.session.Phase == BattlePhase.Planning; turn++)
                 {
@@ -533,7 +609,8 @@ namespace ChainKnights.Client.Battle
                     while (screen.resolving)
                         yield return null;
                 }
-                yield return new WaitForSeconds(0.8f);
+                // 결과로 넘어가는 띠가 지나가고 숫자가 다 올라간 뒤
+                yield return new WaitForSeconds(2.4f);
                 Shot("99_end");
                 yield return new WaitForSeconds(0.5f);
                 Application.Quit();
