@@ -32,8 +32,6 @@ namespace ChainKnights.Client.Battle
         private const float StartTime = 0.08f, StopTime = 0.06f;
         // 걸음 한 프레임에 가는 거리: 빨리 갈수록 발도 빨리 움직인다
         private const float StrideLength = 40;
-        // 도트 한 칸 = 화면 몇 px (32칸 너비 시트를 128px로 그린다). 사람 위치를 이 칸에 맞춰 그림이 떨리지 않게.
-        private const float LobbyDot = 4;
         private Vector2 lobbyVel, lobbyLook;
         private bool lobbyAutoRun; // 확인용 실행이 넣는 달리기
         private const float AvatarW = 128, AvatarH = 192;
@@ -591,8 +589,9 @@ namespace ChainKnights.Client.Battle
 
         private void PlaceLobbyActor(LobbyActor actor)
         {
-            // 도트 칸에 맞춘 자리 (움직임은 매끄럽게 계산하고 그림만 칸에 놓는다)
-            var dot = new Vector2(Mathf.Round(actor.Pos.x / LobbyDot) * LobbyDot, Mathf.Round(actor.Pos.y / LobbyDot) * LobbyDot);
+            // 정수 px에 놓는다 (반 픽셀에 걸치면 도트가 번진다). 도트 칸(4px)에 맞추면 프레임마다 4 · 8px씩
+            // 불규칙하게 튀어서, 매끄럽게 따라오는 카메라 앞에서 사람이 떨려 보였다.
+            var dot = new Vector2(Mathf.Round(actor.Pos.x), Mathf.Round(actor.Pos.y));
             actor.Root.anchoredPosition = dot;
             actor.Shadow.anchoredPosition = dot + new Vector2(0, 4);
             var head = LobbyScreen(actor.Pos + new Vector2(0, AvatarH));
