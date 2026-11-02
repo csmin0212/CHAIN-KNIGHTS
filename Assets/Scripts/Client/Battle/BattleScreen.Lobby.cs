@@ -63,11 +63,12 @@ namespace ChainKnights.Client.Battle
             public bool Moving, Running;
             public float Anim;
             public RectTransform Root, Shadow, Bubble, Tag;
-            public Image Image;
+            public Image Image, MarkerIcon;
             public Text BubbleText, Marker;
             public float BubbleUntil;
             public Sprite[] Frames; // 16장: 줄 × 4프레임
             public Sprite[] RunFrames; // 달리기 시트 (없으면 null)
+            public float RunScale = 1f; // 달리기 시트의 그림이 걷기보다 작게 그려졌으면 그만큼 키운다
         }
 
         private sealed class ThingView
@@ -96,6 +97,7 @@ namespace ChainKnights.Client.Battle
         private LobbyPoi lobbyNear;
         private Vector2 lobbyAutoMove; // 확인용 실행이 넣는 입력
         private static readonly Dictionary<string, Sprite[]> lobbySheets = new Dictionary<string, Sprite[]>();
+        private static readonly Dictionary<string, float> lobbySheetHeights = new Dictionary<string, float>();
 
         private float LobbyScale => townMap != null ? townMap.Scale : 1f;
         /// <summary>서버에 보내는 맵 번호 (TownData.Maps 순서).</summary>
@@ -502,12 +504,71 @@ namespace ChainKnights.Client.Battle
             return frames;
         }
 
+        /// <summary>
+        /// 시트에서 사람이 실제로 그려진 높이(픽셀, 16칸 중 가장 큰 것). 걷기 시트와 달리기 시트의 키를 맞추는 데 쓴다.
+        /// 텍스처가 읽기 전용이라 RenderTexture로 복사해 읽는다. 못 읽으면 0.
+        /// </summary>
+        private static float SheetFigureHeight(string key)
+        {
+            if (lobbySheetHeights.TryGetValue(key, out var cached))
+                return cached;
+            float best = 0;
+            var texture = Resources.Load<Texture2D>("Art/Lobby/lobby_sprite_" + key);
+            if (texture != null)
+            {
+                try
+                {
+                    var rt = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
+                    var was = RenderTexture.active;
+                    Graphics.Blit(texture, rt);
+                    RenderTexture.active = rt;
+                    var copy = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
+                    copy.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
+                    RenderTexture.active = was;
+                    RenderTexture.ReleaseTemporary(rt);
+                    var px = copy.GetPixels32();
+                    int w = copy.width, h = copy.height;
+                    for (int row = 0; row < 4; row++)
+                        for (int col = 0; col < 4; col++)
+                        {
+                            int top = -1, bottom = -1;
+                            for (int y = 0; y < 48; y++)
+                            {
+                                bool any = false;
+                                int py = h - (row + 1) * 48 + y; // 아래에서 위로
+                                for (int x = 0; x < 32 && !any; x++)
+                                    any = px[py * w + col * 32 + x].a > 24;
+                                if (!any) continue;
+                                if (bottom < 0) bottom = y;
+                                top = y;
+                            }
+                            if (top >= 0)
+                                best = Mathf.Max(best, top - bottom + 1);
+                        }
+                    Destroy(copy);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"lobby sheet height {key}: {e.Message}");
+                }
+            }
+            lobbySheetHeights[key] = best;
+            return best;
+        }
+
         private LobbyActor AddLobbyActor(string name, string sub, Job job, Vector2 pos, bool isMe = false, bool isNpc = false, string sheet = null)
         {
             var actor = new LobbyActor { Name = name, Sub = sub, Job = job, IsMe = isMe, IsNpc = isNpc, Pos = pos, Facing = 0 };
             string key = sheet ?? (isNpc ? "clerk" : Ui.JobKey(job));
             actor.Frames = LobbySheet(key);
             actor.RunFrames = LobbySheet(key + "_run");
+            if (actor.RunFrames != null)
+            {
+                // 달리기 시트가 걷기보다 작게 그려져 있으면(키가 들쭉날쭉) 그 비율만큼 키워 발을 맞춘다
+                float walkH = SheetFigureHeight(key), runH = SheetFigureHeight(key + "_run");
+                if (walkH > 0 && runH > 0)
+                    actor.RunScale = Mathf.Clamp(walkH / runH, 0.8f, 1.25f);
+            }
             var tint = Color.white;
             if (actor.Frames == null && isNpc)
             {
@@ -529,6 +590,7 @@ namespace ChainKnights.Client.Battle
             actor.Root = root;
             var image = Ui.Rect(root, "Sprite").gameObject.AddComponent<Image>();
             image.rectTransform.Fill();
+            image.rectTransform.pivot = new Vector2(0.5f, 0); // 발 기준으로 키운다
             image.raycastTarget = false;
             image.color = tint;
             if (actor.Frames == null)
@@ -602,8 +664,10 @@ namespace ChainKnights.Client.Battle
             if (actor.Frames != null)
             {
                 int frame = actor.Moving ? (int)actor.Anim % 4 : 1;
-                var sheet = actor.Moving && actor.Running && actor.RunFrames != null ? actor.RunFrames : actor.Frames;
+                bool running = actor.Moving && actor.Running && actor.RunFrames != null;
+                var sheet = running ? actor.RunFrames : actor.Frames;
                 actor.Image.sprite = sheet[actor.Facing * 4 + frame];
+                actor.Image.rectTransform.localScale = running ? new Vector3(actor.RunScale, actor.RunScale, 1) : Vector3.one;
             }
         }
 

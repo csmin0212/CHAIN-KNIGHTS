@@ -101,11 +101,34 @@ namespace ChainKnights.Client.Battle
             rule.rectTransform.TopLeft(72, 144, 1848, 1);
         }
 
-        /// <summary>평가 마름모 (목업 .rank): 은빛 마름모, 진홍 리본, 큰 글자. 평가 길이 다 켜진 뒤 쾅 하고 내려앉는다.</summary>
+        /// <summary>평가 등급 그림 파일 키: C·B·A·S·S+ → c·b·a·s·splus (Art/UI/rank_{key}.png, 에셋_목록 §12).</summary>
+        public static string RankArtKey(int grade) => ResultGrade.Letters[grade].Replace("+", "plus").ToLowerInvariant();
+
+        /// <summary>
+        /// 평가 엠블럼. 그림(UI/rank_{c,b,a,s,splus})이 있으면 그 한 장을 300×300으로 세우고, 없으면 코드로 그린다
+        /// (목업 .rank: 은빛 마름모, 진홍 리본, 큰 글자). 평가 길이 다 켜진 뒤 쾅 하고 내려앉는다.
+        /// </summary>
         private static void Rank(Transform layer, int grade, MonoBehaviour host)
         {
             var root = Ui.Rect(layer, "Rank");
             root.At(0, 1, 234, -312, 300, 300);
+
+            var art = Art.Get("UI/rank_" + RankArtKey(grade));
+            if (art != null)
+            {
+                var glow = Ui.Rect(root, "Halo").gameObject.AddComponent<Image>();
+                glow.sprite = KitArt.Glow;
+                glow.color = (grade >= 3 ? Ui.Hex("#FFE2A0") : Ui.Hex("#AABEFF")).WithAlpha(0.5f);
+                glow.raycastTarget = false;
+                glow.rectTransform.At(0.5f, 0.5f, 0, 0, 400, 400);
+                var emblem = Ui.Rect(root, "Emblem").gameObject.AddComponent<Image>();
+                emblem.sprite = art;
+                emblem.preserveAspect = true;
+                emblem.raycastTarget = false;
+                emblem.rectTransform.At(0.5f, 0.5f, 0, 0, 300, 300);
+                host.StartCoroutine(Slam(root, 0.55f + 0.12f * 5));
+                return;
+            }
 
             var halo = Ui.Rect(root, "Halo").gameObject.AddComponent<Image>();
             halo.sprite = KitArt.Glow;
