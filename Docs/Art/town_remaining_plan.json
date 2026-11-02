@@ -1,0 +1,356 @@
+{
+  "date": "2026-11-02",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "name": "bld_house_a",
+      "size": [
+        160,
+        160
+      ],
+      "kind": "sprite",
+      "no": 11,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small two-story village house, timber frame with white plaster and red roof, door at the bottom center, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 160x160 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 160:160. Door opening must occupy36-40percent of total building height; about58-64native pixels. Compact roof, broad front, no detached scenery.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. ARCHITECTURE OVERRIDE: NOT the reference building silhouette. Only TWO floors: ground floor with a VERY LARGE door, and ONE short upper floor with TWO small windows. No third floor, no attic window, no stacked gables. Roof a low simple trapezoid, only20percent of total height. Ground-floor door opening is40percent of ENTIRE building height, starts near bottom and rises nearly halfway up. Door deliberately oversized for a48dot tall chibi human. Simple small cozy house, NOT an imposing guild/mansion. Plain broad roof, no center gable tower."
+    },
+    {
+      "name": "bld_house_b",
+      "size": [
+        160,
+        160
+      ],
+      "kind": "sprite",
+      "no": 11,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small two-story village house, stone walls with blue slate roof and a chimney, door at the bottom center, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 160x160 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 160:160. Door opening36-40percent of building height. Keep chimney short so roof does not force door too small.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. ARCHITECTURE OVERRIDE: NOT the reference building silhouette. Only TWO floors: ground floor with a VERY LARGE door, and ONE short upper floor with TWO small windows. No third floor, no attic window, no stacked gables. Roof a low simple trapezoid, only20percent of total height. Ground-floor door opening is40percent of ENTIRE building height, starts near bottom and rises nearly halfway up. Door deliberately oversized for a48dot tall chibi human. Simple small cozy house, NOT an imposing guild/mansion. Plain broad roof, no center gable tower."
+    },
+    {
+      "name": "bld_house_c",
+      "size": [
+        160,
+        160
+      ],
+      "kind": "sprite",
+      "no": 11,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na narrow tall two-story village house with a dark wood front and red roof and flower boxes, door at the bottom center, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 160x160 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 160:160. Overall silhouette approximately square including eaves; door opening36-40percent of height.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. ARCHITECTURE OVERRIDE: NOT the reference building silhouette. Only TWO floors: ground floor with a VERY LARGE door, and ONE short upper floor with TWO small windows. No third floor, no attic window, no stacked gables. Roof a low simple trapezoid, only20percent of total height. Ground-floor door opening is40percent of ENTIRE building height, starts near bottom and rises nearly halfway up. Door deliberately oversized for a48dot tall chibi human. Simple small cozy house, NOT an imposing guild/mansion. Plain broad roof, no center gable tower."
+    },
+    {
+      "name": "bld_smithy",
+      "size": [
+        192,
+        176
+      ],
+      "kind": "sprite",
+      "no": 12,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na village blacksmith workshop, stone walls, open front with an anvil and a cold forge without glow, dark roof with a wide chimney, tools hanging on the wall, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 192x176 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 192:176. Wide squat workshop; entrance opening56-64native pixels tall; no flames, no glowing coals.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "bld_gate",
+      "size": [
+        256,
+        192
+      ],
+      "kind": "sprite",
+      "no": 13,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na town gate in a stone wall, rounded arch opening wide enough for a cart, two small towers with blue conical roofs, navy banners with a gold compass, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 256x192 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 256:192. Gateway opening64native pixels tall,80wide; squat broad towers, wall extends to both sides, void inside arch transparent.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "ground_dirt",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "no": 14,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, packed dirt road with small pebbles\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. Seamless override: a sparse UNIFORM packed dirt texture, tiny pebbles kept away from all4edges, edges identical mid-tan #C9A877 with tiny subtle matching variation. No seams, no central composition, no large rocks or high contrast grass clusters. NATIVE PIXEL OVERRIDE: exactly64x64logical pixels, enlarged20x with nearest-neighbor. Large flat coherent shapes, broad4-8logical-pixel clusters, only6-10colors. Border2logical pixels on ALL4sides share the same base color, no stones, tufts, flowers or plank ends touching this border; uniform subtle interior texture continues naturally. No noise, no speckle, no high-resolution detail, no dark edge, no vignette."
+    },
+    {
+      "name": "ground_grass",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "no": 14,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, short green grass with subtle tufts\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. NATIVE PIXEL OVERRIDE: exactly64x64logical pixels, enlarged20x with nearest-neighbor. Large flat coherent shapes, broad4-8logical-pixel clusters, only6-10colors. Border2logical pixels on ALL4sides share the same base color, no stones, tufts, flowers or plank ends touching this border; uniform subtle interior texture continues naturally. No noise, no speckle, no high-resolution detail, no dark edge, no vignette."
+    },
+    {
+      "name": "ground_grass_flowers",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "no": 14,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, green grass with scattered tiny white and yellow flowers\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. NATIVE PIXEL OVERRIDE: exactly64x64logical pixels, enlarged20x with nearest-neighbor. Large flat coherent shapes, broad4-8logical-pixel clusters, only6-10colors. Border2logical pixels on ALL4sides share the same base color, no stones, tufts, flowers or plank ends touching this border; uniform subtle interior texture continues naturally. No noise, no speckle, no high-resolution detail, no dark edge, no vignette."
+    },
+    {
+      "name": "prop_stairs",
+      "size": [
+        64,
+        32
+      ],
+      "kind": "sprite",
+      "no": 15,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nshort wide stone stairs, three steps, seen from the front, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x32 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:32. Wide2:1 bounding silhouette; exactly3broad shallow stone steps.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_wall_low",
+      "size": [
+        64,
+        24
+      ],
+      "kind": "strip",
+      "no": 15,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na low stone garden wall segment that can repeat left to right, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x24 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:24. Full bleed LEFT and RIGHT stone cross-sections, continuous courses match at both horizontal edges, no end caps, no isolated pillars.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Only LEFT and RIGHT edges intentionally continue to adjacent copy, no horizontal padding. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_bush",
+      "size": [
+        32,
+        32
+      ],
+      "kind": "sprite",
+      "no": 16,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na round green bush, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 32x32 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 32:32. Almost square silhouette, dense simple leaf clumps.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_tree_small",
+      "size": [
+        64,
+        96
+      ],
+      "kind": "sprite",
+      "no": 16,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na slim young deciduous tree, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x96 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:96. Slender upright tree, leafy crown spans about2/3of overall height; bounding width:height2:3.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_fence",
+      "size": [
+        48,
+        24
+      ],
+      "kind": "strip",
+      "no": 17,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na short wooden picket fence segment, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 48x24 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 48:24. Repeating fence, horizontal rails continue seamlessly through left/right image boundary, no outside blank margin at horizontal ends; transparent gaps.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Only LEFT and RIGHT edges intentionally continue to adjacent copy, no horizontal padding. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_signpost",
+      "size": [
+        24,
+        40
+      ],
+      "kind": "sprite",
+      "no": 17,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na wooden direction signpost with two blank arrows, no letters, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 24x40 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 24:40. Two horizontal wooden arrows, chunky readable silhouette, width:height3:5.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_banner_pole",
+      "size": [
+        16,
+        80
+      ],
+      "kind": "sprite",
+      "no": 17,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na tall pole with a navy banner and gold compass, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 16x80 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 16:80. Extremely narrow whole silhouette1:5, flag hangs vertically close to pole. Banner only10native pixels wide; no side spread. Square small foot.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_quest_board",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "sprite",
+      "no": 18,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na wooden notice board on two legs with a small roof, several pinned paper notes, no readable text, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. Square overall silhouette; blank note shapes only.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "prop_fountain",
+      "size": [
+        96,
+        80
+      ],
+      "kind": "sprite",
+      "no": 19,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small round stone fountain with a basin, water shown as light blue pixel ripples, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 96x80 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 96:80. Wide6:5 overall silhouette, no splashes outside basin, no glow or lighting effects.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_floor_wood",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "no": 20,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, warm wooden plank floor\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. NATIVE PIXEL OVERRIDE: exactly64x64logical pixels, enlarged20x with nearest-neighbor. Large flat coherent shapes, broad4-8logical-pixel clusters, only6-10colors. Border2logical pixels on ALL4sides share the same base color, no stones, tufts, flowers or plank ends touching this border; uniform subtle interior texture continues naturally. No noise, no speckle, no high-resolution detail, no dark edge, no vignette."
+    },
+    {
+      "name": "in_floor_stone",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "no": 20,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, grey-beige stone tile floor\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. NATIVE PIXEL OVERRIDE: exactly64x64logical pixels, enlarged20x with nearest-neighbor. Large flat coherent shapes, broad4-8logical-pixel clusters, only6-10colors. Border2logical pixels on ALL4sides share the same base color, no stones, tufts, flowers or plank ends touching this border; uniform subtle interior texture continues naturally. No noise, no speckle, no high-resolution detail, no dark edge, no vignette."
+    },
+    {
+      "name": "in_carpet",
+      "size": [
+        96,
+        64
+      ],
+      "kind": "sprite",
+      "no": 20,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na rectangular navy rug with a gold compass border pattern, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 96x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 96:64. Flat on floor3:2 bounding rectangle, slight topdown foreshortening but no diamond rotation, gold central compass, no letters.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_wall_back",
+      "size": [
+        256,
+        96
+      ],
+      "kind": "strip",
+      "no": 21,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nan interior back wall of a medieval guild hall, timber beams over cream plaster, one arched window with dark glass, a hanging navy banner with a gold compass, wall can repeat left to right, seen from the front, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 256x96 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 256:96. Back wall ONLY, no sidewalls, no floor, no room diorama. Full bleed horizontal ends align, flat rectangular wall strip8:3; dark window, no glow.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Only LEFT and RIGHT edges intentionally continue to adjacent copy, no horizontal padding. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_desk",
+      "size": [
+        128,
+        64
+      ],
+      "kind": "sprite",
+      "no": 22,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na long wooden reception counter with ledgers, a quill and a small brass bell on top, front panel with a carved compass, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 128x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 128:64. Long broad2:1 silhouette, tabletop visible from above, front faces down, no chairs or people.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_board",
+      "size": [
+        96,
+        64
+      ],
+      "kind": "sprite",
+      "no": 23,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na large wall-mounted quest board covered in pinned paper notes, no readable text, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 96x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 96:64. Wide3:2 rectangular framed board ONLY, no stand, no legs, blank parchment rectangles.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_bookshelf",
+      "size": [
+        64,
+        80
+      ],
+      "kind": "sprite",
+      "no": 23,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na tall wooden bookshelf full of books and scrolls, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x80 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:80. Upright4:5 silhouette, no surrounding wall, simple readable broad colored book spines.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_fireplace",
+      "size": [
+        80,
+        80
+      ],
+      "kind": "sprite",
+      "no": 23,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na stone fireplace with a cold hearth, no fire, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 80x80 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 80:80. Square freestanding fireplace facade and short chimney mantle; cold dark opening, no flame, no glow, no logs protruding beyond silhouette.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_table",
+      "size": [
+        64,
+        48
+      ],
+      "kind": "sprite",
+      "no": 24,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na round wooden tavern table, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x48 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:48. Round top foreshortened elliptical, legs visible, overall4:3 bounding silhouette. No chairs, no dishes.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_chair",
+      "size": [
+        16,
+        24
+      ],
+      "kind": "sprite",
+      "no": 24,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na wooden chair, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 16x24 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 16:24. Small single plain chair, backrest upright and seat top visible, bounding width:height2:3, chunky enough at16x24.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_stairs",
+      "size": [
+        64,
+        80
+      ],
+      "kind": "sprite",
+      "no": 24,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na wooden staircase going up to the left, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x80 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:80. Single freestanding staircase with simple rail, overall4:5 silhouette, ascending to screen upper left, camera consistent, no enclosing room.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_plant",
+      "size": [
+        16,
+        32
+      ],
+      "kind": "sprite",
+      "no": 24,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na tall potted plant, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 16x32 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 16:32. Very narrow1:2 silhouette, upright leaves gathered over small terracotta pot; leaf width about14native pixels.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "in_chandelier",
+      "size": [
+        64,
+        48
+      ],
+      "kind": "sprite",
+      "no": 24,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nan iron ring chandelier with candles, unlit, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x48 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:48. Single suspended ring, candle wicks black and unlit, no flames/glow;4:3 total silhouette including short hanging chains.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "ground_meadow",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "no": 25,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, wild meadow grass with darker patches\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows. NATIVE PIXEL OVERRIDE: exactly64x64logical pixels, enlarged20x with nearest-neighbor. Large flat coherent shapes, broad4-8logical-pixel clusters, only6-10colors. Border2logical pixels on ALL4sides share the same base color, no stones, tufts, flowers or plank ends touching this border; uniform subtle interior texture continues naturally. No noise, no speckle, no high-resolution detail, no dark edge, no vignette."
+    },
+    {
+      "name": "field_rock",
+      "size": [
+        64,
+        48
+      ],
+      "kind": "sprite",
+      "no": 25,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na large mossy boulder, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x48 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:48. Broad low4:3 rock silhouette, moss on upper left, no separate grass scenery.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "field_golem_statue",
+      "size": [
+        64,
+        96
+      ],
+      "kind": "sprite",
+      "no": 25,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na weathered stone statue of a round rock creature with one big eye, on a small pedestal, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x96 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:96. Tall2:3 overall silhouette including pedestal, rounded rock body, ONE large carved eye, no glow, no weapons, carved stone statue not living creature.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "field_tree_tall",
+      "size": [
+        128,
+        160
+      ],
+      "kind": "sprite",
+      "no": 26,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na tall dark green pine tree, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 128x160 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 128:160. Upright4:5 silhouette, dense layered dark pine crown, clear short trunk, all foliage fits.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    },
+    {
+      "name": "field_bridge",
+      "size": [
+        96,
+        48
+      ],
+      "kind": "sprite",
+      "no": 26,
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na short wooden plank bridge seen from above, transparent background\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 96x48 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 96:48. Wide2:1 bounding silhouette, bridge runs left to right, broad plank deck and low rails; no water or banks.\nGenuine alpha transparent background, no baked white/checkerboard. Complete object, no clipping; Keep all extremities visible with a little transparent margin around silhouette. Fill bounding aspect ratio within10percent, not a large square picture with tiny object. No ground plane, no isolated decorations.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows."
+    }
+  ]
+}

@@ -339,6 +339,29 @@ def process_sheet(path, asset, args, out_dir):
 
 # ---------- 한 장 처리 ----------
 
+def limit_sprite_colors(px, limit=32):
+    """Keep the shared palette while merging least-cost colors; preserve alpha."""
+    out = px.copy()
+    visible = out[..., 3] > 0
+    colors, inverse, counts = np.unique(out[..., :3][visible], axis=0, return_inverse=True, return_counts=True)
+    if len(colors) <= limit:
+        return out
+    labels = np.arange(len(colors))
+    lab = to_oklab(colors)
+    while np.count_nonzero(counts) > limit:
+        active = np.flatnonzero(counts)
+        distance = ((lab[active, None] - lab[active][None]) ** 2).sum(-1)
+        cost = distance * counts[active, None]
+        np.fill_diagonal(cost, np.inf)
+        i, j = np.unravel_index(cost.argmin(), cost.shape)
+        src, dst = active[i], active[j]
+        labels[labels == src] = dst
+        counts[dst] += counts[src]
+        counts[src] = 0
+    out[..., :3][visible] = colors[labels[inverse]]
+    return out
+
+
 def process(path, asset, args):
     no, name, tw, th, kind, seam, _ = asset
     if kind == "sheet":
@@ -373,6 +396,7 @@ def process(path, asset, args):
 
     px = downsample(img, bg, box, ow, oh, not args.no_palette)
     px, fixed = clean_specks(px)
+    px = limit_sprite_colors(px)
 
     canvas = np.zeros((th, tw, 4), np.uint8)
     ox = (tw - ow) // 2

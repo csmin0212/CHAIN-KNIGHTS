@@ -1,301 +1,1330 @@
 [
- {
-  "no": 3,
-  "name": "decal_compass",
-  "raw": "Docs/Art/Town_raw/decal_compass_source.png",
-  "raw_stamp": [
-   1793587904,
-   979350
-  ],
-  "size": [
-   192,
-   112
-  ],
-  "content": [
-   176,
-   112
-  ],
-  "background": "투명",
-  "src_px_per_dot": 6.79,
-  "colors": 18,
-  "cleaned": 247,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 4,
-  "name": "prop_lamppost",
-  "raw": "Docs/Art/Town_raw/prop_lamppost_source.png",
-  "raw_stamp": [
-   1793586614,
-   314640
-  ],
-  "size": [
-   16,
-   80
-  ],
-  "content": [
-   14,
-   80
-  ],
-  "background": "투명",
-  "src_px_per_dot": 20.19,
-  "colors": 13,
-  "cleaned": 61,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 5,
-  "name": "bld_inn",
-  "raw": "Docs/Art/Town_raw/bld_inn_source.png",
-  "raw_stamp": [
-   1793587602,
-   1647361
-  ],
-  "size": [
-   224,
-   208
-  ],
-  "content": [
-   224,
-   196
-  ],
-  "background": "투명",
-  "src_px_per_dot": 5.41,
-  "colors": 31,
-  "cleaned": 1110,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 6,
-  "name": "bld_supply",
-  "raw": "Docs/Art/Town_raw/bld_supply_source.png",
-  "raw_stamp": [
-   1793587712,
-   1653982
-  ],
-  "size": [
-   192,
-   176
-  ],
-  "content": [
-   192,
-   152
-  ],
-  "background": "투명",
-  "src_px_per_dot": 6.47,
-  "colors": 31,
-  "cleaned": 1277,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 7,
-  "name": "prop_stall_blue",
-  "raw": "Docs/Art/Town_raw/prop_stall_blue_source.png",
-  "raw_stamp": [
-   1793586914,
-   1145605
-  ],
-  "size": [
-   64,
-   64
-  ],
-  "content": [
-   64,
-   56
-  ],
-  "background": "투명",
-  "src_px_per_dot": 17.3,
-  "colors": 27,
-  "cleaned": 154,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 7,
-  "name": "prop_stall_green",
-  "raw": "Docs/Art/Town_raw/prop_stall_green_source.png",
-  "raw_stamp": [
-   1793587043,
-   954258
-  ],
-  "size": [
-   64,
-   64
-  ],
-  "content": [
-   64,
-   59
-  ],
-  "background": "투명",
-  "src_px_per_dot": 15.61,
-  "colors": 29,
-  "cleaned": 222,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 7,
-  "name": "prop_stall_red",
-  "raw": "Docs/Art/Town_raw/prop_stall_red_source.png",
-  "raw_stamp": [
-   1793586814,
-   940239
-  ],
-  "size": [
-   64,
-   64
-  ],
-  "content": [
-   64,
-   59
-  ],
-  "background": "투명",
-  "src_px_per_dot": 15.31,
-  "colors": 26,
-  "cleaned": 199,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 8,
-  "name": "prop_tree_round",
-  "raw": "Docs/Art/Town_raw/prop_tree_round_source.png",
-  "raw_stamp": [
-   1793586710,
-   1153642
-  ],
-  "size": [
-   96,
-   128
-  ],
-  "content": [
-   96,
-   122
-  ],
-  "background": "투명",
-  "src_px_per_dot": 11.06,
-  "colors": 17,
-  "cleaned": 238,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 9,
-  "name": "prop_barrel",
-  "raw": "Docs/Art/Town_raw/prop_barrel_source.png",
-  "raw_stamp": [
-   1793588629,
-   932074
-  ],
-  "size": [
-   16,
-   24
-  ],
-  "content": [
-   16,
-   23
-  ],
-  "background": "투명",
-  "src_px_per_dot": 34.48,
-  "colors": 15,
-  "cleaned": 29,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 9,
-  "name": "prop_bench",
-  "raw": "Docs/Art/Town_raw/prop_bench_source.png",
-  "raw_stamp": [
-   1793592148,
-   1046554
-  ],
-  "size": [
-   48,
-   32
-  ],
-  "content": [
-   47,
-   32
-  ],
-  "background": "투명",
-  "src_px_per_dot": 21.97,
-  "colors": 16,
-  "cleaned": 108,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 9,
-  "name": "prop_crate",
-  "raw": "Docs/Art/Town_raw/prop_crate_source.png",
-  "raw_stamp": [
-   1793591960,
-   467886
-  ],
-  "size": [
-   16,
-   16
-  ],
-  "content": [
-   14,
-   16
-  ],
-  "background": "투명",
-  "src_px_per_dot": 42.25,
-  "colors": 8,
-  "cleaned": 30,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 9,
-  "name": "prop_flowerpot",
-  "raw": "Docs/Art/Town_raw/prop_flowerpot_source.png",
-  "raw_stamp": [
-   1793592225,
-   990971
-  ],
-  "size": [
-   16,
-   24
-  ],
-  "content": [
-   15,
-   24
-  ],
-  "background": "투명",
-  "src_px_per_dot": 39.12,
-  "colors": 12,
-  "cleaned": 28,
-  "seam": {},
-  "notes": []
- },
- {
-  "no": 10,
-  "name": "prop_well",
-  "raw": "Docs/Art/Town_raw/prop_well_source.png",
-  "raw_stamp": [
-   1793592329,
-   783529
-  ],
-  "size": [
-   64,
-   64
-  ],
-  "content": [
-   57,
-   64
-  ],
-  "background": "투명",
-  "src_px_per_dot": 14.03,
-  "colors": 32,
-  "cleaned": 195,
-  "seam": {},
-  "notes": []
- }
+  {
+    "no": 3,
+    "name": "decal_compass",
+    "raw": "Docs/Art/Town_raw/decal_compass_source.png",
+    "raw_stamp": [
+      1793587904,
+      979350
+    ],
+    "size": [
+      192,
+      112
+    ],
+    "content": [
+      176,
+      112
+    ],
+    "background": "투명",
+    "src_px_per_dot": 6.79,
+    "colors": 18,
+    "cleaned": 247,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 4,
+    "name": "prop_lamppost",
+    "raw": "Docs/Art/Town_raw/prop_lamppost_source.png",
+    "raw_stamp": [
+      1793586614,
+      314640
+    ],
+    "size": [
+      16,
+      80
+    ],
+    "content": [
+      14,
+      80
+    ],
+    "background": "투명",
+    "src_px_per_dot": 20.19,
+    "colors": 13,
+    "cleaned": 61,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 5,
+    "name": "bld_inn",
+    "raw": "Docs/Art/Town_raw/bld_inn_source.png",
+    "raw_stamp": [
+      1793587602,
+      1647361
+    ],
+    "size": [
+      224,
+      208
+    ],
+    "content": [
+      224,
+      196
+    ],
+    "background": "투명",
+    "src_px_per_dot": 5.41,
+    "colors": 31,
+    "cleaned": 1110,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 6,
+    "name": "bld_supply",
+    "raw": "Docs/Art/Town_raw/bld_supply_source.png",
+    "raw_stamp": [
+      1793587712,
+      1653982
+    ],
+    "size": [
+      192,
+      176
+    ],
+    "content": [
+      192,
+      152
+    ],
+    "background": "투명",
+    "src_px_per_dot": 6.47,
+    "colors": 31,
+    "cleaned": 1277,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 7,
+    "name": "prop_stall_blue",
+    "raw": "Docs/Art/Town_raw/prop_stall_blue_source.png",
+    "raw_stamp": [
+      1793586914,
+      1145605
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      56
+    ],
+    "background": "투명",
+    "src_px_per_dot": 17.3,
+    "colors": 27,
+    "cleaned": 154,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 7,
+    "name": "prop_stall_green",
+    "raw": "Docs/Art/Town_raw/prop_stall_green_source.png",
+    "raw_stamp": [
+      1793587043,
+      954258
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      59
+    ],
+    "background": "투명",
+    "src_px_per_dot": 15.61,
+    "colors": 29,
+    "cleaned": 222,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 7,
+    "name": "prop_stall_red",
+    "raw": "Docs/Art/Town_raw/prop_stall_red_source.png",
+    "raw_stamp": [
+      1793586814,
+      940239
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      59
+    ],
+    "background": "투명",
+    "src_px_per_dot": 15.31,
+    "colors": 26,
+    "cleaned": 199,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 8,
+    "name": "prop_tree_round",
+    "raw": "Docs/Art/Town_raw/prop_tree_round_source.png",
+    "raw_stamp": [
+      1793586710,
+      1153642
+    ],
+    "size": [
+      96,
+      128
+    ],
+    "content": [
+      96,
+      122
+    ],
+    "background": "투명",
+    "src_px_per_dot": 11.06,
+    "colors": 17,
+    "cleaned": 238,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 9,
+    "name": "prop_barrel",
+    "raw": "Docs/Art/Town_raw/prop_barrel_source.png",
+    "raw_stamp": [
+      1793588629,
+      932074
+    ],
+    "size": [
+      16,
+      24
+    ],
+    "content": [
+      16,
+      23
+    ],
+    "background": "투명",
+    "src_px_per_dot": 34.48,
+    "colors": 15,
+    "cleaned": 29,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 9,
+    "name": "prop_bench",
+    "raw": "Docs/Art/Town_raw/prop_bench_source.png",
+    "raw_stamp": [
+      1793592148,
+      1046554
+    ],
+    "size": [
+      48,
+      32
+    ],
+    "content": [
+      47,
+      32
+    ],
+    "background": "투명",
+    "src_px_per_dot": 21.97,
+    "colors": 16,
+    "cleaned": 108,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 9,
+    "name": "prop_crate",
+    "raw": "Docs/Art/Town_raw/prop_crate_source.png",
+    "raw_stamp": [
+      1793591960,
+      467886
+    ],
+    "size": [
+      16,
+      16
+    ],
+    "content": [
+      14,
+      16
+    ],
+    "background": "투명",
+    "src_px_per_dot": 42.25,
+    "colors": 8,
+    "cleaned": 30,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 9,
+    "name": "prop_flowerpot",
+    "raw": "Docs/Art/Town_raw/prop_flowerpot_source.png",
+    "raw_stamp": [
+      1793592225,
+      990971
+    ],
+    "size": [
+      16,
+      24
+    ],
+    "content": [
+      15,
+      24
+    ],
+    "background": "투명",
+    "src_px_per_dot": 39.12,
+    "colors": 12,
+    "cleaned": 28,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 10,
+    "name": "prop_well",
+    "raw": "Docs/Art/Town_raw/prop_well_source.png",
+    "raw_stamp": [
+      1793592329,
+      783529
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      57,
+      64
+    ],
+    "background": "투명",
+    "src_px_per_dot": 14.03,
+    "colors": 32,
+    "cleaned": 195,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 11,
+    "name": "bld_house_a",
+    "raw": "Docs/Art/Town_raw/bld_house_a_source.png",
+    "raw_stamp": [
+      1793596282,
+      1421556
+    ],
+    "size": [
+      160,
+      160
+    ],
+    "content": [
+      160,
+      157
+    ],
+    "background": "투명",
+    "src_px_per_dot": 7.12,
+    "colors": 32,
+    "cleaned": 611,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 11,
+    "name": "bld_house_b",
+    "raw": "Docs/Art/Town_raw/bld_house_b_source.png",
+    "raw_stamp": [
+      1793596350,
+      1391081
+    ],
+    "size": [
+      160,
+      160
+    ],
+    "content": [
+      160,
+      159
+    ],
+    "background": "투명",
+    "src_px_per_dot": 6.96,
+    "colors": 32,
+    "cleaned": 691,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 11,
+    "name": "bld_house_c",
+    "raw": "Docs/Art/Town_raw/bld_house_c_source.png",
+    "raw_stamp": [
+      1793600204,
+      1502792
+    ],
+    "size": [
+      160,
+      160
+    ],
+    "content": [
+      160,
+      160
+    ],
+    "background": "투명",
+    "src_px_per_dot": 7.24,
+    "colors": 31,
+    "cleaned": 948,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 12,
+    "name": "bld_smithy",
+    "raw": "Docs/Art/Town_raw/bld_smithy_source.png",
+    "raw_stamp": [
+      1793596494,
+      1669717
+    ],
+    "size": [
+      192,
+      176
+    ],
+    "content": [
+      192,
+      153
+    ],
+    "background": "투명",
+    "src_px_per_dot": 6.67,
+    "colors": 32,
+    "cleaned": 1248,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 13,
+    "name": "bld_gate",
+    "raw": "Docs/Art/Town_raw/bld_gate_source.png",
+    "raw_stamp": [
+      1793596536,
+      1396122
+    ],
+    "size": [
+      256,
+      192
+    ],
+    "content": [
+      256,
+      174
+    ],
+    "background": "투명",
+    "src_px_per_dot": 5.59,
+    "colors": 25,
+    "cleaned": 1202,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 14,
+    "name": "ground_dirt",
+    "raw": "Docs/Art/Town_raw/ground_dirt_source.png",
+    "raw_stamp": [
+      1793600258,
+      1372953
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      64
+    ],
+    "background": "없음",
+    "src_px_per_dot": 19.59,
+    "colors": 9,
+    "cleaned": 196,
+    "seam": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "notes": []
+  },
+  {
+    "no": 14,
+    "name": "ground_grass",
+    "raw": "Docs/Art/Town_raw/ground_grass_source.png",
+    "raw_stamp": [
+      1793600325,
+      1588797
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      64
+    ],
+    "background": "없음",
+    "src_px_per_dot": 19.59,
+    "colors": 4,
+    "cleaned": 489,
+    "seam": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "notes": []
+  },
+  {
+    "no": 14,
+    "name": "ground_grass_flowers",
+    "raw": "Docs/Art/Town_raw/ground_grass_flowers_source.png",
+    "raw_stamp": [
+      1793596765,
+      1748389
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      64
+    ],
+    "background": "없음",
+    "src_px_per_dot": 19.59,
+    "colors": 7,
+    "cleaned": 799,
+    "seam": {
+      "x": 1.47,
+      "y": 1.75
+    },
+    "notes": []
+  },
+  {
+    "no": 15,
+    "name": "prop_stairs",
+    "raw": "Docs/Art/Town_raw/prop_stairs_source.png",
+    "raw_stamp": [
+      1793601272,
+      616966
+    ],
+    "size": [
+      64,
+      32
+    ],
+    "content": [
+      64,
+      32
+    ],
+    "background": "투명",
+    "src_px_per_dot": 17.56,
+    "colors": 12,
+    "cleaned": 61,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 15,
+    "name": "prop_wall_low",
+    "raw": "Docs/Art/Town_raw/prop_wall_low_source.png",
+    "raw_stamp": [
+      1793596908,
+      1195246
+    ],
+    "size": [
+      64,
+      24
+    ],
+    "content": [
+      64,
+      24
+    ],
+    "background": "투명",
+    "src_px_per_dot": 32.0,
+    "colors": 14,
+    "cleaned": 86,
+    "seam": {
+      "x": 0.33
+    },
+    "notes": []
+  },
+  {
+    "no": 16,
+    "name": "prop_bush",
+    "raw": "Docs/Art/Town_raw/prop_bush_source.png",
+    "raw_stamp": [
+      1793596977,
+      864208
+    ],
+    "size": [
+      32,
+      32
+    ],
+    "content": [
+      32,
+      28
+    ],
+    "background": "투명",
+    "src_px_per_dot": 35.64,
+    "colors": 7,
+    "cleaned": 33,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 16,
+    "name": "prop_tree_small",
+    "raw": "Docs/Art/Town_raw/prop_tree_small_source.png",
+    "raw_stamp": [
+      1793597029,
+      1241026
+    ],
+    "size": [
+      64,
+      96
+    ],
+    "content": [
+      55,
+      96
+    ],
+    "background": "투명",
+    "src_px_per_dot": 14.95,
+    "colors": 17,
+    "cleaned": 143,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 17,
+    "name": "prop_banner_pole",
+    "raw": "Docs/Art/Town_raw/prop_banner_pole_source.png",
+    "raw_stamp": [
+      1793601338,
+      380323
+    ],
+    "size": [
+      16,
+      80
+    ],
+    "content": [
+      16,
+      80
+    ],
+    "background": "투명",
+    "src_px_per_dot": 19.75,
+    "colors": 15,
+    "cleaned": 44,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 17,
+    "name": "prop_fence",
+    "raw": "Docs/Art/Town_raw/prop_fence_source.png",
+    "raw_stamp": [
+      1793597083,
+      778085
+    ],
+    "size": [
+      48,
+      24
+    ],
+    "content": [
+      48,
+      24
+    ],
+    "background": "투명",
+    "src_px_per_dot": 36.96,
+    "colors": 10,
+    "cleaned": 42,
+    "seam": {
+      "x": 0.0
+    },
+    "notes": []
+  },
+  {
+    "no": 17,
+    "name": "prop_signpost",
+    "raw": "Docs/Art/Town_raw/prop_signpost_source.png",
+    "raw_stamp": [
+      1793597140,
+      617496
+    ],
+    "size": [
+      24,
+      40
+    ],
+    "content": [
+      22,
+      40
+    ],
+    "background": "투명",
+    "src_px_per_dot": 37.0,
+    "colors": 10,
+    "cleaned": 42,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 18,
+    "name": "prop_quest_board",
+    "raw": "Docs/Art/Town_raw/prop_quest_board_source.png",
+    "raw_stamp": [
+      1793597244,
+      1010675
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      57
+    ],
+    "background": "투명",
+    "src_px_per_dot": 17.81,
+    "colors": 20,
+    "cleaned": 174,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 19,
+    "name": "prop_fountain",
+    "raw": "Docs/Art/Town_raw/prop_fountain_source.png",
+    "raw_stamp": [
+      1793597349,
+      890783
+    ],
+    "size": [
+      96,
+      80
+    ],
+    "content": [
+      90,
+      80
+    ],
+    "background": "투명",
+    "src_px_per_dot": 11.49,
+    "colors": 22,
+    "cleaned": 236,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 20,
+    "name": "in_carpet",
+    "raw": "Docs/Art/Town_raw/in_carpet_source.png",
+    "raw_stamp": [
+      1793600649,
+      1426368
+    ],
+    "size": [
+      96,
+      64
+    ],
+    "content": [
+      96,
+      61
+    ],
+    "background": "투명",
+    "src_px_per_dot": 14.54,
+    "colors": 13,
+    "cleaned": 485,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 20,
+    "name": "in_floor_stone",
+    "raw": "Docs/Art/Town_raw/in_floor_stone_source.png",
+    "raw_stamp": [
+      1793597481,
+      1490134
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      64
+    ],
+    "background": "없음",
+    "src_px_per_dot": 19.59,
+    "colors": 8,
+    "cleaned": 572,
+    "seam": {
+      "x": 1.48,
+      "y": 1.25
+    },
+    "notes": []
+  },
+  {
+    "no": 20,
+    "name": "in_floor_wood",
+    "raw": "Docs/Art/Town_raw/in_floor_wood_source.png",
+    "raw_stamp": [
+      1793597429,
+      1335779
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      64
+    ],
+    "background": "없음",
+    "src_px_per_dot": 19.59,
+    "colors": 6,
+    "cleaned": 326,
+    "seam": {
+      "x": 1.0,
+      "y": 1.76
+    },
+    "notes": []
+  },
+  {
+    "no": 21,
+    "name": "in_wall_back",
+    "raw": "Docs/Art/Town_raw/in_wall_back_source.png",
+    "raw_stamp": [
+      1793597588,
+      1400493
+    ],
+    "size": [
+      256,
+      96
+    ],
+    "content": [
+      256,
+      96
+    ],
+    "background": "투명",
+    "src_px_per_dot": 8.0,
+    "colors": 31,
+    "cleaned": 363,
+    "seam": {
+      "x": 0.17
+    },
+    "notes": []
+  },
+  {
+    "no": 22,
+    "name": "in_desk",
+    "raw": "Docs/Art/Town_raw/in_desk_source.png",
+    "raw_stamp": [
+      1793600730,
+      1452971
+    ],
+    "size": [
+      128,
+      64
+    ],
+    "content": [
+      128,
+      59
+    ],
+    "background": "투명",
+    "src_px_per_dot": 13.51,
+    "colors": 26,
+    "cleaned": 279,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 23,
+    "name": "in_board",
+    "raw": "Docs/Art/Town_raw/in_board_source.png",
+    "raw_stamp": [
+      1793597726,
+      1622470
+    ],
+    "size": [
+      96,
+      64
+    ],
+    "content": [
+      96,
+      61
+    ],
+    "background": "투명",
+    "src_px_per_dot": 15.74,
+    "colors": 18,
+    "cleaned": 319,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 23,
+    "name": "in_bookshelf",
+    "raw": "Docs/Art/Town_raw/in_bookshelf_source.png",
+    "raw_stamp": [
+      1793597805,
+      1328775
+    ],
+    "size": [
+      64,
+      80
+    ],
+    "content": [
+      57,
+      80
+    ],
+    "background": "투명",
+    "src_px_per_dot": 15.94,
+    "colors": 25,
+    "cleaned": 273,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 23,
+    "name": "in_fireplace",
+    "raw": "Docs/Art/Town_raw/in_fireplace_source.png",
+    "raw_stamp": [
+      1793600818,
+      972771
+    ],
+    "size": [
+      80,
+      80
+    ],
+    "content": [
+      80,
+      77
+    ],
+    "background": "투명",
+    "src_px_per_dot": 12.86,
+    "colors": 20,
+    "cleaned": 126,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 24,
+    "name": "in_chair",
+    "raw": "Docs/Art/Town_raw/in_chair_source.png",
+    "raw_stamp": [
+      1793599350,
+      1056630
+    ],
+    "size": [
+      16,
+      24
+    ],
+    "content": [
+      14,
+      24
+    ],
+    "background": "투명",
+    "src_px_per_dot": 49.12,
+    "colors": 10,
+    "cleaned": 13,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 24,
+    "name": "in_chandelier",
+    "raw": "Docs/Art/Town_raw/in_chandelier_source.png",
+    "raw_stamp": [
+      1793599582,
+      632024
+    ],
+    "size": [
+      64,
+      48
+    ],
+    "content": [
+      55,
+      48
+    ],
+    "background": "투명",
+    "src_px_per_dot": 20.23,
+    "colors": 15,
+    "cleaned": 75,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 24,
+    "name": "in_plant",
+    "raw": "Docs/Art/Town_raw/in_plant_source.png",
+    "raw_stamp": [
+      1793599522,
+      640504
+    ],
+    "size": [
+      16,
+      32
+    ],
+    "content": [
+      14,
+      32
+    ],
+    "background": "투명",
+    "src_px_per_dot": 48.88,
+    "colors": 13,
+    "cleaned": 12,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 24,
+    "name": "in_stairs",
+    "raw": "Docs/Art/Town_raw/in_stairs_source.png",
+    "raw_stamp": [
+      1793599454,
+      839699
+    ],
+    "size": [
+      64,
+      80
+    ],
+    "content": [
+      59,
+      80
+    ],
+    "background": "투명",
+    "src_px_per_dot": 15.97,
+    "colors": 15,
+    "cleaned": 109,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 24,
+    "name": "in_table",
+    "raw": "Docs/Art/Town_raw/in_table_source.png",
+    "raw_stamp": [
+      1793599244,
+      880014
+    ],
+    "size": [
+      64,
+      48
+    ],
+    "content": [
+      64,
+      45
+    ],
+    "background": "투명",
+    "src_px_per_dot": 18.16,
+    "colors": 11,
+    "cleaned": 180,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 25,
+    "name": "field_golem_statue",
+    "raw": "Docs/Art/Town_raw/field_golem_statue_source.png",
+    "raw_stamp": [
+      1793599828,
+      1489153
+    ],
+    "size": [
+      64,
+      96
+    ],
+    "content": [
+      55,
+      96
+    ],
+    "background": "투명",
+    "src_px_per_dot": 13.52,
+    "colors": 16,
+    "cleaned": 170,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 25,
+    "name": "field_rock",
+    "raw": "Docs/Art/Town_raw/field_rock_source.png",
+    "raw_stamp": [
+      1793600947,
+      1094952
+    ],
+    "size": [
+      64,
+      48
+    ],
+    "content": [
+      64,
+      43
+    ],
+    "background": "투명",
+    "src_px_per_dot": 21.56,
+    "colors": 14,
+    "cleaned": 86,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 25,
+    "name": "ground_meadow",
+    "raw": "Docs/Art/Town_raw/ground_meadow_source.png",
+    "raw_stamp": [
+      1793599672,
+      1446607
+    ],
+    "size": [
+      64,
+      64
+    ],
+    "content": [
+      64,
+      64
+    ],
+    "background": "없음",
+    "src_px_per_dot": 19.59,
+    "colors": 5,
+    "cleaned": 321,
+    "seam": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "notes": []
+  },
+  {
+    "no": 26,
+    "name": "field_bridge",
+    "raw": "Docs/Art/Town_raw/field_bridge_source.png",
+    "raw_stamp": [
+      1793601153,
+      1253692
+    ],
+    "size": [
+      96,
+      48
+    ],
+    "content": [
+      96,
+      47
+    ],
+    "background": "투명",
+    "src_px_per_dot": 16.62,
+    "colors": 11,
+    "cleaned": 193,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 26,
+    "name": "field_tree_tall",
+    "raw": "Docs/Art/Town_raw/field_tree_tall_source.png",
+    "raw_stamp": [
+      1793601081,
+      1027330
+    ],
+    "size": [
+      128,
+      160
+    ],
+    "content": [
+      125,
+      160
+    ],
+    "background": "투명",
+    "src_px_per_dot": 8.32,
+    "colors": 13,
+    "cleaned": 338,
+    "seam": {},
+    "notes": []
+  },
+  {
+    "no": 27,
+    "name": "char_warrior_run",
+    "raw": "Docs/Art/Town_raw/char_warrior_run.png",
+    "raw_stamp": [
+      1793595459,
+      1807971
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      30,
+      41
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 8.53,
+    "colors": 16,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_warrior_run.png",
+    "shared_palette": "warrior"
+  },
+  {
+    "no": 27,
+    "name": "char_warrior_walk",
+    "raw": "Docs/Art/Town_raw/char_warrior_walk.png",
+    "raw_stamp": [
+      1793595215,
+      1714671
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      28,
+      46
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 7.15,
+    "colors": 16,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_warrior.png",
+    "shared_palette": "warrior"
+  },
+  {
+    "no": 28,
+    "name": "char_guardian_run",
+    "raw": "Docs/Art/Town_raw/char_guardian_run.png",
+    "raw_stamp": [
+      1793595640,
+      1740613
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      30,
+      39
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 8.33,
+    "colors": 16,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_guardian_run.png",
+    "shared_palette": "guardian"
+  },
+  {
+    "no": 28,
+    "name": "char_guardian_walk",
+    "raw": "Docs/Art/Town_raw/char_guardian_walk.png",
+    "raw_stamp": [
+      1793595565,
+      1722181
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      30,
+      44
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 7.43,
+    "colors": 18,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_guardian.png",
+    "shared_palette": "guardian"
+  },
+  {
+    "no": 29,
+    "name": "char_mage_run",
+    "raw": "Docs/Art/Town_raw/char_mage_run.png",
+    "raw_stamp": [
+      1793595771,
+      2019661
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      30,
+      36
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 9.03,
+    "colors": 17,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_mage_run.png",
+    "shared_palette": "mage"
+  },
+  {
+    "no": 29,
+    "name": "char_mage_walk",
+    "raw": "Docs/Art/Town_raw/char_mage_walk.png",
+    "raw_stamp": [
+      1793595698,
+      1884452
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      30,
+      40
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 7.8,
+    "colors": 18,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_mage.png",
+    "shared_palette": "mage"
+  },
+  {
+    "no": 30,
+    "name": "char_priest_run",
+    "raw": "Docs/Art/Town_raw/char_priest_run.png",
+    "raw_stamp": [
+      1793595970,
+      1757292
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      30,
+      43
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 7.1,
+    "colors": 15,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_priest_run.png",
+    "shared_palette": "priest"
+  },
+  {
+    "no": 30,
+    "name": "char_priest_walk",
+    "raw": "Docs/Art/Town_raw/char_priest_walk.png",
+    "raw_stamp": [
+      1793595823,
+      1762123
+    ],
+    "size": [
+      128,
+      192
+    ],
+    "content": [
+      29,
+      46
+    ],
+    "background": "마젠타",
+    "src_px_per_dot": 6.8,
+    "colors": 17,
+    "cleaned": 0,
+    "seam": {},
+    "notes": [],
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_priest.png",
+    "shared_palette": "priest"
+  }
 ]

@@ -108,15 +108,15 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 
 | # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 | 상태 |
 |---:|---|---|---|---|---|
-| 11 | 집 3종 | 160×160 ×3 | `Town/bld_house_{a,b,c}.png` | `a small two-story village house, {timber frame with white plaster and red roof / stone walls with blue slate roof and a chimney / narrow tall house with a dark wood front and red roof and flower boxes}, door at the bottom, transparent background` | 필요 |
-| 12 | 대장간 | 192×176 | `Town/bld_smithy.png` | `a village blacksmith workshop, stone walls, open front with an anvil and a glowing-free cold forge, dark roof with a wide chimney, tools hanging on the wall, transparent background` | 필요 |
-| 13 | 성문 | 256×192 | `Town/bld_gate.png` | `a town gate in a stone wall, rounded arch opening wide enough for a cart, two small towers with blue conical roofs, navy banners with a gold compass, transparent background` | 필요 |
-| 14 | 길 · 풀 · 꽃밭 바닥 | 64×64 타일 ×3 | `Town/ground_{dirt,grass,grass_flowers}.png` | `seamless tileable texture, top-down, square, {packed dirt road with small pebbles / short green grass with subtle tufts / green grass with scattered tiny white and yellow flowers}` | 필요 |
-| 15 | 돌계단 · 낮은 돌담 | 64×32 · 64×24 | `Town/prop_stairs.png`, `prop_wall_low.png` | `short wide stone stairs, three steps, seen from the front` / `a low stone garden wall segment that can repeat left to right` + `, transparent background` | 필요 |
-| 16 | 덤불 · 작은 나무 | 32×32 · 64×96 | `Town/prop_bush.png`, `prop_tree_small.png` | `a round green bush` / `a slim young tree` + `, transparent background` | 필요 |
-| 17 | 울타리 · 표지판 · 깃발 기둥 | 48×24 · 24×40 · 16×80 | `Town/prop_fence.png`, `prop_signpost.png`, `prop_banner_pole.png` | `a short wooden picket fence segment` / `a wooden direction signpost with two blank arrows (no letters)` / `a tall pole with a navy banner and gold compass` + `, transparent background` | 필요 |
-| 18 | 의뢰 게시판 | 64×64 | `Town/prop_quest_board.png` | `a wooden notice board on two legs with a small roof, several pinned paper notes (no readable text), transparent background` | 필요 |
-| 19 | 분수 (선택) | 96×80 | `Town/prop_fountain.png` | `a small round stone fountain with a basin, water shown as light blue pixel ripples, transparent background` | 필요 |
+| 11 | 집 3종 | 160×160 ×3 | `Town/bld_house_{a,b,c}.png` | `a small two-story village house, {timber frame with white plaster and red roof / stone walls with blue slate roof and a chimney / narrow tall house with a dark wood front and red roof and flower boxes}, door at the bottom, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 12 | 대장간 | 192×176 | `Town/bld_smithy.png` | `a village blacksmith workshop, stone walls, open front with an anvil and a glowing-free cold forge, dark roof with a wide chimney, tools hanging on the wall, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 13 | 성문 | 256×192 | `Town/bld_gate.png` | `a town gate in a stone wall, rounded arch opening wide enough for a cart, two small towers with blue conical roofs, navy banners with a gold compass, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 14 | 길 · 풀 · 꽃밭 바닥 | 64×64 타일 ×3 | `Town/ground_{dirt,grass,grass_flowers}.png` | `seamless tileable texture, top-down, square, {packed dirt road with small pebbles / short green grass with subtle tufts / green grass with scattered tiny white and yellow flowers}` | 완료 (2026-11-02 제작·규격 검사) |
+| 15 | 돌계단 · 낮은 돌담 | 64×32 · 64×24 | `Town/prop_stairs.png`, `prop_wall_low.png` | `short wide stone stairs, three steps, seen from the front` / `a low stone garden wall segment that can repeat left to right` + `, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 16 | 덤불 · 작은 나무 | 32×32 · 64×96 | `Town/prop_bush.png`, `prop_tree_small.png` | `a round green bush` / `a slim young tree` + `, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 17 | 울타리 · 표지판 · 깃발 기둥 | 48×24 · 24×40 · 16×80 | `Town/prop_fence.png`, `prop_signpost.png`, `prop_banner_pole.png` | `a short wooden picket fence segment` / `a wooden direction signpost with two blank arrows (no letters)` / `a tall pole with a navy banner and gold compass` + `, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 18 | 의뢰 게시판 | 64×64 | `Town/prop_quest_board.png` | `a wooden notice board on two legs with a small roof, several pinned paper notes (no readable text), transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 19 | 분수 (선택) | 96×80 | `Town/prop_fountain.png` | `a small round stone fountain with a basin, water shown as light blue pixel ripples, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
 
 **바닥끼리 만나는 가장자리**는 타일 한 장으로는 안 된다 (방향 4개 · 바깥 모서리 4개 · 안쪽 모서리 4개가 필요하고, AI는 이음매를 맞추지 못한다).
 그래서 그림으로 받지 않고 게임이 그린다: 두 바닥 사이 경계를 불규칙한 도트 선으로 깎고, 그 위에 덤불(16) · 꽃을 띄엄띄엄 놓는다.
@@ -127,18 +127,18 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 
 | # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 | 상태 |
 |---:|---|---|---|---|---|
-| 20 | 나무 마루 · 돌 바닥 · 카펫 | 64×64 타일 ×2, 96×64 | `Town/in_floor_wood.png`, `in_floor_stone.png`, `in_carpet.png` | `seamless tileable texture, top-down, square, {warm wooden plank floor / grey-beige stone tile floor}` / `a rectangular navy rug with a gold compass border pattern, transparent background` | 필요 |
-| 21 | 뒷벽 | 256×96 (가로로 이어짐) | `Town/in_wall_back.png` | `an interior back wall of a medieval guild hall, timber beams over cream plaster, one arched window with dark glass, a hanging navy banner with a gold compass, wall can repeat left to right, seen from the front` | 필요 |
-| 22 | 접수대 | 128×64 | `Town/in_desk.png` | `a long wooden reception counter with ledgers, a quill and a small brass bell on top, front panel with a carved compass, transparent background` | 필요 |
-| 23 | 게시판(벽걸이) · 책장 · 벽난로 | 96×64 · 64×80 · 80×80 | `Town/in_board.png`, `in_bookshelf.png`, `in_fireplace.png` | `a large wall-mounted quest board covered in pinned paper notes (no readable text)` / `a tall wooden bookshelf full of books and scrolls` / `a stone fireplace with a cold hearth (no fire)` + `, transparent background` | 필요 |
-| 24 | 탁자 · 의자 · 계단 · 화분 · 샹들리에 | 64×48 · 16×24 · 64×80 · 16×32 · 64×48 | `Town/in_table.png`, `in_chair.png`, `in_stairs.png`, `in_plant.png`, `in_chandelier.png` | (하나씩) `a round wooden tavern table` / `a wooden chair` / `a wooden staircase going up to the left` / `a tall potted plant` / `an iron ring chandelier with candles (unlit)` + `, transparent background` | 필요 |
+| 20 | 나무 마루 · 돌 바닥 · 카펫 | 64×64 타일 ×2, 96×64 | `Town/in_floor_wood.png`, `in_floor_stone.png`, `in_carpet.png` | `seamless tileable texture, top-down, square, {warm wooden plank floor / grey-beige stone tile floor}` / `a rectangular navy rug with a gold compass border pattern, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 21 | 뒷벽 | 256×96 (가로로 이어짐) | `Town/in_wall_back.png` | `an interior back wall of a medieval guild hall, timber beams over cream plaster, one arched window with dark glass, a hanging navy banner with a gold compass, wall can repeat left to right, seen from the front` | 완료 (2026-11-02 제작·규격 검사) |
+| 22 | 접수대 | 128×64 | `Town/in_desk.png` | `a long wooden reception counter with ledgers, a quill and a small brass bell on top, front panel with a carved compass, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 23 | 게시판(벽걸이) · 책장 · 벽난로 | 96×64 · 64×80 · 80×80 | `Town/in_board.png`, `in_bookshelf.png`, `in_fireplace.png` | `a large wall-mounted quest board covered in pinned paper notes (no readable text)` / `a tall wooden bookshelf full of books and scrolls` / `a stone fireplace with a cold hearth (no fire)` + `, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 24 | 탁자 · 의자 · 계단 · 화분 · 샹들리에 | 64×48 · 16×24 · 64×80 · 16×32 · 64×48 | `Town/in_table.png`, `in_chair.png`, `in_stairs.png`, `in_plant.png`, `in_chandelier.png` | (하나씩) `a round wooden tavern table` / `a wooden chair` / `a wooden staircase going up to the left` / `a tall potted plant` / `an iron ring chandelier with candles (unlit)` + `, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
 
 ### 4-4. 성문 밖 들판 (4순위)
 
 | # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 | 상태 |
 |---:|---|---|---|---|---|
-| 25 | 들판 바닥 · 큰 바위 · 구골 동상 | 64×64 타일, 64×48, 64×96 | `Town/ground_meadow.png`, `field_rock.png`, `field_golem_statue.png` | `seamless tileable texture, top-down, square, wild meadow grass with darker patches` / `a large mossy boulder` / `a weathered stone statue of a round rock creature with one big eye, on a small pedestal` + `, transparent background` | 필요 |
-| 26 | 숲 가장자리 나무 · 나무 다리 | 128×160 · 96×48 | `Town/field_tree_tall.png`, `field_bridge.png` | `a tall dark green pine tree` / `a short wooden plank bridge seen from above` + `, transparent background` | 필요 |
+| 25 | 들판 바닥 · 큰 바위 · 구골 동상 | 64×64 타일, 64×48, 64×96 | `Town/ground_meadow.png`, `field_rock.png`, `field_golem_statue.png` | `seamless tileable texture, top-down, square, wild meadow grass with darker patches` / `a large mossy boulder` / `a weathered stone statue of a round rock creature with one big eye, on a small pedestal` + `, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
+| 26 | 숲 가장자리 나무 · 나무 다리 | 128×160 · 96×48 | `Town/field_tree_tall.png`, `field_bridge.png` | `a tall dark green pine tree` / `a short wooden plank bridge seen from above` + `, transparent background` | 완료 (2026-11-02 제작·규격 검사) |
 
 ### 4-5. 사람 걷기 · 달리기 시트 (다시 뽑기, 2026-11-02)
 
@@ -170,10 +170,10 @@ solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the
 
 | # | 영웅 | 파일 이름 (`Docs/Art/Town_raw/`) | 그 사람만의 문장 (공통 스타일 뒤에) | 상태 |
 |---:|---|---|---|---|
-| 27 | 가렌 · 전사 | `char_warrior_walk.png`, `char_warrior_run.png` | `a young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back` | 필요 |
-| 28 | 이사 · 수호자 | `char_guardian_walk.png`, `char_guardian_run.png` | `a calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass` | 필요 |
-| 29 | 뤼미에르 · 마법사 | `char_mage_walk.png`, `char_mage_run.png` | `a young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal` | 필요 |
-| 30 | 셀린 · 사제 | `char_priest_walk.png`, `char_priest_run.png` | `a gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book` | 필요 |
+| 27 | 가렌 · 전사 | `char_warrior_walk.png`, `char_warrior_run.png` | `a young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back` | 완료 (2026-11-02 제작·규격 검사) |
+| 28 | 이사 · 수호자 | `char_guardian_walk.png`, `char_guardian_run.png` | `a calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass` | 완료 (2026-11-02 제작·규격 검사) |
+| 29 | 뤼미에르 · 마법사 | `char_mage_walk.png`, `char_mage_run.png` | `a young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal` | 완료 (2026-11-02 제작·규격 검사) |
+| 30 | 셀린 · 사제 | `char_priest_walk.png`, `char_priest_run.png` | `a gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book` | 완료 (2026-11-02 제작·규격 검사) |
 
 **넣는 법**: 위 파일 이름 그대로 `Docs/Art/Town_raw/` 에 넣고 `python Tools/ArtPipeline/town_intake.py`.
 도구가 12칸을 잘라 **모든 칸에 같은 배율**로 32×48에 맞추고(걸을 때 키가 들쭉날쭉하지 않게), 발끝을 맞추고, 24색으로 줄여
@@ -238,3 +238,16 @@ solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the
 | Mana Seed (라이선스) | https://selieltheshaper.weebly.com/user-license.html | **AI 그림과 같은 프로젝트에서 쓰면 안 된다** → 이 프로젝트에는 못 씀 |
 
 사서 쓰는 묶음과 AI로 만든 그림을 섞으면 결이 달라 보인다. 한쪽으로 정한다.
+
+<!-- HD2D_DELIVERY_2026_11_02 -->
+## 7. 제작 결과 (2026-11-02)
+
+- 마을: 기존 확정 15장 + 이번 35장 = **50/50장**. 영웅: 걷기·달리기 **8/8장**.
+- 내장 ImageGen으로 한 에셋씩 제작. 큰 길드 홀 원본을 공통 참고로 사용했다. 원본·프롬프트·수정 지시·출력 해시는 `Docs/Art/town_remaining_delivery.json`, `Docs/Art/hd2d_heroes_delivery.json`에 있다.
+- 최종 파일 규격·공통 팔레트(마을 32색 이하)·투명도·이음매 경고 검사 통과. 영웅은 128×192, 24색 이하, 4방향, 게임 열 순서(걸음·서기·걸음·서기) 검사 통과.
+- 사람 원본의 규칙적인 격자를 자르기 전에 바깥 배경 여백만 정리했다. 원래 생성본은 `Docs/Art/Town_raw/HeroGeneration/`, 이전 게임 시트는 `Docs/Art/Archive/before_hd2d_heroes_2026-11-02/`에 보존했다.
+- 같은 영웅의 걷기·달리기는 공통 24색 팔레트로 통일했다. 영웅 원본을 다시 넣은 뒤에는 `python -X utf8 Tools/ArtPipeline/unify_hero_palettes.py`를 실행하고 `town_intake.py --check`로 확인 화면을 갱신한다. 팔레트는 `Docs/Art/hd2d_hero_palettes.json`에 있다.
+- 정리 도구에 그림당 32색 상한을 추가했다. 공통 팔레트 안에서 가까운 색만 합치며 투명도는 유지한다.
+- 확인: `Docs/Art/TownPreviews/town_exterior_complete.png`, `town_interior_complete.png`, `town_field_complete.png`, `heroes_motion.gif`, `heroes_before_after.png`, `check.png`.
+- 검증: `python -X utf8 Tools/ArtPipeline/verify_town_complete.py`, `python -X utf8 Tools/ArtPipeline/verify_hd2d_heroes.py`.
+- 완료는 이미지 파일 제작·정리·검사 기준이다. 지도 배치·충돌·문 좌표·가림 영역 등 런타임 연동과 플레이 검증은 별도 작업이다. NPC의 새 그림체 전환은 아직 결정하지 않았다.

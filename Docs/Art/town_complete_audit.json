@@ -1,0 +1,1077 @@
+{
+  "date": "2026-11-02",
+  "expected": 50,
+  "completed": 50,
+  "new_assets": 35,
+  "intake_warnings": 0,
+  "assets": [
+    {
+      "name": "bld_guild_hall",
+      "size": [
+        320,
+        256
+      ],
+      "kind": "sprite",
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        2,
+        2,
+        318,
+        254
+      ],
+      "sha256": "6abd97672cafedffc9b478fdf42c906b84d250e6290a6d320898eb0e972ab822",
+      "seam": {}
+    },
+    {
+      "name": "ground_cobble",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "colors": 5,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sha256": "47fd24ea57cf303cfd51d31690be7fd09ec79b58b962decd84b5c2e595f7a539",
+      "seam": {}
+    },
+    {
+      "name": "decal_compass",
+      "size": [
+        192,
+        112
+      ],
+      "kind": "sprite",
+      "colors": 18,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        8,
+        0,
+        184,
+        112
+      ],
+      "sha256": "033d1627b2edc26abd324606434c28391f0f0e8e28198b291c8a4efd23fa2ea5",
+      "seam": {}
+    },
+    {
+      "name": "prop_lamppost",
+      "size": [
+        16,
+        80
+      ],
+      "kind": "sprite",
+      "colors": 13,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        15,
+        80
+      ],
+      "sha256": "e07f420bac9b6335e58a879a9fd57ed06427edfd029d82c029658ad515c9035f",
+      "seam": {}
+    },
+    {
+      "name": "bld_inn",
+      "size": [
+        224,
+        208
+      ],
+      "kind": "sprite",
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        12,
+        224,
+        208
+      ],
+      "sha256": "aa165d1e23c92f432861ffd42e8958366d4295422d1286e3fb04303a9a222709",
+      "seam": {}
+    },
+    {
+      "name": "bld_supply",
+      "size": [
+        192,
+        176
+      ],
+      "kind": "sprite",
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        24,
+        192,
+        176
+      ],
+      "sha256": "7d1f7bde97ce6f70f9da6b893f4046764c9fe6fe741b2efdc9bc4d3aef04a351",
+      "seam": {}
+    },
+    {
+      "name": "prop_stall_red",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 26,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        5,
+        64,
+        64
+      ],
+      "sha256": "7ca3603f965e2718fafe2804ce4a1e84a109030f11511bb7f72deef4285bc3f6",
+      "seam": {}
+    },
+    {
+      "name": "prop_stall_blue",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 27,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        8,
+        64,
+        64
+      ],
+      "sha256": "ee6cb3fabfb7ef468ea4f421c2fd77b226b7921b924782d48422959485b6f8f1",
+      "seam": {}
+    },
+    {
+      "name": "prop_stall_green",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 29,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        5,
+        64,
+        64
+      ],
+      "sha256": "fb7ff63927025b5bb6676099121ecde95c0d32b381087627b5db32877a7c21ad",
+      "seam": {}
+    },
+    {
+      "name": "prop_tree_round",
+      "size": [
+        96,
+        128
+      ],
+      "kind": "sprite",
+      "colors": 17,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        6,
+        96,
+        128
+      ],
+      "sha256": "7b821a5e39559d1f8e7935c2f865ef14de609c2af36777608cdd9a1e25189ca8",
+      "seam": {}
+    },
+    {
+      "name": "prop_bench",
+      "size": [
+        48,
+        32
+      ],
+      "kind": "sprite",
+      "colors": 16,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        47,
+        32
+      ],
+      "sha256": "bdba3ebfae6c4d9f9454632b3181fbceb767a5900d84da3bd00af3eee59c0237",
+      "seam": {}
+    },
+    {
+      "name": "prop_flowerpot",
+      "size": [
+        16,
+        24
+      ],
+      "kind": "sprite",
+      "colors": 12,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        15,
+        24
+      ],
+      "sha256": "5b573725bb19274b661c118dd906d365ce7ba5dc991646cbbedaae090cd7d59a",
+      "seam": {}
+    },
+    {
+      "name": "prop_barrel",
+      "size": [
+        16,
+        24
+      ],
+      "kind": "sprite",
+      "colors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        1,
+        16,
+        24
+      ],
+      "sha256": "19c8f6f4d0f68dae8a72f284163ea093aac8386b0aa30b0c6a636b6ceec79a55",
+      "seam": {}
+    },
+    {
+      "name": "prop_crate",
+      "size": [
+        16,
+        16
+      ],
+      "kind": "sprite",
+      "colors": 8,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        15,
+        16
+      ],
+      "sha256": "9e52befee1888b665d69a80fd81b95ef7f2ca3fbd2a9ad7cb0f9c3184a683551",
+      "seam": {}
+    },
+    {
+      "name": "prop_well",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 32,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        3,
+        0,
+        60,
+        64
+      ],
+      "sha256": "8165307c922c00a1200700d77dfc6fab3b1059d120ba1e3fb6ab90c4445b889e",
+      "seam": {}
+    },
+    {
+      "name": "bld_house_a",
+      "size": [
+        160,
+        160
+      ],
+      "kind": "sprite",
+      "colors": 32,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        3,
+        160,
+        160
+      ],
+      "sha256": "4c95caaddf3c8cc29d7bb2626f6b011183bde372b90a0a13e1abdd4d3a2337a0",
+      "seam": {}
+    },
+    {
+      "name": "bld_house_b",
+      "size": [
+        160,
+        160
+      ],
+      "kind": "sprite",
+      "colors": 32,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        1,
+        160,
+        160
+      ],
+      "sha256": "d5b40046102505b18934c2eed3a5359e1af4e132948ac3c7d076f7f6adeb9e75",
+      "seam": {}
+    },
+    {
+      "name": "bld_house_c",
+      "size": [
+        160,
+        160
+      ],
+      "kind": "sprite",
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        160,
+        160
+      ],
+      "sha256": "f6b356b28901ff7251d4d57855e2c6818279244607a4255e2cb74f508f73b720",
+      "seam": {}
+    },
+    {
+      "name": "bld_smithy",
+      "size": [
+        192,
+        176
+      ],
+      "kind": "sprite",
+      "colors": 32,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        23,
+        192,
+        176
+      ],
+      "sha256": "d95427e6e8b1704ad271129ab751b57477dbfb126adc3c605dbcf544fe97a4ba",
+      "seam": {}
+    },
+    {
+      "name": "bld_gate",
+      "size": [
+        256,
+        192
+      ],
+      "kind": "sprite",
+      "colors": 25,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        18,
+        256,
+        192
+      ],
+      "sha256": "7879c576c112e79ad72a0b0001d9254e15ea6b649fea50d14e16798a5f3212b3",
+      "seam": {}
+    },
+    {
+      "name": "ground_dirt",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "colors": 9,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sha256": "001ed5f15cb92798a5978328a72c3c853021657db5a481303277d640127e9073",
+      "seam": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "name": "ground_grass",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "colors": 4,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sha256": "ba291d4ddc9ae934e1a23a7fc9de866341410cd4fa3031a6daa19396f1797d4e",
+      "seam": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "name": "ground_grass_flowers",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "colors": 7,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sha256": "f4c1668b341a32cb54fae9c216c2f576042345ca4ae191955830646650dbd8e9",
+      "seam": {
+        "x": 1.47,
+        "y": 1.75
+      }
+    },
+    {
+      "name": "prop_stairs",
+      "size": [
+        64,
+        32
+      ],
+      "kind": "sprite",
+      "colors": 12,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        32
+      ],
+      "sha256": "f37e19aba29fc86992e58dc0e39c39357a0181bf418834eb1842471a359cbccb",
+      "seam": {}
+    },
+    {
+      "name": "prop_wall_low",
+      "size": [
+        64,
+        24
+      ],
+      "kind": "strip",
+      "colors": 14,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        11,
+        64,
+        21
+      ],
+      "sha256": "94a5bcf801bc8eb3468bd972a0a533f02574419206d17a96eb897af067657c3f",
+      "seam": {
+        "x": 0.33
+      }
+    },
+    {
+      "name": "prop_bush",
+      "size": [
+        32,
+        32
+      ],
+      "kind": "sprite",
+      "colors": 7,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        4,
+        32,
+        32
+      ],
+      "sha256": "9aba45a190593f9074dda033c90d2c58fd528dc5dcfb9a4f94de197b44149687",
+      "seam": {}
+    },
+    {
+      "name": "prop_tree_small",
+      "size": [
+        64,
+        96
+      ],
+      "kind": "sprite",
+      "colors": 17,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        0,
+        59,
+        96
+      ],
+      "sha256": "1ba075674a0cd9c35b9b649a8b84c941b9361e9fe5f7bde84d7f3471b7329f4a",
+      "seam": {}
+    },
+    {
+      "name": "prop_fence",
+      "size": [
+        48,
+        24
+      ],
+      "kind": "strip",
+      "colors": 10,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        6,
+        48,
+        20
+      ],
+      "sha256": "4d07ca03b92f8b746f3ccfae2cd2fbf9eb3ee3b2bb1497aaf7d77e8116cac0cc",
+      "seam": {
+        "x": 0.0
+      }
+    },
+    {
+      "name": "prop_signpost",
+      "size": [
+        24,
+        40
+      ],
+      "kind": "sprite",
+      "colors": 10,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        23,
+        40
+      ],
+      "sha256": "029b412e39e4c69e2654ade48ab69951d5167d54b59ddf4a44ca18509526edbb",
+      "seam": {}
+    },
+    {
+      "name": "prop_banner_pole",
+      "size": [
+        16,
+        80
+      ],
+      "kind": "sprite",
+      "colors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        16,
+        80
+      ],
+      "sha256": "402c7cfe883b94fb5b676efc50f9a5189975e5c8b963b9881cf1a059c65de42f",
+      "seam": {}
+    },
+    {
+      "name": "prop_quest_board",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 20,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        7,
+        64,
+        64
+      ],
+      "sha256": "50d6f9b978a532c713fe629ab0790e2ff7e63dc05562559aa80908722f84357c",
+      "seam": {}
+    },
+    {
+      "name": "prop_fountain",
+      "size": [
+        96,
+        80
+      ],
+      "kind": "sprite",
+      "colors": 22,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        3,
+        0,
+        93,
+        80
+      ],
+      "sha256": "da885ea2002d68c9b822fba1d56e3faf3d3280ee18a3d87addbe1f6f1fed58a8",
+      "seam": {}
+    },
+    {
+      "name": "in_floor_wood",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "colors": 6,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sha256": "539929d2741ea463ed3fbb26fbe48c4ba2ba8eb5c6d47152dd612419174c31d4",
+      "seam": {
+        "x": 1.0,
+        "y": 1.76
+      }
+    },
+    {
+      "name": "in_floor_stone",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "colors": 8,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sha256": "5a2cc1d606ea97c51c38307600575babf4ec6adf41f53cc214d9b828c14d4899",
+      "seam": {
+        "x": 1.48,
+        "y": 1.25
+      }
+    },
+    {
+      "name": "in_carpet",
+      "size": [
+        96,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 13,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        3,
+        96,
+        64
+      ],
+      "sha256": "cffec2c702830d91214779c3505cf355d6f86d2c82f3748f9d78bc9f86cde3d7",
+      "seam": {}
+    },
+    {
+      "name": "in_wall_back",
+      "size": [
+        256,
+        96
+      ],
+      "kind": "strip",
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        12,
+        256,
+        83
+      ],
+      "sha256": "94c34bcad6a4665463ad3cd5473cb49b8db7133848fbc40594c6e1258969197e",
+      "seam": {
+        "x": 0.17
+      }
+    },
+    {
+      "name": "in_desk",
+      "size": [
+        128,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 26,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        5,
+        128,
+        64
+      ],
+      "sha256": "38fdf30ed80f9a8e8b139f0d7edf03bba2035dad1fe1936e0975de9bf25dfcca",
+      "seam": {}
+    },
+    {
+      "name": "in_board",
+      "size": [
+        96,
+        64
+      ],
+      "kind": "sprite",
+      "colors": 18,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        3,
+        96,
+        64
+      ],
+      "sha256": "bf52f242d3415bacd67e764ad97691e6138ccf7c317e7eb0086be9dc39ebe6ae",
+      "seam": {}
+    },
+    {
+      "name": "in_bookshelf",
+      "size": [
+        64,
+        80
+      ],
+      "kind": "sprite",
+      "colors": 25,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        3,
+        0,
+        60,
+        80
+      ],
+      "sha256": "a4d507f1c77e1c71a16ef738db7e11c9d82a2b06f20abd00f9a4985e0f7cefe5",
+      "seam": {}
+    },
+    {
+      "name": "in_fireplace",
+      "size": [
+        80,
+        80
+      ],
+      "kind": "sprite",
+      "colors": 20,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        3,
+        80,
+        80
+      ],
+      "sha256": "8648c200a4407809db3f8751b159625b32f0150122f8ee7f4afcbd472b5dcc69",
+      "seam": {}
+    },
+    {
+      "name": "in_table",
+      "size": [
+        64,
+        48
+      ],
+      "kind": "sprite",
+      "colors": 11,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        3,
+        64,
+        48
+      ],
+      "sha256": "474454f4589d43835d7cce4d4faa09511026f8e367e53b50135162d738927cb0",
+      "seam": {}
+    },
+    {
+      "name": "in_chair",
+      "size": [
+        16,
+        24
+      ],
+      "kind": "sprite",
+      "colors": 10,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        15,
+        24
+      ],
+      "sha256": "614d02629a24e1fd04de1c30ae1ae3a9006699508d4714fc5142507edaa72f60",
+      "seam": {}
+    },
+    {
+      "name": "in_stairs",
+      "size": [
+        64,
+        80
+      ],
+      "kind": "sprite",
+      "colors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        2,
+        0,
+        61,
+        80
+      ],
+      "sha256": "46f83ab868f53840c9277cbe0274a79663fdee626b808d235b3dbd37c19ef773",
+      "seam": {}
+    },
+    {
+      "name": "in_plant",
+      "size": [
+        16,
+        32
+      ],
+      "kind": "sprite",
+      "colors": 13,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        15,
+        32
+      ],
+      "sha256": "10230199f2c59a5ee02fba5203cdf8be981f845a0c7166675749175e3eff0619",
+      "seam": {}
+    },
+    {
+      "name": "in_chandelier",
+      "size": [
+        64,
+        48
+      ],
+      "kind": "sprite",
+      "colors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        0,
+        59,
+        48
+      ],
+      "sha256": "a559ca83e7a1a7875526de068d197d01b2192691c6b60fad3b4b462dee390494",
+      "seam": {}
+    },
+    {
+      "name": "ground_meadow",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "colors": 5,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "sha256": "e6fc823e75a378c7008813595eb806c04ed12ed1b07ef0d43dec492126b39e6d",
+      "seam": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "name": "field_rock",
+      "size": [
+        64,
+        48
+      ],
+      "kind": "sprite",
+      "colors": 14,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        5,
+        64,
+        48
+      ],
+      "sha256": "25e7e98c0df14da49ebcb06ab1de5709886c2179773c014a7f7171a3b7912b92",
+      "seam": {}
+    },
+    {
+      "name": "field_golem_statue",
+      "size": [
+        64,
+        96
+      ],
+      "kind": "sprite",
+      "colors": 16,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        0,
+        59,
+        96
+      ],
+      "sha256": "ed0b9cc221b58ebac572fc1a0c593e1b668df727ced14d48a37602f088f5c701",
+      "seam": {}
+    },
+    {
+      "name": "field_tree_tall",
+      "size": [
+        128,
+        160
+      ],
+      "kind": "sprite",
+      "colors": 13,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        126,
+        160
+      ],
+      "sha256": "253d7d6e781e2c3f4fa907237d2797eb4d1f0494abb4307d2ca352c8455a7a7d",
+      "seam": {}
+    },
+    {
+      "name": "field_bridge",
+      "size": [
+        96,
+        48
+      ],
+      "kind": "sprite",
+      "colors": 11,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        1,
+        96,
+        48
+      ],
+      "sha256": "0aa1bd0ae7b46a81413409bd990dea2a0abc26a5e4cbc854a7e0e373ed44e856",
+      "seam": {}
+    }
+  ],
+  "errors": []
+}

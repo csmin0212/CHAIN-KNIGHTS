@@ -1,0 +1,786 @@
+{
+  "date": "2026-11-02",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "job": "warrior",
+      "motion": "walk",
+      "name": "char_warrior_walk",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_warrior.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_warrior_walk.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-b9f21edb-0753-4c8b-a548-9e2d3eac5f39.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_warrior.png",
+      "sha256": "49aa450210564c90507a2263f6b809b945d5e036c5552b07a851887739ae4268",
+      "source_sha256": "516dcc8a72e85068a474ee3511aaacf07e1b2319454bfd3516cbf49e6e095b2e",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_warrior_walk_generated.png",
+        "source_size": [
+          887,
+          1774
+        ],
+        "crop": [
+          14,
+          61,
+          863,
+          1695
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          849,
+          1634
+        ],
+        "row_bands": [
+          [
+            101,
+            429
+          ],
+          [
+            514,
+            833
+          ],
+          [
+            920,
+            1239
+          ],
+          [
+            1324,
+            1652
+          ]
+        ],
+        "column_bands": [
+          [
+            52,
+            260
+          ],
+          [
+            346,
+            537
+          ],
+          [
+            615,
+            829
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 27,
+        "name": "char_warrior_walk",
+        "raw": "Docs/Art/Town_raw/char_warrior_walk.png",
+        "raw_stamp": [
+          1793595215,
+          1714671
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          28,
+          46
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 7.15,
+        "colors": 16,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_warrior.png",
+        "shared_palette": "warrior"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep scarf hanging close behind body, not spread like wings; sword vertical on back, no long horizontal blades. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1."
+    },
+    {
+      "job": "warrior",
+      "motion": "run",
+      "name": "char_warrior_run",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. Input3 is the approved new WALK sprite identity guide. Keep this same simplified chibi design, but use RUN poses with visibly forward-leaning side profiles and long strides. Do not copy upright walk poses.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_warrior.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png",
+        "Docs/Art/Town_raw/char_warrior_walk.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_warrior_run.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-318a5abc-807b-4823-8a7a-2279587a1a49.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_warrior_run.png",
+      "sha256": "b00afbe2e4764770fb55beb6e725bb141014f2d7f8deeaff897a83105f47e8f0",
+      "source_sha256": "343770a3da753e40c569ec8c160238fad2b71f8a2624c3364e8003ca9ec0399f",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_warrior_run_generated.png",
+        "source_size": [
+          887,
+          1774
+        ],
+        "crop": [
+          19,
+          87,
+          876,
+          1689
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          857,
+          1602
+        ],
+        "row_bands": [
+          [
+            122,
+            453
+          ],
+          [
+            524,
+            850
+          ],
+          [
+            924,
+            1251
+          ],
+          [
+            1325,
+            1674
+          ]
+        ],
+        "column_bands": [
+          [
+            26,
+            297
+          ],
+          [
+            317,
+            571
+          ],
+          [
+            599,
+            867
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 27,
+        "name": "char_warrior_run",
+        "raw": "Docs/Art/Town_raw/char_warrior_run.png",
+        "raw_stamp": [
+          1793595459,
+          1807971
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          30,
+          41
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 8.53,
+        "colors": 16,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_warrior_run.png",
+        "shared_palette": "warrior"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. Input3 is the approved new WALK sprite identity guide. Keep this same simplified chibi design, but use RUN poses with visibly forward-leaning side profiles and long strides. Do not copy upright walk poses."
+    },
+    {
+      "job": "guardian",
+      "motion": "walk",
+      "name": "char_guardian_walk",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. SHIELD OVERRIDE: replace the reference's long kite shield with a compact perfectly ROUND circular blue buckler, gold rim, simple compass emblem. Circle silhouette, height equals width; NEVER pointed, never oval/kite/heater shield.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_guardian.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_guardian_walk.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-4f9e0b6c-501e-4950-ba2f-95b12f0f6c86.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_guardian.png",
+      "sha256": "a344b7ebc53f0841e674f68f8c8a0c0a8f00be610f798332accde1c8e391895a",
+      "source_sha256": "c8881af2d25a688b705ded8e615704d961fa7f7d02e60942d22b7b15f013a996",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_guardian_walk_generated.png",
+        "source_size": [
+          887,
+          1774
+        ],
+        "crop": [
+          14,
+          76,
+          868,
+          1670
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          854,
+          1594
+        ],
+        "row_bands": [
+          [
+            115,
+            435
+          ],
+          [
+            508,
+            828
+          ],
+          [
+            911,
+            1228
+          ],
+          [
+            1305,
+            1631
+          ]
+        ],
+        "column_bands": [
+          [
+            42,
+            270
+          ],
+          [
+            334,
+            550
+          ],
+          [
+            615,
+            836
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 28,
+        "name": "char_guardian_walk",
+        "raw": "Docs/Art/Town_raw/char_guardian_walk.png",
+        "raw_stamp": [
+          1793595565,
+          1722181
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          30,
+          44
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 7.43,
+        "colors": 18,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_guardian.png",
+        "shared_palette": "guardian"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. SHIELD OVERRIDE: replace the reference's long kite shield with a compact perfectly ROUND circular blue buckler, gold rim, simple compass emblem. Circle silhouette, height equals width; NEVER pointed, never oval/kite/heater shield."
+    },
+    {
+      "job": "guardian",
+      "motion": "run",
+      "name": "char_guardian_run",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. SHIELD OVERRIDE: replace the reference's long kite shield with a compact perfectly ROUND circular blue buckler, gold rim, simple compass emblem. Circle silhouette, height equals width; NEVER pointed, never oval/kite/heater shield. Input3 is the new WALK sprite identity guide. Preserve its simplified character design but make RUN poses visibly forward-leaning with longer strides.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_guardian.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png",
+        "Docs/Art/Town_raw/char_guardian_walk.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_guardian_run.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-37f443e8-76f0-429d-8e8a-713567ffe161.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_guardian_run.png",
+      "sha256": "e7e56ea0b9bc0b9b6d4d3bbf97bb8bdcdbb6ae189d368514414aed23e8fbf6d1",
+      "source_sha256": "b7b5b3c338277c7edd9a6781e3ec4abfd6fe24a620e5e6c390259d4cc721a69f",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_guardian_run_generated.png",
+        "source_size": [
+          887,
+          1774
+        ],
+        "crop": [
+          17,
+          100,
+          871,
+          1686
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          854,
+          1586
+        ],
+        "row_bands": [
+          [
+            145,
+            452
+          ],
+          [
+            533,
+            849
+          ],
+          [
+            928,
+            1247
+          ],
+          [
+            1324,
+            1646
+          ]
+        ],
+        "column_bands": [
+          [
+            26,
+            292
+          ],
+          [
+            322,
+            546
+          ],
+          [
+            599,
+            858
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 28,
+        "name": "char_guardian_run",
+        "raw": "Docs/Art/Town_raw/char_guardian_run.png",
+        "raw_stamp": [
+          1793595640,
+          1740613
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          30,
+          39
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 8.33,
+        "colors": 16,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_guardian_run.png",
+        "shared_palette": "guardian"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. SHIELD OVERRIDE: replace the reference's long kite shield with a compact perfectly ROUND circular blue buckler, gold rim, simple compass emblem. Circle silhouette, height equals width; NEVER pointed, never oval/kite/heater shield. Input3 is the new WALK sprite identity guide. Preserve its simplified character design but make RUN poses visibly forward-leaning with longer strides."
+    },
+    {
+      "job": "mage",
+      "motion": "walk",
+      "name": "char_mage_walk",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_mage.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_mage_walk.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-44321eae-f29f-4325-9de2-357aed6c9b75.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_mage.png",
+      "sha256": "ec7f5281c70604faee56cedaab9b262c958613de62ac2e84a3957bab54bd95ec",
+      "source_sha256": "6509d2feeac922817af73cd73c0a74f7b84ff3bd39bb33b8c2cb7079e0c557d9",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_mage_walk_generated.png",
+        "source_size": [
+          887,
+          1774
+        ],
+        "crop": [
+          18,
+          96,
+          865,
+          1676
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          847,
+          1580
+        ],
+        "row_bands": [
+          [
+            137,
+            449
+          ],
+          [
+            533,
+            837
+          ],
+          [
+            926,
+            1234
+          ],
+          [
+            1328,
+            1638
+          ]
+        ],
+        "column_bands": [
+          [
+            44,
+            275
+          ],
+          [
+            322,
+            559
+          ],
+          [
+            607,
+            841
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 29,
+        "name": "char_mage_walk",
+        "raw": "Docs/Art/Town_raw/char_mage_walk.png",
+        "raw_stamp": [
+          1793595698,
+          1884452
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          30,
+          40
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 7.8,
+        "colors": 18,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_mage.png",
+        "shared_palette": "mage"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats."
+    },
+    {
+      "job": "mage",
+      "motion": "run",
+      "name": "char_mage_run",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. Input3 is the new WALK sprite identity guide. Preserve its simplified character design but make RUN poses visibly forward-leaning with longer strides.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_mage.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png",
+        "Docs/Art/Town_raw/char_mage_walk.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_mage_run.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-9e2c9363-9571-4c35-b118-3e5d94677476.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_mage_run.png",
+      "sha256": "a815793951ee00ee5f13ffe07d4040c02a938bd9378ebac133edf47ac9aa701c",
+      "source_sha256": "b2c7689eb9120f4edce406ca29f0a6d40275ef54fb9992bb679de413fdde3545",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_mage_run_generated.png",
+        "source_size": [
+          887,
+          1774
+        ],
+        "crop": [
+          16,
+          76,
+          876,
+          1682
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          860,
+          1606
+        ],
+        "row_bands": [
+          [
+            117,
+            437
+          ],
+          [
+            517,
+            832
+          ],
+          [
+            917,
+            1235
+          ],
+          [
+            1323,
+            1651
+          ]
+        ],
+        "column_bands": [
+          [
+            19,
+            299
+          ],
+          [
+            326,
+            564
+          ],
+          [
+            598,
+            866
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 29,
+        "name": "char_mage_run",
+        "raw": "Docs/Art/Town_raw/char_mage_run.png",
+        "raw_stamp": [
+          1793595771,
+          2019661
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          30,
+          36
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 9.03,
+        "colors": 17,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_mage_run.png",
+        "shared_palette": "mage"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. Input3 is the new WALK sprite identity guide. Preserve its simplified character design but make RUN poses visibly forward-leaning with longer strides."
+    },
+    {
+      "job": "priest",
+      "motion": "walk",
+      "name": "char_priest_walk",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_priest.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_priest_walk.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-ba5aae94-a5df-4205-8a22-0417168cec3d.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_priest.png",
+      "sha256": "4ce174930e337f64efc883c08e877e960975150cd74feed8c2e91cfe8a5cbe2a",
+      "source_sha256": "822817e13e116ee5e6a40d1a155e023849f5d4aaa2cba72fadc1fbeb1e612928",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_priest_walk_generated.png",
+        "source_size": [
+          887,
+          1774
+        ],
+        "crop": [
+          26,
+          58,
+          862,
+          1714
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          836,
+          1656
+        ],
+        "row_bands": [
+          [
+            109,
+            422
+          ],
+          [
+            528,
+            831
+          ],
+          [
+            943,
+            1244
+          ],
+          [
+            1360,
+            1654
+          ]
+        ],
+        "column_bands": [
+          [
+            67,
+            264
+          ],
+          [
+            349,
+            540
+          ],
+          [
+            623,
+            823
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 30,
+        "name": "char_priest_walk",
+        "raw": "Docs/Art/Town_raw/char_priest_walk.png",
+        "raw_stamp": [
+          1793595823,
+          1762123
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          29,
+          46
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 6.8,
+        "colors": 17,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_priest.png",
+        "shared_palette": "priest"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. WALK gently: upright torso, short natural alternating steps and small scarf/cape movement.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats."
+    },
+    {
+      "job": "priest",
+      "motion": "run",
+      "name": "char_priest_run",
+      "prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. FINAL LAYOUT: shrink every whole figure uniformly to only45% of cell width, keep much larger empty left/right gutters. Cape and hair tucked narrowly behind torso, NEVER spread horizontally. Each of 12 figures entirely inside its equal cell, no overlap into neighboring column. Preserve same figure size across all cells. Input3 is the new WALK sprite identity guide. Preserve its simplified character design but make RUN poses visibly forward-leaning with longer strides.",
+      "refs": [
+        "Assets/Resources/Art/Characters/arthur_full_priest.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png",
+        "Docs/Art/Town_raw/char_priest_walk.png"
+      ],
+      "source": "Docs/Art/Town_raw/char_priest_run.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-3f6de680-f2cf-4894-bee5-c93d0d645b0d.png",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_priest_run.png",
+      "sha256": "c31b903257c3bf527c8478fafa3c269ccad04da7e4439cf0b34f1cd5a926c92e",
+      "source_sha256": "d3f2076ccfbe1c76bfd49f874580b2fbc1fbdfad9a4c70cc441e2a93c9b22acd",
+      "normalization": {
+        "original": "Docs/Art/Town_raw/HeroGeneration/char_priest_run_generated.png",
+        "source_size": [
+          889,
+          1769
+        ],
+        "crop": [
+          20,
+          64,
+          869,
+          1664
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_size": [
+          849,
+          1600
+        ],
+        "row_bands": [
+          [
+            117,
+            412
+          ],
+          [
+            522,
+            822
+          ],
+          [
+            918,
+            1223
+          ],
+          [
+            1320,
+            1621
+          ]
+        ],
+        "column_bands": [
+          [
+            44,
+            280
+          ],
+          [
+            340,
+            551
+          ],
+          [
+            608,
+            848
+          ]
+        ],
+        "operation": "outer background crop/pad only; all character pixels unchanged"
+      },
+      "intake": {
+        "no": 30,
+        "name": "char_priest_run",
+        "raw": "Docs/Art/Town_raw/char_priest_run.png",
+        "raw_stamp": [
+          1793595970,
+          1757292
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          30,
+          43
+        ],
+        "background": "마젠타",
+        "src_px_per_dot": 7.1,
+        "colors": 15,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_priest_run.png",
+        "shared_palette": "priest"
+      },
+      "generation_prompt": "16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, run cycle, body leaning forward, long stride, hair and cape flowing back,\ngrid of 3 columns x 4 rows with equal cell size and equal character height in every cell,\ncolumns: left foot forward, standing, right foot forward,\nrows: facing down (front), facing left, facing right, facing up (back),\ntop-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,\n1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,\nsolid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground\n\na gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book\n\nInput1: hero full-body illustration is IDENTITY/COSTUME/COLOR reference ONLY; translate into a genuinely tiny low-detail chibi pixel sprite. Do NOT copy painterly texture, white sticker outline, thin realistic anatomy or microdetail. Input2: approved guild hall is the PIXEL ART MATERIAL/LIGHT/STYLE reference, not something to draw.\nProduction sheet: EXACT3 columns x4 rows=12 full-body sprites. Canvas ratio1:2, intended native96x192 (each cell32x48), integer enlargement allowed. Every sprite centered within its own equal cell, same head diameter and body scale in ALL12 cells, clear background gaps, feet aligned. Each character body about44px tall, head about18px tall (40% of height). Head big, torso short, arms/legs chunky and readable.\nCRITICAL DIRECTION: entire row1 all3 face DOWN/front. Entire row2 ALL THREE face LEFT, noses point LEFT. Entire row3 ALL THREE face RIGHT, noses point RIGHT. Entire row4 ALL THREE face UP/back, back of hair only, NO eyes or face. Never turn midway across a row.\nColumns left-foot-forward stride, neutral planted/standing stance, right-foot-forward stride. Opposite stride silhouettes distinct; center stance feet together. RUN distinctly: side-view torsos lean forward12-18degrees, larger knee lift and longer foot separation than walk, scarf/hair/cape trail behind. Keep head size identical in every pose.\nGRAPHIC QUALITY: max24 flat colors for the whole character; skin2-3 shades, hair3 shades, clothing3-4 per major material. Large clean connected pixel clusters. Area-colored dark outline: dark rust for red hair/scarf, dark blue for blue cloth, deep plum for purple cloth, dark olive for green, brown for skin. No pure black outlines, NO speckles, stipple, dithering, noisy single pixels, gradient glow or isolated dust. Eyes tiny2px marks, no facial microdetail. Metal only3 large flat tones. Simplify emblems and accessories into readable shapes.\nAll equipment kept compact within28px native width and44px native height so it does NOT shrink the whole character: sword vertical on back, staff close beside body with small crystal, shield compact, robe/cape narrow. No hats unless present in hero reference, no floor or cast shadows, no labels or numbering.\nBACKGROUND must be absolutely flat PURE MAGENTA #FF00FF everywhere between sprites and around outlines; NOT transparent, no gradients, no checkerboard. Keep magenta out of the character itself. One sheet only, no other assets.\n\nLAYOUT OVERRIDE, VERY IMPORTANT: extra TALL canvas1:2, 3columns4rows of EQUAL invisible cells. Sprite centers horizontally at1/6,1/2,5/6 of canvas; vertically at1/8,3/8,5/8,7/8 of canvas. Each whole sprite occupies ONLY65% of its cell height and60% of its cell width, leaving LARGE pure-magenta gutters above/below and left/right. No part may cross imaginary cell boundaries. Same sprite scale in all cells. The first attempt failed because bottom-row heads crossed into previous row; prevent this with large regular gutters. Keep costume accessories close behind body, not spread like wings; keep only this hero's own equipped props compact and upright. Native character silhouette at most24px wide and42px tall. Use FEWER details: broad armor plates, plain cloth, no ragged tiny specks. Front row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Back row col1 viewer-left boot forward, center feet together, col3 viewer-RIGHT boot forward. Front/back col3 must have opposite leg stride from col1. Only draw equipment explicitly listed in this hero's character description. Do not add unrelated weapons, shields, scarves or hats. FINAL LAYOUT: shrink every whole figure uniformly to only45% of cell width, keep much larger empty left/right gutters. Cape and hair tucked narrowly behind torso, NEVER spread horizontally. Each of 12 figures entirely inside its equal cell, no overlap into neighboring column. Preserve same figure size across all cells. Input3 is the new WALK sprite identity guide. Preserve its simplified character design but make RUN poses visibly forward-leaning with longer strides."
+    }
+  ]
+}

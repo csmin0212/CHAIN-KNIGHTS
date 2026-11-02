@@ -1,0 +1,42 @@
+[
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_warrior.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_warrior.png",
+    "sha256": "86af00dab3d14fedd46a86673d4e57d45d3b52b36983b564eb9c9ecf57653d42"
+  },
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_warrior_run.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_warrior_run.png",
+    "sha256": "9bdf83eb0a82a16acee832fb14da04de65168b1a2e13ee3918538c058650c20c"
+  },
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_guardian.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_guardian.png",
+    "sha256": "68ee92f9d37126781ad119f893c4a093af500fab0be560fc2568ae07a06e2ab4"
+  },
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_guardian_run.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_guardian_run.png",
+    "sha256": "f865cefb7208ff7c92eb1aac65b20fd4d1139dfaa79cd4ab669cd13b2d26ef8f"
+  },
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_mage.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_mage.png",
+    "sha256": "741ffcdaa1c7a8f37cfcb173ed7df3093a5b89aee40918577c92d26cbab935ea"
+  },
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_mage_run.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_mage_run.png",
+    "sha256": "ce66812c7cae1c6b6e37f61a58ab3171d20899a8d031d9bd8464f4f69be18276"
+  },
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_priest.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_priest.png",
+    "sha256": "d1ffc8b12a713c07cb0da3f4440536b46dc357692ef756b6cb9bd2d1e1637ff1"
+  },
+  {
+    "file": "Assets/Resources/Art/Lobby/lobby_sprite_priest_run.png",
+    "backup": "Docs/Art/Archive/before_hd2d_heroes_2026-11-02/lobby_sprite_priest_run.png",
+    "sha256": "48dce910e06880a97f9f4fe6a389fbe981e0a72d10219c7df19deb0618392a07"
+  }
+]

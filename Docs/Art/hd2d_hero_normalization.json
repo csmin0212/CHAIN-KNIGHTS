@@ -1,0 +1,450 @@
+{
+  "char_warrior_walk": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_warrior_walk_generated.png",
+    "source_size": [
+      887,
+      1774
+    ],
+    "crop": [
+      14,
+      61,
+      863,
+      1695
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      849,
+      1634
+    ],
+    "row_bands": [
+      [
+        101,
+        429
+      ],
+      [
+        514,
+        833
+      ],
+      [
+        920,
+        1239
+      ],
+      [
+        1324,
+        1652
+      ]
+    ],
+    "column_bands": [
+      [
+        52,
+        260
+      ],
+      [
+        346,
+        537
+      ],
+      [
+        615,
+        829
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  },
+  "char_warrior_run": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_warrior_run_generated.png",
+    "source_size": [
+      887,
+      1774
+    ],
+    "crop": [
+      19,
+      87,
+      876,
+      1689
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      857,
+      1602
+    ],
+    "row_bands": [
+      [
+        122,
+        453
+      ],
+      [
+        524,
+        850
+      ],
+      [
+        924,
+        1251
+      ],
+      [
+        1325,
+        1674
+      ]
+    ],
+    "column_bands": [
+      [
+        26,
+        297
+      ],
+      [
+        317,
+        571
+      ],
+      [
+        599,
+        867
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  },
+  "char_guardian_walk": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_guardian_walk_generated.png",
+    "source_size": [
+      887,
+      1774
+    ],
+    "crop": [
+      14,
+      76,
+      868,
+      1670
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      854,
+      1594
+    ],
+    "row_bands": [
+      [
+        115,
+        435
+      ],
+      [
+        508,
+        828
+      ],
+      [
+        911,
+        1228
+      ],
+      [
+        1305,
+        1631
+      ]
+    ],
+    "column_bands": [
+      [
+        42,
+        270
+      ],
+      [
+        334,
+        550
+      ],
+      [
+        615,
+        836
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  },
+  "char_guardian_run": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_guardian_run_generated.png",
+    "source_size": [
+      887,
+      1774
+    ],
+    "crop": [
+      17,
+      100,
+      871,
+      1686
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      854,
+      1586
+    ],
+    "row_bands": [
+      [
+        145,
+        452
+      ],
+      [
+        533,
+        849
+      ],
+      [
+        928,
+        1247
+      ],
+      [
+        1324,
+        1646
+      ]
+    ],
+    "column_bands": [
+      [
+        26,
+        292
+      ],
+      [
+        322,
+        546
+      ],
+      [
+        599,
+        858
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  },
+  "char_mage_walk": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_mage_walk_generated.png",
+    "source_size": [
+      887,
+      1774
+    ],
+    "crop": [
+      18,
+      96,
+      865,
+      1676
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      847,
+      1580
+    ],
+    "row_bands": [
+      [
+        137,
+        449
+      ],
+      [
+        533,
+        837
+      ],
+      [
+        926,
+        1234
+      ],
+      [
+        1328,
+        1638
+      ]
+    ],
+    "column_bands": [
+      [
+        44,
+        275
+      ],
+      [
+        322,
+        559
+      ],
+      [
+        607,
+        841
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  },
+  "char_mage_run": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_mage_run_generated.png",
+    "source_size": [
+      887,
+      1774
+    ],
+    "crop": [
+      16,
+      76,
+      876,
+      1682
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      860,
+      1606
+    ],
+    "row_bands": [
+      [
+        117,
+        437
+      ],
+      [
+        517,
+        832
+      ],
+      [
+        917,
+        1235
+      ],
+      [
+        1323,
+        1651
+      ]
+    ],
+    "column_bands": [
+      [
+        19,
+        299
+      ],
+      [
+        326,
+        564
+      ],
+      [
+        598,
+        866
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  },
+  "char_priest_walk": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_priest_walk_generated.png",
+    "source_size": [
+      887,
+      1774
+    ],
+    "crop": [
+      26,
+      58,
+      862,
+      1714
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      836,
+      1656
+    ],
+    "row_bands": [
+      [
+        109,
+        422
+      ],
+      [
+        528,
+        831
+      ],
+      [
+        943,
+        1244
+      ],
+      [
+        1360,
+        1654
+      ]
+    ],
+    "column_bands": [
+      [
+        67,
+        264
+      ],
+      [
+        349,
+        540
+      ],
+      [
+        623,
+        823
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  },
+  "char_priest_run": {
+    "original": "Docs/Art/Town_raw/HeroGeneration/char_priest_run_generated.png",
+    "source_size": [
+      889,
+      1769
+    ],
+    "crop": [
+      20,
+      64,
+      869,
+      1664
+    ],
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "output_size": [
+      849,
+      1600
+    ],
+    "row_bands": [
+      [
+        117,
+        412
+      ],
+      [
+        522,
+        822
+      ],
+      [
+        918,
+        1223
+      ],
+      [
+        1320,
+        1621
+      ]
+    ],
+    "column_bands": [
+      [
+        44,
+        280
+      ],
+      [
+        340,
+        551
+      ],
+      [
+        608,
+        848
+      ]
+    ],
+    "operation": "outer background crop/pad only; all character pixels unchanged"
+  }
+}
