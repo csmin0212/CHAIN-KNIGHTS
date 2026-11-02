@@ -127,6 +127,22 @@ namespace ChainKnights.Client.Battle
                     screen.CycleTarget(1);
                     yield return new WaitForSeconds(0.5f);
                     Shot($"b{turn}_1_picked");
+                    if (turn == 1)
+                    {
+                        // 카드 상세: 내 직업 카드(각성이 나가는 것) 하나, 다른 직업 카드 하나
+                        var hand = screen.session.Arthurs[screen.Me].Hand;
+                        var job = screen.session.Arthurs[screen.Me].Job;
+                        var mineCard = hand.FirstOrDefault(c => c.Card.IsAwakenedFor(job)) ?? hand[0];
+                        var otherCard = hand.FirstOrDefault(c => !c.Card.IsAwakenedFor(job) && c.Card.Awakened != null) ?? hand[hand.Count - 1];
+                        foreach (var (card, name) in new[] { (mineCard, "b1_2_detail_mine"), (otherCard, "b1_3_detail_other") })
+                        {
+                            screen.ShowCardDetail(card);
+                            yield return new WaitForSeconds(0.45f);
+                            Shot(name);
+                            yield return null;
+                            screen.CloseCardDetail();
+                        }
+                    }
                     screen.Confirm();
                     while (!screen.resolving)
                         yield return null;

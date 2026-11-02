@@ -129,7 +129,7 @@
   "chip.heal": "heal +{0:N0}", "chip.regen": "regen +{0:N0}", "chip.dmgUp": "DMG +{0}{1}", "chip.defUp": "DEF +{0}{1}", "chip.dmgDown": "DMG −{0}{1}", "chip.defDown": "DEF −{0}{1}",
   "chip.poison": "poison {0}{1}", "chip.draw": "draw +{0}", "chip.crit": "crit {0}", "chip.stun": "stun {0}", "chip.lifesteal": "drain {0}", "chip.healUp": "heal↑{0}",
   "mini.unknown": "Unknown", "mini.unknownLine": "{0} · unknown",
-  "detail.meta": "{0}  ·  {1}  ·  {2}  ·  {3}  ·  cost {4}  ·  Lv {5} / {6}", "detail.normal": "Normal skill", "detail.awakened": "Awakened skill · when a {0} plays it",
+  "detail.meta": "{0}  ·  {1}  ·  {2}  ·  {3}  ·  cost {4}  ·  Lv {5} / {6}", "detail.metaLine": "{0}  ·  {1}  ·  {2}", "detail.active": "In effect now", "detail.awakenNote": "Becomes this when a {0} plays it", "detail.normal": "Normal skill", "detail.awakened": "Awakened skill · when a {0} plays it",
   "detail.good": "strong · damage {0:P0}", "detail.bad": "weak · damage {0:P0}", "detail.even": "neutral · damage 100%", "detail.vs": "Against {0} ({1}):  {2}",
   "detail.hint": "Click outside or Esc to close · left button picks, right button shows details",
   "result.rewardTitle": "Quest Reward", "result.noRewardLine": "No reward this time.", "result.sayWin": "Quest done! Everyone made it back.", "result.sayLose": "Let's regroup. We'll get it next time.",

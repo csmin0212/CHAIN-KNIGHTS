@@ -189,7 +189,7 @@ namespace ChainKnights.Core.Text
             ["chip.poison"] = "독 {0}{1}", ["chip.draw"] = "드로우 +{0}", ["chip.crit"] = "크리 {0}", ["chip.stun"] = "정지 {0}", ["chip.lifesteal"] = "흡혈 {0}", ["chip.healUp"] = "회복↑{0}",
             ["mini.unknown"] = "미발견", ["mini.unknownLine"] = "{0} · 미발견",
             // 카드 상세
-            ["detail.meta"] = "{0}  ·  {1}  ·  {2} 속성  ·  {3}  ·  코스트 {4}  ·  Lv {5} / {6}", ["detail.normal"] = "통상 스킬", ["detail.awakened"] = "각성 스킬 · {0}가 쓸 때",
+            ["detail.meta"] = "{0}  ·  {1}  ·  {2} 속성  ·  {3}  ·  코스트 {4}  ·  Lv {5} / {6}", ["detail.metaLine"] = "{0}  ·  {1} 속성  ·  {2}", ["detail.active"] = "지금 나가는 효과", ["detail.awakenNote"] = "{0}가 내면 이 효과로 바뀐다", ["detail.normal"] = "통상 스킬", ["detail.awakened"] = "각성 스킬 · {0}가 쓸 때",
             ["detail.good"] = "유리 · 피해 {0:P0}", ["detail.bad"] = "불리 · 피해 {0:P0}", ["detail.even"] = "보통 · 피해 100%", ["detail.vs"] = "지금 대상 {0} ({1}) 에게  {2}",
             ["detail.hint"] = "바깥을 누르거나 Esc로 닫기 · 왼쪽 버튼은 고르기, 오른쪽 버튼은 상세",
             // 결과 캐릭터
