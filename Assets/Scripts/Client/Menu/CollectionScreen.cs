@@ -393,17 +393,22 @@ namespace ChainKnights.Client.Menu
             if (def.Awakened != null)
                 rows.Add((L.F("archive.awakenedBy", CardText.JobName(def.Job)), Kit.Gold, def.Awakened));
 
+            // 줄 이름(110) · 효과 문구 · 오른쪽 「→ 새 값」(90)이 겹치지 않게, 긴 영어 문구는 칸에 맞춰 글자를 줄인다
+            const float textX = 132, arrowW = 90;
             float y = top + 44;
             foreach (var (label, color, skill) in rows)
             {
-                Kit.Label(t, label, 17, color, face: Kit.Face.Bold, look: Kit.Look.Plain).rectTransform.TopLeft(20, y, 110, 26);
+                Kit.Fit(Kit.Label(t, label, 17, color, face: Kit.Face.Bold, look: Kit.Look.Plain), 12).rectTransform.TopLeft(20, y, textX - 28, 26);
                 foreach (var effect in skill.Effects)
                 {
                     int now = effect.ValueAt(level, def.MaxLevel);
                     int next = effect.ValueAt(Math.Min(level + 1, def.MaxLevel), def.MaxLevel);
-                    Kit.Label(t, CardText.Describe(effect, now), 19, Kit.Text, look: Kit.Look.Plain).rectTransform.TopLeft(132, y, 240, 26);
-                    if (owned != null && !maxed && next != now)
-                        Kit.Label(t, $"→ {next:N0}", 20, Kit.Hp, TextAlignmentOptions.MidlineRight).rectTransform.TopLeft(20, y, w, 26);
+                    string amount = CardText.Amount(effect, next);
+                    bool rises = owned != null && !maxed && next != now && amount != null;
+                    float textW = 20 + w - textX - (rises ? arrowW + 6 : 0);
+                    Kit.Fit(Kit.Label(t, CardText.Describe(effect, now), 19, Kit.Text, look: Kit.Look.Plain), 13).rectTransform.TopLeft(textX, y, textW, 26);
+                    if (rises)
+                        Kit.Fit(Kit.Label(t, "→ " + amount, 20, Kit.Hp, TextAlignmentOptions.MidlineRight), 14).rectTransform.TopLeft(20 + w - arrowW, y, arrowW, 26);
                     y += 28;
                 }
                 y += 6;

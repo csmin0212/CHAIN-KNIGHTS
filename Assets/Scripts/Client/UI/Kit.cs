@@ -129,6 +129,19 @@ namespace ChainKnights.Client.UI
             return label;
         }
 
+        /// <summary>
+        /// 칸보다 긴 글(영어 번역 등)은 min까지 글자를 줄여 칸 안에 넣고, 그래도 넘치면 말줄임표.
+        /// 크기는 Label에 준 size가 최대.
+        /// </summary>
+        public static TextMeshProUGUI Fit(TextMeshProUGUI label, float min)
+        {
+            label.fontSizeMax = label.fontSize;
+            label.fontSizeMin = min;
+            label.enableAutoSizing = true;
+            label.overflowMode = TextOverflowModes.Ellipsis;
+            return label;
+        }
+
         /// <summary>글자의 실제 폭 (가로로 나란히 놓을 때).</summary>
         public static float Width(TextMeshProUGUI label) => label.GetPreferredValues(label.text).x;
 

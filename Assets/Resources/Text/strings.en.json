@@ -59,7 +59,7 @@
   "archive.dungeonShort": "Materials and gold come from material dungeons",
   "settings.close": "Close", "settings.languageChanged": "Switched to English. Other screens update when reopened.",
   "battle.phase.plan": "Pick cards", "battle.phase.reveal": "Reveal", "battle.phase.enemy": "Enemy turn", "battle.warn.all": "hits everyone", "battle.signalsLeft": "{0} left",
-  "battle.key.cards": "Cards", "battle.key.target": "Target", "battle.key.journal": "Log", "battle.key.menu": "Menu", "battle.wheelCaption": "Fire › Wind › Ice › Fire  ·  Light › Dark › Light", "widget.ready": "Ready ✓",
+  "battle.key.cards": "Cards", "battle.key.target": "Target", "battle.key.journal": "Log", "battle.key.menu": "Menu", "battle.wheelCaption": "F › W › I › F  ·  L › D › L", "widget.ready": "Ready ✓",
   "deck.keyJob": "Job",
   "transition.kicker": "{0} QUEST",
   "setup.keyPick": "Pick", "setup.keyDeck": "Edit deck", "setup.keyBack": "Back", "setup.waves": "{0} waves", "setup.deck": "Deck", "setup.cost": "Cost", "setup.element": "Main",

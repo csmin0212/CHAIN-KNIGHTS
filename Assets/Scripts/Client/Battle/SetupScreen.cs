@@ -80,8 +80,12 @@ namespace ChainKnights.Client.Battle
             top.rectTransform.TopLeft(30, 0, w - 30, 1);
             var label = Kit.Label(band.transform, L.T("battle.go"), 36, Color.white, TextAlignmentOptions.MidlineLeft, Kit.Face.Bold);
             label.rectTransform.TopLeft(80, 0, 200, h);
-            var mark = Kit.Label(band.transform, "GO", 22, Color.white.WithAlpha(0.75f), TextAlignmentOptions.MidlineRight, Kit.Face.Title, Kit.Look.Plain, spacing: 30);
-            mark.rectTransform.TopRight(72, 0, 140, h);
+            // 오른쪽 장식 글자 GO는 본문이 이미 GO(영어)면 겹치므로 뺀다
+            if (!string.Equals(label.text.Trim(), "GO", StringComparison.OrdinalIgnoreCase))
+            {
+                var mark = Kit.Label(band.transform, "GO", 22, Color.white.WithAlpha(0.75f), TextAlignmentOptions.MidlineRight, Kit.Face.Title, Kit.Look.Plain, spacing: 30);
+                mark.rectTransform.TopRight(72, 0, 140, h);
+            }
             var press = band.gameObject.AddComponent<KitPress>();
             press.Run = go;
             press.Label = label;

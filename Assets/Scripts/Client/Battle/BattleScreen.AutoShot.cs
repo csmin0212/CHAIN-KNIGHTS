@@ -179,7 +179,8 @@ namespace ChainKnights.Client.Battle
                     Shot(name);
                     yield return null;
                 }
-                yield return new WaitForSeconds(0.3f);
+                // 마지막 장면(일시정지)은 시간이 멈춰 있으니 실제 시간으로
+                yield return new WaitForSecondsRealtime(0.3f);
                 Application.Quit();
             }
 
@@ -535,6 +536,11 @@ namespace ChainKnights.Client.Battle
                     Application.Quit(1);
                     yield break;
                 }
+                // 출격 카드가 걷혀야 첫 턴이 시작된다
+                while (screen.introHold)
+                    yield return null;
+                Shot($"53_coop_start_{tag}");
+                yield return null;
 
                 for (int turn = 1; turn <= 3 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
                 {
@@ -646,6 +652,8 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.8f);
                 Shot("00_collection");
                 yield return null;
+                // -raid면 StartAutoShotIfRequested가 고른 레이드를 게시판 구경 뒤에 되돌린다
+                var chosen = screen.quest;
                 screen.ShowQuestCounter();
                 yield return new WaitForSeconds(0.7f);
                 Shot("01_counter");
@@ -655,7 +663,7 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.5f);
                 Shot("01_counter_boss");
                 yield return null;
-                screen.quest = raid ? screen.quest : QuestCatalog.Regions[0].Quests[0];
+                screen.quest = raid ? chosen : QuestCatalog.Regions[0].Quests[0];
                 screen.ShowSetup();
                 yield return new WaitForSeconds(0.6f);
                 Shot("01_setup");

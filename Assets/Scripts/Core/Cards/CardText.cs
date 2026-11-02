@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using ChainKnights.Core.Text;
 
@@ -24,7 +25,7 @@ namespace ChainKnights.Core.Cards
             string stat = StatName(effect.Stat);
             string turns = effect.Turns > 0 ? L.F("effect.turns", effect.Turns) : "";
             string key = "effect." + char.ToLowerInvariant(effect.Kind.ToString()[0]) + effect.Kind.ToString().Substring(1);
-            object amount = value;
+            object amount = value.ToString("N0", CultureInfo.InvariantCulture);
             switch (effect.Kind)
             {
                 case EffectKind.Draw: amount = effect.BaseValue; break;
@@ -37,6 +38,31 @@ namespace ChainKnights.Core.Cards
                 return effect.Kind.ToString();
             // {0} 대상 {1} 수치 종류 {2} 수치 {3} 지속
             return L.F(key, target, stat, amount, turns).Replace("  ", " ").Trim();
+        }
+
+        /// <summary>
+        /// 효과 문구 속 수치만 (부호 포함, 천 단위 쉼표): 강화 미리보기의 「→ 새 값」에 쓴다.
+        /// 확률로 정해지는 효과(크리티컬 · 행동 정지 · 흡혈 · 회복량)와 드로우는 레벨로 바뀌지 않으므로 null.
+        /// </summary>
+        public static string Amount(SkillEffect effect, int value)
+        {
+            switch (effect.Kind)
+            {
+                case EffectKind.Draw:
+                case EffectKind.CritRateUp:
+                case EffectKind.Stun:
+                case EffectKind.Lifesteal:
+                case EffectKind.HealBoost:
+                    return null;
+                case EffectKind.DamageUp:
+                case EffectKind.DefenseUp:
+                    return "+" + value.ToString("N0", CultureInfo.InvariantCulture);
+                case EffectKind.DamageDown:
+                case EffectKind.DefenseDown:
+                    return "−" + value.ToString("N0", CultureInfo.InvariantCulture);
+                default:
+                    return value.ToString("N0", CultureInfo.InvariantCulture);
+            }
         }
 
         public static IEnumerable<string> DescribeSkill(CardSkill skill, int level, int maxLevel)
