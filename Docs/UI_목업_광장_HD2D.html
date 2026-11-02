@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브렌 마을 광장 HD-2D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 위에 짧은 설명과 바뀌는 것 표, 가운데 1600×900 살아 움직이는 광장(캔버스) 한 장, 아래 타일 묶음 후보와 정할 것.
+   게임에서는 1600×900 숫자에 1.2를 곱해 1920×1080으로 옮긴다. 도트는 정수배(게임 ×3, 목업 ×2.5 근사)로만 키운다. */
+:root {
+  --page: #0d111a; --page-line: #273042; --page-fg: #ece9e2; --page-dim: #a3abb8;
+  --sky: #96dcf5; --cyan: #9fe1f7; --gold: #e9c97f; --text: #f4f1ea; --dim: #b8c0cd; --wax: #c8352b;
+  --font-ko: "Noto Sans KR", "Malgun Gothic", sans-serif; --font-title: "Cinzel", "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--font-ko); font-size: 16px; line-height: 1.7; }
+.doc { max-width: 1180px; margin: 0 auto; padding-block: 48px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 48px; }
+h1, h2 { margin: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 900; }
+h2 { font-size: 22px; font-weight: 700; }
+p { margin: 0; max-width: 72ch; }
+.eyebrow { font-family: var(--font-title); letter-spacing: 0.2em; font-size: 13px; color: var(--gold); }
+.muted { color: var(--page-dim); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--page-line); }
+th { font-size: 13px; color: var(--gold); }
+td:first-child { font-weight: 700; width: 18%; }
+td.ok { color: #9be38f; } td.no { color: #f3a79c; } td.mid { color: #e9d27a; }
+ul.notes { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 76ch; }
+ul.notes b { color: var(--gold); }
+
+.viewport { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; border: 1px solid var(--page-line); background: #000; }
+.frame { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; font-family: var(--font-ko); color: var(--text); overflow: hidden; }
+canvas#world { position: absolute; inset: 0; width: 1600px; height: 900px; image-rendering: pixelated; }
+.ui { position: absolute; pointer-events: none; }
+
+/* HUD (리링크 문법) */
+.place { left: 26px; top: 18px; display: flex; align-items: center; gap: 14px; }
+.place .t { font-size: 30px; font-weight: 300; line-height: 1.1; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+.place .s { font-family: var(--font-title); font-size: 12px; letter-spacing: 0.24em; color: var(--gold); margin-top: 4px; text-shadow: 0 1px 4px #000; }
+.place-rule { left: 100px; top: 86px; width: 420px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.12) 70%, rgba(255,255,255,0)); }
+.online { right: 26px; top: 20px; width: 300px; padding: 10px 14px 12px; background: rgba(12,20,36,0.7); border-top: 1px solid rgba(159,225,247,0.5); }
+.online .h { display: flex; justify-content: space-between; font-family: var(--font-title); font-size: 11px; letter-spacing: 0.3em; color: var(--dim); }
+.online .h b { color: var(--cyan); font-family: var(--font-ko); letter-spacing: 0; font-weight: 400; font-size: 13px; }
+.who { display: flex; align-items: center; gap: 10px; height: 30px; font-size: 14px; }
+.who i { width: 18px; height: 18px; transform: rotate(45deg); border: 1.5px solid var(--gold); overflow: hidden; position: relative; flex: none; }
+.who i img { position: absolute; width: 150%; height: 150%; left: -25%; top: -18%; transform: rotate(-45deg); }
+.who.me i { border-color: #fff4c8; box-shadow: 0 0 8px rgba(255,236,170,0.8); }
+.who small { margin-left: auto; color: var(--dim); font-size: 12px; }
+.mini { right: 26px; top: 236px; width: 180px; height: 104px; background: rgba(12,20,36,0.7); border: 1px solid rgba(190,220,245,0.25); }
+.mini canvas { width: 100%; height: 100%; image-rendering: pixelated; opacity: 0.9; }
+.mini .cap { position: absolute; left: 6px; bottom: 2px; font-family: var(--font-title); font-size: 10px; letter-spacing: 0.25em; color: var(--dim); }
+.chat { left: 22px; bottom: 54px; width: 470px; padding: 10px 14px; background: linear-gradient(90deg, rgba(12,20,36,0.82), rgba(12,20,36,0.35)); border-left: 2px solid var(--cyan); font-size: 14px; line-height: 1.7; }
+.chat .sys { color: var(--gold); }
+.chat b { color: var(--cyan); font-weight: 500; }
+.chat .in { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.15); color: var(--dim); font-size: 13px; }
+.prompts { left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 24px; padding-right: 40px; background: linear-gradient(90deg, rgba(10,16,28,0), rgba(10,16,28,0.75) 40%, rgba(10,16,28,0.85)); border-top: 1px solid rgba(255,255,255,0.12); font-size: 14px; }
+.prompts span { display: inline-flex; align-items: center; gap: 6px; }
+.key { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; border: 1.5px solid rgba(255,255,255,0.8); font-size: 11px; font-weight: 700; }
+.key.on { background: var(--sky); color: #0f2638; border-color: var(--sky); }
+.tags { position: absolute; inset: 0; pointer-events: none; }
+.tag { position: absolute; transform: translate(-50%, -100%); text-align: center; white-space: nowrap; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0,0,0,0.8); }
+.tag .n { font-size: 14px; }
+.tag .r { font-size: 11px; color: var(--dim); }
+.tag.npc .n { color: #fff; }
+.tag .mark { display: inline-block; width: 16px; height: 16px; transform: rotate(45deg); margin-bottom: 6px; background: var(--gold); border: 1.5px solid #fff; box-shadow: 0 0 8px rgba(233,201,127,0.9); position: relative; }
+.tag .mark span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: rotate(-45deg); font-weight: 900; font-size: 11px; color: #3a2f22; }
+.tag.me .n { color: #fff4c8; }
+.talk { position: absolute; transform: translate(-50%, -100%); display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px 0 8px; font-size: 14px; background: rgba(12,20,36,0.88); border-top: 1px solid var(--cyan); white-space: nowrap; }
+.talk .key { background: var(--sky); color: #0f2638; border-color: var(--sky); }
+.callout { position: absolute; font-size: 12px; color: #0f2638; background: var(--cyan); padding: 0 8px; white-space: nowrap; }
+.callout::before { content: ""; position: absolute; left: -6px; top: 50%; width: 8px; height: 8px; margin-top: -4px; transform: rotate(45deg); background: var(--cyan); }
+.toggle { display: flex; gap: 8px; flex-wrap: wrap; }
+.toggle button { font: inherit; font-size: 14px; color: var(--page-fg); background: #151b27; border: 1px solid var(--page-line); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: #1d3446; border-color: var(--cyan); color: #fff; }
+.toggle button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <p class="eyebrow">Chain Knights · Mockup · Plaza HD-2D</p>
+    <h1>길드 앞 광장을 도트로 통일하면</h1>
+    <p class="muted">옥토패스 트래블러식 HD-2D: 바닥 · 건물 · 사람을 모두 같은 도트 해상도로 맞추고, 예쁨은 그 위의 빛 · 번짐 · 깊이 · 움직임으로 냅니다. 아래 화면은 실제로 움직이는 캔버스입니다. 바닥과 건물은 지금 그림 지도를 도트 해상도로 줄인 <b>자리표시</b>이고, 실제로는 고른 타일 묶음으로 다시 깝니다.</p>
+  </header>
+
+  <section aria-labelledby="map">
+    <h2 id="map">지금 → 바뀌는 것</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>무엇</th><th>지금</th><th>HD-2D</th></tr></thead>
+      <tbody>
+        <tr><td>크기</td><td>3840 지도를 1배로: 돌바닥만 보이고, 캐릭터가 문보다 크다</td><td>사람 48px · 문 64px 기준으로 맞추고 화면은 정수배(×3). 한 화면에 광장과 건물 앞이 함께 들어온다</td></tr>
+        <tr><td>그림체</td><td>부드러운 그림 지도 + 각진 도트 사람</td><td>바닥 · 건물 · 소품 · 사람이 모두 같은 도트 해상도</td></tr>
+        <tr><td>깊이</td><td>평면 한 장</td><td>아래에 선 것이 앞 (Y 정렬). 가로등 · 나무 앞쪽은 사람 위에 그리고, 건물 뒤로 가면 지붕이 반투명. 화면 위아래는 살짝 흐리게 (피사계 심도)</td></tr>
+        <tr><td>빛</td><td>그림에 칠해진 빛뿐</td><td>저녁 색감, 가로등 · 창문 불빛이 일렁이고 은은하게 번진다 (블룸). 가장자리는 어둡게</td></tr>
+        <tr><td>움직임</td><td>나와 NPC만</td><td>떨어지는 잎, 떠다니는 불티, 굴뚝 연기, NPC 서성임, 고양이와 새</td></tr>
+        <tr><td>카메라</td><td>나를 바로 따라온다</td><td>가운데 근처에서는 가만히(데드존), 걷는 방향을 살짝 앞서 보고, 지도 끝에서 멈춘다. 대화하면 살짝 확대</td></tr>
+        <tr><td>글자 · 창</td><td>상자형 채팅 · 금색 상자 이름표 · 빨간 E 단추</td><td>리링크 문법: 문장 + 장소 이름, 유리 접속자 목록과 작은 지도, 왼쪽 하늘선 채팅, 머리 위 얇은 이름과 마름모 표식, 아래 키 안내줄</td></tr>
+        <tr><td>실내</td><td>없음 (길드 홀 문 앞에서 메뉴)</td><td>문으로 들어가면 길드 홀 실내 지도 (접수대 · 게시판 · 여관 계단), 같은 타일 · 같은 빛</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="live">
+    <h2 id="live">광장 (움직이는 목업)</h2>
+    <div class="toggle" role="group" aria-label="효과 켜고 끄기">
+      <button type="button" id="fxToggle" aria-pressed="true">HD-2D 효과</button>
+      <button type="button" id="calloutToggle" aria-pressed="true">설명 표시</button>
+    </div>
+    <div class="viewport"><div class="frame">
+      <canvas id="world" width="1600" height="900" aria-label="길드 앞 광장 HD-2D 화면"></canvas>
+      <div class="tags" id="tags"></div>
+
+      <div class="ui place">
+        <svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.4"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><path d="M50 18 L53 47 L50 50 L47 47 Z" fill="#9fe1f7"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="t">길드 앞 광장</div><div class="s">PLAZA · 브렌 마을 · 저녁</div></div>
+      </div>
+      <div class="ui place-rule"></div>
+      <div class="ui online">
+        <div class="h">ONLINE <b>4 / 10</b></div>
+        <div class="who me"><i><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt=""></i>모험가 <small>나 · 광장</small></div>
+        <div class="who"><i><img src="../Assets/Resources/Art/Characters/arthur_bust_mage.png" alt=""></i>별빛 <small>광장</small></div>
+        <div class="who"><i><img src="../Assets/Resources/Art/Characters/arthur_bust_guardian.png" alt=""></i>단단이 <small>파티방</small></div>
+        <div class="who"><i><img src="../Assets/Resources/Art/Characters/arthur_bust_priest.png" alt=""></i>새벽 <small>전투 중</small></div>
+      </div>
+      <div class="ui mini"><canvas id="mini" width="180" height="104"></canvas><span class="cap">MAP</span></div>
+      <div class="ui chat">
+        <div class="sys">· 길드 앞 광장에 왔습니다</div>
+        <div><b>별빛</b> 빙결룡 중급 가실 분~</div>
+        <div><b>단단이</b> 수호자 자리 있어요</div>
+        <div class="in">Enter 로 채팅</div>
+      </div>
+      <div class="ui prompts"><span><span class="key">WASD</span>이동</span><span><span class="key">Shift</span>달리기</span><span><span class="key on">E</span>말 걸기</span><span><span class="key">Enter</span>채팅</span><span><span class="key">Tab</span>접속자</span><span><span class="key">Esc</span>메뉴</span></div>
+      <div class="ui" id="callouts"></div>
+    </div></div>
+    <p class="muted">글자와 창은 리링크 문법 그대로입니다. 「HD-2D 효과」를 끄면 같은 장면을 빛 · 번짐 · 흐림 없이 볼 수 있습니다.</p>
+  </section>
+
+  <section aria-labelledby="packs">
+    <h2 id="packs">타일 묶음 후보</h2>
+    <p>한 작가가 만든 묶음 하나로 바닥 · 건물 · 실내 · 소품을 다 깔아야 결이 맞습니다. 사람 크기도 그 묶음에 맞춥니다. 2026-11-02에 각 페이지와 라이선스를 직접 읽고 정리했습니다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>묶음</th><th>타일 · 사람</th><th>들어 있는 것</th><th>라이선스</th><th>우리 프로젝트와</th></tr></thead>
+      <tbody>
+        <tr><td>Time Elements · Hometown (finalbossblues)</td><td>16px, 같은 작가의 Time Elements 캐릭터와 짝</td><td>마을 바깥 + 실내(집 · 가게 · 여관 · 대장간), 마을 밖 절벽 · 나무 · 폭포, 문 · 화로 · 횃불 · 촛불 · 상자 · 연기 애니메이션. $15 (세일가 $9)</td><td>페이지에 라이선스 본문이 없고, 작가 댓글로 "상업 게임 괜찮다", "어떤 엔진이든 된다"</td><td class="mid">가장 잘 맞음. 단, 라이선스 파일을 사서 열어 확인해야 함</td></tr>
+        <tr><td>Pixel Art Top Down · Basic (Cainos)</td><td>32px</td><td>바닥 · 벽 · 풀 · 나무 3종 · 소품 48개 · 그림자. 집 · 실내 없음. 무료</td><td>무료 · 상업 가능 · 수정 가능 · 출처 표시 불필요 · 재배포 금지. AI 조항 없음</td><td class="mid">우리 사람(32×48)과 크기는 맞지만 건물이 없어 마을이 안 됨. 실험용</td></tr>
+        <tr><td>Mana Seed (Seliel the Shaper)</td><td>16px</td><td>시리즈가 가장 큼 (마을 소품 · 숲 · 실내 …)</td><td>"AI로 만든 그림 · 글 · 코드와 <b>같은 프로젝트에서</b> 쓰면 안 된다"</td><td class="no">못 씀: 카드 · 캐릭터 그림에 AI 그림이 들어 있음</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes">
+      <li><b>사람 크기</b>: 지금 광장 도트(32×48)는 16px 타일에선 3칸 높이라 옥토패스처럼 키가 큰 편입니다. 묶음을 정하면 그 묶음의 사람 비율에 맞춰 네 사람과 NPC 도트를 다시 맞춥니다.</li>
+      <li><b>AI 조항</b>: 묶음마다 다릅니다. 사기 전에 라이선스 파일을 열어 「AI · generative」 조항이 없는지 제가 확인하겠습니다.</li>
+      <li><b>정할 것</b>: 묶음 하나 (추천: Time Elements Hometown). 사는 건 직접 해 주셔야 합니다.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  // ── 화면 맞추기 ──
+  function fit() {
+    document.querySelectorAll('.viewport').forEach(function (vp) {
+      var f = vp.querySelector('.frame');
+      if (f) f.style.transform = 'scale(' + (vp.clientWidth / 1600) + ')';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 1600, H = 900, P = 2.5;            // 도트 한 칸 = 화면 2.5px (게임은 ×3)
+  var VW = Math.round(W / P), VH = Math.round(H / P); // 도트 해상도 640×360
+  var ART = '../Assets/Resources/Art/';
+  var MAP_SCALE = 0.47;                      // 그림 지도 → 도트 지도 (문 높이 ≈ 사람의 1.3배)
+
+  var world = document.getElementById('world');
+  var ctx = world.getContext('2d');
+  var low = document.createElement('canvas'); low.width = VW; low.height = VH;
+  var lc = low.getContext('2d');
+  var mapPx = document.createElement('canvas');
+  var fx = true, callouts = true;
+
+  function load(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+
+  // 좌표는 도트 지도 기준 (그림 지도 3840 × 0.47 = 1805 × 1015). 길드 홀 문 ≈ (874, 211), 광장 나침반 ≈ (874, 663)
+  var actors = [
+    { sheet: 'lobby_sprite_warrior', x: 874, y: 352, face: 2, me: true, name: '모험가', role: '전사 · 나' },
+    { sheet: 'lobby_sprite_clerk', x: 808, y: 262, face: 0, name: '마르그리트', role: '길드 접수원', mark: '!' },
+    { sheet: 'lobby_sprite_mage', x: 990, y: 372, face: 1, name: '별빛', role: '마법사 · Lv 12' },
+    { sheet: 'lobby_sprite_guardian', x: 1040, y: 384, face: 1, name: '단단이', role: '수호자 · Lv 9' },
+    { sheet: 'lobby_sprite_harley', x: 660, y: 330, face: 2, name: '할리', role: '상인', mark: '?' },
+    { sheet: 'lobby_sprite_pip', x: 732, y: 396, face: 1, name: '핍', role: '동네 아이', wander: true }
+  ];
+  var cam = { x: 874, y: 318 };              // 카메라 중심: 길드 홀 앞과 광장 위쪽이 함께 보이게
+  var posts = [ { x: 724, y: 404 }, { x: 1112, y: 432 } ];   // 앞에 서는 가로등 기둥 (발밑 좌표)
+  var lamps = [ { x: 726, y: 205 }, { x: 1022, y: 205 }, { x: 724, y: 320 }, { x: 1112, y: 348 } ];
+  var windows = [ { x: 760, y: 168 }, { x: 990, y: 168 }, { x: 874, y: 150 } ];
+  var leaves = [], embers = [], smoke = [];
+  for (var i = 0; i < 26; i++) leaves.push({ x: Math.random() * VW, y: Math.random() * VH, s: 0.3 + Math.random() * 0.5, p: Math.random() * 6, c: Math.random() < 0.5 ? '#e0913a' : '#c9b14a' });
+  for (var j = 0; j < 22; j++) embers.push({ x: Math.random() * VW, y: Math.random() * VH, s: 0.1 + Math.random() * 0.25, p: Math.random() * 6 });
+
+  Promise.all([load(ART + 'Backgrounds/map_village.png')].concat(actors.map(function (a) { return load(ART + 'Lobby/' + a.sheet + '.png'); })))
+    .then(function (imgs) {
+      var map = imgs[0];
+      if (map) {
+        mapPx.width = Math.round(map.width * MAP_SCALE); mapPx.height = Math.round(map.height * MAP_SCALE);
+        var mc = mapPx.getContext('2d'); mc.imageSmoothingQuality = 'high'; mc.drawImage(map, 0, 0, mapPx.width, mapPx.height);
+        quantize(mc, mapPx.width, mapPx.height);
+        drawMini();
+      }
+      actors.forEach(function (a, k) { a.img = imgs[k + 1]; });
+      requestAnimationFrame(frame);
+    });
+
+  // 색을 32단계로 묶어 도트 느낌을 낸다 (실제 타일은 원래 도트라 필요 없음)
+  function quantize(c, w, h) {
+    try {
+      var d = c.getImageData(0, 0, w, h), a = d.data;
+      for (var i = 0; i < a.length; i += 4) { a[i] = a[i] >> 3 << 3; a[i + 1] = a[i + 1] >> 3 << 3; a[i + 2] = a[i + 2] >> 3 << 3; }
+      c.putImageData(d, 0, 0);
+    } catch (e) { /* file:// 에서는 읽기가 막힐 수 있다. 그대로 둔다 */ }
+  }
+
+  function drawMini() {
+    var m = document.getElementById('mini'), c = m.getContext('2d');
+    c.imageSmoothingEnabled = true; c.drawImage(mapPx, 0, 0, m.width, m.height);
+    c.fillStyle = 'rgba(8,14,26,0.35)'; c.fillRect(0, 0, m.width, m.height);
+  }
+
+  function frame(t) {
+    var s = t / 1000;
+    var vx = Math.round(cam.x - VW / 2), vy = Math.round(cam.y - VH / 2);
+    lc.imageSmoothingEnabled = false;
+    lc.clearRect(0, 0, VW, VH);
+    if (mapPx.width) lc.drawImage(mapPx, -vx, -vy);
+
+    // Y 정렬: 아래에 선 것이 앞
+    var me = actors[0];
+    if (!reduce) { me.x = 874 + Math.sin(s * 0.5) * 40; me.face = Math.cos(s * 0.5) > 0 ? 2 : 1; }
+    var pip = actors[5];
+    if (!reduce) { pip.x = 732 + Math.sin(s * 0.8) * 14; pip.face = Math.cos(s * 0.8) > 0 ? 2 : 1; }
+    var list = actors.concat(posts.map(function (p) { return { post: true, x: p.x, y: p.y }; })).sort(function (a, b) { return a.y - b.y; });
+    list.forEach(function (a) {
+      var ax = Math.round(a.x - vx), ay = Math.round(a.y - vy);
+      if (a.post) {
+        // 가로등 기둥: 발밑이 아래에 있으면 사람 위에 그려진다 (Y 정렬)
+        lc.fillStyle = 'rgba(20,10,30,0.35)'; lc.beginPath(); lc.ellipse(ax, ay, 7, 3, 0, 0, Math.PI * 2); lc.fill();
+        lc.fillStyle = '#231c24'; lc.fillRect(ax - 2, ay - 76, 4, 76); lc.fillRect(ax - 5, ay - 5, 11, 5); lc.fillRect(ax - 4, ay - 30, 9, 2);
+        lc.fillStyle = '#4a3a3a'; lc.fillRect(ax - 1, ay - 74, 1, 70);
+        lc.fillStyle = '#231c24'; lc.fillRect(ax - 6, ay - 92, 13, 3); lc.fillRect(ax - 5, ay - 79, 11, 3); lc.fillRect(ax - 5, ay - 89, 2, 11); lc.fillRect(ax + 4, ay - 89, 2, 11);
+        lc.fillStyle = '#ffd98a'; lc.fillRect(ax - 3, ay - 89, 7, 10);
+        lc.fillStyle = '#fff2c8'; lc.fillRect(ax - 1, ay - 87, 3, 5);
+        return;
+      }
+      lc.fillStyle = 'rgba(20,10,30,0.35)';
+      lc.beginPath(); lc.ellipse(ax, ay, 10, 4, 0, 0, Math.PI * 2); lc.fill();
+      if (!a.img) return;
+      var moving = a.me || a.wander;
+      var col = moving ? Math.floor(s * 7) % 4 : 1;
+      lc.drawImage(a.img, col * 32, a.face * 48, 32, 48, ax - 16, ay - 46, 32, 48);
+    });
+
+
+    // 움직이는 것: 굴뚝 연기, 잎, 불티 (도트 해상도에서 그린다)
+    if (!reduce) {
+      if (Math.random() < 0.06) smoke.push({ x: 1180 - vx + Math.random() * 3, y: 170 - vy, r: 2, a: 0.5 });
+      smoke.forEach(function (p) { p.y -= 0.18; p.x += 0.08; p.r += 0.03; p.a -= 0.0025; });
+      smoke = smoke.filter(function (p) { return p.a > 0; });
+      smoke.forEach(function (p) { lc.fillStyle = 'rgba(200,190,200,' + p.a.toFixed(3) + ')'; lc.beginPath(); lc.arc(p.x, p.y, p.r, 0, Math.PI * 2); lc.fill(); });
+      leaves.forEach(function (l) { l.y += l.s * 0.6; l.x += Math.sin(s * 2 + l.p) * 0.3 - 0.15; if (l.y > VH) { l.y = -4; l.x = Math.random() * VW; } });
+      embers.forEach(function (e) { e.y -= e.s * 0.4; e.x += Math.sin(s + e.p) * 0.15; if (e.y < 0) { e.y = VH; e.x = Math.random() * VW; } });
+    }
+    leaves.forEach(function (l) { lc.fillStyle = l.c; lc.fillRect(Math.round(l.x), Math.round(l.y), 2, 1); });
+
+    // 도트 해상도 → 화면 (정수배 근사, 부드럽게 하지 않음)
+    ctx.imageSmoothingEnabled = false;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.filter = 'none';
+    ctx.drawImage(low, 0, 0, W, H);
+
+    if (fx) {
+      // 저녁 색감: 위는 보랏빛, 아래는 따뜻하게
+      ctx.globalCompositeOperation = 'multiply';
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#8f86b8'); g.addColorStop(0.55, '#e8c9a8'); g.addColorStop(1, '#a9867a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      // 불빛: 가로등 · 창문 (일렁임) + 떠다니는 불티
+      ctx.globalCompositeOperation = 'lighter';
+      lamps.forEach(function (l, k) { glow((l.x - vx) * P, (l.y - vy - 4) * P, 150 + 10 * Math.sin(s * 7 + k * 2), 'rgba(255,190,110,0.42)'); });
+      windows.forEach(function (w, k) { glow((w.x - vx) * P, (w.y - vy) * P, 70 + 6 * Math.sin(s * 5 + k), 'rgba(255,200,120,0.32)'); });
+      embers.forEach(function (e) { glow(e.x * P, e.y * P, 9, 'rgba(255,220,150,' + (0.35 + 0.35 * Math.sin(s * 3 + e.p)).toFixed(2) + ')'); });
+
+      // 블룸: 밝은 곳이 은은하게 번진다
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.28; ctx.filter = 'blur(14px) brightness(1.15)';
+      ctx.drawImage(world, 0, 0);
+      ctx.filter = 'none'; ctx.globalAlpha = 1;
+
+      // 피사계 심도: 화면 위 · 아래 끝을 흐리게 (HD-2D의 미니어처 느낌)
+      ctx.globalCompositeOperation = 'source-over';
+      dof(0, 0, H * 0.22, true);
+      dof(0, H * 0.82, H * 0.18, false);
+
+      // 가장자리 어둡게
+      var v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
+      v.addColorStop(0, 'rgba(8,10,20,0)'); v.addColorStop(1, 'rgba(8,10,20,0.62)');
+      ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    placeTags(vx, vy, s);
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  function glow(x, y, r, color) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  var dofCanvas = document.createElement('canvas'); dofCanvas.width = W; dofCanvas.height = H;
+  function dof(x, y, h, top) {
+    var d = dofCanvas.getContext('2d');
+    d.clearRect(0, 0, W, H);
+    d.filter = 'blur(3px)'; d.drawImage(world, 0, 0); d.filter = 'none';
+    d.globalCompositeOperation = 'destination-in';
+    var g = d.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(top ? 0 : 1, 'rgba(0,0,0,1)'); g.addColorStop(top ? 1 : 0, 'rgba(0,0,0,0)');
+    d.fillStyle = g; d.fillRect(0, y, W, h);
+    d.globalCompositeOperation = 'source-over';
+    ctx.drawImage(dofCanvas, 0, 0);
+  }
+
+  // 머리 위 이름과 표식, 말 걸기 안내, 설명 꼬리표
+  var tagsEl = document.getElementById('tags'), built = false, nodes = [];
+  function placeTags(vx, vy, s) {
+    if (!built) {
+      actors.forEach(function (a) {
+        var el = document.createElement('div');
+        el.className = 'tag' + (a.me ? ' me' : '') + (a.mark ? ' npc' : '');
+        el.innerHTML = (a.mark ? '<div><span class="mark"><span>' + a.mark + '</span></span></div>' : '') + '<div class="n">' + a.name + '</div><div class="r">' + a.role + '</div>';
+        tagsEl.appendChild(el); nodes.push(el);
+      });
+      var talk = document.createElement('div'); talk.className = 'talk'; talk.id = 'talk';
+      talk.innerHTML = '<span class="key">E</span>마르그리트 · 말 걸기';
+      tagsEl.appendChild(talk);
+      built = true;
+      buildCallouts();
+    }
+    actors.forEach(function (a, k) {
+      nodes[k].style.left = ((a.x - vx) * P) + 'px';
+      nodes[k].style.top = ((a.y - vy - 50) * P) + 'px';
+    });
+    var clerk = actors[1], t = document.getElementById('talk');
+    t.style.left = ((clerk.x - vx) * P) + 'px';
+    t.style.top = ((clerk.y - vy - 82) * P) + 'px';
+  }
+
+  function buildCallouts() {
+    var c = document.getElementById('callouts');
+    var items = [
+      [(724 - 554 + 10) * P, (404 - 138 - 26) * P, '기둥이 핍보다 앞 (Y 정렬) · 핍은 제자리에서 서성인다'],
+      [1400, 250, '불빛이 일렁이고 은은하게 번진다'],
+      [560, 800, '화면 위아래 끝은 살짝 흐리게']
+    ];
+    items.forEach(function (it) {
+      var el = document.createElement('div'); el.className = 'callout';
+      el.style.left = it[0] + 'px'; el.style.top = it[1] + 'px'; el.textContent = it[2];
+      c.appendChild(el);
+    });
+  }
+
+  function press(btn, on) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  document.getElementById('fxToggle').addEventListener('click', function () { fx = !fx; press(this, fx); if (reduce) requestAnimationFrame(frame); });
+  document.getElementById('calloutToggle').addEventListener('click', function () { callouts = !callouts; press(this, callouts); document.getElementById('callouts').hidden = !callouts; });
+})();
+</script>
+</body>
+</html>

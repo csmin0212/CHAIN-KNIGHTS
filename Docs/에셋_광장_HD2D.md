@@ -1,0 +1,175 @@
+# 광장 · 마을 도트 에셋 (HD-2D) — 제작 목록과 프롬프트
+
+> 2026-11-02 결정: 광장 · 마을 · 실내를 **도트로 통일**한다 (목업 `Docs/UI_목업_광장_HD2D.html`).
+> 바닥 · 건물 · 소품 · 사람을 모두 같은 도트 해상도로 맞추고, 저녁 빛 · 번짐 · 흐림 · 움직임은 게임 코드가 얹는다.
+> 그림은 무료 이미지 AI로 직접 만들고, 받은 원본은 `Tools/ArtPipeline`의 정리 도구로 도트 격자에 맞춘다 (아래 5절).
+
+---
+
+## 1. 먼저 정해 둔 규칙 (모든 그림 공통)
+
+**도트 크기**
+- 게임 화면 1920×1080에서 **도트 1칸 = 화면 3px**. 한 화면에 도트 640×360칸이 보인다.
+- **사람**: 32×48칸 (지금 광장 걷기 시트와 같다, 2.5등신).
+- **격자 단위**: 16칸. 바닥 타일은 16×16의 배수, 건물 · 소품 크기도 16의 배수로 맞춘다.
+- **비율 기준**: 문 높이 56~64칸 (사람의 1.2~1.3배), 1층 높이 64칸, 2층 건물 전체 높이 160~208칸.
+
+**시점**
+- **3/4 위에서 내려다본 시점** (16비트 JRPG 마을처럼): 건물은 정면 벽이 보이고 지붕 윗면이 보인다. 원근 없음 (먼 쪽도 같은 크기).
+- 모든 그림이 **같은 각도**여야 한다. 건물 정면은 화면 아래를 본다.
+
+**빛과 그림자**
+- 그림에는 **낮의 고른 빛**만 칠한다. 빛은 왼쪽 위에서. 저녁 색감 · 불빛 · 번짐은 게임이 얹으므로 그림에 넣지 않는다.
+- 그림자는 **바닥에 닿는 부분의 짧은 접지 그림자만** (2~4칸). 길게 늘어진 그림자는 넣지 않는다 (게임이 그린다).
+- 창문은 **불 꺼진 상태** (어두운 남색 유리). 밤 불빛은 게임이 창문 자리에 따로 켠다.
+
+**선과 색**
+- 바깥 윤곽만 한 단계 어두운 같은 계열 색으로 (사람처럼 새까만 외곽선은 아니다). 안쪽은 선 없이 색 면으로.
+- 안티앨리어싱 없음, 흐림 · 그라데이션 없음, 디더링은 아주 조금만.
+- 한 그림에 **32색 이내**. 전체 팔레트는 아래 2절 (정리 도구가 이 팔레트로 맞춘다).
+
+**배경**
+- 건물 · 소품 · 나무: **투명 배경** (AI가 투명을 못 하면 **완전한 마젠타 #FF00FF 단색 배경**으로 받는다. 정리 도구가 지운다).
+- 바닥: 가장자리가 이어지는 **타일 가능한 정사각형** (seamless, tileable).
+
+---
+
+## 2. 팔레트 (브렌 마을)
+
+따뜻한 목조 · 석조 마을. 길드 상징색은 남색 깃발 + 금색 나침반 (지금 그림 지도와 같은 방향).
+
+| 쓰임 | 색 |
+|---|---|
+| 돌바닥 · 석벽 | `#E3C79A` `#C9A877` `#A88458` `#7E5F3E` `#56402B` |
+| 목재 · 들보 | `#B07A48` `#8A5A33` `#663F23` `#432817` |
+| 회벽 | `#F2E6CC` `#DCCBA8` `#B9A585` |
+| 빨간 지붕 | `#D2654A` `#B04A36` `#8A3528` `#5E2219` |
+| 남색 지붕 · 깃발 | `#5E7BB8` `#3F5A94` `#2C3F6E` `#1C2A4C` |
+| 금 장식 | `#F4D67B` `#D9A845` `#A8742F` |
+| 풀 · 잎 | `#B9D46A` `#86B04A` `#5A8A3A` `#3A6230` `#264421` |
+| 꽃 | `#F3EFE6` `#F2B6C6` `#F0D35A` `#C86A9A` |
+| 물 | `#9FE1F7` `#5FB2D6` `#3A7FB0` `#24507A` |
+| 어둠 · 외곽 | `#221C1E` `#3A2F33` |
+
+---
+
+## 3. 프롬프트 쓰는 법
+
+모든 프롬프트는 **[공통 스타일] + [그림 하나의 내용]** 으로 붙여 쓴다. 영어로 넣는 편이 결과가 고르다.
+
+**공통 스타일 (매번 맨 앞에 붙인다)**
+```
+16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),
+crisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,
+warm medieval European village, timber and stone, soft even daylight from the upper left,
+only a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),
+clean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark
+```
+
+**빼 달라고 할 것 (지원하면 negative에, 아니면 문장 끝에 "without ...")**
+```
+perspective, isometric diamond grid, photo, 3d render, painting, soft shading, glow, bloom,
+night lighting, people, characters, text, signature, frame, border, cropped, blurry
+```
+
+**같은 결로 뽑는 요령**
+1. **길드 홀(4-1)을 가장 먼저** 만든다. 마음에 드는 한 장이 나오면 그 그림을 **참고 이미지(스타일 레퍼런스)** 로 붙여서 나머지를 만든다.
+2. 한 번에 한 물체만. 여러 물체를 한 장에 그리게 하면 크기와 각도가 제각각이 된다.
+3. 크기는 신경 쓰지 않아도 된다 (AI는 숫자를 잘 못 지킨다). 정리 도구가 표의 크기로 맞춘다. 대신 **비율**(가로가 넓은지, 키가 큰지)은 문장으로 말해 준다.
+4. 바닥 타일은 "seamless tileable texture, top-down, square" 를 꼭 넣는다.
+
+---
+
+## 4. 만들 것 (우선순위 순서)
+
+파일은 `Assets/Resources/Art/Town/` 아래에 넣는다. 크기는 **도트 칸 수** (정리 도구가 맞춘다).
+상태: 필요 → 제작 중 → 완료.
+
+### 4-1. 광장 핵심 — 이것만 있어도 광장이 선다 (1순위)
+
+| # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 (공통 스타일 뒤에 붙인다) | 상태 |
+|---:|---|---|---|---|---|
+| 1 | 모험가 길드 홀 | 320×256 | `Town/bld_guild_hall.png` | `a large two-story adventurers' guild hall, timber frame over stone base, steep red tile roof with a central gable holding a big golden compass emblem, wide double wooden arched doors at the center bottom, stone steps in front, two tall navy blue banners with a gold compass on each side of the door, flower boxes under the windows, wider than tall, transparent background` | 필요 |
+| 2 | 돌바닥 (광장) | 64×64 타일 | `Town/ground_cobble.png` | `seamless tileable texture, top-down, square, warm sandstone cobblestone plaza paving, rounded stones of mixed size, thin dark grout lines, a few mossy gaps` | 필요 |
+| 3 | 나침반 바닥 무늬 | 192×112 | `Town/decal_compass.png` | `a circular compass rose mosaic set into stone paving, seen from a 3/4 top-down angle so the circle looks slightly flattened, gold and dark stone inlay, eight-pointed star, transparent background around the circle` | 필요 |
+| 4 | 가로등 | 16×80 | `Town/prop_lamppost.png` | `a single tall black iron street lamp post with a small glass lantern on top, thin and tall, unlit, transparent background` | 필요 |
+| 5 | 여관 | 224×208 | `Town/bld_inn.png` | `a cozy two-story village inn, timber frame and white plaster walls, dark blue slate roof with two chimneys, a hanging wooden sign with a bed icon (no letters), an orange striped awning over a small outdoor terrace with two round tables, door at the bottom center, transparent background` | 필요 |
+| 6 | 보급소 (길드 상점) | 192×176 | `Town/bld_supply.png` | `a small guild supply shop, stone ground floor and timber upper floor, red roof, a wide shop window, wooden crates and a treasure-chest sign above the door (no letters), transparent background` | 필요 |
+| 7 | 시장 노점 3종 | 64×64 ×3 | `Town/prop_stall_{red,blue,green}.png` | `a small wooden market stall with a striped cloth canopy in {red and cream / blue and white / green and yellow}, baskets of fruit and pots on the counter, transparent background` | 필요 |
+| 8 | 나무 | 96×128 | `Town/prop_tree_round.png` | `a round leafy deciduous tree with a short trunk, dense green canopy with lighter highlights on the upper left, transparent background` | 필요 |
+| 9 | 벤치 · 화분 · 통 · 상자 | 48×32 · 16×24 · 16×24 · 16×16 | `Town/prop_bench.png`, `prop_flowerpot.png`, `prop_barrel.png`, `prop_crate.png` | (하나씩) `a wooden park bench with iron legs` / `a terracotta flower pot with white and pink flowers` / `a wooden barrel with iron bands` / `a small wooden crate` + `, transparent background` | 필요 |
+| 10 | 우물 | 64×64 | `Town/prop_well.png` | `a round stone village well with a small blue slate roof on two wooden posts and a hanging bucket, transparent background` | 필요 |
+
+### 4-2. 마을 나머지 (2순위)
+
+| # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 | 상태 |
+|---:|---|---|---|---|---|
+| 11 | 집 3종 | 160×160 ×3 | `Town/bld_house_{a,b,c}.png` | `a small two-story village house, {timber frame with white plaster and red roof / stone walls with blue slate roof and a chimney / narrow tall house with a dark wood front and red roof and flower boxes}, door at the bottom, transparent background` | 필요 |
+| 12 | 대장간 | 192×176 | `Town/bld_smithy.png` | `a village blacksmith workshop, stone walls, open front with an anvil and a glowing-free cold forge, dark roof with a wide chimney, tools hanging on the wall, transparent background` | 필요 |
+| 13 | 성문 | 256×192 | `Town/bld_gate.png` | `a town gate in a stone wall, rounded arch opening wide enough for a cart, two small towers with blue conical roofs, navy banners with a gold compass, transparent background` | 필요 |
+| 14 | 길 · 풀 · 꽃밭 바닥 | 64×64 타일 ×4 | `Town/ground_{dirt,grass,grass_flowers,path_edge}.png` | `seamless tileable texture, top-down, square, {packed dirt road with small pebbles / short green grass with subtle tufts / green grass with scattered tiny white and yellow flowers / cobblestone path edge blending into grass}` | 필요 |
+| 15 | 돌계단 · 낮은 돌담 | 64×32 · 64×24 | `Town/prop_stairs.png`, `prop_wall_low.png` | `short wide stone stairs, three steps, seen from the front` / `a low stone garden wall segment that can repeat left to right` + `, transparent background` | 필요 |
+| 16 | 덤불 · 작은 나무 | 32×32 · 64×96 | `Town/prop_bush.png`, `prop_tree_small.png` | `a round green bush` / `a slim young tree` + `, transparent background` | 필요 |
+| 17 | 울타리 · 표지판 · 깃발 기둥 | 48×24 · 24×40 · 16×80 | `Town/prop_fence.png`, `prop_signpost.png`, `prop_banner_pole.png` | `a short wooden picket fence segment` / `a wooden direction signpost with two blank arrows (no letters)` / `a tall pole with a navy banner and gold compass` + `, transparent background` | 필요 |
+| 18 | 의뢰 게시판 | 64×64 | `Town/prop_quest_board.png` | `a wooden notice board on two legs with a small roof, several pinned paper notes (no readable text), transparent background` | 필요 |
+| 19 | 분수 (선택) | 96×80 | `Town/prop_fountain.png` | `a small round stone fountain with a basin, water shown as light blue pixel ripples, transparent background` | 필요 |
+
+### 4-3. 길드 홀 실내 (3순위)
+
+실내는 바닥 위에 벽 · 가구를 따로 놓는다. 시점과 빛은 바깥과 같다. 실내 벽은 **뒷벽만** (앞쪽 벽은 그리지 않는다, 무대처럼).
+
+| # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 | 상태 |
+|---:|---|---|---|---|---|
+| 20 | 나무 마루 · 돌 바닥 · 카펫 | 64×64 타일 ×2, 96×64 | `Town/in_floor_wood.png`, `in_floor_stone.png`, `in_carpet.png` | `seamless tileable texture, top-down, square, {warm wooden plank floor / grey-beige stone tile floor}` / `a rectangular navy rug with a gold compass border pattern, transparent background` | 필요 |
+| 21 | 뒷벽 | 256×96 (가로로 이어짐) | `Town/in_wall_back.png` | `an interior back wall of a medieval guild hall, timber beams over cream plaster, one arched window with dark glass, a hanging navy banner with a gold compass, wall can repeat left to right, seen from the front` | 필요 |
+| 22 | 접수대 | 128×64 | `Town/in_desk.png` | `a long wooden reception counter with ledgers, a quill and a small brass bell on top, front panel with a carved compass, transparent background` | 필요 |
+| 23 | 게시판(벽걸이) · 책장 · 벽난로 | 96×64 · 64×80 · 80×80 | `Town/in_board.png`, `in_bookshelf.png`, `in_fireplace.png` | `a large wall-mounted quest board covered in pinned paper notes (no readable text)` / `a tall wooden bookshelf full of books and scrolls` / `a stone fireplace with a cold hearth (no fire)` + `, transparent background` | 필요 |
+| 24 | 탁자 · 의자 · 계단 · 화분 · 샹들리에 | 64×48 · 16×24 · 64×80 · 16×32 · 64×48 | `Town/in_table.png`, `in_chair.png`, `in_stairs.png`, `in_plant.png`, `in_chandelier.png` | (하나씩) `a round wooden tavern table` / `a wooden chair` / `a wooden staircase going up to the left` / `a tall potted plant` / `an iron ring chandelier with candles (unlit)` + `, transparent background` | 필요 |
+
+### 4-4. 성문 밖 들판 (4순위)
+
+| # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 | 상태 |
+|---:|---|---|---|---|---|
+| 25 | 들판 바닥 · 큰 바위 · 구골 동상 | 64×64 타일, 64×48, 64×96 | `Town/ground_meadow.png`, `field_rock.png`, `field_golem_statue.png` | `seamless tileable texture, top-down, square, wild meadow grass with darker patches` / `a large mossy boulder` / `a weathered stone statue of a round rock creature with one big eye, on a small pedestal` + `, transparent background` | 필요 |
+| 26 | 숲 가장자리 나무 · 나무 다리 | 128×160 · 96×48 | `Town/field_tree_tall.png`, `field_bridge.png` | `a tall dark green pine tree` / `a short wooden plank bridge seen from above` + `, transparent background` | 필요 |
+
+### 4-5. 사람 (이미 있음)
+
+- 걷기 · 달리기 시트는 그대로 쓴다 (`Lobby/lobby_sprite_*.png`, 32×48 프레임, `Docs/에셋_목록.md` 9 · 10절 규격).
+- 마을이 다 만들어진 뒤, 사람이 배경보다 너무 진하거나 흐려 보이면 그때 팔레트만 맞춘다.
+
+**합계**: 1순위 10항목 (그림 14장) · 2순위 9항목 (19장) · 실내 5항목 (13장) · 들판 2항목 (5장).
+
+---
+
+## 5. 받은 그림 넣는 법
+
+1. 원본을 아무 이름으로 `Docs/Art/Town_raw/` 에 넣는다 (커밋하지 않아도 된다).
+2. 정리 도구가 하는 일 (`Tools/ArtPipeline/pixelize_town.py`, 만들 예정):
+   - 마젠타 · 흰 배경을 투명으로 지운다.
+   - 그림이 실제로 쓰는 픽셀 크기를 찾아 **표의 도트 크기로 최근접 축소**한다 (흐려지지 않게).
+   - 2절 팔레트로 색을 맞추고, 반투명 픽셀을 없앤다.
+   - 바닥 타일은 가장자리가 이어지는지 검사한다.
+   - `Assets/Resources/Art/Town/<파일 이름>` 으로 내보내고, 결과를 한 장에 모아 보여 준다.
+3. 게임은 파일 이름으로 찾는다. 없는 그림은 지금 지도 그림을 그대로 쓴다.
+
+**받을 때 확인**
+- [ ] 시점이 길드 홀과 같은가 (정면 벽 + 지붕 윗면, 원근 없음)
+- [ ] 문 높이가 사람의 1.2~1.3배인가 (정리 후 56~64칸)
+- [ ] 긴 그림자 · 불 켜진 창 · 밤 색감이 없는가
+- [ ] 글자가 없는가 (간판은 그림 기호만)
+- [ ] 바닥 타일을 2×2로 붙였을 때 이음매가 안 보이는가
+
+---
+
+## 6. 참고 (사서 쓰는 경우)
+
+직접 만들지 않고 살 수도 있다. 2026-11-02에 라이선스를 읽어 보았다.
+
+| 묶음 | 링크 | 메모 |
+|---|---|---|
+| Time Elements · Hometown | https://finalbossblues.itch.io/elements-hometown-tileset | 16px, 마을 바깥 + 실내 + 애니메이션. 작가 댓글로 상업 · 다른 엔진 가능. 라이선스 본문은 압축 안에서 확인 필요 |
+| Pixel Art Top Down · Basic | https://cainos.itch.io/pixel-art-top-down-basic | 32px 무료, 상업 가능. 건물 · 실내 없음 |
+| Mana Seed (라이선스) | https://selieltheshaper.weebly.com/user-license.html | **AI 그림과 같은 프로젝트에서 쓰면 안 된다** → 이 프로젝트에는 못 씀 |
+
+사서 쓰는 묶음과 AI로 만든 그림을 섞으면 결이 달라 보인다. 한쪽으로 정한다.
