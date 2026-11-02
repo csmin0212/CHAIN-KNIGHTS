@@ -1,0 +1,494 @@
+{
+  "date": "2026-11-02",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "name": "prop_lamppost",
+      "size": [
+        16,
+        80
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na single tall black iron street lamp post with a small glass lantern on top, thin and tall, unlit, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 16x80 pixel sprite. very narrow silhouette, width:height1:5; sturdy small square16px foot, iron shaft2-3px, lantern about10px wide; intended80px tall next to48px person. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_lamppost_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-48644572-cdcf-48c2-a896-b5aae76d3165.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "revision_prompt": "Image1 is the approved guild hall STYLE reference. Image2 is the lamp EDIT TARGET. Keep lamp height, thin shaft, material, design and unlit lantern unchanged. WIDEN only the lantern head and bottom pedestal by about35 percent, making overall opaque silhouette width:height EXACTLY1:5 instead of current1:6.7. Native game sprite intended16x80. Give the plinth a broad16px footprint and lantern12-14px width; shaft remains2px. Preserve top-down3/4 frontal camera, crisp16-bit JRPG pixel clusters, upper-left neutral daylight, no glow, transparent background. Single lamp only; do not draw guild building. No text.",
+      "original_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-fd36ad37-9b53-46a1-9bbe-1b90e72941b5.png",
+      "sha256": "e07f420bac9b6335e58a879a9fd57ed06427edfd029d82c029658ad515c9035f",
+      "source_sha256": "dba14423df918a5d1f97c6d8b2b987a276c5e3366e34b699386c4c43d442b697",
+      "intake": {
+        "no": 4,
+        "name": "prop_lamppost",
+        "raw": "Docs/Art/Town_raw/prop_lamppost_source.png",
+        "raw_stamp": [
+          1793586614,
+          314640
+        ],
+        "size": [
+          16,
+          80
+        ],
+        "content": [
+          14,
+          80
+        ],
+        "background": "투명",
+        "src_px_per_dot": 20.19,
+        "colors": 13,
+        "cleaned": 61,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_tree_round",
+      "size": [
+        96,
+        128
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na round leafy deciduous tree with a short trunk, dense green canopy with lighter highlights on the upper left, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 96x128 pixel sprite. width:height3:4, round leafy crown over short clearly visible trunk, chunky large foliage clusters and restrained detail. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_tree_round_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-336c360c-24b9-4d7d-96fb-2f002742622c.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "revision_prompt": "Image1 is approved guild hall STYLE reference. Image2 is tree EDIT TARGET. Correct silhouette proportions: make foliage crown about25 percent TALLER with unchanged width, and expose a little more trunk below crown. Overall opaque tree silhouette width:height must be3:4 for native96x128. Crown should be roughly96px wide by96px tall, visible trunk and roots32px tall. Currently crown is too flattened and total tree is almost square. Keep round deciduous-tree identity, chunky pixel leaf clusters, greens, bark and upper-left neutral daylight. No long shadow or background patch. Match guild's crisp16-bit JRPG pixel art, no gradients or blur, genuine transparent background. Single tree only, do not draw building or people.",
+      "original_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-540b5ec3-2d72-4b23-a61f-786eab7360cf.png",
+      "sha256": "7b821a5e39559d1f8e7935c2f865ef14de609c2af36777608cdd9a1e25189ca8",
+      "source_sha256": "7a3fcd5407f73a9b62c5f2a4e07ed8792079dc5d509714c5e76890014fed1c2d",
+      "intake": {
+        "no": 8,
+        "name": "prop_tree_round",
+        "raw": "Docs/Art/Town_raw/prop_tree_round_source.png",
+        "raw_stamp": [
+          1793586710,
+          1153642
+        ],
+        "size": [
+          96,
+          128
+        ],
+        "content": [
+          96,
+          122
+        ],
+        "background": "투명",
+        "src_px_per_dot": 11.06,
+        "colors": 17,
+        "cleaned": 238,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_stall_red",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small wooden market stall with a striped cloth canopy in red and cream, baskets of fruit and pots on the counter, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 64x64 pixel sprite. square overall silhouette, small simple stall, front counter at native24px high for48px characters. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_stall_red_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-c44f51cf-327b-4b04-8446-f869b3d427c7.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "sha256": "7ca3603f965e2718fafe2804ce4a1e84a109030f11511bb7f72deef4285bc3f6",
+      "source_sha256": "c5fa1e51ff74205cee2e625fce0b94ff088efd059cffcf7f3a31c6a616288e23",
+      "intake": {
+        "no": 7,
+        "name": "prop_stall_red",
+        "raw": "Docs/Art/Town_raw/prop_stall_red_source.png",
+        "raw_stamp": [
+          1793586814,
+          940239
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "content": [
+          64,
+          59
+        ],
+        "background": "투명",
+        "src_px_per_dot": 15.31,
+        "colors": 26,
+        "cleaned": 199,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_stall_blue",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small wooden market stall with a striped cloth canopy in blue and white, baskets of fruit and pots on the counter, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 64x64 pixel sprite. square overall silhouette, small simple stall, front counter at native24px high for48px characters. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_stall_blue_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-77f8820c-e709-45df-b00a-cab92616c8ad.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "sha256": "ee6cb3fabfb7ef468ea4f421c2fd77b226b7921b924782d48422959485b6f8f1",
+      "source_sha256": "bc3461ce11d5c18585da566c2fff87d1a904e4167a24ca4539a94d120cd14c8d",
+      "intake": {
+        "no": 7,
+        "name": "prop_stall_blue",
+        "raw": "Docs/Art/Town_raw/prop_stall_blue_source.png",
+        "raw_stamp": [
+          1793586914,
+          1145605
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "content": [
+          64,
+          56
+        ],
+        "background": "투명",
+        "src_px_per_dot": 17.3,
+        "colors": 27,
+        "cleaned": 154,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_stall_green",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small wooden market stall with a striped cloth canopy in green and yellow, baskets of fruit and pots on the counter, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 64x64 pixel sprite. square overall silhouette, small simple stall, front counter at native24px high for48px characters. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_stall_green_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-ef53dce3-9609-4b10-9b5f-2f0d272f5ff2.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "sha256": "fb7ff63927025b5bb6676099121ecde95c0d32b381087627b5db32877a7c21ad",
+      "source_sha256": "00326aecde034532c702a6cf83d7f6b6ac7173b99efec0a43b4ad0fb3b13d185",
+      "intake": {
+        "no": 7,
+        "name": "prop_stall_green",
+        "raw": "Docs/Art/Town_raw/prop_stall_green_source.png",
+        "raw_stamp": [
+          1793587043,
+          954258
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "content": [
+          64,
+          59
+        ],
+        "background": "투명",
+        "src_px_per_dot": 15.61,
+        "colors": 29,
+        "cleaned": 222,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "bld_inn",
+      "size": [
+        224,
+        208
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na cozy two-story village inn, timber frame and white plaster walls, dark blue slate roof with two chimneys, a hanging wooden sign with a bed icon (no letters), an orange striped awning over a small outdoor terrace with two round tables, door at the bottom center, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 224x208 pixel sprite. overall silhouette only slightly wider than tall, width:height224:208; single entrance opening56-64 native pixels tall, two-story village-scale building; include terrace as part of single inn asset, no separate disconnected props. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base. CRITICAL entrance opening height60 native pixels is about29% of208px building height; ground floor wall height64px. Keep roof proportion moderate so entrance does not become tiny. Native upper facade64px, lower facade64px, roof70px. Front-facing door must be large and obvious.",
+      "source": "Docs/Art/Town_raw/bld_inn_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-4906e04a-cf27-4d7e-bc7d-12d4b02a8555.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "revision_prompt": "Image1 approved guild hall: STYLE reference. Image2 inn: EDIT TARGET. Correct the proportions of the ENTIRE inn: make facade15% NARROWER at same total height, and make central wooden door opening35% TALLER by raising the arch while keeping the threshold at same level. Building native224x208, entrance opening must be60px tall or29% total silhouette height. Reduce upper facade/roof height if needed to make room. Preserve blue roof with two chimneys, cream timber walls, orange terrace awning and2tables, bed-icon sign. CRITICAL turn both lanterns OFF: replace yellow/orange bright glass with DARK NAVY glass, no emitted light. All windows unlit. Same front-facing orthographic3/4 topdown, pixel art clusters, neutral daylight, transparent background. Single inn, no text or people.",
+      "original_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-d571e163-f880-4e49-a01f-6d7bd97643da.png",
+      "final_prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na cozy two-story village inn, timber frame and white plaster walls, dark blue slate roof with two chimneys, a hanging wooden sign with a bed icon (no letters), an orange striped awning over a small outdoor terrace with two round tables, door at the bottom center, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 224x208 pixel sprite. overall silhouette only slightly wider than tall, width:height224:208; single entrance opening56-64 native pixels tall, two-story village-scale building; include terrace as part of single inn asset, no separate disconnected props. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base. CRITICAL entrance opening height60 native pixels is about29% of208px building height; ground floor wall height64px. Keep roof proportion moderate so entrance does not become tiny. Native upper facade64px, lower facade64px, roof70px. Front-facing door must be large and obvious.\nInput1: guild hall is STYLE ONLY, do NOT copy its building geometry or huge roof. Input2: colored BLOCKOUT is the mandatory PROPORTION/PLACEMENT GUIDE. Render the simple blockout as a polished pixel-art inn using guild materials. Keep its large door, lower floor, upper floor and moderate roof heights. EXACTLY two stories, only two main upper windows. No dormer rows or extra floor. Door top reaches the lower-floor ceiling and door height is60/208 of building. Slate-blue roof with two chimneys, small bed-symbol hanging sign, orange striped awning and two tiny round terrace tables on right. All lamps and windows UNLIT dark navy. Entire inn incl sign compact near-square silhouette224x208. Treat blockout as geometry only, no labels or flat draft shapes in final. Genuine transparent background.",
+      "geometry_reference": "Docs/Art/Town_raw/layout_guides/bld_inn_proportions.png",
+      "sha256": "aa165d1e23c92f432861ffd42e8958366d4295422d1286e3fb04303a9a222709",
+      "source_sha256": "ccd65d6a86f990b9d485184b853e7baf4a85e68ba77309d8d5fdb6afaa6c85a0",
+      "intake": {
+        "no": 5,
+        "name": "bld_inn",
+        "raw": "Docs/Art/Town_raw/bld_inn_source.png",
+        "raw_stamp": [
+          1793587602,
+          1647361
+        ],
+        "size": [
+          224,
+          208
+        ],
+        "content": [
+          224,
+          196
+        ],
+        "background": "투명",
+        "src_px_per_dot": 5.41,
+        "colors": 31,
+        "cleaned": 1110,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "bld_supply",
+      "size": [
+        192,
+        176
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small guild supply shop, stone ground floor and timber upper floor, red roof, a wide shop window, wooden crates and a treasure-chest sign above the door (no letters), transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 192x176 pixel sprite. overall silhouette slightly wider than tall, width:height192:176, clear entrance opening56-64 native pixels tall; compact readable building. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base. CRITICAL door opening must occupy34% of entire176px building height,60px native, with threshold at base. Lower facade64px, upper facade56px, roof48px. Simple compact shop, avoid enormous roof or tiny entrance. No lanterns, no lit signs.",
+      "source": "Docs/Art/Town_raw/bld_supply_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-e0c5df91-f0e5-48b9-a65b-00a913d57ea4.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "final_prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small guild supply shop, stone ground floor and timber upper floor, red roof, a wide shop window, wooden crates and a treasure-chest sign above the door (no letters), transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 192x176 pixel sprite. overall silhouette slightly wider than tall, width:height192:176, clear entrance opening56-64 native pixels tall; compact readable building. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base. CRITICAL door opening must occupy34% of entire176px building height,60px native, with threshold at base. Lower facade64px, upper facade56px, roof48px. Simple compact shop, avoid enormous roof or tiny entrance. No lanterns, no lit signs.\nImage1 guild hall is STYLE ONLY, do not copy its large roof or geometry. Image2 BLOCKOUT is mandatory GEOMETRY: match roof48px, upper story60px, lower story60px, entrance arch opening60px. Exactly TWO stories, only two upper windows; compact facade, broad ground-floor shop window on left, chest-symbol sign upper center above LARGE doorway, crates right. Door height about one third of total silhouette, not tiny. Use roof tile planes visible from3/4 topdown while keeping front facade horizontal and square. No extra dormer row, no lanterns, no lit windows. Render blockout as finished detailed pixel art matching guild materials, not draft shapes. Transparent background.",
+      "original_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-7d76ee6f-9f1b-43fa-b1d4-2cae4191ce70.png",
+      "geometry_reference": "Docs/Art/Town_raw/layout_guides/bld_supply_proportions.png",
+      "sha256": "7d1f7bde97ce6f70f9da6b893f4046764c9fe6fe741b2efdc9bc4d3aef04a351",
+      "source_sha256": "374c8e6d453b4e5a63818a111e8e43a036e28a50bc89b7b9d9c82b4d7624840f",
+      "intake": {
+        "no": 6,
+        "name": "bld_supply",
+        "raw": "Docs/Art/Town_raw/bld_supply_source.png",
+        "raw_stamp": [
+          1793587712,
+          1653982
+        ],
+        "size": [
+          192,
+          176
+        ],
+        "content": [
+          192,
+          152
+        ],
+        "background": "투명",
+        "src_px_per_dot": 6.47,
+        "colors": 31,
+        "cleaned": 1277,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "decal_compass",
+      "size": [
+        192,
+        112
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na circular compass rose mosaic set into stone paving, seen from a 3/4 top-down angle so the circle looks slightly flattened, gold and dark stone inlay, eight-pointed star, transparent background around the circle\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 192x112 pixel sprite. flat horizontal ellipse width:height12:7; ground decal with absolutely NO raised pedestal or vertical front face, no text or cardinal letters; clear eight-pointed gold star with dark sandstone ring. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/decal_compass_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-112ad97a-df27-4eee-a6d6-a5cec3eedc6b.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "sha256": "033d1627b2edc26abd324606434c28391f0f0e8e28198b291c8a4efd23fa2ea5",
+      "source_sha256": "7cec35ad7de1e4b706e6848fd9d88b2520ceacdb2f519498de102070ecdfd25d",
+      "intake": {
+        "no": 3,
+        "name": "decal_compass",
+        "raw": "Docs/Art/Town_raw/decal_compass_source.png",
+        "raw_stamp": [
+          1793587904,
+          979350
+        ],
+        "size": [
+          192,
+          112
+        ],
+        "content": [
+          176,
+          112
+        ],
+        "background": "투명",
+        "src_px_per_dot": 6.79,
+        "colors": 18,
+        "cleaned": 247,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_well",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na round stone village well with a small blue slate roof on two wooden posts and a hanging bucket, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 64x64 pixel sprite. overall square silhouette; top-down3/4 front-facing, stone basin bottom plus roof upper planes visible, no surrounding ground. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_well_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0470f9df-e301-4e31-90ee-c1c6018e1615.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "final_prompt": "Image1 is approved guild hall STYLE reference, Image2 is the single-object EDIT TARGET. Make well silhouette COMPACT AND SQUARE, native64x64. REDUCE total vertical height25% by lowering the roof assembly toward the basin and shortening wooden posts; keep stone basin width, round shape and volume unchanged. Roof should be broad, wider than tall, with blue slate top plane visible. Overall opaque width:height near1:1, not narrow1:1.4. Keep hanging bucket, two posts and round stone rim; no extra base patch or objects. Shorten tall roof finials if needed. Preserve exact materials and palette, crisp16-bit JRPG pixel art, orthographic3/4 top-down front-facing view, neutral daylight. Genuine transparent background, no colored halo, no blur or glow, no ground patch, no long shadow, no text, no people. Do not draw guild hall.",
+      "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-ae3f9322-391c-4aac-ae84-266c7c7310c6.png",
+      "sha256": "8165307c922c00a1200700d77dfc6fab3b1059d120ba1e3fb6ab90c4445b889e",
+      "source_sha256": "c376af4f835d7134ef1717c7f0aa28813efd806daad4f88b22bd862507a254e6",
+      "intake": {
+        "no": 10,
+        "name": "prop_well",
+        "raw": "Docs/Art/Town_raw/prop_well_source.png",
+        "raw_stamp": [
+          1793592329,
+          783529
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "content": [
+          57,
+          64
+        ],
+        "background": "투명",
+        "src_px_per_dot": 14.03,
+        "colors": 32,
+        "cleaned": 195,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_bench",
+      "size": [
+        48,
+        32
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na wooden park bench with iron legs, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 48x32 pixel sprite. width:height3:2, horizontal front-facing bench, visible narrow seat top, correct four supports; no lawn. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_bench_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-b3ae4940-f06f-48d3-a97e-d243bd568f7a.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "final_prompt": "Image1 is approved guild hall STYLE reference, Image2 is the single-object EDIT TARGET. Make this a compact TWO-SEAT bench: SHORTEN horizontal width by25% while keeping total height, seat height and leg height unchanged. Overall opaque silhouette must be3:2 width:height for native48x32, instead of long narrow current bench. Keep backrest, seat top surface visible and iron armrests. Remove diffuse colored halo outside bench; exterior alpha0. Preserve exact materials and palette, crisp16-bit JRPG pixel art, orthographic3/4 top-down front-facing view, neutral daylight. Genuine transparent background, no colored halo, no blur or glow, no ground patch, no long shadow, no text, no people. Do not draw guild hall.",
+      "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-2d98d953-2da6-448b-bd5f-bbcb6c80b974.png",
+      "sha256": "bdba3ebfae6c4d9f9454632b3181fbceb767a5900d84da3bd00af3eee59c0237",
+      "source_sha256": "96100239bf69ec19e177f42ac06537117c6b2166979c4c300aae02a161fcc4c2",
+      "intake": {
+        "no": 9,
+        "name": "prop_bench",
+        "raw": "Docs/Art/Town_raw/prop_bench_source.png",
+        "raw_stamp": [
+          1793592148,
+          1046554
+        ],
+        "size": [
+          48,
+          32
+        ],
+        "content": [
+          47,
+          32
+        ],
+        "background": "투명",
+        "src_px_per_dot": 21.97,
+        "colors": 16,
+        "cleaned": 108,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_flowerpot",
+      "size": [
+        16,
+        24
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na terracotta flower pot with white and pink flowers, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 16x24 pixel sprite. width:height2:3; tiny compact sprite, few large simple white and pink flower clusters, plain pot, avoid scattered petals. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_flowerpot_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-dd82198a-1a13-41f1-8177-1b1464be1c2f.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "final_prompt": "Image1 is approved guild hall STYLE reference, Image2 is the single-object EDIT TARGET. NARROW the flower bouquet/foliage width by25% while keeping flower height, pot height and pot body unchanged. Keep flowers upright with a few visible taller stems, compact white and pink blooms above terracotta pot. Overall opaque plant silhouette width:height must be2:3 for native16x24, instead of current squat wide1:1.2. Do not add more flowers or spread sideways. Remove colored halo outside object; exterior alpha0. Preserve exact materials and palette, crisp16-bit JRPG pixel art, orthographic3/4 top-down front-facing view, neutral daylight. Genuine transparent background, no colored halo, no blur or glow, no ground patch, no long shadow, no text, no people. Do not draw guild hall.",
+      "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-6dd07ea2-ebea-4a45-82ab-b3fe359b4874.png",
+      "sha256": "5b573725bb19274b661c118dd906d365ce7ba5dc991646cbbedaae090cd7d59a",
+      "source_sha256": "100293e5d09dfb3d59d073cf3b735b1c8f297cb5c67fb26f7490a89aa6e8d7eb",
+      "intake": {
+        "no": 9,
+        "name": "prop_flowerpot",
+        "raw": "Docs/Art/Town_raw/prop_flowerpot_source.png",
+        "raw_stamp": [
+          1793592225,
+          990971
+        ],
+        "size": [
+          16,
+          24
+        ],
+        "content": [
+          15,
+          24
+        ],
+        "background": "투명",
+        "src_px_per_dot": 39.12,
+        "colors": 12,
+        "cleaned": 28,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_barrel",
+      "size": [
+        16,
+        24
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na wooden barrel with iron bands, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 16x24 pixel sprite. width:height2:3; upright single closed barrel, slightly visible elliptical top lid, only two dark iron bands, no tap, no extra barrel. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_barrel_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-3d67a112-e589-4f49-a686-8a2b0005b1c5.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "sha256": "19c8f6f4d0f68dae8a72f284163ea093aac8386b0aa30b0c6a636b6ceec79a55",
+      "source_sha256": "3f86c72457e5142803368feb37d5b2b8823486f6a1a8f4d9082419ac1a65e9d0",
+      "intake": {
+        "no": 9,
+        "name": "prop_barrel",
+        "raw": "Docs/Art/Town_raw/prop_barrel_source.png",
+        "raw_stamp": [
+          1793588629,
+          932074
+        ],
+        "size": [
+          16,
+          24
+        ],
+        "content": [
+          16,
+          23
+        ],
+        "background": "투명",
+        "src_px_per_dot": 34.48,
+        "colors": 15,
+        "cleaned": 29,
+        "seam": {},
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_crate",
+      "size": [
+        16,
+        16
+      ],
+      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\na small wooden crate, transparent background\n\nReference image role: STYLE AND PALETTE ONLY, the approved pixel-art guild hall. Draw ONLY the single requested object, NOT the guild hall. Match its crisp hand-pixelated JRPG clusters, materials and hue relationships. Neutral daylight; no glow, no night cast, unlit windows and lanterns.\nProduction scale: native 16x16 pixel sprite. square overall silhouette; single closed plain wooden crate, front-facing3/4 view, top face visible with no rotated isometric diamond, simple planks and cross brace. Draw as a clean integer-upscaled low-resolution sprite, not a high-resolution detailed painting; no antialiasing, no gradients, max32 colors. Fill the object silhouette at that aspect ratio with all extremities visible and ample transparent margin. Genuine transparent background, no scene, no people, no readable text, no watermark, no white or checkerboard background baked in. Front facade faces screen bottom, orthographic3/4 top-down, no perspective convergence or isometric rotation. Only tiny contact shadow2-4 native pixels at base.",
+      "source": "Docs/Art/Town_raw/prop_crate_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-b6afa0fe-a7f1-4c4a-9be1-7950284a2c3d.png",
+      "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "sha256": "9e52befee1888b665d69a80fd81b95ef7f2ca3fbd2a9ad7cb0f9c3184a683551",
+      "source_sha256": "15572911187d81720aeee908bb62f53b295cb920c755c7619f41e39089b1cb2f",
+      "intake": {
+        "no": 9,
+        "name": "prop_crate",
+        "raw": "Docs/Art/Town_raw/prop_crate_source.png",
+        "raw_stamp": [
+          1793591960,
+          467886
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "content": [
+          14,
+          16
+        ],
+        "background": "투명",
+        "src_px_per_dot": 42.25,
+        "colors": 8,
+        "cleaned": 30,
+        "seam": {},
+        "notes": []
+      }
+    }
+  ],
+  "status": "delivered",
+  "scope": "Remaining thirteen priority-one HD-2D Town assets",
+  "total_priority_one": 15
+}

@@ -1,0 +1,301 @@
+[
+ {
+  "no": 3,
+  "name": "decal_compass",
+  "raw": "Docs/Art/Town_raw/decal_compass_source.png",
+  "raw_stamp": [
+   1793587904,
+   979350
+  ],
+  "size": [
+   192,
+   112
+  ],
+  "content": [
+   176,
+   112
+  ],
+  "background": "투명",
+  "src_px_per_dot": 6.79,
+  "colors": 18,
+  "cleaned": 247,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 4,
+  "name": "prop_lamppost",
+  "raw": "Docs/Art/Town_raw/prop_lamppost_source.png",
+  "raw_stamp": [
+   1793586614,
+   314640
+  ],
+  "size": [
+   16,
+   80
+  ],
+  "content": [
+   14,
+   80
+  ],
+  "background": "투명",
+  "src_px_per_dot": 20.19,
+  "colors": 13,
+  "cleaned": 61,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 5,
+  "name": "bld_inn",
+  "raw": "Docs/Art/Town_raw/bld_inn_source.png",
+  "raw_stamp": [
+   1793587602,
+   1647361
+  ],
+  "size": [
+   224,
+   208
+  ],
+  "content": [
+   224,
+   196
+  ],
+  "background": "투명",
+  "src_px_per_dot": 5.41,
+  "colors": 31,
+  "cleaned": 1110,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 6,
+  "name": "bld_supply",
+  "raw": "Docs/Art/Town_raw/bld_supply_source.png",
+  "raw_stamp": [
+   1793587712,
+   1653982
+  ],
+  "size": [
+   192,
+   176
+  ],
+  "content": [
+   192,
+   152
+  ],
+  "background": "투명",
+  "src_px_per_dot": 6.47,
+  "colors": 31,
+  "cleaned": 1277,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 7,
+  "name": "prop_stall_blue",
+  "raw": "Docs/Art/Town_raw/prop_stall_blue_source.png",
+  "raw_stamp": [
+   1793586914,
+   1145605
+  ],
+  "size": [
+   64,
+   64
+  ],
+  "content": [
+   64,
+   56
+  ],
+  "background": "투명",
+  "src_px_per_dot": 17.3,
+  "colors": 27,
+  "cleaned": 154,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 7,
+  "name": "prop_stall_green",
+  "raw": "Docs/Art/Town_raw/prop_stall_green_source.png",
+  "raw_stamp": [
+   1793587043,
+   954258
+  ],
+  "size": [
+   64,
+   64
+  ],
+  "content": [
+   64,
+   59
+  ],
+  "background": "투명",
+  "src_px_per_dot": 15.61,
+  "colors": 29,
+  "cleaned": 222,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 7,
+  "name": "prop_stall_red",
+  "raw": "Docs/Art/Town_raw/prop_stall_red_source.png",
+  "raw_stamp": [
+   1793586814,
+   940239
+  ],
+  "size": [
+   64,
+   64
+  ],
+  "content": [
+   64,
+   59
+  ],
+  "background": "투명",
+  "src_px_per_dot": 15.31,
+  "colors": 26,
+  "cleaned": 199,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 8,
+  "name": "prop_tree_round",
+  "raw": "Docs/Art/Town_raw/prop_tree_round_source.png",
+  "raw_stamp": [
+   1793586710,
+   1153642
+  ],
+  "size": [
+   96,
+   128
+  ],
+  "content": [
+   96,
+   122
+  ],
+  "background": "투명",
+  "src_px_per_dot": 11.06,
+  "colors": 17,
+  "cleaned": 238,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 9,
+  "name": "prop_barrel",
+  "raw": "Docs/Art/Town_raw/prop_barrel_source.png",
+  "raw_stamp": [
+   1793588629,
+   932074
+  ],
+  "size": [
+   16,
+   24
+  ],
+  "content": [
+   16,
+   23
+  ],
+  "background": "투명",
+  "src_px_per_dot": 34.48,
+  "colors": 15,
+  "cleaned": 29,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 9,
+  "name": "prop_bench",
+  "raw": "Docs/Art/Town_raw/prop_bench_source.png",
+  "raw_stamp": [
+   1793592148,
+   1046554
+  ],
+  "size": [
+   48,
+   32
+  ],
+  "content": [
+   47,
+   32
+  ],
+  "background": "투명",
+  "src_px_per_dot": 21.97,
+  "colors": 16,
+  "cleaned": 108,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 9,
+  "name": "prop_crate",
+  "raw": "Docs/Art/Town_raw/prop_crate_source.png",
+  "raw_stamp": [
+   1793591960,
+   467886
+  ],
+  "size": [
+   16,
+   16
+  ],
+  "content": [
+   14,
+   16
+  ],
+  "background": "투명",
+  "src_px_per_dot": 42.25,
+  "colors": 8,
+  "cleaned": 30,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 9,
+  "name": "prop_flowerpot",
+  "raw": "Docs/Art/Town_raw/prop_flowerpot_source.png",
+  "raw_stamp": [
+   1793592225,
+   990971
+  ],
+  "size": [
+   16,
+   24
+  ],
+  "content": [
+   15,
+   24
+  ],
+  "background": "투명",
+  "src_px_per_dot": 39.12,
+  "colors": 12,
+  "cleaned": 28,
+  "seam": {},
+  "notes": []
+ },
+ {
+  "no": 10,
+  "name": "prop_well",
+  "raw": "Docs/Art/Town_raw/prop_well_source.png",
+  "raw_stamp": [
+   1793592329,
+   783529
+  ],
+  "size": [
+   64,
+   64
+  ],
+  "content": [
+   57,
+   64
+  ],
+  "background": "투명",
+  "src_px_per_dot": 14.03,
+  "colors": 32,
+  "cleaned": 195,
+  "seam": {},
+  "notes": []
+ }
+]

@@ -1,0 +1,12 @@
+{
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-2e99dac2-17db-4cba-9fd2-0a2fa10d315d.png",
+  "initial_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-6064fe46-ac58-49d4-b5cd-3c97889d62a6.png",
+  "revision_prompt": "Create ONE clean seamless64x64 native PIXEL ART cobblestone tile for a16-bit JRPG. Square canvas, present as exactly16x nearest-neighbor enlargement1024x1024. True coarse64x64 artwork, not a high-detail pixel illustration.\nPattern: ONLY about5 large stones across the width and6 staggered rows over the height. Individual stones10-15 native pixels wide,7-11px high. Broad flat color shapes and crisp stepped rounded corners. Native1px grout lines, minimal1px highlights, stone interiors each have only2-3 clean flat regions. NO tiny pebbles, no speckle, no elaborate texture, no thin stripe noise, no cracks, almost no moss. Quiet background that does not compete with32x48 character sprites.\nPalette STRICT: sandstone base #C9A877, light #E3C79A, restrained shadow/grout #A88458. Dark #7E5F3E only at occasional grout intersections. Optional2-3 tiny moss pixels in whole tile #5A8A3A. Overall medium-light warm beige, LOW CONTRAST, NOT orange or yellow glare. No black.\nPerfectly SEAMLESS left-right and top-bottom; stones cross borders and continue on opposite edge. Even color distribution across entire tile, no border, no vignette, no central pattern. Flat top-down ground, no perspective. Fully opaque, no margins.\nAll pixels aligned to same square grid, no antialiasing, no blur, no gradients, no dithering, no people/buildings/objects/text/watermark.",
+  "palette_hex": [
+    "E3C79A",
+    "C9A877",
+    "A88458",
+    "7E5F3E",
+    "5A8A3A"
+  ]
+}

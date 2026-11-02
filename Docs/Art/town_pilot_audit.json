@@ -1,0 +1,36 @@
+{
+  "expected": 2,
+  "completed": 2,
+  "assets": [
+    {
+      "file": "Assets/Resources/Art/Town/bld_guild_hall.png",
+      "size": [
+        320,
+        256
+      ],
+      "colors": 32,
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    {
+      "file": "Assets/Resources/Art/Town/ground_cobble.png",
+      "size": [
+        64,
+        64
+      ],
+      "colors": 5,
+      "alpha": [
+        255
+      ]
+    }
+  ],
+  "preview_size": [
+    1920,
+    1080
+  ],
+  "scale": 3,
+  "errors": [],
+  "visual_review": "Guild facade, door scale and tile 2x2/4x4 inspected; pilot art direction approved by user."
+}

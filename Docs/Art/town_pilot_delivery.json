@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-02",
+  "mode": "built-in image_gen",
+  "status": "approved_by_user",
+  "palette_document": "Docs/에셋_광장_HD2D.md",
+  "assets": [
+    {
+      "name": "bld_guild_hall",
+      "size": [
+        320,
+        256
+      ],
+      "kind": "building",
+      "source": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+      "initial_source": "Docs/Art/Town_raw/bld_guild_hall_initial.png",
+      "prompt": "Use case: stylized-concept. A SINGLE isolated production building sprite for a 16-bit JRPG, pixel art, NOT a painting. Bren village adventurers' guild hall.\nCANVAS: landscape5:4 ratio. Design at native320x256 pixels, displayed as an EXACT4x nearest-neighbor enlargement1280x1024. Strict regular square pixel grid throughout with equal pixel size. Hard pixel clusters, no antialiasing, no blur, no soft gradients, very sparse dithering, max32 flat colors.\nDESIGN: large two-story medieval European guild hall, timber frame and cream plaster above warm sandstone foundation, steep RED terracotta tile roof, central gable with a big GOLD eight-point compass emblem. Wide central arched double wooden front doors, stone doorstep with2-3 shallow steps. TWO tall NAVY banners flanking the entrance, simple gold compass symbols, dark unlit navy window glass, small flower boxes with restrained white/pink flowers. No readable writing.\nGEOMETRY: frontal orthographic 3/4 TOP-DOWN JRPG view, front facade faces straight toward bottom of screen, roof upper planes visible, all walls vertical, horizontal facade bands exactly horizontal. Not isometric, NO turned building, NO perspective or vanishing point. Entire symmetrical building including eaves, chimney and steps must fit with small transparent margins.\nSCALE CRITICAL at320x256: building approx304px wide and244px tall; two facade stories each about64px; roof occupies upper~100px. Main door opening height60px (about25% entire building height), door wide enough for2 characters. A person at native32x48 should look comfortably smaller than entrance. Do not make a tiny miniature door or huge grand gate.\nPALETTE: stone #E3C79A #C9A877 #A88458 #7E5F3E #56402B; timber #B07A48 #8A5A33 #663F23 #432817; plaster #F2E6CC #DCCBA8 #B9A585; red roof #D2654A #B04A36 #8A3528 #5E2219; navy #5E7BB8 #3F5A94 #2C3F6E #1C2A4C; gold #F4D67B #D9A845 #A8742F; foliage #86B04A #5A8A3A #264421; flowers #F3EFE6 #F2B6C6. Same-hue dark outlines, not a heavy black border. Do not add blue highlights to stone.\nLIGHT: neutral even DAYLIGHT from upper-left, only a2-4 native pixel contact shadow at base. Windows UNLIT. No evening color cast, no glow, bloom, lamps or emissive windows.\nBACKGROUND genuinely TRANSPARENT outside building. No ground plane, no lawn or surrounding scenery, no people, no characters, no labels, no gridlines, no frame, no watermark. Keep all building details game-readable at native resolution.",
+      "revision_prompt": "Edit target: referenced pixel-art guild hall building. Make ONE precise scale correction: increase the central wooden DOOR OPENING height by about24 percent by raising its arched top upward, and move the surrounding stone arch upward to fit. Keep bottom threshold and stairs at EXACT same height, keep door width unchanged. Entrance should be about60 pixels tall after the whole building is reduced to320 pixels wide. Keep upper floor, roof, compass emblem, banners, windows, flower boxes, all side walls, canvas, camera, pixel style and palette otherwise unchanged. Dark navy UNLIT windows, flat neutral daylight, actual transparent background. No people, no extra decoration, no text or grid.",
+      "source_size": [
+        1402,
+        1122
+      ],
+      "file": "Assets/Resources/Art/Town/bld_guild_hall.png",
+      "sha256": "6abd97672cafedffc9b478fdf42c906b84d250e6290a6d320898eb0e972ab822",
+      "color_count": 32,
+      "opaque_color_count": 31,
+      "alpha_values": [
+        0,
+        255
+      ]
+    },
+    {
+      "name": "ground_cobble",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "source": "Docs/Art/Town_raw/ground_cobble_source.png",
+      "prompt": "Reference image is ONLY the STYLE AND STONE COLOR reference for a pixel-art guild building. Create ONE seamless tileable SQUARE COBBLESTONE GROUND TEXTURE, no building.\nNative64x64 pixel tile, enlarged exactly16x with nearest-neighbor for display1024x1024. Every logical pixel is a crisp equal square16x16 block. True low-resolution16-bit JRPG pixel art with chunky controlled clusters, NOT detailed painting. Top-down flat ground, warm sandstone cobblestone plaza paving. Rounded irregular stones of mixed modest sizes, typical stone width8-14 native pixels and height4-8 native pixels, thin dark grout1 native pixel, only a few tiny mossy gaps. Even continuous density and color across whole tile, NO central motif, NO border, NO vignette, NO large dark patch, no oversized stones, no prominent cracks. Stone outlines same-hue dark brown. Subtle flat light/shadow clusters from upper left but uniform neutral DAYLIGHT overall.\nSTRICT restrained palette: stone #E3C79A #C9A877 #A88458 #7E5F3E #56402B; sparse moss #86B04A #5A8A3A. Use only these7 colors, no black.\nCRITICAL seamlessly wraps left-to-right and top-to-bottom, stones crossing any edge continue at opposite edge, no vertical/horizontal seam when repeated in a grid. Fully opaque texture fills the entire square canvas, no transparency, no margins. No anti-aliasing, no gradients, no blur, no dithering noise, no glow, no long shadows, no evening lighting, no grass border, no people or props, no perspective, no labels/text/gridlines or watermark.",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "file": "Assets/Resources/Art/Town/ground_cobble.png",
+      "sha256": "47fd24ea57cf303cfd51d31690be7fd09ec79b58b962decd84b5c2e595f7a539",
+      "color_count": 5,
+      "opaque_color_count": 5,
+      "alpha_values": [
+        255
+      ],
+      "seam_metrics": {
+        "horizontal_seam_mae": 8.604,
+        "vertical_seam_mae": 7.917,
+        "horizontal_interior_mae": 6.23,
+        "vertical_interior_mae": 8.865,
+        "horizontal_ratio": 1.381,
+        "vertical_ratio": 0.893,
+        "note": "Ratios are diagnostics, not proof of matching stone contours; inspect 2x2/4x4 preview."
+      },
+      "initial_source": "Docs/Art/Town_raw/ground_cobble_initial.png",
+      "revision_prompt": "Create ONE clean seamless64x64 native PIXEL ART cobblestone tile for a16-bit JRPG. Square canvas, present as exactly16x nearest-neighbor enlargement1024x1024. True coarse64x64 artwork, not a high-detail pixel illustration.\nPattern: ONLY about5 large stones across the width and6 staggered rows over the height. Individual stones10-15 native pixels wide,7-11px high. Broad flat color shapes and crisp stepped rounded corners. Native1px grout lines, minimal1px highlights, stone interiors each have only2-3 clean flat regions. NO tiny pebbles, no speckle, no elaborate texture, no thin stripe noise, no cracks, almost no moss. Quiet background that does not compete with32x48 character sprites.\nPalette STRICT: sandstone base #C9A877, light #E3C79A, restrained shadow/grout #A88458. Dark #7E5F3E only at occasional grout intersections. Optional2-3 tiny moss pixels in whole tile #5A8A3A. Overall medium-light warm beige, LOW CONTRAST, NOT orange or yellow glare. No black.\nPerfectly SEAMLESS left-right and top-bottom; stones cross borders and continue on opposite edge. Even color distribution across entire tile, no border, no vignette, no central pattern. Flat top-down ground, no perspective. Fully opaque, no margins.\nAll pixels aligned to same square grid, no antialiasing, no blur, no gradients, no dithering, no people/buildings/objects/text/watermark.",
+      "palette_hex": [
+        "E3C79A",
+        "C9A877",
+        "A88458",
+        "7E5F3E",
+        "5A8A3A"
+      ],
+      "source_grid": [
+        80,
+        80
+      ],
+      "crop": [
+        13,
+        6,
+        77,
+        70
+      ],
+      "crop_note": "Reviewed region from generated texture; nearest-neighbor scaling and crop only, no seam painting or blending."
+    }
+  ],
+  "palette": [
+    [
+      227,
+      199,
+      154
+    ],
+    [
+      201,
+      168,
+      119
+    ],
+    [
+      168,
+      132,
+      88
+    ],
+    [
+      126,
+      95,
+      62
+    ],
+    [
+      86,
+      64,
+      43
+    ],
+    [
+      176,
+      122,
+      72
+    ],
+    [
+      138,
+      90,
+      51
+    ],
+    [
+      102,
+      63,
+      35
+    ],
+    [
+      67,
+      40,
+      23
+    ],
+    [
+      242,
+      230,
+      204
+    ],
+    [
+      220,
+      203,
+      168
+    ],
+    [
+      185,
+      165,
+      133
+    ],
+    [
+      210,
+      101,
+      74
+    ],
+    [
+      176,
+      74,
+      54
+    ],
+    [
+      138,
+      53,
+      40
+    ],
+    [
+      94,
+      34,
+      25
+    ],
+    [
+      94,
+      123,
+      184
+    ],
+    [
+      63,
+      90,
+      148
+    ],
+    [
+      44,
+      63,
+      110
+    ],
+    [
+      28,
+      42,
+      76
+    ],
+    [
+      244,
+      214,
+      123
+    ],
+    [
+      217,
+      168,
+      69
+    ],
+    [
+      168,
+      116,
+      47
+    ],
+    [
+      185,
+      212,
+      106
+    ],
+    [
+      134,
+      176,
+      74
+    ],
+    [
+      90,
+      138,
+      58
+    ],
+    [
+      58,
+      98,
+      48
+    ],
+    [
+      38,
+      68,
+      33
+    ],
+    [
+      243,
+      239,
+      230
+    ],
+    [
+      242,
+      182,
+      198
+    ],
+    [
+      240,
+      211,
+      90
+    ],
+    [
+      200,
+      106,
+      154
+    ],
+    [
+      159,
+      225,
+      247
+    ],
+    [
+      95,
+      178,
+      214
+    ],
+    [
+      58,
+      127,
+      176
+    ],
+    [
+      36,
+      80,
+      122
+    ],
+    [
+      34,
+      28,
+      30
+    ],
+    [
+      58,
+      47,
+      51
+    ]
+  ],
+  "render_scale": 3
+}

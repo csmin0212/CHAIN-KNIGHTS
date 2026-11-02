@@ -1,0 +1,279 @@
+{
+  "date": "2026-11-02",
+  "expected": 15,
+  "completed": 15,
+  "new_assets": 13,
+  "intake_warnings": 0,
+  "assets": [
+    {
+      "name": "bld_guild_hall",
+      "size": [
+        320,
+        256
+      ],
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        2,
+        2,
+        318,
+        254
+      ]
+    },
+    {
+      "name": "ground_cobble",
+      "size": [
+        64,
+        64
+      ],
+      "colors": 5,
+      "alpha": [
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "prop_lamppost",
+      "size": [
+        16,
+        80
+      ],
+      "colors": 13,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        15,
+        80
+      ]
+    },
+    {
+      "name": "prop_tree_round",
+      "size": [
+        96,
+        128
+      ],
+      "colors": 17,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        6,
+        96,
+        128
+      ]
+    },
+    {
+      "name": "prop_stall_red",
+      "size": [
+        64,
+        64
+      ],
+      "colors": 26,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        5,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "prop_stall_blue",
+      "size": [
+        64,
+        64
+      ],
+      "colors": 27,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        8,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "prop_stall_green",
+      "size": [
+        64,
+        64
+      ],
+      "colors": 29,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        5,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "bld_inn",
+      "size": [
+        224,
+        208
+      ],
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        12,
+        224,
+        208
+      ]
+    },
+    {
+      "name": "bld_supply",
+      "size": [
+        192,
+        176
+      ],
+      "colors": 31,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        24,
+        192,
+        176
+      ]
+    },
+    {
+      "name": "decal_compass",
+      "size": [
+        192,
+        112
+      ],
+      "colors": 18,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        8,
+        0,
+        184,
+        112
+      ]
+    },
+    {
+      "name": "prop_well",
+      "size": [
+        64,
+        64
+      ],
+      "colors": 32,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        3,
+        0,
+        60,
+        64
+      ]
+    },
+    {
+      "name": "prop_bench",
+      "size": [
+        48,
+        32
+      ],
+      "colors": 16,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        47,
+        32
+      ]
+    },
+    {
+      "name": "prop_flowerpot",
+      "size": [
+        16,
+        24
+      ],
+      "colors": 12,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        15,
+        24
+      ]
+    },
+    {
+      "name": "prop_barrel",
+      "size": [
+        16,
+        24
+      ],
+      "colors": 15,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        0,
+        1,
+        16,
+        24
+      ]
+    },
+    {
+      "name": "prop_crate",
+      "size": [
+        16,
+        16
+      ],
+      "colors": 8,
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        1,
+        0,
+        15,
+        16
+      ]
+    }
+  ],
+  "errors": []
+}
