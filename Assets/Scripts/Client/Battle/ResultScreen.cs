@@ -22,6 +22,8 @@ namespace ChainKnights.Client.Battle
         public sealed class Hero
         {
             public Job Job;
+            /// <summary>협력에서 사람이 맡은 자리면 그 사람 이름 (없으면 영웅 이름만).</summary>
+            public string Player;
             public int Hp, MaxHp;
             /// <summary>준 피해 (모두 같은 잣대라 MVP도 이것으로 정한다).</summary>
             public int Damage;
@@ -297,7 +299,8 @@ namespace ChainKnights.Client.Battle
 
                 var band = Kit.Fade(window.transform, "NameBand", Color.black, (0, 0), (0.5f, 0.6f), (1, 0));
                 band.rectTransform.TopLeft(0, 0, w, 38);
-                Kit.Label(window.transform, L.T("hero." + key), 23, Kit.Text, TextAlignmentOptions.Center).rectTransform.TopLeft(0, 0, w, 38);
+                string name = string.IsNullOrEmpty(hero.Player) ? L.T("hero." + key) : $"{hero.Player} <size=72%><color=#B8C0CD>{L.T("hero." + key)}</color></size>";
+                Kit.Fit(Kit.Label(window.transform, name, 23, Kit.Text, TextAlignmentOptions.Center), 16).rectTransform.TopLeft(0, 0, w, 38);
 
                 Kit.Label(window.transform, L.T("result.contrib.damage"), 17, Kit.Gold).rectTransform.TopLeft(17, 77, 300, 24);
                 var contrib = Kit.Label(window.transform, "0", 26, Color.white);

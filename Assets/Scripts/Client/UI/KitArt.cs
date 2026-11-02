@@ -200,6 +200,14 @@ namespace ChainKnights.Client.UI
                     case "check": // 체크 표시
                         pen.Width(3.4f).Line(8, 17.5f, 14, 23.5f, 26, 10);
                         break;
+                    case "host": // 집 (방 열기)
+                        pen.Line(6, 29, 6, 14, 17, 6, 28, 14, 28, 29, 6, 29);
+                        pen.Line(14, 29, 14, 20, 20, 20, 20, 29);
+                        break;
+                    case "join": // 문으로 들어가는 화살표 (참가하기)
+                        pen.Line(4, 17, 21, 17).Line(15, 11, 21, 17, 15, 23);
+                        pen.Line(19, 6, 28, 6, 28, 28, 19, 28);
+                        break;
                     case "back": // 되돌아가는 화살표
                         pen.Line(13, 8, 5, 16, 13, 24);
                         var tail = new List<Vector2> { new Vector2(5, 16), new Vector2(21, 16) };

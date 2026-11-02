@@ -113,8 +113,13 @@ namespace ChainKnights.Client.Battle
             portrait.At(0, 0.5f, 42, 0, 50, 50);
 
             string me = isPlayer ? $" · {L.T("battle.intent.me")}" : "";
-            Kit.Label(w.Root, $"{L.T("hero." + Ui.JobKey(arthur.Job))} <size=70%><color=#B8C0CD>{CardText.JobName(arthur.Job)}{me}</color></size>", 21, Kit.Text)
-                .rectTransform.TopLeft(86, 2, 230, 32);
+            string hero = L.T("hero." + Ui.JobKey(arthur.Job)), jobName = CardText.JobName(arthur.Job);
+            // 협력에서 사람이 맡은 자리는 이름이 플레이어 이름이다: 그 이름을 앞에, 영웅은 작게 (혼자 출격과 AI는 영웅 이름)
+            bool person = !string.IsNullOrEmpty(arthur.Name) && arthur.Name != hero && arthur.Name != jobName && arthur.Name != L.F("battle.me", jobName);
+            string text = person
+                ? $"{arthur.Name} <size=70%><color=#B8C0CD>{hero}{me}</color></size>"
+                : $"{hero} <size=70%><color=#B8C0CD>{jobName}{me}</color></size>";
+            Kit.Fit(Kit.Label(w.Root, text, 21, Kit.Text), 15).rectTransform.TopLeft(86, 2, 230, 32);
 
             // 상태: 오른쪽 위 (내 줄은 하늘색 알약)
             w.badge = Ui.Rect(w.Root, "Badge").gameObject.AddComponent<Image>();

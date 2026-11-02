@@ -140,12 +140,53 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 | 25 | 들판 바닥 · 큰 바위 · 구골 동상 | 64×64 타일, 64×48, 64×96 | `Town/ground_meadow.png`, `field_rock.png`, `field_golem_statue.png` | `seamless tileable texture, top-down, square, wild meadow grass with darker patches` / `a large mossy boulder` / `a weathered stone statue of a round rock creature with one big eye, on a small pedestal` + `, transparent background` | 필요 |
 | 26 | 숲 가장자리 나무 · 나무 다리 | 128×160 · 96×48 | `Town/field_tree_tall.png`, `field_bridge.png` | `a tall dark green pine tree` / `a short wooden plank bridge seen from above` + `, transparent background` | 필요 |
 
-### 4-5. 사람 (이미 있음)
+### 4-5. 사람 걷기 · 달리기 시트 (다시 뽑기, 2026-11-02)
 
-- 걷기 · 달리기 시트는 그대로 쓴다 (`Lobby/lobby_sprite_*.png`, 32×48 프레임, `Docs/에셋_목록.md` 9 · 10절 규격).
-- 마을이 다 만들어진 뒤, 사람이 배경보다 너무 진하거나 흐려 보이면 그때 팔레트만 맞춘다.
+지금 시트는 큰 그림을 줄인 것이라 점이 자글자글하고(검은 티끌 · 흩어진 픽셀) 외곽선이 없어 마을 그림보다 탁해 보인다. 네 영웅을 마을과 같은 결로 다시 뽑는다.
 
-**합계**: 1순위 10항목 (그림 15장) · 2순위 9항목 (17장) · 실내 5항목 (13장) · 들판 2항목 (5장) = **50장**.
+**규격**
+- 한 칸 32×48칸, 2.5등신 (머리가 키의 40% 정도로 크게). 발끝은 칸 바닥에서 1칸 위.
+- 외곽선: 마을과 같이 **같은 계열의 어두운 색 1칸** (새까만 선 아님). 안쪽은 색 면으로, 디더링 없이.
+- 한 사람 24색 이내 (피부 2~3단 · 머리 3단 · 옷 3~4단). 빛은 왼쪽 위.
+- 시점은 마을과 같은 3/4 위에서.
+
+**한 장에 격자로 뽑는다**: 3열 × 4행 = 12칸, **같은 크기 칸에 같은 키**로.
+- 열: 왼발 앞 · 서 있기 · 오른발 앞
+- 행: 아래(정면) · 왼쪽 · 오른쪽 · 위(뒷모습)
+- 달리기는 같은 격자로 따로 한 장 (몸을 앞으로 숙이고 보폭을 크게, 망토 · 머리가 뒤로 날린다).
+- 배경은 마젠타 단색 (`#FF00FF`). 참고 이미지로 그 영웅의 전신 일러스트(`Assets/Resources/Art/Characters/arthur_full_*.png`)와 확정 길드 홀 원본을 같이 붙인다.
+
+**공통 스타일 (사람용, 매번 맨 앞에)**
+```
+16-bit JRPG pixel art character sprite sheet, chibi 2.5-head proportion, walk cycle,
+grid of 3 columns x 4 rows with equal cell size and equal character height in every cell,
+columns: left foot forward, standing, right foot forward,
+rows: facing down (front), facing left, facing right, facing up (back),
+top-down 3/4 view, crisp pixels, no anti-aliasing, no dithering, flat color shading,
+1-pixel outline in a darker shade of each area's own color (not black), soft daylight from the upper left,
+solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the ground
+```
+달리기 시트는 `walk cycle` 대신 `run cycle, body leaning forward, long stride, hair and cape flowing back` 을 넣는다.
+
+| # | 영웅 | 파일 이름 (`Docs/Art/Town_raw/`) | 그 사람만의 문장 (공통 스타일 뒤에) | 상태 |
+|---:|---|---|---|---|
+| 27 | 가렌 · 전사 | `char_warrior_walk.png`, `char_warrior_run.png` | `a young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back` | 필요 |
+| 28 | 이사 · 수호자 | `char_guardian_walk.png`, `char_guardian_run.png` | `a calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass` | 필요 |
+| 29 | 뤼미에르 · 마법사 | `char_mage_walk.png`, `char_mage_run.png` | `a young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal` | 필요 |
+| 30 | 셀린 · 사제 | `char_priest_walk.png`, `char_priest_run.png` | `a gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book` | 필요 |
+
+**넣는 법**: 위 파일 이름 그대로 `Docs/Art/Town_raw/` 에 넣고 `python Tools/ArtPipeline/town_intake.py`.
+도구가 12칸을 잘라 **모든 칸에 같은 배율**로 32×48에 맞추고(걸을 때 키가 들쭉날쭉하지 않게), 발끝을 맞추고, 24색으로 줄여
+`Assets/Resources/Art/Lobby/lobby_sprite_{warrior,guardian,mage,priest}(_run).png` (128×192, 게임 순서: 걸음 · 서기 · 걸음 · 서기)로 바꿔 넣는다.
+확인 화면(`check.png`)의 사람도 새 시트로 바뀐다.
+
+**받을 때 확인**
+- [ ] 12칸의 키 · 크기가 같은가 (도구가 다르면 경고한다)
+- [ ] 왼쪽 행과 오른쪽 행이 진짜 반대 방향인가 (AI가 같은 쪽을 두 번 그리는 일이 잦다. 그러면 한쪽만 좌우 뒤집어 써도 된다)
+- [ ] 외곽선이 검정이 아니라 같은 계열 어두운 색인가
+- [ ] 마을 사람(보른 · 하리 · 이네스 · 올가 · 핍 · 접수원)도 같은 결로 맞출지는 영웅 넷을 넣어 본 뒤 정한다
+
+**합계**: 1순위 10항목 (그림 15장) · 2순위 9항목 (17장) · 실내 5항목 (13장) · 들판 2항목 (5장) = **마을 50장** + 사람 시트 8장 (영웅 넷 × 걷기 · 달리기).
 
 ---
 

@@ -115,6 +115,8 @@ namespace ChainKnights.Core.Tests
 
             Assert.AreEqual(new[] { 0, 1, 2, 3 }, players.Take(4).Select(p => p.Seat));
             Assert.AreEqual("coop.full", players[4].Rejects.Single()[0]);
+            // 넷 다 전사로 들어와도 한 직업에 한 사람: 뒤에 온 사람은 빈 직업을 받는다
+            Assert.AreEqual(new[] { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest }, room.Seats.Select(s => s.Job));
 
             var stale = new FakePlayer { Peer = 9 };
             room.Handle(9, new NetMessage(Coop.Hello, "0", Player("Old", Job.Priest).Encode()));
@@ -129,16 +131,16 @@ namespace ChainKnights.Core.Tests
             var a = new FakePlayer { Peer = 0 };
             var b = new FakePlayer { Peer = 1 };
             room.Handle(0, new NetMessage(Coop.Hello, Coop.Version, Player("가렌", Job.Warrior).Encode()));
-            room.Handle(1, new NetMessage(Coop.Hello, Coop.Version, Player("이사", Job.Warrior).Encode()));
+            room.Handle(1, new NetMessage(Coop.Hello, Coop.Version, Player("이사", Job.Guardian).Encode()));
             Deliver(room, a, b);
 
+            // 호스트(peer 0)는 처음부터 준비, 참가자는 아직
+            Assert.IsTrue(room.Seats[0].Ready);
             Assert.IsFalse(room.CanStart(out var reason));
             Assert.AreEqual("plaza.needReady", reason);
             Assert.IsFalse(room.Start(1));
 
-            var readyA = Player("가렌", Job.Warrior); readyA.Ready = true;
-            var readyB = Player("이사", Job.Warrior); readyB.Ready = true;
-            room.Handle(0, new NetMessage(Coop.Update, readyA.Encode()));
+            var readyB = Player("이사", Job.Guardian); readyB.Ready = true;
             room.Handle(1, new NetMessage(Coop.Update, readyB.Encode()));
             Assert.IsTrue(room.CanStart(out _));
             Assert.IsTrue(room.Start(123));
@@ -146,12 +148,34 @@ namespace ChainKnights.Core.Tests
 
             Assert.IsTrue(room.Seats.All(s => s != null));
             Assert.IsTrue(room.Seats[2].IsAi && room.Seats[3].IsAi);
-            Assert.AreEqual(new[] { Job.Guardian, Job.Mage }, room.Seats.Skip(2).Select(s => s.Job), "사람이 안 고른 직업부터");
+            Assert.AreEqual(new[] { Job.Mage, Job.Priest }, room.Seats.Skip(2).Select(s => s.Job), "사람이 안 고른 직업부터");
             Assert.AreEqual(RoomPhase.WaitingReady, room.Phase);
             Assert.IsNotNull(a.Session);
             Assert.AreEqual(4, a.Session.Arthurs.Count);
             Assert.AreEqual("이사", b.Session.Arthurs[1].Name);
             Assert.AreEqual(room.Session.Fingerprint(), a.Session.Fingerprint());
+        }
+
+        [Test]
+        public void Lobby_RefusesATakenJob_AndKeepsTheOldOne()
+        {
+            var room = Room();
+            var a = new FakePlayer { Peer = 0 };
+            var b = new FakePlayer { Peer = 1 };
+            room.Handle(0, new NetMessage(Coop.Hello, Coop.Version, Player("가렌", Job.Warrior).Encode()));
+            room.Handle(1, new NetMessage(Coop.Hello, Coop.Version, Player("뤼미에르", Job.Mage).Encode()));
+            Deliver(room, a, b);
+
+            room.Handle(1, new NetMessage(Coop.Update, Player("뤼미에르", Job.Warrior).Encode()));
+            Deliver(room, a, b);
+            Assert.AreEqual("coop.jobTaken", b.Rejects.Single()[0]);
+            Assert.AreEqual(Job.Mage, room.Seats[1].Job);
+            Assert.AreEqual(Job.Mage, b.Roster[1].Job, "되돌린 자리를 다시 알린다");
+
+            // 비어 있는 직업으로는 바꿀 수 있다
+            room.Handle(1, new NetMessage(Coop.Update, Player("뤼미에르", Job.Priest).Encode()));
+            Assert.AreEqual(Job.Priest, room.Seats[1].Job);
+            Assert.AreEqual(Job.Guardian, room.FreeJob(1, Job.Warrior), "가렌의 전사는 막히고 빈 직업 중 첫째");
         }
 
         [Test]

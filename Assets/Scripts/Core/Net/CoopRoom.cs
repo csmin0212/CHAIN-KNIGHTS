@@ -105,7 +105,15 @@ namespace ChainKnights.Core.Net
                 return;
             }
             info.IsAi = false;
-            info.Ready = false;
+            // 호스트는 출발을 누르는 것이 곧 준비다
+            info.Ready = peer == HostPeer;
+            // 한 직업에 한 사람: 이미 누가 고른 직업이면 빈 직업을 준다. 그 직업의 덱은 참가자가 곧 자기 것으로 보내온다.
+            var job = FreeJob(seat, info.Job);
+            if (job != info.Job)
+            {
+                info.Job = job;
+                info.Deck = aiDeck(job).ToList();
+            }
             seats[seat] = info;
             seatPeer[seat] = peer;
             Send(peer, new NetMessage(Coop.Welcome, seat.ToString()));
@@ -117,6 +125,15 @@ namespace ChainKnights.Core.Net
             int seat = SeatOf(peer);
             if (seat < 0 || info == null || InBattle)
                 return;
+            if (FreeJob(seat, info.Job) != info.Job)
+            {
+                // 다른 사람이 고른 직업으로는 못 바꾼다: 원래 자리 정보를 다시 알려 되돌리게 한다
+                Send(peer, new NetMessage(Coop.Reject, "coop.jobTaken"));
+                SendRoster();
+                return;
+            }
+            if (peer == HostPeer)
+                info.Ready = true;
             if (info.Ready && Coop.ValidateDeck(info.Deck) != null)
             {
                 info.Ready = false;
@@ -150,6 +167,18 @@ namespace ChainKnights.Core.Net
                 seats[seat] = null;
                 SendRoster();
             }
+        }
+
+        private static readonly Job[] JobOrder = { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
+
+        /// <summary>seat 자리가 wanted를 가질 수 있으면 wanted, 아니면 다른 자리가 안 고른 첫 직업.</summary>
+        public Job FreeJob(int seat, Job wanted)
+        {
+            bool Taken(Job job) => seats.Where((s, i) => i != seat && s != null && !s.IsAi).Any(s => s.Job == job);
+            if (!Taken(wanted))
+                return wanted;
+            var free = JobOrder.FirstOrDefault(j => !Taken(j));
+            return free == Job.None ? wanted : free;
         }
 
         public void SetQuest(string questId)

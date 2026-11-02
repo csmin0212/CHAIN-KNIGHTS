@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파티 모집 목업</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cinzel:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 위에 짧은 설명, 아래에 1600×900 화면 네 장을 폭에 맞춰 줄여서. 게임에서는 숫자에 1.2를 곱해 1920×1080으로 옮긴다. */
+:root {
+  --page: #0d111a; --page-line: #273042; --page-fg: #ece9e2; --page-dim: #a3abb8;
+  --glass: rgba(12, 20, 36, 0.66); --edge: rgba(190, 220, 245, 0.22);
+  --sky: #96dcf5; --cyan: #9fe1f7; --gold: #e9c97f; --text: #f4f1ea; --dim: #b8c0cd;
+  --hp: #9be38f; --atk: #f5b863; --wax: #c8352b; --navy: rgba(18, 32, 56, 0.9); --paper-ink: #3a2f22;
+  --font-ko: "Noto Sans KR", "Malgun Gothic", sans-serif; --font-title: "Cinzel", "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--font-ko); font-size: 16px; line-height: 1.7; }
+.doc { max-width: 1180px; margin: 0 auto; padding: 48px max(16px, env(safe-area-inset-left, 0px)) 96px; display: flex; flex-direction: column; gap: 52px; }
+h1, h2 { margin: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 900; }
+h2 { font-size: 22px; font-weight: 700; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font-family: var(--font-title); letter-spacing: 0.2em; font-size: 13px; color: var(--gold); }
+.muted { color: var(--page-dim); }
+section { display: flex; flex-direction: column; gap: 14px; }
+ul.notes { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 74ch; }
+ul.notes b { color: var(--gold); font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table.map { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 620px; }
+table.map th, table.map td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--page-line); }
+table.map th { font-size: 13px; color: var(--gold); }
+table.map td:first-child { font-weight: 700; width: 20%; }
+
+.shot-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; border: 1px solid var(--page-line); background: #000; }
+.frame { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; font-family: var(--font-ko); color: var(--text); overflow: hidden; }
+.frame img { max-width: none; display: block; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; pointer-events: none; }
+.abs { position: absolute; }
+.cin { font-family: var(--font-title); }
+
+/* 공통 부품 (리링크 목업과 같은 문법) */
+.title-block { position: absolute; left: 34px; top: 24px; display: flex; align-items: center; gap: 18px; }
+.emblem { width: 80px; height: 80px; }
+.screen-title { font-size: 42px; font-weight: 300; line-height: 1.15; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+.screen-sub { font-size: 15px; color: var(--dim); margin-left: 3px; }
+.rule { position: absolute; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.12) 70%, rgba(255,255,255,0)); }
+.prompts { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: flex-end; gap: 26px; padding-right: 50px; background: linear-gradient(90deg, rgba(10,16,28,0), rgba(10,16,28,0.75) 40%, rgba(10,16,28,0.88)); border-top: 1px solid rgba(255,255,255,0.12); font-size: 15px; }
+.prompts span { display: inline-flex; align-items: center; gap: 7px; }
+.prompts .off { opacity: 0.4; }
+.key { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.8); font-size: 11px; font-weight: 700; }
+.key.pri { background: var(--cyan); color: #0f2638; border-color: var(--cyan); }
+.sparkle { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 4px rgba(159,225,247,0.7); opacity: 0.8; }
+
+/* 결정 띠 (밀랍 · 규칙 VIII) */
+.goband { position: absolute; right: 0; top: 26px; width: 350px; height: 62px; display: flex; align-items: center; padding-left: 66px; clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 50%); background: linear-gradient(90deg, #c8352b, #a62a22); font-size: 30px; font-weight: 700; }
+.goband::before { content: ""; position: absolute; left: 26px; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.15)); }
+.goband .mark { margin-left: auto; margin-right: 60px; font-family: var(--font-title); font-size: 18px; letter-spacing: 0.3em; opacity: 0.75; font-weight: 600; }
+.goband.off { background: linear-gradient(90deg, #4a3433, #3a2a29); color: rgba(255,255,255,0.55); }
+.goband.wait { width: 480px; white-space: nowrap; background: linear-gradient(90deg, rgba(18,32,56,0.95), rgba(18,32,56,0.75)); font-size: 20px; font-weight: 400; color: var(--text); }
+.goband.wait::before { background: linear-gradient(90deg, rgba(159,225,247,0.7), rgba(159,225,247,0.1)); }
+.dots { display: inline-flex; gap: 6px; margin-left: 14px; }
+.dots i { width: 6px; height: 6px; transform: rotate(45deg); background: var(--cyan); opacity: 0.35; }
+.dots i:nth-child(2) { opacity: 0.65; } .dots i:nth-child(3) { opacity: 1; }
+.gonote { position: absolute; right: 60px; top: 96px; font-size: 15px; color: #f3a79c; text-align: right; text-shadow: 0 1px 4px #000; }
+
+/* 입장: 왼쪽 메뉴 띠 */
+.menu { position: absolute; left: 90px; top: 170px; display: flex; flex-direction: column; gap: 10px; }
+.bar { position: relative; width: 470px; height: 60px; display: flex; align-items: center; gap: 18px; padding-left: 38px; clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); background: linear-gradient(90deg, rgba(18,32,56,0.88) 0%, rgba(18,32,56,0.55) 55%, rgba(18,32,56,0) 100%); font-size: 25px; }
+.bar::before { content: ""; position: absolute; left: 22px; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(190,220,245,0.45), rgba(190,220,245,0)); }
+.bar svg { width: 30px; height: 30px; flex: none; }
+.bar small { font-size: 14px; color: var(--dim); margin-left: auto; margin-right: 90px; }
+.bar.sel { background: linear-gradient(90deg, rgba(150,220,245,0.85) 0%, rgba(120,200,235,0.5) 55%, rgba(120,200,235,0) 100%); color: #fff; text-shadow: 0 0 12px rgba(255,255,255,0.8); }
+.bar.sel small { color: #eaf8ff; }
+.bar.gap { margin-top: 26px; }
+.hero { position: absolute; bottom: -120px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5)); }
+
+/* 입장: 오른쪽 유리 판 */
+.glass { position: absolute; background: var(--glass); border-top: 1px solid rgba(159,225,247,0.55); backdrop-filter: blur(6px); }
+.glass::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.3), rgba(255,255,255,0)); }
+.kicker { font-family: var(--font-title); font-size: 13px; letter-spacing: 0.3em; color: var(--gold); }
+.addr { font-family: var(--font-title); font-size: 44px; font-weight: 600; letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 16px rgba(159,225,247,0.6); line-height: 1.2; }
+.addr.dim { font-size: 24px; color: var(--dim); text-shadow: none; font-weight: 500; }
+.hair { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.5), rgba(255,255,255,0)); }
+.field { position: relative; height: 64px; display: flex; align-items: center; padding: 0 18px; background: rgba(6,12,24,0.7); font-family: var(--font-title); font-size: 34px; font-weight: 600; letter-spacing: 0.04em; }
+.field::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--cyan), rgba(159,225,247,0.1)); }
+.caret { width: 2px; height: 36px; background: var(--cyan); margin-left: 4px; box-shadow: 0 0 8px var(--cyan); }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 18px; font-size: 15px; background: rgba(18,32,56,0.85); border: 1px solid var(--edge); clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+.chip .cin { color: var(--cyan); font-size: 14px; letter-spacing: 0.06em; }
+.me-row { display: flex; align-items: center; gap: 18px; }
+.dia { position: relative; width: 58px; height: 58px; transform: rotate(45deg); overflow: hidden; border: 2px solid var(--gold); background: #1c2840; box-shadow: 0 0 0 3px rgba(12,20,36,0.7), 0 0 14px rgba(233,201,127,0.35); flex: none; margin: 8px; }
+.dia img { position: absolute; width: 150%; height: 150%; left: -25%; top: -16%; transform: rotate(-45deg); object-fit: cover; }
+.band-in { position: absolute; left: 30px; right: 30px; bottom: 26px; height: 52px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 22px; font-weight: 700; background: linear-gradient(90deg, #c8352b, #a62a22); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%); }
+
+/* 방: 의뢰 줄 · 방 표 */
+.questline { position: absolute; left: 60px; top: 132px; display: flex; align-items: baseline; gap: 16px; font-size: 20px; font-weight: 300; }
+.questline .k { color: var(--gold); font-size: 15px; font-weight: 400; }
+.questline .m { font-size: 15px; color: var(--dim); }
+.questline .m b { color: var(--gold); font-weight: 400; }
+.questline .q { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; color: var(--dim); margin-left: 6px; }
+.ticket { position: absolute; right: 60px; top: 128px; height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 22px 0 30px; clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); background: linear-gradient(90deg, rgba(18,32,56,0.95), rgba(18,32,56,0.7)); border-top: 1px solid rgba(159,225,247,0.5); font-size: 14px; color: var(--dim); }
+.ticket .cin { color: #fff; font-size: 20px; font-weight: 600; letter-spacing: 0.05em; }
+.ticket .k { font-family: var(--font-title); font-size: 11px; letter-spacing: 0.3em; color: var(--gold); }
+
+/* 방: 자리 넷 (출격 준비와 같은 세로 카드) */
+.seats { position: absolute; left: 60px; right: 60px; top: 186px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.seat { position: relative; height: 610px; border: 1px solid rgba(255,255,255,0.32); background: linear-gradient(180deg, rgba(30,44,70,0.55), rgba(12,20,36,0.88)); overflow: hidden; }
+.seat.me { border: 2px solid #dff6ff; background: linear-gradient(180deg, rgba(150,220,245,0.7), rgba(90,170,215,0.4) 45%, rgba(12,20,36,0.88)); box-shadow: 0 0 30px rgba(159,225,247,0.5); }
+.seat .ribbon { position: absolute; right: 12px; top: 16px; font-family: var(--font-title); font-size: 12px; letter-spacing: 0.25em; color: var(--paper-ink); background: linear-gradient(90deg, #f5dfa3, #d5a856); padding: 0 22px; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); z-index: 3; }
+.seat .top { position: absolute; left: 0; right: 0; top: 0; height: 64px; padding: 10px 16px 0; border-bottom: 1px solid rgba(255,255,255,0.28); z-index: 2; background: linear-gradient(180deg, rgba(8,14,26,0.55), rgba(8,14,26,0)); }
+.seat .pname { font-size: 24px; font-weight: 500; line-height: 1.15; display: flex; align-items: center; gap: 10px; }
+.seat .hname { font-size: 13px; color: var(--dim); }
+.seat.me .hname { color: #e6f6ff; }
+.host { font-family: var(--font-title); font-size: 11px; letter-spacing: 0.2em; padding: 0 10px; color: var(--paper-ink); background: linear-gradient(90deg, #f5dfa3, #d5a856); line-height: 20px; }
+.seat.me .no { display: none; }
+.seat .no { position: absolute; right: 14px; top: 12px; font-family: var(--font-title); font-size: 26px; color: rgba(255,255,255,0.45); z-index: 2; }
+.seat .art { position: absolute; left: -12%; right: -12%; top: 50px; height: 470px; display: flex; justify-content: center; }
+.seat .art img { height: 600px; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); }
+.seat .swap { position: absolute; top: 250px; width: 34px; height: 64px; display: flex; align-items: center; justify-content: center; z-index: 3; background: rgba(8,14,26,0.6); }
+.seat .swap svg { width: 18px; height: 30px; }
+.seat .swap.l { left: 0; clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%); }
+.seat .swap.r { right: 0; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 88%); }
+.seat .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 0; background: linear-gradient(180deg, rgba(12,20,36,0), rgba(12,20,36,0.94) 26%); display: flex; flex-direction: column; gap: 6px; }
+.seat .lvrow { display: flex; align-items: baseline; gap: 8px; }
+.seat .lvrow .lv { font-family: var(--font-title); font-size: 14px; color: var(--dim); }
+.seat .lvrow b { font-family: var(--font-title); font-size: 44px; font-weight: 600; line-height: 1; color: #fff; }
+.jobs { margin-left: auto; display: flex; gap: 12px; align-self: center; }
+.jobs i { width: 18px; height: 18px; transform: rotate(45deg); border: 1.5px solid rgba(255,255,255,0.35); background: rgba(8,14,26,0.7); }
+.jobs i.on { border-color: #fff; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.jobs i.taken { border-color: var(--gold); background: rgba(233,201,127,0.35); }
+.seat .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; font-size: 17px; font-variant-numeric: tabular-nums; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 6px; }
+.seat .row2 .k { font-size: 13px; color: var(--dim); margin-right: 8px; }
+.seat .row2 .hp { color: var(--hp); }
+.state { margin: 8px -16px 0; height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; }
+.state.ready { background: linear-gradient(90deg, rgba(143,208,234,0), rgba(143,208,234,0.9) 20%, rgba(95,178,214,0.9) 80%, rgba(95,178,214,0)); color: #0f2638; font-weight: 700; }
+.state.ready .cin { font-size: 15px; letter-spacing: 0.25em; }
+.state.wait { color: var(--dim); background: linear-gradient(90deg, rgba(18,32,56,0), rgba(18,32,56,0.9) 25%, rgba(18,32,56,0.9) 75%, rgba(18,32,56,0)); }
+.state.ai { color: var(--dim); font-size: 15px; background: rgba(8,14,26,0.5); }
+.seat.empty { border: 1px dashed rgba(255,255,255,0.3); background: rgba(8,14,26,0.55); }
+.seat.empty .art img { opacity: 0.28; filter: grayscale(0.6) drop-shadow(0 10px 20px rgba(0,0,0,0.5)); }
+.seat.empty .pname { color: var(--dim); font-weight: 300; }
+.ai-tag { font-family: var(--font-title); font-size: 11px; letter-spacing: 0.2em; padding: 0 10px; line-height: 20px; color: var(--cyan); border: 1px solid rgba(159,225,247,0.5); }
+.invite { position: absolute; left: 0; right: 0; top: 230px; text-align: center; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.invite .plus { width: 46px; height: 46px; transform: rotate(45deg); border: 1.5px solid rgba(159,225,247,0.7); display: flex; align-items: center; justify-content: center; }
+.invite .plus span { transform: rotate(-45deg); font-size: 28px; color: var(--cyan); line-height: 1; }
+.invite p { font-size: 15px; color: var(--dim); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <p class="eyebrow">Chain Knights · Mockup · 파티 모집</p>
+    <h1>파티 모집을 리링크 문법으로</h1>
+    <p class="muted">접수대 「파티 모집」으로 들어가는 두 화면입니다. 방을 열거나 들어가는 <b>입장</b>, 네 자리가 차는 <b>방</b>. 방은 출격 준비 화면과 같은 세로 카드 넷을 써서, 혼자 출격과 같이 출격이 같은 화면처럼 읽히게 했습니다. 페스티벌에서 처음 보는 사람이 "누가 어느 자리에, 누가 아직 준비 중인지"를 한눈에 알게 하는 것이 목표입니다.</p>
+  </header>
+
+  <section aria-labelledby="map">
+    <h2 id="map">지금 → 바뀌는 것</h2>
+    <div class="table-wrap"><table class="map">
+      <thead><tr><th>자리</th><th>지금</th><th>목업</th></tr></thead>
+      <tbody>
+        <tr><td>입장</td><td>가운데 아서 그림 + 오른쪽에 「방 열기」 「참가하기」 패널 두 장이 나란히</td><td>왼쪽 메뉴 띠 둘(접수대와 같은 모양), 고른 띠의 내용만 오른쪽 유리 판에. 내 주소는 Cinzel 큰 숫자</td></tr>
+        <tr><td>방 · 자리</td><td>오른쪽 패널 안 작은 가로 줄 넷 (작은 초상 · 작은 글씨)</td><td>화면 전체를 쓰는 세로 카드 넷. <b>위에 플레이어 이름</b>, 아래 작게 영웅 · 직업. 같은 직업이 둘이어도 누가 누군지 보인다</td></tr>
+        <tr><td>빈자리</td><td>"비어 있음 · AI 동료가 대신 출격"</td><td>점선 카드에 <b>그 자리에 앉을 AI 영웅</b>을 흐리게. 친구가 들어오면 그 자리가 사람으로 바뀐다</td></tr>
+        <tr><td>준비</td><td>오른쪽 아래 작은 「준비 완료」 글자 + 체크 그림</td><td>카드 아래를 가로지르는 하늘색 띠 READY. 준비 중은 남색 띠</td></tr>
+        <tr><td>직업 바꾸기</td><td>직업 칩 네 개</td><td>내 카드 양옆 꺾쇠(← →) + 카드 아래 작은 마름모 넷 (금 테두리 = 다른 사람이 고른 직업)</td></tr>
+        <tr><td>의뢰</td><td>왼쪽에 게시판 패널이 늘 펼쳐져 있다</td><td>제목 아래 한 줄로 접는다. 호스트는 Q로 의뢰 게시판(지금 게시판 화면 그대로)을 열어 고른다</td></tr>
+        <tr><td>출발</td><td>가운데 아래 둥근 빨간 「출발」 버튼</td><td>오른쪽 위 밀랍 띠 (출격 준비와 같은 자리). 누가 준비 중이면 어둡고 이유가 아래에. 참가자는 남색 「대기」 띠</td></tr>
+        <tr><td>방 주소</td><td>위 가운데 금테 판</td><td>의뢰 줄 오른쪽 작은 표 ROOM 192.168.0.12</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ① 입장 · 방 열기 -->
+  <section class="shot" aria-labelledby="s1">
+    <div class="shot-head"><h2 id="s1">① 입장 · 방 열기</h2><span class="muted">고른 띠의 내용만 오른쪽에. 친구에게 불러 줄 주소가 가장 크다</span></div>
+    <div class="viewport"><div class="frame">
+      <img class="bg" src="../Assets/Resources/Art/Backgrounds/bg_guild_desk.png" alt="">
+      <div class="shade" style="background:linear-gradient(90deg, rgba(8,14,26,0.86) 0%, rgba(8,14,26,0.45) 34%, rgba(8,14,26,0.25) 52%, rgba(8,14,26,0.7) 68%, rgba(8,14,26,0.86) 100%)"></div>
+      <img class="hero" src="../Assets/Resources/Art/Characters/arthur_full_warrior_smile.png" alt="가렌" style="left:470px;height:1040px">
+      <div class="title-block">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.2"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="screen-title">파티 모집</div><div class="screen-sub">같은 네트워크의 모험가와 · 최대 4명 · 빈자리는 AI 동료</div></div>
+      </div>
+      <div class="rule" style="left:140px;right:0;top:112px"></div>
+      <div class="menu">
+        <div class="bar sel"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2"><path d="M5 26V12l10-7 10 7v14z"/><path d="M12 26v-8h6v8"/></svg>방 열기<small>내가 호스트</small></div>
+        <div class="bar"><svg viewBox="0 0 30 30" fill="none" stroke="#dff" stroke-width="2"><path d="M4 15h15M13 9l6 6-6 6"/><path d="M17 5h8v20h-8"/></svg>참가하기<small>주소로 들어가기</small></div>
+        <div class="bar gap"><svg viewBox="0 0 30 30" fill="none" stroke="#dff" stroke-width="2"><path d="M12 7 L4 15 L12 23M4 15h14c5 0 8 3 8 7"/></svg>접수대로</div>
+      </div>
+      <div class="glass" style="left:1010px;top:170px;width:530px;height:560px;padding:30px 34px;display:flex;flex-direction:column;gap:14px">
+        <div class="kicker">ROOM ADDRESS</div>
+        <div style="font-size:16px;color:var(--dim)">친구가 이 주소를 적고 들어온다</div>
+        <div class="addr">192.168.0.12</div>
+        <div class="addr dim">172.18.134.51 <span style="font-family:var(--font-ko);font-size:13px">· 다른 네트워크 (WSL · VPN)</span></div>
+        <div class="hair" style="margin-top:6px"></div>
+        <div style="font-size:15px;color:var(--dim);line-height:1.6">같은 Wi-Fi · LAN이면 바로 연결된다.<br>인터넷 너머는 포트 포워딩이 필요하다 <span class="cin" style="color:var(--cyan)">TCP 27888</span></div>
+        <div class="hair"></div>
+        <div class="me-row"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_warrior.png" alt=""></div><div><div style="font-size:22px">하늘 <span style="font-size:15px;color:var(--dim)">· 가렌 · 전사</span></div><div style="font-size:14px;color:var(--dim)">직업은 방 안에서 바꿀 수 있다</div></div></div>
+        <div class="band-in">방 열기 <span class="key pri" style="font-size:11px">Enter</span></div>
+      </div>
+      <span class="sparkle" style="left:640px;top:300px;transform:scale(.6)"></span><span class="sparkle" style="left:900px;top:620px"></span>
+      <div class="prompts"><span><span class="key">↑↓</span>고르기</span><span><span class="key pri">Enter</span>방 열기</span><span><span class="key">Esc</span>접수대</span></div>
+    </div></div>
+    <ul class="notes">
+      <li><b>주소 두 줄</b>: 실제로 쓸 주소(같은 공유기)가 위에 크게, 다른 어댑터 주소는 아래 작게. 지금은 같은 크기 세 줄이라 어느 것을 불러 줄지 헷갈린다.</li>
+      <li><b>밀랍 띠는 판 안의 「방 열기」 하나뿐</b> (결정 버튼). 메뉴 띠는 고르기만 한다.</li>
+    </ul>
+  </section>
+
+  <!-- ② 입장 · 참가하기 -->
+  <section class="shot" aria-labelledby="s2">
+    <div class="shot-head"><h2 id="s2">② 입장 · 참가하기</h2><span class="muted">주소 칸 하나와 최근에 들어간 방. 실패하면 이유가 칸 바로 아래</span></div>
+    <div class="viewport"><div class="frame">
+      <img class="bg" src="../Assets/Resources/Art/Backgrounds/bg_guild_desk.png" alt="">
+      <div class="shade" style="background:linear-gradient(90deg, rgba(8,14,26,0.86) 0%, rgba(8,14,26,0.45) 34%, rgba(8,14,26,0.25) 52%, rgba(8,14,26,0.7) 68%, rgba(8,14,26,0.86) 100%)"></div>
+      <img class="hero" src="../Assets/Resources/Art/Characters/arthur_full_mage_smile.png" alt="뤼미에르" style="left:470px;height:1040px">
+      <div class="title-block">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.2"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="screen-title">파티 모집</div><div class="screen-sub">같은 네트워크의 모험가와 · 최대 4명 · 빈자리는 AI 동료</div></div>
+      </div>
+      <div class="rule" style="left:140px;right:0;top:112px"></div>
+      <div class="menu">
+        <div class="bar"><svg viewBox="0 0 30 30" fill="none" stroke="#dff" stroke-width="2"><path d="M5 26V12l10-7 10 7v14z"/><path d="M12 26v-8h6v8"/></svg>방 열기<small>내가 호스트</small></div>
+        <div class="bar sel"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2"><path d="M4 15h15M13 9l6 6-6 6"/><path d="M17 5h8v20h-8"/></svg>참가하기<small>주소로 들어가기</small></div>
+        <div class="bar gap"><svg viewBox="0 0 30 30" fill="none" stroke="#dff" stroke-width="2"><path d="M12 7 L4 15 L12 23M4 15h14c5 0 8 3 8 7"/></svg>접수대로</div>
+      </div>
+      <div class="glass" style="left:1010px;top:170px;width:530px;height:560px;padding:30px 34px;display:flex;flex-direction:column;gap:14px">
+        <div class="kicker">JOIN A ROOM</div>
+        <div style="font-size:16px;color:var(--dim)">호스트가 불러 준 주소를 적는다</div>
+        <div class="field">192.168.0.1<span class="caret"></span></div>
+        <div style="font-size:15px;color:#f3a79c">연결하지 못했습니다 · 시간 초과 (주소를 다시 확인해 주세요)</div>
+        <div class="hair" style="margin-top:4px"></div>
+        <div class="kicker" style="font-size:11px">RECENT</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip"><span class="cin">192.168.0.12</span>하늘의 방</span><span class="chip"><span class="cin">192.168.0.31</span>도윤의 방</span></div>
+        <div class="hair"></div>
+        <div class="me-row"><div class="dia"><img src="../Assets/Resources/Art/Characters/arthur_bust_mage.png" alt=""></div><div><div style="font-size:22px">지은 <span style="font-size:15px;color:var(--dim)">· 뤼미에르 · 마법사</span></div><div style="font-size:14px;color:var(--dim)">직업은 방 안에서 바꿀 수 있다</div></div></div>
+        <div class="band-in">참가 <span class="key pri" style="font-size:11px">Enter</span></div>
+      </div>
+      <div class="prompts"><span><span class="key">↑↓</span>고르기</span><span><span class="key">Tab</span>최근 주소</span><span><span class="key pri">Enter</span>참가</span><span><span class="key">Esc</span>접수대</span></div>
+    </div></div>
+    <ul class="notes">
+      <li><b>최근 주소</b>: 들어갔던 방을 이름과 함께 기억해 두면 페스티벌에서 노트북마다 다시 치지 않아도 된다 (PlayerPrefs에 셋까지).</li>
+      <li>오류 문구는 토스트로 사라지지 않고 칸 아래에 남는다. 지금도 이 자리에 있지만 작은 빨간 글씨라 잘 안 보인다.</li>
+    </ul>
+  </section>
+
+  <!-- ③ 방 · 호스트 -->
+  <section class="shot" aria-labelledby="s3">
+    <div class="shot-head"><h2 id="s3">③ 방 · 호스트 시점</h2><span class="muted">하늘(호스트) · 지은 준비 완료 · 도윤 준비 중 · 4번 자리는 비어서 AI 이사가 앉을 예정</span></div>
+    <div class="viewport"><div class="frame">
+      <img class="bg" src="../Assets/Resources/Art/Backgrounds/bg_field_start.png" alt="" style="filter:blur(8px) brightness(0.45);transform:scale(1.06)">
+      <div class="shade" style="background:linear-gradient(180deg, rgba(8,14,26,0.55), rgba(8,14,26,0.1) 30%, rgba(8,14,26,0.35))"></div>
+      <div class="title-block">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.2"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="screen-title">파티 모집</div><div class="screen-sub">모험가 3명 · AI 1명 · 모두 준비되면 호스트가 출발</div></div>
+      </div>
+      <div class="rule" style="left:140px;right:0;top:112px"></div>
+      <div class="goband off">출발<span class="mark">GO</span></div>
+      <div class="gonote">도윤 님이 아직 준비 중</div>
+      <div class="questline"><span class="k">◆ 의뢰</span><span>시작의 대지 · 구골 정찰</span><span class="m">2무리 · <b>골드 500</b> · 재료 2 · 명성 20</span><span class="q"><span class="key">Q</span>의뢰 바꾸기</span></div>
+      <div class="ticket"><span class="k">ROOM</span><span class="cin">192.168.0.12</span>친구에게 알려 주세요</div>
+      <div class="seats">
+        <div class="seat me"><span class="ribbon">YOU</span>
+          <div class="top"><div class="pname">하늘 <span class="host">HOST</span></div><div class="hname">가렌 · 전사</div></div><span class="no">1</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_warrior_smile.png" alt="가렌"></div>
+          <div class="swap l"><svg viewBox="0 0 18 30" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 3 L4 15 L14 27"/></svg></div>
+          <div class="swap r"><svg viewBox="0 0 18 30" fill="none" stroke="#fff" stroke-width="2.4"><path d="M4 3 L14 15 L4 27"/></svg></div>
+          <div class="foot"><div class="lvrow"><span class="lv">Lv</span><b>18</b><span class="jobs"><i class="on"></i><i></i><i class="taken"></i><i class="taken"></i></span></div>
+            <div class="row2"><span><span class="k">HP</span><span class="hp">6,500</span></span><span><span class="k">방어</span>136</span><span><span class="k">덱</span>10 / 10</span><span><span class="k">코스트</span>2.4</span></div>
+            <div class="state wait">준비 중 · <span class="key" style="font-size:10px">Space</span> 준비 완료</div></div>
+        </div>
+        <div class="seat">
+          <div class="top"><div class="pname">지은</div><div class="hname">뤼미에르 · 마법사</div></div><span class="no">2</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_mage.png" alt="뤼미에르"></div>
+          <div class="foot"><div class="lvrow"><span class="lv">Lv</span><b>16</b></div>
+            <div class="row2"><span><span class="k">HP</span><span class="hp">5,600</span></span><span><span class="k">방어</span>112</span><span><span class="k">덱</span>10 / 10</span><span><span class="k">코스트</span>2.5</span></div>
+            <div class="state ready"><span class="cin">READY</span> 준비 완료</div></div>
+        </div>
+        <div class="seat">
+          <div class="top"><div class="pname">도윤</div><div class="hname">셀린 · 사제</div></div><span class="no">3</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_priest.png" alt="셀린"></div>
+          <div class="foot"><div class="lvrow"><span class="lv">Lv</span><b>17</b></div>
+            <div class="row2"><span><span class="k">HP</span><span class="hp">6,000</span></span><span><span class="k">방어</span>114</span><span><span class="k">덱</span>10 / 10</span><span><span class="k">코스트</span>3.0</span></div>
+            <div class="state wait">준비 중…</div></div>
+        </div>
+        <div class="seat empty">
+          <div class="top"><div class="pname">비어 있음 <span class="ai-tag">AI</span></div><div class="hname">출발하면 AI 동료 이사 · 수호자가 앉는다</div></div><span class="no">4</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_guardian.png" alt="이사"></div>
+          <div class="invite"><div class="plus"><span>+</span></div><p>친구가 들어오면<br>이 자리가 바뀐다</p></div>
+          <div class="foot"><div class="state ai">빈자리 · AI가 대신 출격</div></div>
+        </div>
+      </div>
+      <div class="prompts"><span><span class="key">← →</span>직업</span><span><span class="key">Space</span>준비 완료</span><span><span class="key">Q</span>의뢰 바꾸기</span><span><span class="key">Esc</span>방 닫기</span><span class="off"><span class="key pri">Enter</span>출발</span></div>
+    </div></div>
+    <ul class="notes">
+      <li><b>이름이 위, 영웅은 아래</b>: 플레이어 이름(하늘 · 지은 · 도윤)이 카드 머리, 그 아래 작게 「가렌 · 전사」. 같은 직업을 둘이 골라도 누구 카드인지 바로 보인다. 전투 파티 목록 · 정산 카드도 같은 순서로 바꾼다.</li>
+      <li><b>내 카드 아래 마름모 넷</b> = 전사 · 수호자 · 마법사 · 사제. 하늘색이 내 직업, 금 테두리는 다른 사람이 이미 고른 직업 (아래 「정할 것」 1).</li>
+      <li><b>빈자리</b>는 출발할 때 실제로 앉을 AI 영웅(아무도 안 고른 직업 순)을 흐리게 미리 보여 준다. 코드의 AI 채우기 규칙과 같다.</li>
+      <li><b>출발 띠</b>는 출격 준비 화면과 같은 자리 · 모양. 누가 준비 중이면 어둡고, 이유가 띠 아래에.</li>
+    </ul>
+  </section>
+
+  <!-- ④ 방 · 참가자 -->
+  <section class="shot" aria-labelledby="s4">
+    <div class="shot-head"><h2 id="s4">④ 방 · 참가자 시점 (모두 준비)</h2><span class="muted">지은의 화면. 결정할 것이 없으니 밀랍 띠 대신 남색 대기 띠</span></div>
+    <div class="viewport"><div class="frame">
+      <img class="bg" src="../Assets/Resources/Art/Backgrounds/bg_field_start.png" alt="" style="filter:blur(8px) brightness(0.45);transform:scale(1.06)">
+      <div class="shade" style="background:linear-gradient(180deg, rgba(8,14,26,0.55), rgba(8,14,26,0.1) 30%, rgba(8,14,26,0.35))"></div>
+      <div class="title-block">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fe1f7" stroke-width="2.2"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="31" stroke-width="1.2"/><path d="M50 4 L56 44 L96 50 L56 56 L50 96 L44 56 L4 50 L44 44 Z" fill="rgba(159,225,247,0.25)"/><rect x="62" y="70" width="22" height="11" rx="5.5"/><rect x="76" y="70" width="22" height="11" rx="5.5"/></g></svg>
+        <div><div class="screen-title">파티 모집</div><div class="screen-sub">모험가 4명 · 모두 준비 완료</div></div>
+      </div>
+      <div class="rule" style="left:140px;right:0;top:112px"></div>
+      <div class="goband wait">하늘 님의 출발을 기다리는 중<span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="questline"><span class="k">◆ 호스트가 고른 의뢰</span><span>시작의 대지 · 구골 정찰</span><span class="m">2무리 · <b>골드 500</b> · 재료 2 · 명성 20</span></div>
+      <div class="ticket"><span class="k">ROOM</span><span style="color:#fff;font-size:16px">하늘 님의 방</span></div>
+      <div class="seats">
+        <div class="seat">
+          <div class="top"><div class="pname">하늘 <span class="host">HOST</span></div><div class="hname">가렌 · 전사</div></div><span class="no">1</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_warrior.png" alt="가렌"></div>
+          <div class="foot"><div class="lvrow"><span class="lv">Lv</span><b>18</b></div>
+            <div class="row2"><span><span class="k">HP</span><span class="hp">6,500</span></span><span><span class="k">방어</span>136</span><span><span class="k">덱</span>10 / 10</span><span><span class="k">코스트</span>2.4</span></div>
+            <div class="state ready"><span class="cin">READY</span> 준비 완료</div></div>
+        </div>
+        <div class="seat me"><span class="ribbon">YOU</span>
+          <div class="top"><div class="pname">지은</div><div class="hname">뤼미에르 · 마법사</div></div><span class="no">2</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_mage_smile.png" alt="뤼미에르"></div>
+          <div class="foot"><div class="lvrow"><span class="lv">Lv</span><b>16</b><span class="jobs"><i class="taken"></i><i class="taken"></i><i class="on"></i><i class="taken"></i></span></div>
+            <div class="row2"><span><span class="k">HP</span><span class="hp">5,600</span></span><span><span class="k">방어</span>112</span><span><span class="k">덱</span>10 / 10</span><span><span class="k">코스트</span>2.5</span></div>
+            <div class="state ready"><span class="cin">READY</span> 준비 완료</div></div>
+        </div>
+        <div class="seat">
+          <div class="top"><div class="pname">도윤</div><div class="hname">셀린 · 사제</div></div><span class="no">3</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_priest.png" alt="셀린"></div>
+          <div class="foot"><div class="lvrow"><span class="lv">Lv</span><b>17</b></div>
+            <div class="row2"><span><span class="k">HP</span><span class="hp">6,000</span></span><span><span class="k">방어</span>114</span><span><span class="k">덱</span>10 / 10</span><span><span class="k">코스트</span>3.0</span></div>
+            <div class="state ready"><span class="cin">READY</span> 준비 완료</div></div>
+        </div>
+        <div class="seat">
+          <div class="top"><div class="pname">서준</div><div class="hname">이사 · 수호자</div></div><span class="no">4</span>
+          <div class="art"><img src="../Assets/Resources/Art/Characters/arthur_full_guardian.png" alt="이사"></div>
+          <div class="foot"><div class="lvrow"><span class="lv">Lv</span><b>16</b></div>
+            <div class="row2"><span><span class="k">HP</span><span class="hp">7,200</span></span><span><span class="k">방어</span>172</span><span><span class="k">덱</span>10 / 10</span><span><span class="k">코스트</span>2.5</span></div>
+            <div class="state ready"><span class="cin">READY</span> 준비 완료</div></div>
+        </div>
+      </div>
+      <div class="prompts"><span class="off"><span class="key">← →</span>직업</span><span><span class="key">Space</span>준비 취소</span><span><span class="key">Esc</span>나가기</span></div>
+    </div></div>
+    <ul class="notes">
+      <li><b>준비하면 직업이 잠긴다</b> (← → 흐림). 바꾸려면 준비 취소. 지금 코드도 같다.</li>
+      <li>참가자에게는 결정 버튼이 없으니 <b>밀랍색을 쓰지 않는다</b> (규칙 VIII). 남색 띠 + 하늘색 점 셋이 천천히 깜박인다.</li>
+      <li>호스트가 출발하면 혼자 출격과 같은 Slash 전환 + QUEST START 카드로 넘어간다 (이미 들어가 있음).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">정할 것</h2>
+    <ul class="notes">
+      <li><b>1. 같은 직업 둘을 허용할까?</b> 지금은 허용 (전사 둘이면 전투에 「가렌」이 둘). <b>추천: 한 직업에 한 사람</b>. 이미 누가 고른 직업은 ← →에서 건너뛰고, 들어올 때 비어 있는 직업을 자동으로 준다. 네 영웅이 다 나오는 게 체인 나이츠답고, 빈자리 AI 규칙(안 고른 직업부터)과도 맞는다.</li>
+      <li><b>2. 호스트도 「준비 완료」를 눌러야 할까?</b> 지금은 그렇다. <b>추천: 호스트는 출발이 곧 준비</b>. 호스트 카드는 처음부터 READY, 출발 띠는 다른 사람이 모두 준비되면 밝아진다. 누를 것이 하나 준다.</li>
+      <li><b>3. 의뢰 고르기</b>는 지금 의뢰 게시판 화면(나무 틀 · 양피지)을 그대로 열고, 제목만 「파티 의뢰」, 아래 키 줄을 「Enter 이 의뢰로」로. 따로 목업을 그리지 않았다.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.viewport').forEach(function (vp) {
+      var f = vp.querySelector('.frame');
+      if (f) f.style.transform = 'scale(' + (vp.clientWidth / 1600) + ')';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+})();
+</script>
+</body>
+</html>

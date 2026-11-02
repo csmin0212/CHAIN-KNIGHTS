@@ -212,7 +212,7 @@ namespace ChainKnights.Core.Text
             ["supply.newCard"] = "신규", ["supply.dup"] = "명성 +{0}", ["supply.summaryNew"] = "새 카드 {0}장", ["supply.summaryBoth"] = "새 카드 {0}장 · 명성 +{1}", ["supply.tenNote"] = "10장 보급은 ★4 이상\n카드 한 장을 보장해요.",
             ["home.level"] = "Lv {0} · 명성 {1:N0}", ["home.record"] = " · 토벌 {0}승 {1}패", ["home.bestChain"] = " · 최대 {0}체인", ["home.build"] = "CHAIN KNIGHTS · 기획 단계 빌드",
             // 광장 (4인 협력)
-            ["plaza.title"] = "광장 · 파티 모집", ["plaza.subtitle"] = "같은 네트워크의 모험가와 함께 의뢰를 받는다 · 최대 4명 · 빈자리는 AI 동료가 채운다",
+            ["plaza.title"] = "파티 모집", ["plaza.subtitle"] = "같은 네트워크의 모험가와 함께 의뢰를 받는다 · 최대 4명 · 빈자리는 AI 동료가 채운다",
             ["plaza.hostTitle"] = "방 열기", ["plaza.hostDesc"] = "내가 호스트가 되어 의뢰를 고르고 출발을 누른다.\n친구는 아래 주소로 들어온다.", ["plaza.myAddress"] = "내 주소", ["plaza.open"] = "방 열기",
             ["plaza.lan"] = "같은 Wi-Fi·LAN이면 바로 연결됩니다. 인터넷 너머는 포트 포워딩(TCP {0})이 필요합니다.",
             ["plaza.joinTitle"] = "참가하기", ["plaza.joinDesc"] = "호스트가 알려 준 주소를 적고 참가를 누른다.\n예: 192.168.0.12 또는 192.168.0.12:{0}", ["plaza.join"] = "참가", ["plaza.connecting"] = "연결 중…",
@@ -223,6 +223,7 @@ namespace ChainKnights.Core.Text
             ["plaza.needReady"] = "모두 준비 완료가 되어야 출발할 수 있습니다", ["plaza.joinFailed"] = "연결하지 못했습니다 · {0}", ["plaza.hostFailed"] = "방을 열지 못했습니다 · {0}",
             ["plaza.rejected"] = "입장할 수 없습니다 · {0}", ["plaza.hostLeft"] = "호스트가 방을 닫았습니다", ["plaza.left"] = "{0} 님이 나갔습니다 · AI 동료가 이어서 둡니다", ["plaza.joined"] = "{0} 님이 들어왔습니다",
             ["plaza.deckProblem"] = "{0} · 덱 편성에서 채우기", ["plaza.humans"] = "모험가 {0}명 · AI {1}명",
+            ["coop.jobTaken"] = "다른 모험가가 고른 직업입니다", ["plaza.entrySub"] = "같은 네트워크의 모험가와 · 최대 4명 · 빈자리는 AI 동료", ["plaza.hostNote"] = "내가 호스트", ["plaza.joinNote"] = "주소로 들어가기", ["plaza.toDesk"] = "접수대로", ["plaza.addressHint"] = "친구가 이 주소를 적고 들어온다", ["plaza.otherNet"] = "다른 네트워크", ["plaza.lanShort"] = "같은 Wi-Fi · LAN이면 바로 연결된다.\n인터넷 너머는 포트 포워딩이 필요하다", ["plaza.jobLater"] = "직업은 방 안에서 바꿀 수 있다", ["plaza.joinHint"] = "호스트가 불러 준 주소를 적는다", ["plaza.recentRoom"] = "{0}의 방", ["plaza.keyPick"] = "고르기", ["plaza.keyRecent"] = "최근 주소", ["plaza.keyDesk"] = "접수대", ["plaza.roomSub"] = "모험가 {0}명 · AI {1}명 · 모두 준비되면 호스트가 출발", ["plaza.roomSubAll"] = "모험가 {0}명 · 모두 준비 완료", ["plaza.quest"] = "의뢰", ["plaza.hostQuest"] = "호스트가 고른 의뢰", ["plaza.tell"] = "친구에게 알려 주세요", ["plaza.roomOf"] = "{0} 님의 방", ["plaza.waitBand"] = "{0} 님의 출발을 기다리는 중", ["plaza.notReadyWho"] = "{0} 님이 아직 준비 중", ["plaza.aiWill"] = "출발하면 AI 동료가 앉는다 · {0}", ["plaza.invite"] = "친구가 들어오면\n이 자리가 바뀐다", ["plaza.aiSeat"] = "빈자리 · AI가 대신 출격", ["plaza.readyHint"] = "준비 중 · Space로 준비 완료", ["plaza.waiting"] = "준비 중…", ["plaza.keyJob"] = "직업", ["plaza.closeRoom"] = "방 닫기", ["plaza.questTitle"] = "파티 의뢰", ["plaza.pickThis"] = "이 의뢰로",
             ["coop.waitClock"] = "동료를 기다리는 중", ["coop.desync"] = "동기화가 어긋났습니다 (턴 {0}) · 결과가 다를 수 있습니다", ["coop.timeout"] = "시간 종료 · 고른 카드를 그대로 냈습니다",
             ["coop.full"] = "방이 가득 찼습니다", ["coop.version"] = "게임 버전이 다릅니다", ["coop.badDeck"] = "덱이 10장이 아니거나 겹칩니다", ["coop.inBattle"] = "이미 전투 중인 방입니다",
             ["coop.noQuest"] = "의뢰를 먼저 고르세요", ["coop.noPlayers"] = "참가자가 없습니다", ["coop.lost"] = "연결이 끊어졌습니다", ["coop.hostOnly"] = "호스트만 할 수 있습니다",

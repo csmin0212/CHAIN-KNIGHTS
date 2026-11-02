@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ChainKnights.Client.UI;
@@ -22,6 +23,8 @@ namespace ChainKnights.Client.Battle
 
         private QuestCategory counterCategory = QuestCategory.Region;
         private RectTransform counterList, counterPreview;
+        // 파티 모집의 호스트가 같이 갈 의뢰를 고르는 중 (Enter = 방으로 돌아가 그 의뢰로, Esc = 방으로)
+        private bool counterParty;
 
         // 목업 .board를 1.2배: left/right 70 → 84, top 100 → 120, bottom 80 → 96
         private const float BoardX = 84, BoardY = 120, BoardW = 1752, BoardH = 864, BoardPad = 31;
@@ -33,15 +36,19 @@ namespace ChainKnights.Client.Battle
         private static readonly Color PaperKey = Ui.Hex("#8A6A3A");
         private static readonly Color Brass = Ui.Hex("#C9A35E");
 
-        private void ShowQuestCounter()
+        private void ShowQuestCounter() => OpenQuestCounter(false);
+
+        /// <summary>의뢰 게시판. party면 파티 모집의 호스트가 같이 갈 의뢰를 고른다 (Enter·Esc 모두 방으로 돌아간다).</summary>
+        private void OpenQuestCounter(bool party)
         {
             ClearScreens();
+            counterParty = party;
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
             Kit.Blurred(overlayLayer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.5f);
             counterCategory = CategoryOf(CurrentQuest);
 
-            var board = Board(overlayLayer);
+            var board = Board(overlayLayer, L.T(party ? "plaza.questTitle" : "counter.board"));
             var inner = Ui.Rect(board, "Inner");
             inner.Inset(BoardPad, BoardPad, BoardPad, BoardPad);
             var parchment = Parchment(inner, "List");
@@ -59,8 +66,8 @@ namespace ChainKnights.Client.Battle
                 new Kit.KeyAction { Key = Key.DownArrow, Run = () => ShiftQuest(1) },
                 new Kit.KeyAction { Key = Key.W, Run = () => ShiftQuest(-1) },
                 new Kit.KeyAction { Key = Key.S, Run = () => ShiftQuest(1) },
-                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = ShowHome },
-                new Kit.KeyAction { Cap = "Enter", Label = L.T("counter.accept"), Key = Key.Enter, Primary = true, Run = AcceptQuest });
+                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = party ? (Action)ShowPlaza : ShowHome },
+                new Kit.KeyAction { Cap = "Enter", Label = L.T(party ? "plaza.pickThis" : "counter.accept"), Key = Key.Enter, Primary = true, Run = AcceptQuest });
         }
 
         private static QuestCategory CategoryOf(QuestDef q)
@@ -155,6 +162,13 @@ namespace ChainKnights.Client.Battle
                 return;
             }
             Sound.Play("sfx_stamp", "sfx_button");
+            if (counterParty && coop != null && coop.IsHost)
+            {
+                coop.QuestId = q.Id;
+                coop.Room.SetQuest(q.Id);
+                ShowPlaza();
+                return;
+            }
             setupRegion = null;
             ShowSetup();
         }
@@ -179,7 +193,7 @@ namespace ChainKnights.Client.Battle
         // ───────────────────────── 나무 틀 ─────────────────────────
 
         /// <summary>목업 .board: 짙은 나무 + 황동 테두리 두 겹 + 네 귀퉁이 마름모 + 왼쪽 위 이름표.</summary>
-        private static RectTransform Board(Transform layer)
+        private static RectTransform Board(Transform layer, string titleText)
         {
             var board = Ui.Rect(layer, "Board");
             board.TopLeft(BoardX, BoardY, BoardW, BoardH);
@@ -211,7 +225,7 @@ namespace ChainKnights.Client.Battle
             tab.sprite = KitArt.Draw("tab", 128, 100, pen => pen.Fill(1f, 0, 0, 86, 0, 100, 50, 86, 100, 0, 100));
             tab.color = Ui.Hex("#5B3F26");
             tab.raycastTarget = false;
-            var title = Kit.Label(tab.transform, L.T("counter.board"), 34, Ui.Hex("#FFF6DD"));
+            var title = Kit.Label(tab.transform, titleText, 34, Ui.Hex("#FFF6DD"));
             float width = Kit.Width(title) + 31 + 52;
             tab.rectTransform.TopLeft(48, -31, width, 56);
             title.rectTransform.TopLeft(31, 0, width, 56);

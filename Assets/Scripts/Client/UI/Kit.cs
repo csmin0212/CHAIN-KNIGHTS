@@ -665,6 +665,8 @@ namespace ChainKnights.Client.UI
     {
         public Func<bool> Blocked;
         public Action Back;
+        /// <summary>골라진 띠가 바뀌었다 (오른쪽 설명 판을 바꿀 때).</summary>
+        public Action<int> OnSelect;
         private readonly List<KitBand> bands = new List<KitBand>();
         private int index = -1;
         private bool busy;
@@ -686,6 +688,7 @@ namespace ChainKnights.Client.UI
                 bands[index].SetSelected(false);
             index = next;
             bands[index].SetSelected(true);
+            OnSelect?.Invoke(index);
             if (sound)
                 Sound.Play("sfx_card_flip", "sfx_button", 0.25f);
         }

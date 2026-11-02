@@ -88,7 +88,23 @@ ASSETS = [
     (25, "field_golem_statue", 64, 96, "sprite", "", "동상"),
     (26, "field_tree_tall", 128, 160, "sprite", "", "큰나무"),
     (26, "field_bridge", 96, 48, "sprite", "", "다리"),
+    # 4-5절 사람 걷기 · 달리기 시트: 원본은 3열(왼발 · 서기 · 오른발) × 4행(아래 · 왼쪽 · 오른쪽 · 위) 격자
+    (27, "char_warrior_walk", 128, 192, "sheet", "", "전사걷기"),
+    (27, "char_warrior_run", 128, 192, "sheet", "", "전사달리기"),
+    (28, "char_guardian_walk", 128, 192, "sheet", "", "수호자걷기"),
+    (28, "char_guardian_run", 128, 192, "sheet", "", "수호자달리기"),
+    (29, "char_mage_walk", 128, 192, "sheet", "", "마법사걷기"),
+    (29, "char_mage_run", 128, 192, "sheet", "", "마법사달리기"),
+    (30, "char_priest_walk", 128, 192, "sheet", "", "사제걷기"),
+    (30, "char_priest_run", 128, 192, "sheet", "", "사제달리기"),
 ]
+SHEET_DIR = os.path.join(ROOT, "Assets", "Resources", "Art", "Lobby")
+
+
+def sheet_target(name):
+    """char_warrior_walk → lobby_sprite_warrior.png, char_warrior_run → lobby_sprite_warrior_run.png"""
+    _, job, kind = name.split("_")
+    return "lobby_sprite_%s%s.png" % (job, "_run" if kind == "run" else "")
 BY_NAME = {a[1]: a for a in ASSETS}
 
 
@@ -255,10 +271,78 @@ def seam_ratio(px, axis):
     return edge / max(inner, 1e-6)
 
 
+# ---------- 걷기 시트 ----------
+
+FRAME_W, FRAME_H = 32, 48
+# 게임 시트의 열 순서: 걸음 A · 서기 · 걸음 B · 서기 (BattleScreen.Lobby가 0→1→2→3으로 돌고, 멈추면 1)
+SHEET_ORDER = [0, 1, 2, 1]
+
+
+def process_sheet(path, asset, args, out_dir):
+    """3×4 격자 원본을 칸마다 잘라, 모든 칸에 같은 배율을 써서 32×48 칸 바닥 중앙에 놓는다 (걸을 때 키가 들쭉날쭉하지 않게)."""
+    no, name, tw, th, kind, seam, _ = asset
+    img = np.array(Image.open(path).convert("RGBA"))
+    bg, bg_how = background_mask(img, args.bg)
+    notes = []
+    if bg_how == "없음":
+        notes.append("배경을 못 찾음 (투명 · 마젠타 아님). 다시 뽑거나 --bg corner")
+    h, w = bg.shape
+    cells = {}
+    for r in range(4):
+        for c in range(3):
+            y0, y1 = r * h // 4, (r + 1) * h // 4
+            x0, x1 = c * w // 3, (c + 1) * w // 3
+            box = content_box(~bg[y0:y1, x0:x1])
+            if box is None:
+                return None, ["%d행 %d열 칸이 비어 있음 (3열 × 4행 격자인지 확인)" % (r + 1, c + 1)]
+            cells[(r, c)] = (x0 + box[0], y0 + box[1], x0 + box[2], y0 + box[3])
+    tallest = max(b[3] - b[1] for b in cells.values())
+    widest = max(b[2] - b[0] for b in cells.values())
+    # 가장 큰 칸이 46칸 높이(발밑 1칸 여백) · 30칸 너비 안에 들어가게, 모든 칸 같은 배율
+    scale = min((FRAME_H - 2) / tallest, (FRAME_W - 2) / widest)
+    heights = sorted(b[3] - b[1] for b in cells.values())
+    if heights[0] < heights[-1] * 0.8:
+        notes.append("칸마다 키가 많이 다름 (가장 작은 칸이 큰 칸의 %d%%). 격자가 고르지 않으면 다시 뽑기" % (heights[0] * 100 // heights[-1]))
+
+    sheet = np.zeros((FRAME_H * 4, FRAME_W * 4, 4), np.uint8)
+    for r in range(4):
+        for col, src_c in enumerate(SHEET_ORDER):
+            x0, y0, x1, y1 = cells[(r, src_c)]
+            ow, oh = max(1, round((x1 - x0) * scale)), max(1, round((y1 - y0) * scale))
+            px = downsample(img, bg, (x0, y0, x1, y1), ow, oh, use_palette=False)
+            px, _ = clean_specks(px)
+            fx = col * FRAME_W + (FRAME_W - ow) // 2
+            fy = r * FRAME_H + FRAME_H - 1 - oh
+            sheet[fy:fy + oh, fx:fx + ow] = px
+
+    # 한 사람 24색 이내로 (마을 팔레트에는 피부색이 없어서 사람은 자기 색을 쓴다)
+    rgba = Image.fromarray(sheet)
+    alpha = rgba.getchannel("A")
+    quant = rgba.convert("RGB").quantize(colors=24, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGBA")
+    quant.putalpha(alpha.point(lambda a: 255 if a >= 128 else 0))
+    out = np.array(quant)
+    out[out[..., 3] == 0] = 0
+    used = len({tuple(c) for c in out[out[..., 3] > 0][:, :3]})
+
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, sheet_target(name))
+    Image.fromarray(out).save(target)
+    st = os.stat(path)
+    info = {
+        "no": no, "name": name, "raw": rel(path), "raw_stamp": [int(st.st_mtime), st.st_size],
+        "size": [FRAME_W * 4, FRAME_H * 4], "content": [round(widest * scale), round(tallest * scale)], "background": bg_how,
+        "src_px_per_dot": round(1 / scale, 2), "colors": used, "cleaned": 0, "seam": {}, "notes": notes,
+        "file": rel(target),
+    }
+    return info, notes
+
+
 # ---------- 한 장 처리 ----------
 
 def process(path, asset, args):
     no, name, tw, th, kind, seam, _ = asset
+    if kind == "sheet":
+        return process_sheet(path, asset, args, args.sheets)
     if args.size:
         tw, th = (int(v) for v in args.size.lower().split("x"))
     img = np.array(Image.open(path).convert("RGBA"))
@@ -458,6 +542,8 @@ def contact_sheet(out_dir, preview_dir, reports):
     """내보낸 그림 전부를 3배로 모은 한 장 (sheet.png). 바닥 타일은 2×2, 좌우로 잇는 그림은 두 번 붙인다."""
     tiles = []
     for a in ASSETS:
+        if a[4] == "sheet":
+            continue
         im = load(out_dir, a[1])
         if im is None:
             continue
@@ -516,7 +602,10 @@ def main():
     ap.add_argument("--check", action="store_true", help="정리 없이 확인 화면 · 모음만 다시 만든다")
     ap.add_argument("--out", default=OUT_DIR, help="내보낼 폴더 (기본: Assets/Resources/Art/Town)")
     ap.add_argument("--preview", default=PREVIEW_DIR, help="확인 화면 폴더 (기본: Docs/Art/TownPreviews)")
+    ap.add_argument("--sheets", default=SHEET_DIR, help="걷기 시트를 내보낼 폴더 (기본: Assets/Resources/Art/Lobby)")
     args = ap.parse_args()
+    global LOBBY_DIR
+    LOBBY_DIR = args.sheets  # 확인 화면의 사람도 새 시트로
 
     report_path = os.path.join(args.preview, "intake_report.json")
     reports = []
@@ -576,8 +665,9 @@ def main():
     sheet = contact_sheet(args.out, args.preview, reports)
     if sheet:
         print("모음: " + rel(sheet))
-    done = sum(1 for a in ASSETS if os.path.exists(os.path.join(args.out, a[1] + ".png")))
-    print("진행: %d / %d장" % (done, len(ASSETS)))
+    town = [a for a in ASSETS if a[4] != "sheet"]
+    done = sum(1 for a in town if os.path.exists(os.path.join(args.out, a[1] + ".png")))
+    print("진행: 마을 %d / %d장" % (done, len(town)))
 
 
 if __name__ == "__main__":

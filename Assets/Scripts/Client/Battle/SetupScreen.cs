@@ -40,8 +40,8 @@ namespace ChainKnights.Client.Battle
             Kit.Blurred(layer, QuestArt.Get(quest) ?? Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.55f);
             Kit.TitleBlock(layer, L.T("battle.quest.title"), L.T("battle.quest.subtitle"));
             string problem = DeckRules.ValidateAll(profile);
-            GoBand(layer, problem, actions.Go);
-            QuestLine(layer, quest);
+            GoBand(layer, L.T("battle.go"), problem, actions.Go);
+            QuestLine(layer, quest, L.T("setup.accepted"));
 
             var row = Ui.Rect(layer, "Party");
             row.Fill();
@@ -68,8 +68,11 @@ namespace ChainKnights.Client.Battle
                 new Kit.KeyAction { Cap = "Enter", Label = L.T("battle.go"), Key = Key.Enter, Primary = problem == null, Run = actions.Go });
         }
 
-        /// <summary>오른쪽 위 출격 띠 (규칙 VIII: 붉은 밀랍색은 결정 버튼에만). 덱이 덜 찼으면 흐리게 하고 이유를 아래에 적는다.</summary>
-        private static void GoBand(Transform layer, string problem, Action go)
+        /// <summary>
+        /// 오른쪽 위 출격 띠 (규칙 VIII: 붉은 밀랍색은 결정 버튼에만). 못 누르는 이유가 있으면 흐리게 하고 이유를 아래에 적는다.
+        /// 파티 모집의 「출발」도 같은 띠를 쓴다.
+        /// </summary>
+        internal static void GoBand(Transform layer, string text, string problem, Action go)
         {
             const int w = 420, h = 74;
             var band = Ui.Rect(layer, "GoBand").gameObject.AddComponent<Image>();
@@ -78,7 +81,7 @@ namespace ChainKnights.Client.Battle
             band.rectTransform.TopRight(0, 31, w, h);
             var top = Kit.Fade(band.transform, "Top", Color.white, (0, 0.6f), (1, 0.2f));
             top.rectTransform.TopLeft(30, 0, w - 30, 1);
-            var label = Kit.Label(band.transform, L.T("battle.go"), 36, Color.white, TextAlignmentOptions.MidlineLeft, Kit.Face.Bold);
+            var label = Kit.Label(band.transform, text, 36, Color.white, TextAlignmentOptions.MidlineLeft, Kit.Face.Bold);
             label.rectTransform.TopLeft(80, 0, 200, h);
             // 오른쪽 장식 글자 GO는 본문이 이미 GO(영어)면 겹치므로 뺀다
             if (!string.Equals(label.text.Trim(), "GO", StringComparison.OrdinalIgnoreCase))
@@ -96,8 +99,8 @@ namespace ChainKnights.Client.Battle
             }
         }
 
-        /// <summary>제목 실선 아래 수주한 의뢰 한 줄: ◆ 이름 · 무리 수 · 보수.</summary>
-        private static void QuestLine(Transform layer, QuestDef quest)
+        /// <summary>제목 실선 아래 의뢰 한 줄: ◆ 머리말 이름 · 무리 수 · 보수. 파티 모집도 같은 줄을 쓴다.</summary>
+        internal static void QuestLine(Transform layer, QuestDef quest, string kicker, float width = 1600)
         {
             var r = quest.Reward;
             var parts = new List<string>();
@@ -105,9 +108,9 @@ namespace ChainKnights.Client.Battle
             if (r.Materials > 0) parts.Add(L.F("battle.reward.materials", r.Materials));
             if (r.Tokens > 0) parts.Add(L.F("battle.reward.tokens", r.Tokens));
             if (r.Renown > 0) parts.Add(L.F("battle.reward.renown", r.Renown));
-            string text = $"<color=#E9C97F>◆</color>  <color=#B8C0CD><size=80%>{L.T("setup.accepted")}</size></color>   {quest.Name}"
+            string text = $"<color=#E9C97F>◆</color>  <color=#B8C0CD><size=80%>{kicker}</size></color>   {quest.Name}"
                 + $"     <color=#B8C0CD><size=80%>{L.F("setup.waves", quest.Waves().Count)}  ·  </size></color><color=#E9C97F><size=80%>{string.Join(" · ", parts)}</size></color>";
-            Kit.Label(layer, text, 26, Kit.Text).rectTransform.TopLeft(180, 158, 1600, 44);
+            Kit.Fit(Kit.Label(layer, text, 26, Kit.Text), 18).rectTransform.TopLeft(180, 158, width, 44);
         }
 
         private static IEnumerator Appear(RectTransform rect, float delay)
@@ -207,7 +210,6 @@ namespace ChainKnights.Client.Battle
             card.Job = job;
             string key = Ui.JobKey(job);
             var deck = profile.BattleDeck(job);
-            var defs = deck.Select(c => CardCatalog.Get(c.CardId)).ToList();
 
             card.glow = Ui.Rect(root, "Glow").gameObject.AddComponent<Image>();
             card.glow.sprite = KitArt.Glow;
@@ -248,45 +250,7 @@ namespace ChainKnights.Client.Battle
             card.role = Kit.Label(window.transform, "", 18, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain);
             card.role.rectTransform.TopRight(19, 0, 220, 55);
 
-            // 아래 정보
-            var foot = Kit.FadeUp(window.transform, "Foot", Kit.Night, (0, 0.94f), (0.72f, 0.94f), (1, 0));
-            foot.rectTransform.Fill(0, 0, 1, 0);
-            foot.rectTransform.offsetMax = new Vector2(0, 280);
-            int level = deck.Count > 0 ? Mathf.RoundToInt((float)deck.Average(c => c.Level)) : 1;
-            var lv = Kit.Label(window.transform, $"<size=19><color=#B8C0CD>Lv</color></size> {level}", 62, Color.white, face: Kit.Face.Title);
-            lv.rectTransform.BottomLeft(22, 166, w - 44, 70);
-            Kit.Fade(window.transform, "StatRule", Color.white.WithAlpha(0.25f), (0, 1), (1, 1)).rectTransform.BottomLeft(22, 160, w - 44, 1);
-
-            int hp = ArthurStats.MaxHp(job, deck), defense = ArthurStats.Defense(job, deck);
-            float cost = defs.Count > 0 ? (float)defs.Average(d => d.Cost) : 0;
-            bool full = deck.Count == BattleRules.DeckSize;
-            string K(string k) => $"<size=17><color=#B8C0CD>{k}</color></size>  ";
-            var stats = new[]
-            {
-                K("HP") + $"<color=#9BE38F>{hp:N0}</color>",
-                K(L.T("desk.def")) + $"<color=#F5B863>{defense:N0}</color>",
-                K(L.T("setup.deck")) + (full ? $"{deck.Count} / {BattleRules.DeckSize}" : $"<color=#E2735A>{deck.Count} / {BattleRules.DeckSize}</color>"),
-                K(L.T("setup.cost")) + $"{cost:0.0}",
-            };
-            float half = (w - 44) / 2;
-            for (int i = 0; i < stats.Length; i++)
-                Kit.Label(window.transform, stats[i], 23, Kit.Text).rectTransform.BottomLeft(22 + (i % 2) * half, 118 - (i / 2) * 36, half, 34);
-
-            // 주속성: 덱에 많은 속성 두 개
-            var top = defs.GroupBy(d => d.Element).OrderByDescending(g => g.Count()).Take(2).ToList();
-            var els = Kit.Label(window.transform, L.T("setup.element"), 17, Kit.Dim, look: Kit.Look.Plain);
-            els.rectTransform.BottomLeft(22, 22, 90, 32);
-            float x = 22 + Kit.Width(els) + 10;
-            foreach (var g in top)
-            {
-                var icon = Ui.Icon(window.transform, $"Icons/icon_element_{Ui.ElementKey(g.Key)}", 29);
-                if (icon == null)
-                    continue;
-                icon.rectTransform.BottomLeft(x, 24, 29, 29);
-                x += 33;
-            }
-            Kit.Label(window.transform, string.Join(" · ", top.Select(g => $"{CardText.ElementName(g.Key)} {g.Count()}")), 17, Kit.Dim, look: Kit.Look.Plain)
-                .rectTransform.BottomLeft(x + 6, 22, w - x - 28, 32);
+            Foot(window.transform, job, deck, w, 0);
 
             card.edge = Ui.Rect(root, "Edge").gameObject.AddComponent<Image>();
             card.edge.sprite = KitArt.Outline(Mathf.RoundToInt(w), Mathf.RoundToInt(h), 1, 2);
@@ -309,6 +273,54 @@ namespace ChainKnights.Client.Battle
             card.SetSelected(false);
             card.Apply();
             return card;
+        }
+
+        /// <summary>
+        /// 카드 아래 정보: Lv · HP · 방어 · 덱 · 코스트 · 주속성. 덱은 남의 것일 수도 있다 (파티 모집의 다른 자리).
+        /// lift만큼 위로 올린다 (아래에 준비 띠를 깔 때).
+        /// </summary>
+        internal static void Foot(Transform window, Job job, IReadOnlyList<DeckCard> deck, float w, float lift)
+        {
+            var defs = deck.Select(c => CardCatalog.Get(c.CardId)).ToList();
+            var foot = Kit.FadeUp(window, "Foot", Kit.Night, (0, 0.94f), (0.72f, 0.94f), (1, 0));
+            foot.rectTransform.Fill(0, 0, 1, 0);
+            foot.rectTransform.offsetMax = new Vector2(0, 280 + lift);
+            int level = deck.Count > 0 ? Mathf.RoundToInt((float)deck.Average(c => c.Level)) : 1;
+
+            var lv = Kit.Label(window, $"<size=19><color=#B8C0CD>Lv</color></size> {level}", 62, Color.white, face: Kit.Face.Title);
+            lv.rectTransform.BottomLeft(22, 166 + lift, w - 44, 70);
+            Kit.Fade(window, "StatRule", Color.white.WithAlpha(0.25f), (0, 1), (1, 1)).rectTransform.BottomLeft(22, 160 + lift, w - 44, 1);
+
+            int hp = ArthurStats.MaxHp(job, deck), defense = ArthurStats.Defense(job, deck);
+            float cost = defs.Count > 0 ? (float)defs.Average(d => d.Cost) : 0;
+            bool full = deck.Count == BattleRules.DeckSize;
+            string K(string k) => $"<size=17><color=#B8C0CD>{k}</color></size>  ";
+            var stats = new[]
+            {
+                K("HP") + $"<color=#9BE38F>{hp:N0}</color>",
+                K(L.T("desk.def")) + $"<color=#F5B863>{defense:N0}</color>",
+                K(L.T("setup.deck")) + (full ? $"{deck.Count} / {BattleRules.DeckSize}" : $"<color=#E2735A>{deck.Count} / {BattleRules.DeckSize}</color>"),
+                K(L.T("setup.cost")) + $"{cost:0.0}",
+            };
+            float half = (w - 44) / 2;
+            for (int i = 0; i < stats.Length; i++)
+                Kit.Label(window, stats[i], 23, Kit.Text).rectTransform.BottomLeft(22 + (i % 2) * half, 118 - (i / 2) * 36 + lift, half, 34);
+
+            // 주속성: 덱에 많은 속성 두 개
+            var top = defs.GroupBy(d => d.Element).OrderByDescending(g => g.Count()).Take(2).ToList();
+            var els = Kit.Label(window, L.T("setup.element"), 17, Kit.Dim, look: Kit.Look.Plain);
+            els.rectTransform.BottomLeft(22, 22 + lift, 90, 32);
+            float x = 22 + Kit.Width(els) + 10;
+            foreach (var g in top)
+            {
+                var icon = Ui.Icon(window, $"Icons/icon_element_{Ui.ElementKey(g.Key)}", 29);
+                if (icon == null)
+                    continue;
+                icon.rectTransform.BottomLeft(x, 24 + lift, 29, 29);
+                x += 33;
+            }
+            Kit.Label(window, string.Join(" · ", top.Select(g => $"{CardText.ElementName(g.Key)} {g.Count()}")), 17, Kit.Dim, look: Kit.Look.Plain)
+                .rectTransform.BottomLeft(x + 6, 22 + lift, w - x - 28, 32);
         }
 
         internal void SetSelected(bool on)

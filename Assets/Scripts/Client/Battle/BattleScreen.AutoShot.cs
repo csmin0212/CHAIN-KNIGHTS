@@ -496,6 +496,16 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.6f);
                 Shot($"50_plaza_entry_{tag}");
                 yield return null;
+                if (!host)
+                {
+                    // 참가하기 판 (주소를 적은 상태)
+                    screen.plazaJoinTab = true;
+                    screen.joinAddress = address;
+                    screen.RefreshPlaza();
+                    yield return new WaitForSeconds(0.5f);
+                    Shot($"50b_plaza_join_{tag}");
+                    yield return null;
+                }
                 if (host)
                     screen.HostRoom();
                 else

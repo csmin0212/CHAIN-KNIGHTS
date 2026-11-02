@@ -2390,6 +2390,7 @@ namespace ChainKnights.Client.Battle
             var heroes = session.Arthurs.Select((a, i) => new ResultScreen.Hero
             {
                 Job = a.Job,
+                Player = coop != null && i < coop.Roster.Length && coop.Roster[i] != null && !coop.Roster[i].IsAi ? coop.Roster[i].Name : null,
                 Hp = a.Hp,
                 MaxHp = a.MaxHp,
                 Damage = arthurDamage[i],
