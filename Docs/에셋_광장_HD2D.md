@@ -3,6 +3,7 @@
 > 2026-11-02 결정: 광장 · 마을 · 실내를 **도트로 통일**한다 (목업 `Docs/UI_목업_광장_HD2D.html`).
 > 바닥 · 건물 · 소품 · 사람을 모두 같은 도트 해상도로 맞추고, 저녁 빛 · 번짐 · 흐림 · 움직임은 게임 코드가 얹는다.
 > 그림은 무료 이미지 AI로 직접 만들고, 받은 원본은 `Tools/ArtPipeline`의 정리 도구로 도트 격자에 맞춘다 (아래 5절).
+> **첫 묶음은 길드 홀(1) · 돌바닥(2) 두 장만** 만든다. 기존 캐릭터 한 명과 같이 놓은 화면으로 배율 · 시점 · 팔레트를 확정한 뒤 나머지 48장으로 넓힌다.
 
 ---
 
@@ -10,9 +11,11 @@
 
 **도트 크기**
 - 게임 화면 1920×1080에서 **도트 1칸 = 화면 3px**. 한 화면에 도트 640×360칸이 보인다.
+  - 지금 광장 코드는 사람을 4배(128×192px)로 띄운다. 새 바닥 · 건물을 넣을 때 사람 크기와 월드 좌표를 3배로 **함께** 바꾼다 (코드 작업, 5절 4번).
+  - 그림은 도트 칸 수로만 만들기 때문에, 화면 배율을 나중에 바꿔도 그림을 다시 뽑을 필요는 없다.
 - **사람**: 32×48칸 (지금 광장 걷기 시트와 같다, 2.5등신).
-- **격자 단위**: 16칸. 바닥 타일은 16×16의 배수, 건물 · 소품 크기도 16의 배수로 맞춘다.
-- **비율 기준**: 문 높이 56~64칸 (사람의 1.2~1.3배), 1층 높이 64칸, 2층 건물 전체 높이 160~208칸.
+- **배치 격자**: 16칸. 바닥 타일과 건물은 16의 배수. 작은 소품 그림은 **8의 배수**까지 허용한다 (16×24 화분, 24×40 표지판 등). 놓을 때는 16칸 격자에 바닥 중앙을 맞춘다.
+- **비율 기준**: 문 높이 56–64칸 (사람의 1.2–1.3배), 1층 높이 64칸, 2층 건물 전체 높이 160–208칸.
 
 **시점**
 - **3/4 위에서 내려다본 시점** (16비트 JRPG 마을처럼): 건물은 정면 벽이 보이고 지붕 윗면이 보인다. 원근 없음 (먼 쪽도 같은 크기).
@@ -20,7 +23,7 @@
 
 **빛과 그림자**
 - 그림에는 **낮의 고른 빛**만 칠한다. 빛은 왼쪽 위에서. 저녁 색감 · 불빛 · 번짐은 게임이 얹으므로 그림에 넣지 않는다.
-- 그림자는 **바닥에 닿는 부분의 짧은 접지 그림자만** (2~4칸). 길게 늘어진 그림자는 넣지 않는다 (게임이 그린다).
+- 그림자는 **바닥에 닿는 부분의 짧은 접지 그림자만** (2–4칸). 길게 늘어진 그림자는 넣지 않는다 (게임이 그린다).
 - 창문은 **불 꺼진 상태** (어두운 남색 유리). 밤 불빛은 게임이 창문 자리에 따로 켠다.
 
 **선과 색**
@@ -29,7 +32,8 @@
 - 한 그림에 **32색 이내**. 전체 팔레트는 아래 2절 (정리 도구가 이 팔레트로 맞춘다).
 
 **배경**
-- 건물 · 소품 · 나무: **투명 배경** (AI가 투명을 못 하면 **완전한 마젠타 #FF00FF 단색 배경**으로 받는다. 정리 도구가 지운다).
+- 건물 · 소품 · 나무: **투명 PNG**가 첫째. AI가 투명을 못 하면 **완전한 마젠타 #FF00FF 단색 배경**으로만 받는다 (정리 도구가 마젠타만 지운다).
+- **흰 배경은 쓰지 않는다.** 회벽 · 흰 꽃 · 창틀까지 같이 지워진다. 프롬프트의 `transparent background`가 안 먹으면 `on a solid pure magenta #FF00FF background`로 바꿔 넣는다.
 - 바닥: 가장자리가 이어지는 **타일 가능한 정사각형** (seamless, tileable).
 
 ---
@@ -73,7 +77,7 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 ```
 
 **같은 결로 뽑는 요령**
-1. **길드 홀(4-1)을 가장 먼저** 만든다. 마음에 드는 한 장이 나오면 그 그림을 **참고 이미지(스타일 레퍼런스)** 로 붙여서 나머지를 만든다.
+1. **길드 홀(1) · 돌바닥(2)을 가장 먼저** 만든다. 정리 도구가 둘을 사람과 같이 놓은 확인 화면을 만들고, 거기서 크기 · 시점 · 색이 맞으면 그 길드 홀을 **참고 이미지(스타일 레퍼런스)** 로 붙여서 나머지를 만든다.
 2. 한 번에 한 물체만. 여러 물체를 한 장에 그리게 하면 크기와 각도가 제각각이 된다.
 3. 크기는 신경 쓰지 않아도 된다 (AI는 숫자를 잘 못 지킨다). 정리 도구가 표의 크기로 맞춘다. 대신 **비율**(가로가 넓은지, 키가 큰지)은 문장으로 말해 준다.
 4. 바닥 타일은 "seamless tileable texture, top-down, square" 를 꼭 넣는다.
@@ -107,12 +111,15 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 | 11 | 집 3종 | 160×160 ×3 | `Town/bld_house_{a,b,c}.png` | `a small two-story village house, {timber frame with white plaster and red roof / stone walls with blue slate roof and a chimney / narrow tall house with a dark wood front and red roof and flower boxes}, door at the bottom, transparent background` | 필요 |
 | 12 | 대장간 | 192×176 | `Town/bld_smithy.png` | `a village blacksmith workshop, stone walls, open front with an anvil and a glowing-free cold forge, dark roof with a wide chimney, tools hanging on the wall, transparent background` | 필요 |
 | 13 | 성문 | 256×192 | `Town/bld_gate.png` | `a town gate in a stone wall, rounded arch opening wide enough for a cart, two small towers with blue conical roofs, navy banners with a gold compass, transparent background` | 필요 |
-| 14 | 길 · 풀 · 꽃밭 바닥 | 64×64 타일 ×4 | `Town/ground_{dirt,grass,grass_flowers,path_edge}.png` | `seamless tileable texture, top-down, square, {packed dirt road with small pebbles / short green grass with subtle tufts / green grass with scattered tiny white and yellow flowers / cobblestone path edge blending into grass}` | 필요 |
+| 14 | 길 · 풀 · 꽃밭 바닥 | 64×64 타일 ×3 | `Town/ground_{dirt,grass,grass_flowers}.png` | `seamless tileable texture, top-down, square, {packed dirt road with small pebbles / short green grass with subtle tufts / green grass with scattered tiny white and yellow flowers}` | 필요 |
 | 15 | 돌계단 · 낮은 돌담 | 64×32 · 64×24 | `Town/prop_stairs.png`, `prop_wall_low.png` | `short wide stone stairs, three steps, seen from the front` / `a low stone garden wall segment that can repeat left to right` + `, transparent background` | 필요 |
 | 16 | 덤불 · 작은 나무 | 32×32 · 64×96 | `Town/prop_bush.png`, `prop_tree_small.png` | `a round green bush` / `a slim young tree` + `, transparent background` | 필요 |
 | 17 | 울타리 · 표지판 · 깃발 기둥 | 48×24 · 24×40 · 16×80 | `Town/prop_fence.png`, `prop_signpost.png`, `prop_banner_pole.png` | `a short wooden picket fence segment` / `a wooden direction signpost with two blank arrows (no letters)` / `a tall pole with a navy banner and gold compass` + `, transparent background` | 필요 |
 | 18 | 의뢰 게시판 | 64×64 | `Town/prop_quest_board.png` | `a wooden notice board on two legs with a small roof, several pinned paper notes (no readable text), transparent background` | 필요 |
 | 19 | 분수 (선택) | 96×80 | `Town/prop_fountain.png` | `a small round stone fountain with a basin, water shown as light blue pixel ripples, transparent background` | 필요 |
+
+**바닥끼리 만나는 가장자리**는 타일 한 장으로는 안 된다 (방향 4개 · 바깥 모서리 4개 · 안쪽 모서리 4개가 필요하고, AI는 이음매를 맞추지 못한다).
+그래서 그림으로 받지 않고 게임이 그린다: 두 바닥 사이 경계를 불규칙한 도트 선으로 깎고, 그 위에 덤불(16) · 꽃을 띄엄띄엄 놓는다.
 
 ### 4-3. 길드 홀 실내 (3순위)
 
@@ -138,27 +145,44 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 - 걷기 · 달리기 시트는 그대로 쓴다 (`Lobby/lobby_sprite_*.png`, 32×48 프레임, `Docs/에셋_목록.md` 9 · 10절 규격).
 - 마을이 다 만들어진 뒤, 사람이 배경보다 너무 진하거나 흐려 보이면 그때 팔레트만 맞춘다.
 
-**합계**: 1순위 10항목 (그림 14장) · 2순위 9항목 (19장) · 실내 5항목 (13장) · 들판 2항목 (5장).
+**합계**: 1순위 10항목 (그림 15장) · 2순위 9항목 (17장) · 실내 5항목 (13장) · 들판 2항목 (5장) = **50장**.
 
 ---
 
 ## 5. 받은 그림 넣는 법
 
-1. 원본을 아무 이름으로 `Docs/Art/Town_raw/` 에 넣는다 (커밋하지 않아도 된다).
-2. 정리 도구가 하는 일 (`Tools/ArtPipeline/pixelize_town.py`, 만들 예정):
-   - 마젠타 · 흰 배경을 투명으로 지운다.
-   - 그림이 실제로 쓰는 픽셀 크기를 찾아 **표의 도트 크기로 최근접 축소**한다 (흐려지지 않게).
-   - 2절 팔레트로 색을 맞추고, 반투명 픽셀을 없앤다.
-   - 바닥 타일은 가장자리가 이어지는지 검사한다.
-   - `Assets/Resources/Art/Town/<파일 이름>` 으로 내보내고, 결과를 한 장에 모아 보여 준다.
-3. 게임은 파일 이름으로 찾는다. 없는 그림은 지금 지도 그림을 그대로 쓴다.
+1. 원본을 `Docs/Art/Town_raw/` 에 넣는다 (커밋하지 않아도 된다). 파일 이름은 **에셋 이름으로 시작**(`bld_inn_v2.png`)하거나 **한글 이름을 담으면**(`여관_2.png`) 도구가 알아본다. 같은 에셋 원본이 여러 장이면 가장 최근 것을 쓴다.
+2. 받기 도구를 돌린다: `python Tools/ArtPipeline/town_intake.py`
+   - 새로 들어온 원본만 처리한다 (`--all` 이면 전부 다시). 이름을 못 알아보면 `--as 번호` 로 지정한다 (예: `python Tools/ArtPipeline/town_intake.py 그림.png --as 4`).
+   - **하는 일**: 투명 배경은 그대로, 마젠타 단색 배경만 지운다 (흰색은 안 지운다) · 그림이 차지한 영역을 **표의 도트 크기로** 줄인다 (칸마다 가장 많이 나온 색) · 2절 팔레트로 색 맞춤 · 반투명 · 티끌 픽셀 제거 · 바닥 타일 이음매 검사 · `Assets/Resources/Art/Town/<에셋 이름>.png` 으로 내보내기.
+   - **경고**: 배경을 못 찾음 · 비율이 표와 다름 · 32색 넘음 · 이음매가 보임. 경고가 뜬 그림은 다시 뽑거나, 표와 다른 크기로 쓰려면 `--size 16x64`.
+   - 흰 배경으로 나와 버린 그림만 `--bg corner` (가장자리에서 이어진 같은 색만 지운다).
+3. 결과를 본다 (`Docs/Art/TownPreviews/`):
+   - `check.png`: 길드 홀 · 돌바닥 · 소품을 캐릭터와 같이 게임 배율(3배)로 놓은 화면. 문 왼쪽 자로 사람 48칸 · 문 56–64칸을 비교한다.
+   - `sheet.png`: 지금까지 만든 그림 전부. 바닥 타일은 2×2로 붙여 이음매를 보인다.
+   - `intake_report.json`: 그림마다 원본 · 크기 · 색 수 · 경고.
+   - **못 하는 일**: 시점이 틀린 그림, 문이 너무 크거나 작은 그림, 원본 도트가 들쭉날쭉한 그림은 고치지 못한다. 그런 그림은 다시 뽑는다.
+   - 첫 묶음(길드 홀 · 돌바닥)은 `pixelize_town.py` 가 `Docs/Art/town_pilot_delivery.json` 목록대로 만들었다. 그 목록의 원본은 받기 도구가 건드리지 않는다. 길드 홀 · 돌바닥을 새로 뽑아 넣으면 받기 도구가 덮어쓴다.
+4. **게임 쪽 (아직 없음)**: 지금 광장은 완성된 지도 그림 한 장을 띄운다. 바닥 · 건물 · 소품을 따로 놓고 파일 이름으로 찾아 쓰는 코드는 다른 작업이 광장 코드(`BattleScreen.Lobby.cs` · `Town.cs`)를 끝낸 뒤 만든다. 그때까지 없는 그림은 지금 지도를 그대로 쓴다.
 
 **받을 때 확인**
 - [ ] 시점이 길드 홀과 같은가 (정면 벽 + 지붕 윗면, 원근 없음)
-- [ ] 문 높이가 사람의 1.2~1.3배인가 (정리 후 56~64칸)
+- [ ] 문 높이가 사람의 1.2–1.3배인가 (정리 후 56–64칸)
 - [ ] 긴 그림자 · 불 켜진 창 · 밤 색감이 없는가
 - [ ] 글자가 없는가 (간판은 그림 기호만)
 - [ ] 바닥 타일을 2×2로 붙였을 때 이음매가 안 보이는가
+
+**배치 정보 (그림을 받은 뒤 기록)**
+
+그림을 정리한 뒤, 건물 · 큰 소품마다 아래 값을 도트 좌표(그림 왼쪽 위가 0,0)로 `Assets/Resources/Art/Town/town_layout.json`에 적는다. 그림을 뽑는 쪽이 신경 쓸 필요는 없다. 완성된 그림을 보고 잰다.
+
+| 값 | 뜻 | 예 (길드 홀) |
+|---|---|---|
+| `anchor` | 바닥에 닿는 기준점. 앞뒤 순서(Y 정렬)도 이 점으로 정한다 | 바닥 중앙 |
+| `door` | 출입문 사각형. 여기 닿으면 실내로 들어간다 | 가운데 아래 문짝 |
+| `collision` | 사람이 못 지나가는 바닥 영역 (보통 건물 아래쪽 띠) | 앞 벽 아래 32칸 높이 |
+| `occlude` | 사람이 뒤로 가면 가려지는 영역. 이 안에 들어가면 지붕을 반투명하게 한다 | 지붕 전체 |
+| `lights` | 저녁에 불을 켤 창문 · 등의 위치 목록 | 창문마다 한 점 |
 
 ---
 
