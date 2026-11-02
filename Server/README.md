@@ -40,6 +40,8 @@ python Server/tools/smoke_client.py 127.0.0.1 8080   # 소켓 세 개로 입장�
 Unity 두 창: `ChainKnights.exe -autoshot <폴더> -plazatest -server 127.0.0.1:8080 -name 가렌` (둘째 창은 다른 이름).
 
 ## 다른 PC에서 붙이기 (강의 14~16장 그대로)
+한 번에 하려면 `Tools/Festival/start_server.ps1` (관리자 권한을 스스로 요청; 포트 전달·방화벽·서버 기동·스모크 검사·노트북용 실행 파일까지). 아래는 손으로 할 때.
+
 서버 PC(WSL2 NAT)에서 관리자 PowerShell:
 ```powershell
 $lan = '192.168.0.32'      # 서버 PC의 LAN IPv4

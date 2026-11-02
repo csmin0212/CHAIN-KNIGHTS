@@ -140,8 +140,9 @@ namespace ChainKnights.Client.Battle
             myJob = profile.MainJob;
             var cmd = Environment.GetCommandLineArgs();
             int nameArg = Array.IndexOf(cmd, "-name");
-            if (ProfileStore.ReadOnly && nameArg >= 0 && nameArg + 1 < cmd.Length)
-                profile.Name = cmd[nameArg + 1];
+            // -name 가렌: 광장에 보이는 이름. 확인용 실행뿐 아니라 시연용 노트북(run_on_laptop_A/B.cmd)도 쓴다.
+            if (nameArg >= 0 && nameArg + 1 < cmd.Length && !string.IsNullOrWhiteSpace(cmd[nameArg + 1]))
+                profile.Name = cmd[nameArg + 1].Trim();
 
             GameSettings.ApplyAll();
             GameSettings.ServerAddressChanged = () =>
