@@ -36,6 +36,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginPlaza(this, args[index + 1]);
             else if (args.Contains("-town"))
                 runner.BeginTown(this, args[index + 1]);
+            else if (args.Contains("-walk"))
+                runner.BeginWalk(this, args[index + 1]);
             else if (args.Contains("-desk"))
                 runner.BeginDesk(this, args[index + 1]);
             else if (args.Contains("-result"))
@@ -435,6 +437,53 @@ namespace ChainKnights.Client.Battle
                 Shot("69_town_chest_open");
                 yield return new WaitForSeconds(0.3f);
                 Debug.Log("AutoShot town: flags=" + string.Join(",", screen.profile.TownFlags));
+                Application.Quit();
+            }
+
+            public void BeginWalk(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunWalk());
+            }
+
+            /// <summary>
+            /// 광장 걷기 느낌 확인: 오른쪽으로 걷다 서고, 대각선으로 달린다. 0.15초마다 찍고,
+            /// 걸음마다 위치 · 속도 · 프레임을 walk.txt에 적는다 (출발 · 멈춤이 얼마나 빠른지 숫자로 본다).
+            /// </summary>
+            private IEnumerator RunWalk()
+            {
+                screen.ShowHome();
+                yield return new WaitForSeconds(1.2f);
+                var log = new System.Text.StringBuilder("t\tx\ty\tvx\tvy\tframe\tcam_x\n");
+                float start = Time.time;
+                void Note() => log.AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "{0:0.00}\t{1:0}\t{2:0}\t{3:0}\t{4:0}\t{5}\t{6:0}\n",
+                    Time.time - start, screen.lobbyMe.Pos.x, screen.lobbyMe.Pos.y, screen.lobbyVel.x, screen.lobbyVel.y,
+                    screen.lobbyMe.Moving ? (int)screen.lobbyMe.Anim % 4 : 1, screen.lobbyCam.x);
+                var legs = new (Vector2 move, bool run, float seconds, string name)[]
+                {
+                    (new Vector2(1, 0), false, 1.2f, "a_walk"),
+                    (Vector2.zero, false, 0.45f, "b_stop"),
+                    (new Vector2(-1, 1), true, 1.0f, "c_run_diag"),
+                    (Vector2.zero, false, 0.45f, "d_stop"),
+                };
+                foreach (var (move, run, seconds, name) in legs)
+                {
+                    screen.lobbyAutoMove = move;
+                    screen.lobbyAutoRun = run;
+                    int shot = 0;
+                    for (float t = 0; t < seconds; t += 0.15f)
+                    {
+                        Note();
+                        Shot($"{name}_{shot++:00}");
+                        yield return new WaitForSeconds(0.15f);
+                    }
+                }
+                screen.lobbyAutoMove = Vector2.zero;
+                screen.lobbyAutoRun = false;
+                File.WriteAllText(Path.Combine(folder, "walk.txt"), log.ToString());
+                yield return new WaitForSeconds(0.3f);
                 Application.Quit();
             }
 

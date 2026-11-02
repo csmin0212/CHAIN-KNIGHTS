@@ -105,7 +105,7 @@ namespace ChainKnights.Client.Battle
                 plazaRetryAt = Time.unscaledTime + 10;
                 if (lobbyActive)
                 {
-                    AddLobbyChat(L.F("lobby.sysLost", reason));
+                    AddLobbyChat(L.F("lobby.sysLost", ChatSafe(reason)));
                     RefreshLobbyPlayers();
                 }
                 if (wasOnline)
@@ -138,7 +138,7 @@ namespace ChainKnights.Client.Battle
                         RefreshLobbyStatus();
                         if (lobbyActive)
                         {
-                            AddLobbyChat(L.F("lobby.sysOnline", plaza.Address));
+                            AddLobbyChat(L.F("lobby.sysOnline", ChatSafe(plaza.Address)));
                             // 내 자리를 서버에 알린다 (돌아온 위치·맵)
                             SendPlazaPosition();
                             SendPlazaStatus(0);
@@ -150,7 +150,7 @@ namespace ChainKnights.Client.Battle
                         peer = new PlazaPeer { Id = p.userid };
                         plazaPeers[p.userid] = peer;
                         if (lobbyActive)
-                            AddLobbyChat(L.F("lobby.sysJoin", p.username));
+                            AddLobbyChat(L.F("lobby.sysJoin", ChatSafe(p.username)));
                     }
                     peer.Name = p.username;
                     peer.Job = (Job)p.job;
@@ -170,7 +170,7 @@ namespace ChainKnights.Client.Battle
                 {
                     var p = S2C_Disconnect.Deserialize(payload);
                     if (plazaPeers.TryGetValue(p.userid, out var peer) && lobbyActive)
-                        AddLobbyChat(L.F("lobby.sysLeave", peer.Name));
+                        AddLobbyChat(L.F("lobby.sysLeave", ChatSafe(peer.Name)));
                     RemovePlazaPeer(p.userid);
                     if (lobbyActive)
                         RefreshLobbyPlayers();
@@ -234,7 +234,7 @@ namespace ChainKnights.Client.Battle
                     bool mine = p.userid == plazaMyId;
                     if (lobbyActive)
                     {
-                        AddLobbyChat($"<color=#F4D67B><b>{p.username}</b></color>: {p.message}");
+                        AddLobbyChat($"<color=#F4D67B><b>{ChatSafe(p.username)}</b></color>: {ChatSafe(p.message)}");
                         var actor = mine ? lobbyMe : (plazaPeers.TryGetValue(p.userid, out var peer) ? peer.Actor : null);
                         if (actor != null)
                             LobbySay(actor, p.message);

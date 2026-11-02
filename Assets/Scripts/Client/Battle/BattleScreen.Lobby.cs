@@ -24,8 +24,18 @@ namespace ChainKnights.Client.Battle
     /// </summary>
     public sealed partial class BattleScreen
     {
-        private const float WalkSpeed = 260;
-        private const float RunSpeed = 430;
+        // 걷기 · 달리기 (월드 px/초). 사람 키 192px 기준 걷기는 초당 키의 두 배, 달리기(Shift)는 세 배 남짓.
+        // 처음의 260 · 430은 넓은 맵에서 답답했다 (걸어서 맵을 건너는 데 15초).
+        private const float WalkSpeed = 400;
+        private const float RunSpeed = 620;
+        // 출발 · 멈춤에 걸리는 시간(초): 아주 짧게 붙여 뚝뚝 끊기지 않게 하되 미끄러지지는 않게
+        private const float StartTime = 0.08f, StopTime = 0.06f;
+        // 걸음 한 프레임에 가는 거리: 빨리 갈수록 발도 빨리 움직인다
+        private const float StrideLength = 40;
+        // 도트 한 칸 = 화면 몇 px (32칸 너비 시트를 128px로 그린다). 사람 위치를 이 칸에 맞춰 그림이 떨리지 않게.
+        private const float LobbyDot = 4;
+        private Vector2 lobbyVel, lobbyLook;
+        private bool lobbyAutoRun; // 확인용 실행이 넣는 달리기
         private const float AvatarW = 128, AvatarH = 192;
         private const float InteractRadius = 170;
         /// <summary>숨은 상자는 이 거리 안에 오거나 탐문 힌트를 들은 뒤에만 보인다.</summary>
@@ -204,11 +214,16 @@ namespace ChainKnights.Client.Battle
                 return;
             float s = LobbyScale;
             float hw = 960 / s, hh = 540 / s;
-            var target = lobbyMe.Pos + new Vector2(0, AvatarH * 0.5f);
+            // 가는 쪽을 조금 앞서 본다 (멈추면 천천히 가운데로 돌아온다)
+            if (snap)
+                lobbyVel = Vector2.zero;
+            lobbyLook = snap ? Vector2.zero : Vector2.Lerp(lobbyLook, lobbyVel * 0.28f, 1 - Mathf.Exp(-3f * dt));
+            var target = lobbyMe.Pos + new Vector2(0, AvatarH * 0.5f) + lobbyLook;
             target.x = townMap.Width <= hw * 2 ? townMap.Width / 2 : Mathf.Clamp(target.x, hw, townMap.Width - hw);
             target.y = townMap.Height <= hh * 2 ? townMap.Height / 2 : Mathf.Clamp(target.y, hh, townMap.Height - hh);
-            lobbyCam = snap ? target : Vector2.Lerp(lobbyCam, target, 1 - Mathf.Exp(-7f * dt));
-            lobbyWorld.anchoredPosition = -lobbyCam * s;
+            lobbyCam = snap ? target : Vector2.Lerp(lobbyCam, target, 1 - Mathf.Exp(-9f * dt));
+            // 화면 px에 맞춰 놓는다 (반 픽셀에 걸치면 그림이 번진다)
+            lobbyWorld.anchoredPosition = new Vector2(Mathf.Round(-lobbyCam.x * s), Mathf.Round(-lobbyCam.y * s));
         }
 
         /// <summary>출구 위에 서면 맵을 옮긴다: 어두워지고, 다음 맵에 서고, 밝아진다. 연결은 유지된다.</summary>
@@ -576,8 +591,10 @@ namespace ChainKnights.Client.Battle
 
         private void PlaceLobbyActor(LobbyActor actor)
         {
-            actor.Root.anchoredPosition = actor.Pos;
-            actor.Shadow.anchoredPosition = actor.Pos + new Vector2(0, 4);
+            // 도트 칸에 맞춘 자리 (움직임은 매끄럽게 계산하고 그림만 칸에 놓는다)
+            var dot = new Vector2(Mathf.Round(actor.Pos.x / LobbyDot) * LobbyDot, Mathf.Round(actor.Pos.y / LobbyDot) * LobbyDot);
+            actor.Root.anchoredPosition = dot;
+            actor.Shadow.anchoredPosition = dot + new Vector2(0, 4);
             var head = LobbyScreen(actor.Pos + new Vector2(0, AvatarH));
             actor.Tag.anchoredPosition = head + new Vector2(0, 6);
             actor.Bubble.anchoredPosition = head + new Vector2(0, 118);
@@ -633,17 +650,32 @@ namespace ChainKnights.Client.Battle
                 if (move == Vector2.zero) move = lobbyAutoMove;
             }
             if (move.sqrMagnitude > 1) move.Normalize();
-            lobbyMe.Moving = move != Vector2.zero;
-            lobbyMe.Running = lobbyMe.Moving && !typing && ((keyboard != null && keyboard.leftShiftKey.isPressed) || (pad != null && pad.rightTrigger.ReadValue() > 0.5f));
+            bool wantsMove = move != Vector2.zero;
+            lobbyMe.Running = wantsMove && !typing && (lobbyAutoRun || (keyboard != null && keyboard.leftShiftKey.isPressed) || (pad != null && pad.rightTrigger.ReadValue() > 0.5f));
+            float speed = lobbyMe.Running ? RunSpeed : WalkSpeed;
+            // 짧게 붙었다 짧게 서는 속도 (키를 떼면 0.06초 안에 선다)
+            lobbyVel = Vector2.MoveTowards(lobbyVel, move * speed, (wantsMove ? speed / StartTime : RunSpeed / StopTime) * dt);
+            lobbyMe.Moving = lobbyVel.sqrMagnitude > 1f;
+            if (wantsMove)
+            {
+                // 대각선이면 보던 쪽을 유지한다 (두 방향 사이에서 얼굴이 깜빡이지 않게)
+                int across = move.x < 0 ? 1 : 2, along = move.y > 0 ? 3 : 0;
+                bool diagonal = Mathf.Abs(move.x) > 0.3f && Mathf.Abs(move.y) > 0.3f;
+                if (!diagonal || (lobbyMe.Facing != across && lobbyMe.Facing != along))
+                    lobbyMe.Facing = Mathf.Abs(move.x) >= Mathf.Abs(move.y) ? across : along;
+            }
+            if (!lobbyMe.Moving)
+                lobbyMe.Anim = 0;
             if (lobbyMe.Moving)
             {
-                lobbyMe.Facing = Mathf.Abs(move.x) >= Mathf.Abs(move.y) ? (move.x < 0 ? 1 : 2) : (move.y > 0 ? 3 : 0);
-                var step = move * (lobbyMe.Running ? RunSpeed : WalkSpeed) * dt;
+                var step = lobbyVel * dt;
+                var before = lobbyMe.Pos;
                 var target = lobbyMe.Pos + step;
                 if (InsideFloor(target)) lobbyMe.Pos = target;
-                else if (InsideFloor(lobbyMe.Pos + new Vector2(step.x, 0))) lobbyMe.Pos += new Vector2(step.x, 0);
-                else if (InsideFloor(lobbyMe.Pos + new Vector2(0, step.y))) lobbyMe.Pos += new Vector2(0, step.y);
-                lobbyMe.Anim += dt * (lobbyMe.Running ? 12 : 8);
+                else if (InsideFloor(lobbyMe.Pos + new Vector2(step.x, 0))) { lobbyMe.Pos += new Vector2(step.x, 0); lobbyVel.y = 0; }
+                else if (InsideFloor(lobbyMe.Pos + new Vector2(0, step.y))) { lobbyMe.Pos += new Vector2(0, step.y); lobbyVel.x = 0; }
+                else lobbyVel = Vector2.zero;
+                lobbyMe.Anim += (lobbyMe.Pos - before).magnitude / StrideLength;
                 lobbyPos = lobbyMe.Pos;
                 lobbyFacing = lobbyMe.Facing;
 
@@ -1009,9 +1041,21 @@ namespace ChainKnights.Client.Battle
                 Sound.Play("sfx_button");
                 return;
             }
-            AddLobbyChat($"<color=#F4D67B><b>{lobbyMe.Name}</b></color>: {text}");
+            AddLobbyChat($"<color=#F4D67B><b>{ChatSafe(lobbyMe.Name)}</b></color>: {ChatSafe(text)}");
             LobbySay(lobbyMe, text);
             Sound.Play("sfx_memo", "sfx_button", 0.5f);
+        }
+
+        /// <summary>
+        /// 채팅 줄에 넣는 바깥 글(사람이 친 말 · 이름 · 서버 오류 문장)을 한 줄로 만들고 꺾쇠를 바꾼다.
+        /// 오류 문장의 줄바꿈이나 누가 친 「&lt;b&gt;」 하나로 색 태그 짝이 깨지면 채팅 전체가 태그째 보였다.
+        /// </summary>
+        private static string ChatSafe(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return "";
+            var chars = text.Where(c => !char.IsControl(c)).Select(c => c == '<' ? '‹' : c == '>' ? '›' : c);
+            return new string(chars.ToArray()).Trim();
         }
 
         private void AddLobbyChat(string line)
