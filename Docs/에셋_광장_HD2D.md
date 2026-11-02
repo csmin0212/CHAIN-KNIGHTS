@@ -77,7 +77,7 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 ```
 
 **같은 결로 뽑는 요령**
-1. **길드 홀(1) · 돌바닥(2)을 가장 먼저** 만든다. 정리 도구가 둘을 사람과 같이 놓은 확인 화면을 만들고, 거기서 크기 · 시점 · 색이 맞으면 그 길드 홀을 **참고 이미지(스타일 레퍼런스)** 로 붙여서 나머지를 만든다.
+1. **길드 홀(1) · 돌바닥(2)을 가장 먼저** 만든다. 정리 도구가 둘을 사람과 같이 놓은 확인 화면을 만들고, 거기서 크기 · 시점 · 색이 맞으면 그 길드 홀을 **참고 이미지(스타일 레퍼런스)** 로 붙여서 나머지를 만든다. 확정본(2026-11-02): 큰 원본 `Docs/Art/Town_raw/bld_guild_hall_source.png`를 붙인다 (64칸으로 줄인 게임용 그림보다 AI가 결을 더 잘 따른다).
 2. 한 번에 한 물체만. 여러 물체를 한 장에 그리게 하면 크기와 각도가 제각각이 된다.
 3. 크기는 신경 쓰지 않아도 된다 (AI는 숫자를 잘 못 지킨다). 정리 도구가 표의 크기로 맞춘다. 대신 **비율**(가로가 넓은지, 키가 큰지)은 문장으로 말해 준다.
 4. 바닥 타일은 "seamless tileable texture, top-down, square" 를 꼭 넣는다.
@@ -93,8 +93,8 @@ night lighting, people, characters, text, signature, frame, border, cropped, blu
 
 | # | 에셋 | 도트 크기 | 파일 이름 | 프롬프트 (공통 스타일 뒤에 붙인다) | 상태 |
 |---:|---|---|---|---|---|
-| 1 | 모험가 길드 홀 | 320×256 | `Town/bld_guild_hall.png` | `a large two-story adventurers' guild hall, timber frame over stone base, steep red tile roof with a central gable holding a big golden compass emblem, wide double wooden arched doors at the center bottom, stone steps in front, two tall navy blue banners with a gold compass on each side of the door, flower boxes under the windows, wider than tall, transparent background` | 필요 |
-| 2 | 돌바닥 (광장) | 64×64 타일 | `Town/ground_cobble.png` | `seamless tileable texture, top-down, square, warm sandstone cobblestone plaza paving, rounded stones of mixed size, thin dark grout lines, a few mossy gaps` | 필요 |
+| 1 | 모험가 길드 홀 | 320×256 | `Town/bld_guild_hall.png` | `a large two-story adventurers' guild hall, timber frame over stone base, steep red tile roof with a central gable holding a big golden compass emblem, wide double wooden arched doors at the center bottom, stone steps in front, two tall navy blue banners with a gold compass on each side of the door, flower boxes under the windows, wider than tall, transparent background` | 완료 (2026-11-02 확정) |
+| 2 | 돌바닥 (광장) | 64×64 타일 | `Town/ground_cobble.png` | `seamless tileable texture, top-down, square, warm sandstone cobblestone plaza paving, rounded stones of mixed size, thin dark grout lines, a few mossy gaps` | 완료 (2026-11-02 확정) |
 | 3 | 나침반 바닥 무늬 | 192×112 | `Town/decal_compass.png` | `a circular compass rose mosaic set into stone paving, seen from a 3/4 top-down angle so the circle looks slightly flattened, gold and dark stone inlay, eight-pointed star, transparent background around the circle` | 필요 |
 | 4 | 가로등 | 16×80 | `Town/prop_lamppost.png` | `a single tall black iron street lamp post with a small glass lantern on top, thin and tall, unlit, transparent background` | 필요 |
 | 5 | 여관 | 224×208 | `Town/bld_inn.png` | `a cozy two-story village inn, timber frame and white plaster walls, dark blue slate roof with two chimneys, a hanging wooden sign with a bed icon (no letters), an orange striped awning over a small outdoor terrace with two round tables, door at the bottom center, transparent background` | 필요 |
