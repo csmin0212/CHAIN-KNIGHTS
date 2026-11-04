@@ -162,11 +162,6 @@ namespace ChainKnights.Client.Battle
             box.AddShadow(0.7f, 10);
             Ui.MakeButton(box, AdvanceDialogue, hoverScale: 1f, sound: false);
             view.Box = box.rectTransform;
-            var inner = Ui.Rect(box.transform, "Inner").gameObject.AddComponent<Image>();
-            inner.sprite = UiSprites.Ring(1);
-            inner.color = Ui.Gold.WithAlpha(0.22f);
-            inner.rectTransform.Fill(inset: 6);
-            inner.raycastTarget = false;
 
             // 얼굴 창
             float faceW = 240, faceH = 260;
