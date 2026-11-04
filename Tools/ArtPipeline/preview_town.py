@@ -10,7 +10,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ART = os.path.join(ROOT, 'Assets', 'Resources', 'Art', 'Town')
-SRC = os.path.join(ROOT, 'Assets', 'Scripts', 'Core', 'Town', 'TownScene.cs')
+SRC = sorted(__import__('glob').glob(os.path.join(ROOT, 'Assets', 'Scripts', 'Core', 'Town', 'TownScene*.cs')))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Docs', 'Art', 'TownPreviews')
 ONLY = [a.lower() for a in sys.argv[2:]]  # 맵 이름을 더 주면 그것만
 W, H = 1280, 720
@@ -42,7 +42,7 @@ def edge(x, y, seed, amp):
 
 # ---------- TownScene.cs 읽기 ----------
 def load_scenes():
-    src = io.open(SRC, encoding='utf-8').read()
+    src = '\n'.join(io.open(f, encoding='utf-8').read() for f in SRC)
     consts = {k: float(v) for k, v in re.findall(r'(\w+) = (\d+)', src.split('private const float ')[1].split(';')[0])}
     scenes = {}
     for name in re.findall(r'TownScene (\w+) = new TownScene', src):

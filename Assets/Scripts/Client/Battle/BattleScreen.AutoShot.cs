@@ -386,6 +386,16 @@ namespace ChainKnights.Client.Battle
             {
                 screen.ShowHome();
                 yield return new WaitForSeconds(1.0f);
+                if (screen.dialogue == null)
+                    screen.StartDialogue("intro", ChainKnights.Core.Town.TownData.Npc("olga"));
+                yield return new WaitForSeconds(1.0f);
+                if (screen.dialogue != null)
+                {
+                    Shot("59_town_intro");
+                    yield return null;
+                    screen.CloseDialogue();
+                    yield return new WaitForSeconds(0.5f);
+                }
                 Shot("60_town_plaza");
                 yield return null;
                 // 이스터에그 대화 (NPC 없이 대표만): 입상이 대사창 뒤에 있어야 한다
@@ -464,6 +474,14 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.8f);
                 Shot("69_town_chest_open");
                 yield return new WaitForSeconds(0.3f);
+                // 새 맵 둘러보기
+                foreach (var (map, at) in new (string, Vector2)[] { ("farm", new Vector2(1920, 1000)), ("forest", new Vector2(1920, 1080)), ("fairy", new Vector2(1920, 1200)), ("deep", new Vector2(1920, 900)), ("gate", new Vector2(1920, 900)), ("inn", new Vector2(1152, 420)), ("supply", new Vector2(1152, 420)), ("smithy", new Vector2(1152, 420)), ("house", new Vector2(1152, 420)) })
+                {
+                    screen.TravelTo(map, at, 3);
+                    yield return new WaitForSeconds(0.6f);
+                    Shot("70_map_" + map);
+                    yield return null;
+                }
                 Debug.Log("AutoShot town: flags=" + string.Join(",", screen.profile.TownFlags));
                 Application.Quit();
             }

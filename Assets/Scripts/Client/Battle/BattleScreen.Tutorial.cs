@@ -45,17 +45,24 @@ namespace ChainKnights.Client.Battle
             tutorialQueue.Clear();
             switch (turn)
             {
+                // 말풍선 하나에 한 호흡 (Docs/대사_지침.md 4-1). 길면 쪼갠다.
                 case 1:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1b"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1c"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 1, AnchorY = 0, X = -520, Y = 330, Highlight = "Controls/Actions/Confirm" });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1c"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1e"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1f"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1g"), AnchorX = 1, AnchorY = 0, X = -520, Y = 330, Highlight = "Controls/Actions/Confirm" });
                     break;
                 case 2:
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
                     break;
                 case 3:
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3a"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3b"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3c"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
                     break;
                 default:
                     return;

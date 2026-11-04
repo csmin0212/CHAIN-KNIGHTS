@@ -57,7 +57,11 @@ namespace ChainKnights.Client.Battle
             CloseInteractList();
             var actor = npc != null ? lobbyActors.FirstOrDefault(a => a.Npc == npc) : null;
             if (actor != null)
+            {
                 actor.Facing = lobbyMe.Pos.x < actor.Pos.x ? 1 : 2;
+                actor.Moving = false;
+                actor.Target = actor.Pos;
+            }
             lobbyMe.Moving = false;
             if (actor != null)
                 lobbyMe.Facing = lobbyMe.Pos.x < actor.Pos.x ? 2 : 1;

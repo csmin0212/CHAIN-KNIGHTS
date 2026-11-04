@@ -275,8 +275,8 @@ namespace ChainKnights.Client.Menu
             // 2) 열림: 빛이 터진다
             Sound.Play(best >= 5 ? "sfx_victory" : "sfx_critical");
             Burst(chest, "Effects/fx_critical", glowColor, 520);
-            if (best >= 5)
-                host.StartCoroutine(Veil(Ui.GoldHi));
+            if (best >= 4)
+                host.StartCoroutine(Veil(best >= 5 ? Ui.GoldHi : Color.white));
             yield return new WaitForSeconds(0.25f);
 
             // 3) 뒷면으로 날아가 자리 잡기
@@ -318,6 +318,26 @@ namespace ChainKnights.Client.Menu
                     yield return new WaitForSeconds(def.Rarity >= 5 ? 0.45f : 0.2f);
                 }
                 yield return new WaitForSeconds(results.Count > 1 ? 0.1f : 0.3f);
+            }
+
+            // 5) 제일 좋은 카드가 한 걸음 앞으로 (★4 이상일 때). 나머지는 살짝 물러난다
+            if (best >= 4 && results.Count > 1)
+            {
+                int bestAt = results.FindIndex(r => CardCatalog.Get(r.CardId).Rarity == best);
+                var homes = slots.Select(x => x.anchoredPosition).ToList();
+                Sound.Play("sfx_reward", "sfx_buff", 0.7f);
+                yield return Anim.Tween(0.3f, t =>
+                {
+                    float e = 1 - Mathf.Pow(1 - t, 3);
+                    for (int i = 0; i < slots.Count; i++)
+                    {
+                        bool star = i == bestAt;
+                        slots[i].localScale = Vector3.one * Mathf.Lerp(1f, star ? 1.14f : 0.95f, e);
+                        slots[i].anchoredPosition = homes[i] + new Vector2(0, (star ? 34 : -10) * e);
+                    }
+                    slots[bestAt].SetAsLastSibling();
+                });
+                Burst(slots[bestAt], "Effects/fx_critical", best >= 5 ? Ui.GoldHi : Color.white, 420);
             }
 
             int newCount = results.Count(r => r.IsNew);

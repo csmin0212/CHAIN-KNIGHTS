@@ -74,7 +74,7 @@ namespace ChainKnights.Core.Town
     }
 
     /// <summary>브렌 마을 광장과 성문 밖 들판 (각 1280×720도트 = 3840×2160px).</summary>
-    public static class TownScenes
+    public static partial class TownScenes
     {
         private static TownProp P(string key, float w, float h, float x, float y, float block = 0, bool decal = false, float z = 0)
             => new TownProp { Key = key, W = w, H = h, X = x, Y = y, Block = block, Decal = decal, Z = z };
@@ -116,7 +116,7 @@ namespace ChainKnights.Core.Town
                 P("bld_inn", InnW, InnH, 1000, 480, block: InnH),
                 P("bld_house_c", HouseW, HouseH, 90, 500, block: HouseH),
                 P("bld_house_a", HouseW, HouseH, 90, 300, block: HouseH),
-                P("bld_house_b", HouseW, HouseH, 110, 110, block: HouseH),
+                P("bld_house_b", HouseW, HouseH, 110, 90, block: HouseH),
                 P("bld_smithy", SmithyW, SmithyH, 1170, 120, block: SmithyH),
                 // 정원: 울타리 · 우물 · 분수 · 나무
                 P("prop_fence", 48, 24, 214, 192, block: 16), P("prop_fence", 48, 24, 262, 192, block: 16), P("prop_fence", 48, 24, 334, 192, block: 16),
@@ -134,7 +134,7 @@ namespace ChainKnights.Core.Town
                 P("prop_bench", 48, 32, 500, 150, block: 16), P("prop_bench", 48, 32, 780, 150, block: 16),
                 P("prop_lamppost", 16, 80, 560, 452, block: 8), P("prop_lamppost", 16, 80, 720, 452, block: 8),
                 P("prop_lamppost", 16, 80, 560, 120, block: 8), P("prop_lamppost", 16, 80, 720, 120, block: 8),
-                P("prop_lamppost", 16, 80, 1000, 440, block: 8), P("prop_lamppost", 16, 80, 300, 440, block: 8),
+                P("prop_lamppost", 16, 80, 930, 430, block: 8), P("prop_lamppost", 16, 80, 370, 430, block: 8),
                 P("prop_signpost", 24, 40, 700, 110, block: 12),
                 P("prop_banner_pole", 16, 80, 1120, 470, block: 8),
                 // 가게 앞 소품
@@ -154,13 +154,13 @@ namespace ChainKnights.Core.Town
             Lights =
             {
                 // 가로등
-                L(560, 524, 48, flicker: true), L(720, 524, 48, flicker: true), L(560, 192, 48, flicker: true), L(720, 192, 48, flicker: true), L(1000, 512, 48, flicker: true), L(300, 512, 48, flicker: true),
+                L(560, 524, 48, flicker: true), L(720, 524, 48, flicker: true), L(560, 192, 48, flicker: true), L(720, 192, 48, flicker: true), L(930, 502, 48, flicker: true), L(370, 502, 48, flicker: true),
                 // 길드 홀 창문
                 L(545, 530, 36), L(600, 530, 36), L(690, 530, 36), L(745, 530, 36), L(548, 614, 32), L(732, 614, 32), L(640, 626, 30),
                 // 여관·보급소·집·대장간
                 L(950, 552, 34), L(1050, 552, 34), L(958, 622, 30), L(1042, 622, 30),
                 L(260, 552, 32), L(340, 552, 32),
-                L(70, 570, 28), L(130, 570, 28), L(60, 370, 28), L(120, 370, 28), L(80, 180, 28), L(140, 180, 28),
+                L(70, 570, 28), L(130, 570, 28), L(60, 370, 28), L(120, 370, 28), L(80, 160, 28), L(140, 160, 28),
                 L(1170, 170, 70, "#FF9A4A", flicker: true),
                 // 성문 횃불
                 L(600, 110, 36, flicker: true), L(680, 110, 36, flicker: true),
@@ -179,6 +179,8 @@ namespace ChainKnights.Core.Town
                 Gs("ground_grass_flowers", 300, 80, 300, 160, 12),
                 Road("ground_dirt", 60, 640, 650, 640, 520, 560, 430, 520, 330, 600, 250, 760, 230, 900, 300, 1040, 310, 1200, 260),
                 Road("ground_dirt", 44, 760, 230, 820, 170),
+                Road("ground_dirt", 50, 520, 330, 300, 340, 120, 330, 0, 330),   // 서쪽 농가 길
+                Road("ground_dirt", 56, 1200, 260, 1280, 262),                   // 동쪽 숲길
                 Gs("ground_cobble", 790, 96, 80, 72, 4),                // 구골 동상 받침 자리
             },
             Props =
@@ -191,13 +193,13 @@ namespace ChainKnights.Core.Town
                 P("prop_fence", 48, 24, 500, 606, block: 16), P("prop_fence", 48, 24, 548, 606, block: 16), P("prop_fence", 48, 24, 732, 606, block: 16), P("prop_fence", 48, 24, 780, 606, block: 16),
                 // 구골 동상, 표지판, 바위
                 P("field_golem_statue", 64, 96, 830, 110, block: 28),
-                P("prop_signpost", 24, 40, 740, 270, block: 12),
-                P("field_rock", 64, 48, 420, 330, block: 40), P("field_rock", 64, 48, 700, 380, block: 40), P("field_rock", 64, 48, 1120, 420, block: 40),
+                P("prop_signpost", 24, 40, 740, 270, block: 12), P("prop_signpost", 24, 40, 140, 300, block: 12),
+                P("field_rock", 64, 48, 420, 400, block: 40), P("field_rock", 64, 48, 700, 380, block: 40), P("field_rock", 64, 48, 1120, 420, block: 40),
                 P("field_rock", 64, 48, 250, 250, block: 40), P("field_rock", 64, 48, 960, 150, block: 40),
                 // 숲 가장자리: 왼쪽·오른쪽·아래
-                P("field_tree_tall", 128, 160, 40, 560, block: 24), P("field_tree_tall", 128, 160, 70, 420, block: 24), P("field_tree_tall", 128, 160, 30, 280, block: 24),
+                P("field_tree_tall", 128, 160, 40, 560, block: 24), P("field_tree_tall", 128, 160, 70, 420, block: 24),
                 P("field_tree_tall", 128, 160, 60, 140, block: 24), P("field_tree_tall", 128, 160, 90, 10, block: 24),
-                P("field_tree_tall", 128, 160, 1240, 560, block: 24), P("field_tree_tall", 128, 160, 1210, 420, block: 24), P("field_tree_tall", 128, 160, 1250, 280, block: 24),
+                P("field_tree_tall", 128, 160, 1240, 560, block: 24), P("field_tree_tall", 128, 160, 1210, 420, block: 24),
                 P("field_tree_tall", 128, 160, 1220, 140, block: 24), P("field_tree_tall", 128, 160, 1190, 20, block: 24),
                 P("field_tree_tall", 128, 160, 220, 0, block: 24), P("field_tree_tall", 128, 160, 420, 8, block: 24), P("field_tree_tall", 128, 160, 620, 0, block: 24),
                 P("field_tree_tall", 128, 160, 720, 0, block: 24), P("field_tree_tall", 128, 160, 1020, 0, block: 24),

@@ -151,8 +151,12 @@ namespace ChainKnights.Core.Town
                 {
                     // 아래 성문 아치 → 들판 성문 앞
                     new TownExit { X = 1824, Y = 0, W = 192, H = 108, ToMap = "field", ArriveX = 1920, ArriveY = 1770, ArriveFacing = 0 },
-                    // 길드 홀 문 → 실내 입구
+                    // 건물 문 → 실내 입구 (문 앞 띠에 닿으면)
                     new TownExit { X = 1836, Y = 1365, W = 168, H = 45, ToMap = "hall", ArriveX = 1152, ArriveY = 120, ArriveFacing = 3 },
+                    new TownExit { X = 2916, Y = 1365, W = 168, H = 45, ToMap = "inn", ArriveX = 1152, ArriveY = 120, ArriveFacing = 3 },
+                    new TownExit { X = 816, Y = 1365, W = 168, H = 45, ToMap = "supply", ArriveX = 1152, ArriveY = 120, ArriveFacing = 3 },
+                    new TownExit { X = 3426, Y = 285, W = 168, H = 45, ToMap = "smithy", ArriveX = 1152, ArriveY = 120, ArriveFacing = 3 },
+                    new TownExit { X = 186, Y = 825, W = 168, H = 45, ToMap = "house", ArriveX = 1152, ArriveY = 120, ArriveFacing = 3 },
                 },
             },
             new TownMap
@@ -160,8 +164,14 @@ namespace ChainKnights.Core.Town
                 Id = "field", NameKey = "town.map.field", Background = "Backgrounds/map_field_start", Width = 3840, Height = 2160, Scale = 1f,
                 SpawnX = 1920, SpawnY = 1770, Music = "bgm_lobby", Scene = TownScenes.Field,
                 Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
-                // 위 성문 아치 → 광장 성문 앞
-                Exits = { new TownExit { X = 1824, Y = 1896, W = 192, H = 120, ToMap = "plaza", ArriveX = 1920, ArriveY = 330, ArriveFacing = 3 } },
+                Exits =
+                {
+                    // 위 성문 아치 → 광장 성문 앞
+                    new TownExit { X = 1824, Y = 1896, W = 192, H = 120, ToMap = "plaza", ArriveX = 1920, ArriveY = 330, ArriveFacing = 3 },
+                    // 서쪽 길 → 농가, 동쪽 길 → 숲길
+                    new TownExit { X = 0, Y = 900, W = 108, H = 210, ToMap = "farm", ArriveX = 3630, ArriveY = 1000, ArriveFacing = 1 },
+                    new TownExit { X = 3732, Y = 690, W = 108, H = 210, ToMap = "forest", ArriveX = 210, ArriveY = 900, ArriveFacing = 2 },
+                },
             },
             new TownMap
             {
@@ -170,6 +180,80 @@ namespace ChainKnights.Core.Town
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 // 아래 가운데 문 → 광장 길드 홀 앞
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 1920, ArriveY = 1320, ArriveFacing = 0 } },
+            },
+            // ── 바깥 (각 3840×2160) ──
+            new TownMap
+            {
+                Id = "farm", NameKey = "town.map.farm", Background = "", Width = 3840, Height = 2160, Scale = 1f,
+                SpawnX = 1920, SpawnY = 1000, Scene = TownScenes.Farm,
+                Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
+                Exits = { new TownExit { X = 3732, Y = 930, W = 108, H = 200, ToMap = "field", ArriveX = 210, ArriveY = 1000, ArriveFacing = 2 } },
+            },
+            new TownMap
+            {
+                Id = "forest", NameKey = "town.map.forest", Background = "", Width = 3840, Height = 2160, Scale = 1f,
+                SpawnX = 1920, SpawnY = 1080, Scene = TownScenes.ForestRoad,
+                Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
+                Exits =
+                {
+                    new TownExit { X = 0, Y = 840, W = 108, H = 240, ToMap = "field", ArriveX = 3630, ArriveY = 800, ArriveFacing = 1 },
+                    new TownExit { X = 3732, Y = 1080, W = 108, H = 240, ToMap = "fairy", ArriveX = 210, ArriveY = 1140, ArriveFacing = 2 },
+                    new TownExit { X = 1740, Y = 0, W = 360, H = 108, ToMap = "gate", ArriveX = 1050, ArriveY = 1980, ArriveFacing = 0 },
+                },
+            },
+            new TownMap
+            {
+                Id = "fairy", NameKey = "town.map.fairy", Background = "", Width = 3840, Height = 2160, Scale = 1f,
+                SpawnX = 1920, SpawnY = 1200, Scene = TownScenes.FairyWood,
+                Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
+                Exits =
+                {
+                    new TownExit { X = 0, Y = 1080, W = 108, H = 240, ToMap = "forest", ArriveX = 3630, ArriveY = 1140, ArriveFacing = 1 },
+                    new TownExit { X = 3732, Y = 990, W = 108, H = 210, ToMap = "deep", ArriveX = 210, ArriveY = 1000, ArriveFacing = 2 },
+                },
+            },
+            new TownMap
+            {
+                Id = "deep", NameKey = "town.map.deep", Background = "", Width = 3840, Height = 2160, Scale = 1f,
+                SpawnX = 1920, SpawnY = 900, Scene = TownScenes.DeepWood,
+                Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
+                Exits = { new TownExit { X = 0, Y = 900, W = 108, H = 240, ToMap = "fairy", ArriveX = 3630, ArriveY = 1100, ArriveFacing = 1 } },
+            },
+            new TownMap
+            {
+                Id = "gate", NameKey = "town.map.gate", Background = "", Width = 3840, Height = 2160, Scale = 1f,
+                SpawnX = 1920, SpawnY = 900, Scene = TownScenes.OldGate,
+                Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
+                Exits = { new TownExit { X = 900, Y = 2052, W = 300, H = 108, ToMap = "forest", ArriveX = 1920, ArriveY = 300, ArriveFacing = 3 } },
+            },
+            // ── 실내 (각 2304×1080, 아래 가운데 문으로 나간다) ──
+            new TownMap
+            {
+                Id = "inn", NameKey = "town.map.inn", Background = "", Width = 2304, Height = 1080, Scale = 1f,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Inn,
+                Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
+                Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 3000, ArriveY = 1320, ArriveFacing = 0 } },
+            },
+            new TownMap
+            {
+                Id = "supply", NameKey = "town.map.supply", Background = "", Width = 2304, Height = 1080, Scale = 1f,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Supply,
+                Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
+                Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 900, ArriveY = 1320, ArriveFacing = 0 } },
+            },
+            new TownMap
+            {
+                Id = "smithy", NameKey = "town.map.smithy", Background = "", Width = 2304, Height = 1080, Scale = 1f,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Smithy,
+                Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
+                Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 3510, ArriveY = 270, ArriveFacing = 0 } },
+            },
+            new TownMap
+            {
+                Id = "house", NameKey = "town.map.house", Background = "", Width = 2304, Height = 1080, Scale = 1f,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.PipHouse,
+                Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
+                Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 270, ArriveY = 790, ArriveFacing = 0 } },
             },
         };
 
@@ -191,6 +275,12 @@ namespace ChainKnights.Core.Town
                 Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar") } },
             new TownNpc { Key = "ines", NameKey = "town.npc.ines", RoleKey = "town.role.ines", Map = "field", X = 3300, Y = 990, Facing = 1, SpriteKey = "ines", ArtKey = "ines",
                 Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar"), Hero(Job.Mage, "inquire") } },
+            // 2일차: 마을 사람들 (도트·그림은 공용 townsfolk, 색만 다르다)
+            new TownNpc { Key = "farmer", NameKey = "town.npc.farmer", RoleKey = "town.role.farmer", Map = "farm", X = 990, Y = 660, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "guard", NameKey = "town.npc.guard", RoleKey = "town.role.guard", Map = "gate", X = 1560, Y = 900, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "innkeeper", NameKey = "town.npc.innkeeper", RoleKey = "town.role.innkeeper", Map = "inn", X = 600, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "shopkeeper", NameKey = "town.npc.shopkeeper", RoleKey = "town.role.shopkeeper", Map = "supply", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "smith", NameKey = "town.npc.smith", RoleKey = "town.role.smith", Map = "smithy", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
         };
 
         public static TownNpc Npc(string key) => Npcs.FirstOrDefault(n => n.Key == key);
@@ -203,6 +293,10 @@ namespace ChainKnights.Core.Town
             new TownQuest { Id = "born-2", Npc = "born", QuestId = "start-2", After = "born-1", RewardGold = 300, RewardTokens = 1 },
             new TownQuest { Id = "ines-1", Npc = "ines", QuestId = "dungeon-exp-1", After = "born-2", RewardMaterials = 3 },
             new TownQuest { Id = "clerk-boss", Npc = "clerk", QuestId = "start-3", After = "ines-1", RewardTokens = 2, RewardGold = 500 },
+            // 곁가지: 마을 사람 의뢰 (같은 전투를 다른 사정으로)
+            new TownQuest { Id = "farmer-1", Npc = "farmer", QuestId = "start-2", After = "born-1", RewardGold = 150, RewardMaterials = 1 },
+            new TownQuest { Id = "smith-1", Npc = "smith", QuestId = "dungeon-gold-1", After = "ines-1", RewardMaterials = 2 },
+            new TownQuest { Id = "innkeeper-1", Npc = "innkeeper", QuestId = "coast-1", After = "clerk-boss", RewardGold = 400, RewardTokens = 1 },
         };
 
         public static TownQuest Quest(string id) => Quests.FirstOrDefault(q => q.Id == id);
@@ -218,6 +312,19 @@ namespace ChainKnights.Core.Town
             new TownThing { Kind = TownThingKind.Egg, Key = "cat", Map = "plaza", X = 3180, Y = 690, Node = "egg.cat" },
             new TownThing { Kind = TownThingKind.Egg, Key = "compass", Map = "plaza", X = 1920, Y = 900, Node = "egg.compass" },
             new TownThing { Kind = TownThingKind.Egg, Key = "statue", Map = "field", X = 2490, Y = 270, Node = "egg.statue" },
+            // 새 맵
+            new TownThing { Kind = TownThingKind.Chest, Key = "farm-1", Map = "farm", X = 3300, Y = 300, Gold = 250 },
+            new TownThing { Kind = TownThingKind.Chest, Key = "forest-1", Map = "forest", X = 3300, Y = 1500, Materials = 2, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "fairy-1", Map = "fairy", X = 2700, Y = 1500, Gold = 400 },
+            new TownThing { Kind = TownThingKind.Chest, Key = "fairy-2", Map = "fairy", X = 480, Y = 1860, Materials = 3, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "gate-1", Map = "gate", X = 3450, Y = 450, Tokens = 1, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "deep-1", Map = "deep", X = 1020, Y = 480, Tokens = 2, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "deep-2", Map = "deep", X = 3300, Y = 1380, CardId = 45, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "house-1", Map = "house", X = 300, Y = 420, Gold = 120, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "smithy-1", Map = "smithy", X = 2160, Y = 450, Materials = 2 },
+            new TownThing { Kind = TownThingKind.Egg, Key = "oldsign", Map = "forest", X = 2070, Y = 960, Node = "egg.oldsign" },
+            new TownThing { Kind = TownThingKind.Egg, Key = "altar", Map = "deep", X = 1920, Y = 1050, Node = "egg.altar" },
+            new TownThing { Kind = TownThingKind.Egg, Key = "letter", Map = "house", X = 1800, Y = 790, Node = "egg.letter" },
         };
     }
 }

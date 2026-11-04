@@ -36,7 +36,22 @@ namespace ChainKnights.Client.Battle
         private static readonly Color PaperKey = Ui.Hex("#8A6A3A");
         private static readonly Color Brass = Ui.Hex("#C9A35E");
 
-        private void ShowQuestCounter() => OpenQuestCounter(false);
+        private void ShowQuestCounter()
+        {
+            counterBack = null;
+            OpenQuestCounter(false);
+        }
+
+        /// <summary>마을의 장소에서 연다 (요정 숲 → 재료 던전, 옛 관문 → 기사 토벌). 돌아가기는 그 장소로.</summary>
+        private QuestCategory? counterForce;
+        private Action counterBack;
+
+        private void OpenQuestCounterAt(QuestCategory category, Action back)
+        {
+            counterForce = category;
+            counterBack = back;
+            OpenQuestCounter(false);
+        }
 
         /// <summary>의뢰 게시판. party면 파티 모집의 호스트가 같이 갈 의뢰를 고른다 (Enter·Esc 모두 방으로 돌아간다).</summary>
         private void OpenQuestCounter(bool party)
@@ -46,7 +61,8 @@ namespace ChainKnights.Client.Battle
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
             Kit.Blurred(overlayLayer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.5f);
-            counterCategory = CategoryOf(CurrentQuest);
+            counterCategory = counterForce ?? CategoryOf(CurrentQuest);
+            counterForce = null;
 
             var board = Board(overlayLayer, L.T(party ? "plaza.questTitle" : "counter.board"));
             var inner = Ui.Rect(board, "Inner");
@@ -66,7 +82,7 @@ namespace ChainKnights.Client.Battle
                 new Kit.KeyAction { Key = Key.DownArrow, Run = () => ShiftQuest(1) },
                 new Kit.KeyAction { Key = Key.W, Run = () => ShiftQuest(-1) },
                 new Kit.KeyAction { Key = Key.S, Run = () => ShiftQuest(1) },
-                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = party ? (Action)ShowPlaza : ShowDesk }, // 돌아가기는 접수대로 (게시판은 접수대에서 연다)
+                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = party ? (Action)ShowPlaza : (counterBack ?? ShowDesk) }, // 돌아가기는 온 곳으로 (접수대, 또는 마을의 장소)
                 new Kit.KeyAction { Cap = "Enter", Label = L.T(party ? "plaza.pickThis" : "counter.accept"), Key = Key.Enter, Primary = true, Run = AcceptQuest });
         }
 

@@ -59,6 +59,9 @@ namespace ChainKnights.Client.Battle
             public bool IsMe, IsNpc;
             public TownNpc Npc;
             public Vector2 Pos, Target;
+            public Vector2 Home; // NPC가 서성이다 돌아오는 자리
+            public bool Wanders;
+            public float WanderAt;
             public int PeerId = -1; // 서버의 다른 사람이면 그 번호
             public int Facing; // 0 아래 1 왼쪽 2 오른쪽 3 위 (시트 줄 순서)
             public bool Moving, Running;
@@ -132,6 +135,9 @@ namespace ChainKnights.Client.Battle
             BuildLobbyHud();
             BuildTownWorld(townMapId, lobbyPos, lobbyFacing);
             ConnectPlaza();
+            // 처음 온 사람: 촌장이 말을 건다 (의뢰 줄기의 첫 손잡이)
+            if (townMapId == "plaza" && !TownProgress.Has(profile, "intro") && TownScript.Get("intro") != null)
+                StartDialogue("intro", TownData.Npc("olga"));
             if (PlazaOnline)
             {
                 SendPlazaPosition();
@@ -200,6 +206,7 @@ namespace ChainKnights.Client.Battle
             foreach (var npc in TownData.Npcs.Where(n => n.Map == townMapId))
                 AddTownNpc(npc);
 
+            BuildExitSigns();
             lobbyPos = at;
             lobbyFacing = facing;
             lobbyMe = AddLobbyActor(profile.Name, L.F("lobby.tag", CardText.JobName(myJob), profile.AdventurerLevel) + " · " + L.T("lobby.me"), myJob, lobbyPos, isMe: true);
@@ -209,6 +216,24 @@ namespace ChainKnights.Client.Battle
             UpdateCamera(0, true);
             RefreshTownMarkers();
             RefreshTownThings();
+        }
+
+        /// <summary>출구마다 가는 곳 이름을 작게 (쯔꾸르 표지판처럼). 저녁 막 위에 둔다.</summary>
+        private void BuildExitSigns()
+        {
+            var parent = townGlow != null ? (Transform)townGlow : lobbyWorld;
+            foreach (var exit in townMap.Exits)
+            {
+                var to = TownData.Map(exit.ToMap);
+                if (to == null) continue;
+                var sign = Ui.Label(parent, L.T(to.NameKey), Ui.Small, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+                sign.rectTransform.anchorMin = sign.rectTransform.anchorMax = Vector2.zero;
+                sign.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                sign.rectTransform.sizeDelta = new Vector2(320, 30);
+                sign.rectTransform.anchoredPosition = new Vector2(exit.X + exit.W / 2, exit.Y + exit.H / 2 + (exit.H > 100 ? 0 : 36));
+                sign.AddOutline(0.85f, 1.5f);
+                sign.raycastTarget = false;
+            }
         }
 
         private void UpdateCamera(float dt, bool snap)
@@ -268,10 +293,19 @@ namespace ChainKnights.Client.Battle
             // 좌표는 TownScenes 기준점 ×3. 길드 홀 문은 출구(실내로)라 표식이 없다
             if (townMapId == "plaza")
             {
+                // 보급소·여관·대장간·집은 문(출구)으로 들어간다
                 Add("board", "Icons/icon_signal_chain", new Vector2(2700, 1380), new Vector2(2700, 1230), () => ShowPlazaFrom(ShowHome));
-                Add("supply", "Gacha/gacha_chest", new Vector2(900, 1500), new Vector2(900, 1380), ShowGacha);
-                Add("inn", "Cards/card_back", new Vector2(3000, 1500), new Vector2(3000, 1380), ShowDeck);
             }
+            else if (townMapId == "fairy")
+                Add("dungeon", "Icons/icon_cat_dungeon", new Vector2(1920, 1560), new Vector2(1920, 1420), () => OpenQuestCounterAt(QuestCategory.Dungeon, ShowHome));
+            else if (townMapId == "gate")
+                Add("boss", "Icons/icon_cat_boss", new Vector2(1920, 1290), new Vector2(1920, 1150), () => OpenQuestCounterAt(QuestCategory.Boss, ShowHome));
+            else if (townMapId == "inn")
+                Add("deck", "Cards/card_back", Vector2.zero, new Vector2(300, 720), () => ShowDeck(ShowHome));
+            else if (townMapId == "supply")
+                Add("chest", "Gacha/gacha_chest", Vector2.zero, new Vector2(1152, 600), () => ShowGacha(ShowHome));
+            else if (townMapId == "smithy")
+                Add("forge", "Icons/icon_kind_physical", Vector2.zero, new Vector2(1152, 600), () => ShowCollection(ShowHome));
             else if (townMapId == "hall")
             {
                 // 실내에는 핀을 띄우지 않는다 (들어온 사람 눈에 접수대·게시판이 보인다). 다가가면 안내만
@@ -323,6 +357,11 @@ namespace ChainKnights.Client.Battle
                 case "pip": return Ui.Hex("#A8D8B0");
                 case "born": return Ui.Hex("#B7C3D8");
                 case "ines": return Ui.Hex("#C9D6A3");
+                case "farmer": return Ui.Hex("#D9C79A");
+                case "guard": return Ui.Hex("#AAB8CC");
+                case "innkeeper": return Ui.Hex("#E0B0A0");
+                case "shopkeeper": return Ui.Hex("#B8D4E8");
+                case "smith": return Ui.Hex("#C8B49A");
                 default: return Color.white;
             }
         }
@@ -332,6 +371,10 @@ namespace ChainKnights.Client.Battle
             var actor = AddLobbyActor(npc.Name, npc.Role, Job.None, new Vector2(npc.X, npc.Y), isNpc: true, sheet: npc.SpriteKey);
             actor.Npc = npc;
             actor.Facing = npc.Facing;
+            actor.Home = actor.Target = actor.Pos;
+            // 카운터 뒤에 선 사람은 제자리, 나머지는 몇 걸음씩 서성인다
+            actor.Wanders = npc.Key != "clerk" && npc.Key != "innkeeper" && npc.Key != "shopkeeper" && npc.Key != "smith";
+            actor.WanderAt = Time.unscaledTime + UnityEngine.Random.Range(2f, 6f);
             var marker = Ui.Label(lobbyLabels, "", Ui.H2, Ui.GoldHi, TextAnchor.LowerCenter, bold: true);
             marker.rectTransform.anchorMin = marker.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             marker.rectTransform.sizeDelta = new Vector2(60, 44);
@@ -789,7 +832,9 @@ namespace ChainKnights.Client.Battle
             {
                 if (poi.Thing != null && !ThingUsable(poi.Thing))
                     continue;
-                float d = Vector2.Distance(lobbyMe.Pos, poi.Trigger);
+                // 서성이는 NPC는 지금 선 자리 기준
+                var trigger = poi.Npc != null ? (lobbyActors.FirstOrDefault(x => x.Npc == poi.Npc)?.Pos ?? poi.Trigger) : poi.Trigger;
+                float d = Vector2.Distance(lobbyMe.Pos, trigger);
                 if (d < best) { best = d; near = poi; }
                 if (poi.Marker != null)
                     poi.Marker.anchoredPosition = poi.Pin + new Vector2(0, Mathf.Sin(Time.unscaledTime * 3.2f + poi.Phase) * 6);
@@ -855,6 +900,9 @@ namespace ChainKnights.Client.Battle
             else if (keyboard != null && typing && keyboard.escapeKey.wasPressedThisFrame)
                 lobbyChatInput.DeactivateInputField();
 
+            if (dialogue == null && townList == null)
+                WanderNpcs(dt);
+
             // 그리기: 아래(앞)에 있는 사람이 위에 그려지게 y 내림차순 (도트 장면이면 소품과 함께 SortTownScene이 세운다)
             bool sceneSorted = townMap?.Scene != null;
             if (sceneSorted)
@@ -872,6 +920,42 @@ namespace ChainKnights.Client.Battle
             }
             if (lobbyPrompt.gameObject.activeSelf)
                 lobbyPrompt.anchoredPosition = LobbyScreen(lobbyMe.Pos + new Vector2(0, AvatarH)) + new Vector2(0, 70);
+        }
+
+        /// <summary>마을 사람 서성임: 제자리 둘레를 몇 걸음 오간다. 플레이어 가까이로는 가지 않고, 대화 중엔 멈춘다.</summary>
+        private void WanderNpcs(float dt)
+        {
+            const float speed = 110f, radius = 100f;
+            foreach (var actor in lobbyActors)
+            {
+                if (!actor.IsNpc || !actor.Wanders)
+                    continue;
+                if (actor.Moving)
+                {
+                    var delta = actor.Target - actor.Pos;
+                    float distance = delta.magnitude;
+                    if (distance <= 2f || !InsideFloor(actor.Pos + delta.normalized * Mathf.Min(distance, speed * dt)))
+                    {
+                        actor.Moving = false;
+                        actor.WanderAt = Time.unscaledTime + UnityEngine.Random.Range(3f, 7f);
+                        continue;
+                    }
+                    actor.Pos += delta / distance * Mathf.Min(distance, speed * dt);
+                    actor.Anim += dt * 6;
+                    actor.Facing = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? (delta.x < 0 ? 1 : 2) : (delta.y < 0 ? 0 : 3);
+                }
+                else if (Time.unscaledTime > actor.WanderAt)
+                {
+                    var target = actor.Home + UnityEngine.Random.insideUnitCircle * radius;
+                    if (InsideFloor(target) && (lobbyMe == null || Vector2.Distance(target, lobbyMe.Pos) > 150f))
+                    {
+                        actor.Target = target;
+                        actor.Moving = true;
+                    }
+                    else
+                        actor.WanderAt = Time.unscaledTime + 2f;
+                }
+            }
         }
 
         private bool InsideFloor(Vector2 p)
