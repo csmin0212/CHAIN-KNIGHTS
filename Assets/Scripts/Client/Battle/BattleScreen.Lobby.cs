@@ -267,10 +267,10 @@ namespace ChainKnights.Client.Battle
                 lobbyPois.Add(poi);
             }
             // 길드 홀 문 · 의뢰 게시판 · 보급소 문 · 여관 문 (TownScenes.Plaza 기준점 ×3)
-            Add("guild", "Lobby/lobby_quest_board", new Vector2(1920, 1330), new Vector2(1920, 1290), ShowQuestCounter);
-            Add("board", "Icons/icon_signal_chain", new Vector2(2460, 1320), new Vector2(2460, 1180), ShowPlaza);
-            Add("supply", "Gacha/gacha_chest", new Vector2(870, 1400), new Vector2(870, 1300), ShowGacha);
-            Add("inn", "Cards/card_back", new Vector2(3072, 1420), new Vector2(3072, 1340), ShowDeck);
+            Add("guild", "Lobby/lobby_quest_board", new Vector2(1920, 1440), new Vector2(1920, 1380), ShowQuestCounter);
+            Add("board", "Icons/icon_signal_chain", new Vector2(2700, 1380), new Vector2(2700, 1230), ShowPlaza);
+            Add("supply", "Gacha/gacha_chest", new Vector2(900, 1500), new Vector2(900, 1380), ShowGacha);
+            Add("inn", "Cards/card_back", new Vector2(3000, 1500), new Vector2(3000, 1380), ShowDeck);
         }
 
         private RectTransform BuildLobbyMarker(LobbyPoi poi)

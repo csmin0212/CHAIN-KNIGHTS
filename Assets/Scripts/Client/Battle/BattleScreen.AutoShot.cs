@@ -389,8 +389,8 @@ namespace ChainKnights.Client.Battle
                 Shot("60_town_plaza");
                 yield return null;
                 var harley = ChainKnights.Core.Town.TownData.Npc("harley");
-                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(1180, 860);
-                screen.lobbyMe.Facing = 1;
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(1410, 880);
+                screen.lobbyMe.Facing = 3;
                 screen.UpdateCamera(0, true);
                 yield return new WaitForSeconds(0.4f);
                 screen.OpenInteractList(harley);
@@ -414,7 +414,7 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.5f);
 
                 var born = ChainKnights.Core.Town.TownData.Npc("born");
-                screen.TravelTo("field", new Vector2(900, 1000), 1);
+                screen.TravelTo("field", new Vector2(1980, 1620), 1);
                 yield return new WaitForSeconds(0.6f);
                 Shot("64_town_field");
                 yield return null;
@@ -441,7 +441,7 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.4f);
 
                 // 상자: 들판 왼쪽 위
-                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(560, 1600);
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(660, 1580);
                 screen.lobbyMe.Facing = 3;
                 screen.UpdateCamera(0, true);
                 yield return new WaitForSeconds(0.4f);

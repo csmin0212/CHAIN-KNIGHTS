@@ -204,7 +204,9 @@ solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the
    - `intake_report.json`: 그림마다 원본 · 크기 · 색 수 · 경고.
    - **못 하는 일**: 시점이 틀린 그림, 문이 너무 크거나 작은 그림, 원본 도트가 들쭉날쭉한 그림은 고치지 못한다. 그런 그림은 다시 뽑는다.
    - 첫 묶음(길드 홀 · 돌바닥)은 `pixelize_town.py` 가 `Docs/Art/town_pilot_delivery.json` 목록대로 만들었다. 그 목록의 원본은 받기 도구가 건드리지 않는다. 길드 홀 · 돌바닥을 새로 뽑아 넣으면 받기 도구가 덮어쓴다.
-4. **게임 쪽 (2026-11-05 들어감)**: `Core/Town/TownScene.cs`의 `TownScenes.Plaza`·`Field`가 바닥 구역·소품 기준점·막힌 띠·빛 자리를 도트 좌표로 적고, `BattleScreen.TownScene.cs`가 `Art/Town/<이름>.png`를 찾아 깐다 (없으면 어두운 상자에 이름). 그림을 바꿔 넣기만 하면 되고, 자리를 옮기려면 `TownScenes`의 숫자를 고친다. `town_layout.json`은 쓰지 않는다 (같은 정보가 `TownScenes`에 있다).
+4. **배치 미리보기**: `python -X utf8 Tools/ArtPipeline/preview_town.py` → `Docs/Art/TownPreviews/layout_plaza.png`·`layout_field.png`. `TownScenes`의 숫자를 고치고 이걸 다시 돌려 어색하지 않을 때까지 본 뒤 빌드한다. 게임과 같은 노이즈·붓 규칙이라 게임 화면과 같다 (사람·빛은 빼고).
+5. **성벽 토막 `Town/prop_wall_town.png`(176×88)**: 성문 그림의 왼쪽 벽 부분(13~24열)을 잘라 16번 이은 파생 조각. 성문과 결이 같아 그대로 쓰지만, 화살창이 11도트마다 반복된다 → 여유가 되면 창 없는 벽 64×88 한 장을 따로 뽑으면 좋다.
+6. **게임 쪽 (2026-11-05 들어감)**: `Core/Town/TownScene.cs`의 `TownScenes.Plaza`·`Field`가 바닥 구역·소품 기준점·막힌 띠·빛 자리를 도트 좌표로 적고, `BattleScreen.TownScene.cs`가 `Art/Town/<이름>.png`를 찾아 깐다 (없으면 어두운 상자에 이름). 그림을 바꿔 넣기만 하면 되고, 자리를 옮기려면 `TownScenes`의 숫자를 고친다. `town_layout.json`은 쓰지 않는다 (같은 정보가 `TownScenes`에 있다).
 
 **받을 때 확인**
 - [ ] 시점이 길드 홀과 같은가 (정면 벽 + 지붕 윗면, 원근 없음)

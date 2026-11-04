@@ -43,9 +43,7 @@ namespace ChainKnights.Client.Battle
             townLights.Clear();
 
             townGround = Ui.Rect(lobbyWorld, "Ground").Fill();
-            TileImage(townGround, scene.BaseTile, 0, 0, map.Width, map.Height, Ui.Hex("#C9A877"));
-            foreach (var g in scene.Grounds)
-                TileImage(townGround, g.Tile, g.X * D, g.Y * D, g.W * D, g.H * D, Ui.Hex("#86B04A"));
+            BuildTownGround(townGround, scene, Mathf.RoundToInt(map.Width / D), Mathf.RoundToInt(map.Height / D));
 
             foreach (var p in scene.Props)
             {
@@ -98,25 +96,121 @@ namespace ChainKnights.Client.Battle
             return true;
         }
 
-        private Image TileImage(Transform parent, string tile, float x, float y, float w, float h, Color fallback)
+        // ───────────────────────── 바닥 (도트 해상도로 한 장 합성) ─────────────────────────
+        // Tools/ArtPipeline/preview_town.py와 한 줄씩 같은 규칙. 미리보기에서 본 그대로 게임에 나와야 한다.
+
+        private static readonly Dictionary<string, Color32[]> tilePixels = new Dictionary<string, Color32[]>();
+
+        private static Color32[] TilePixels(string key)
         {
-            var image = Ui.Rect(parent, "Tile_" + tile).gameObject.AddComponent<Image>();
-            var rt = image.rectTransform;
-            rt.anchorMin = rt.anchorMax = Vector2.zero;
-            rt.pivot = Vector2.zero;
-            rt.anchoredPosition = new Vector2(x, y);
-            rt.sizeDelta = new Vector2(w, h);
-            image.raycastTarget = false;
-            var sprite = TownSprite(tile);
-            if (sprite != null)
+            if (tilePixels.TryGetValue(key, out var cached))
+                return cached;
+            Color32[] pixels = null;
+            var sprite = TownSprite(key);
+            if (sprite != null && sprite.texture != null)
             {
-                image.sprite = sprite;
-                image.type = Image.Type.Tiled;
-                image.pixelsPerUnitMultiplier = 1f / TownScene.Dot; // 64도트 타일이 192px로
+                var texture = sprite.texture;
+                var rt = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
+                var was = RenderTexture.active;
+                Graphics.Blit(texture, rt);
+                RenderTexture.active = rt;
+                var copy = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
+                RenderTexture.active = was;
+                RenderTexture.ReleaseTemporary(rt);
+                pixels = copy.GetPixels32();
+                Destroy(copy);
             }
-            else
-                image.color = fallback;
-            return image;
+            tilePixels[key] = pixels;
+            return pixels;
+        }
+
+        private static float Hash01(int x, int y, int seed)
+        {
+            uint h = unchecked((uint)(x * 374761393) + (uint)(y * 668265263) + (uint)(seed * 144665));
+            h = unchecked((h ^ (h >> 13)) * 1274126177u);
+            h ^= h >> 16;
+            return (h & 0xFFFF) / 65535f;
+        }
+
+        private static float GroundNoise(int x, int y, int seed, int cell)
+        {
+            int gx = FloorDiv(x, cell), gy = FloorDiv(y, cell);
+            float fx = (x - gx * cell) / (float)cell, fy = (y - gy * cell) / (float)cell;
+            fx = fx * fx * (3 - 2 * fx);
+            fy = fy * fy * (3 - 2 * fy);
+            float a = Hash01(gx, gy, seed), b = Hash01(gx + 1, gy, seed), c = Hash01(gx, gy + 1, seed), d = Hash01(gx + 1, gy + 1, seed);
+            return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+        }
+
+        private static int FloorDiv(int a, int b) => a >= 0 ? a / b : -((-a + b - 1) / b);
+
+        private static float GroundEdge(int x, int y, int seed, float amp)
+            => (GroundNoise(x, y, seed, 12) - 0.5f) * 2 * amp + (GroundNoise(x, y, seed + 7, 4) - 0.5f) * amp * 0.5f;
+
+        private static float SegDist2(float px, float py, float ax, float ay, float bx, float by)
+        {
+            float vx = bx - ax, vy = by - ay;
+            float l2 = vx * vx + vy * vy;
+            float t = l2 == 0 ? 0 : Mathf.Clamp01(((px - ax) * vx + (py - ay) * vy) / l2);
+            float dx = px - (ax + vx * t), dy = py - (ay + vy * t);
+            return dx * dx + dy * dy;
+        }
+
+        private static int GroundIndexAt(TownScene scene, int x, int y)
+        {
+            int index = -1;
+            for (int i = 0; i < scene.Grounds.Count; i++)
+            {
+                var g = scene.Grounds[i];
+                int seed = 1000 + i * 17;
+                if (g.Points != null)
+                {
+                    float half = g.Width / 2 + GroundEdge(x, y, seed, g.Width * 0.18f);
+                    for (int j = 0; j + 3 < g.Points.Length; j += 2)
+                        if (SegDist2(x, y, g.Points[j], g.Points[j + 1], g.Points[j + 2], g.Points[j + 3]) <= half * half)
+                        {
+                            index = i;
+                            break;
+                        }
+                }
+                else if (g.Edge > 0)
+                {
+                    float e = GroundEdge(x, y, seed, g.Edge);
+                    if (g.X + e <= x && x < g.X + g.W - e && g.Y - e <= y && y < g.Y + g.H + e)
+                        index = i;
+                }
+                else if (g.X <= x && x < g.X + g.W && g.Y <= y && y < g.Y + g.H)
+                    index = i;
+            }
+            return index;
+        }
+
+        /// <summary>바닥 전체를 도트 해상도(1280×720)의 텍스처 한 장으로 합성해 3배로 세운다. 타일은 64도트 격자에 맞춰 반복.</summary>
+        private void BuildTownGround(RectTransform parent, TownScene scene, int w, int h)
+        {
+            var keys = new List<string> { scene.BaseTile };
+            foreach (var g in scene.Grounds) keys.Add(g.Tile);
+            var tiles = keys.Select(TilePixels).ToList();
+            var fallback = new Color32(201, 168, 119, 255);
+            var pixels = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            {
+                int tileRow = 63 - ((h - 1 - y) % 64); // 그림 위에서 세는 행 → 텍스처 아래에서 세는 행
+                for (int x = 0; x < w; x++)
+                {
+                    int gi = GroundIndexAt(scene, x, y);
+                    var tile = tiles[gi + 1];
+                    pixels[y * w + x] = tile == null ? fallback : tile[tileRow * 64 + x % 64];
+                }
+            }
+            var texture = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            var image = Ui.Rect(parent, "GroundTexture").gameObject.AddComponent<Image>();
+            image.sprite = Sprite.Create(texture, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect);
+            image.rectTransform.Fill();
+            image.raycastTarget = false;
         }
 
         /// <summary>화면 위아래를 조금 어둡게 (틸트시프트 느낌). HUD 맨 아래에 한 번만 둔다.</summary>

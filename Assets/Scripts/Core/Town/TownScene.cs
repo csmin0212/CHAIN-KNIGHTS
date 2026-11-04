@@ -2,11 +2,17 @@ using System.Collections.Generic;
 
 namespace ChainKnights.Core.Town
 {
-    /// <summary>바닥 한 구역: 타일 그림을 사각형에 깐다 (도트 단위, 원점 왼쪽 아래).</summary>
+    /// <summary>
+    /// 바닥 한 구역 (도트 단위, 원점 왼쪽 아래). 사각형(X·Y·W·H)이거나, Points가 있으면 폭 Width의 길(폴리라인).
+    /// Edge가 0보다 크면 가장자리를 노이즈로 그만큼 깎아 자연스럽게 잇는다. 뒤에 적힌 구역이 앞의 것을 덮는다.
+    /// </summary>
     public sealed class TownGround
     {
         public string Tile;
         public float X, Y, W, H;
+        public float Edge;
+        public float Width;
+        public float[] Points;
     }
 
     /// <summary>
@@ -68,6 +74,10 @@ namespace ChainKnights.Core.Town
         private static TownProp P(string key, float w, float h, float x, float y, float block = 0, bool decal = false, float z = 0)
             => new TownProp { Key = key, W = w, H = h, X = x, Y = y, Block = block, Decal = decal, Z = z };
         private static TownGround G(string tile, float x, float y, float w, float h) => new TownGround { Tile = tile, X = x, Y = y, W = w, H = h };
+        /// <summary>가장자리를 edge 도트만큼 노이즈로 깎은 구역.</summary>
+        private static TownGround Gs(string tile, float x, float y, float w, float h, float edge) => new TownGround { Tile = tile, X = x, Y = y, W = w, H = h, Edge = edge };
+        /// <summary>폭 width의 길: 점들을 잇는 폴리라인 (x, y 쌍). 가장자리는 폭의 18%만큼 일렁인다.</summary>
+        private static TownGround Road(string tile, float width, params float[] points) => new TownGround { Tile = tile, Width = width, Points = points };
         private static TownRect R(float x, float y, float w, float h) => new TownRect { X = x, Y = y, W = w, H = h };
         private static TownLight L(float x, float y, float size = 40, string color = "#FFD27A", bool flicker = false)
             => new TownLight { X = x, Y = y, Size = size, Color = color, Flicker = flicker };
@@ -75,161 +85,134 @@ namespace ChainKnights.Core.Town
         // 건물 그림 크기 (도트): 에셋_광장_HD2D.md 4절
         private const float HallW = 320, HallH = 256, InnW = 224, InnH = 208, SupplyW = 192, SupplyH = 176, HouseW = 160, HouseH = 160, SmithyW = 192, SmithyH = 176, GateW = 256, GateH = 192;
 
+        // ───────────────────────── 브렌 마을 광장 ─────────────────────────
+        // 성벽으로 둘러싸인 돌바닥 광장. 아래쪽 가운데가 성문(들판으로), 위쪽에 길드 홀, 양옆에 보급소·여관, 왼쪽에 집 세 채, 오른쪽 아래 대장간.
+        // 풀은 울타리 친 정원 두 곳과 북쪽 가장자리에만 (가장자리는 노이즈로 깎는다). 건물은 모두 돌바닥 위에 선다.
         public static readonly TownScene Plaza = new TownScene
         {
             BaseTile = "ground_cobble",
             Grounds =
             {
-                // 가장자리 풀밭, 성문으로 가는 흙길
-                G("ground_grass_flowers", 0, 0, 200, 720),
-                G("ground_grass", 0, 640, 1280, 80),
-                G("ground_grass", 0, 0, 1280, 96),
-                G("ground_grass_flowers", 1216, 0, 64, 720),
-                G("ground_dirt", 1000, 236, 200, 64),
+                Gs("ground_grass", 0, 668, 1280, 60, 10),
+                Gs("ground_grass_flowers", 200, 200, 180, 150, 8),   // 왼쪽 정원 (우물·나무)
+                Gs("ground_grass", 1040, 250, 200, 160, 8),          // 오른쪽 정원 (분수)
             },
             Props =
             {
                 // 바닥 무늬
-                P("decal_compass", 192, 112, 640, 244, decal: true),
-                P("prop_stairs", 64, 32, 640, 432, decal: true),
+                P("decal_compass", 192, 112, 640, 262, decal: true),
+                // 성벽 (아래 가장자리) + 성문. 벽은 성문보다 뒤에 그린다
+                P("prop_wall_town", 176, 88, 88, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 264, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 440, 0, block: 60, z: 1),
+                P("prop_wall_town", 176, 88, 840, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 1016, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 1192, 0, block: 60, z: 1),
+                P("bld_gate", GateW, GateH, 640, 0),
                 // 건물 (정면이 아래를 본다). 앞 벽 띠만 막는다
-                P("bld_guild_hall", HallW, HallH, 640, 440, block: 96),
-                P("bld_supply", SupplyW, SupplyH, 290, 448, block: 64),
-                P("bld_inn", InnW, InnH, 1024, 460, block: 72),
-                P("bld_house_c", HouseW, HouseH, 96, 560, block: 56),
-                P("bld_house_a", HouseW, HouseH, 96, 220, block: 56),
-                P("bld_house_b", HouseW, HouseH, 96, 40, block: 56),
-                P("bld_smithy", SmithyW, SmithyH, 1150, 40, block: 64),
-                P("bld_gate", GateW, GateH, 1160, 250),
-                // 광장 가운데
-                P("prop_fountain", 96, 80, 640, 108, block: 44),
-                P("prop_well", 64, 64, 420, 300, block: 36),
-                P("prop_quest_board", 64, 64, 820, 400, block: 24),
-                P("prop_stall_red", 64, 64, 300, 330, block: 40),
-                P("prop_stall_blue", 64, 64, 300, 250, block: 40),
-                P("prop_stall_green", 64, 64, 380, 190, block: 40),
-                P("prop_bench", 48, 32, 480, 210, block: 16),
-                P("prop_bench", 48, 32, 800, 210, block: 16),
-                P("prop_lamppost", 16, 80, 560, 420, block: 8),
-                P("prop_lamppost", 16, 80, 720, 420, block: 8),
-                P("prop_lamppost", 16, 80, 430, 130, block: 8),
-                P("prop_lamppost", 16, 80, 850, 130, block: 8),
-                P("prop_lamppost", 16, 80, 1000, 250, block: 8),
-                P("prop_banner_pole", 16, 80, 1040, 330, block: 8),
-                P("prop_banner_pole", 16, 80, 1040, 230, block: 8),
-                P("prop_signpost", 24, 40, 980, 280, block: 12),
-                // 보급소 앞 상자·통, 여관 앞 화분
-                P("prop_barrel", 16, 24, 356, 440, block: 16),
-                P("prop_barrel", 16, 24, 374, 440, block: 16),
-                P("prop_crate", 16, 16, 340, 450, block: 12),
-                P("prop_flowerpot", 16, 24, 1000, 456, block: 12),
-                P("prop_flowerpot", 16, 24, 1048, 456, block: 12),
-                // 나무·덤불·울타리 (풀밭 가장자리)
-                P("prop_tree_round", 96, 128, 190, 650, block: 24),
-                P("prop_tree_round", 96, 128, 870, 672, block: 24),
-                P("prop_tree_round", 96, 128, 1230, 620, block: 24),
-                P("prop_tree_round", 96, 128, 60, 470, block: 24),
-                P("prop_tree_round", 96, 128, 470, 20, block: 24),
-                P("prop_tree_round", 96, 128, 900, 16, block: 24),
-                P("prop_tree_small", 64, 96, 1240, 120, block: 16),
-                P("prop_tree_small", 64, 96, 210, 400, block: 16),
-                P("prop_bush", 32, 32, 230, 600, block: 20),
-                P("prop_bush", 32, 32, 215, 520, block: 20),
-                P("prop_bush", 32, 32, 1200, 540, block: 20),
-                P("prop_bush", 32, 32, 1236, 400, block: 20),
-                P("prop_bush", 32, 32, 600, 96, block: 20),
-                P("prop_bush", 32, 32, 700, 90, block: 20),
-                P("prop_bush", 32, 32, 1060, 100, block: 20),
-                P("prop_fence", 48, 24, 230, 110, block: 16),
-                P("prop_fence", 48, 24, 278, 110, block: 16),
-                P("prop_fence", 48, 24, 326, 110, block: 16),
-                P("prop_fence", 48, 24, 1010, 104, block: 16),
-                P("prop_wall_low", 64, 24, 540, 648, block: 16),
-                P("prop_wall_low", 64, 24, 740, 648, block: 16),
+                P("bld_guild_hall", HallW, HallH, 640, 470, block: 96),
+                P("bld_supply", SupplyW, SupplyH, 300, 480, block: 64),
+                P("bld_inn", InnW, InnH, 1000, 480, block: 72),
+                P("bld_house_c", HouseW, HouseH, 90, 500, block: 56),
+                P("bld_house_a", HouseW, HouseH, 90, 300, block: 56),
+                P("bld_house_b", HouseW, HouseH, 110, 110, block: 56),
+                P("bld_smithy", SmithyW, SmithyH, 1170, 120, block: 64),
+                // 정원: 울타리 · 우물 · 분수 · 나무
+                P("prop_fence", 48, 24, 214, 192, block: 16), P("prop_fence", 48, 24, 262, 192, block: 16), P("prop_fence", 48, 24, 334, 192, block: 16),
+                P("prop_well", 64, 64, 300, 260, block: 36),
+                P("prop_tree_round", 96, 128, 240, 300, block: 24),
+                P("prop_bush", 32, 32, 350, 230, block: 20), P("prop_bush", 32, 32, 215, 330, block: 20),
+                P("prop_fence", 48, 24, 1064, 242, block: 16), P("prop_fence", 48, 24, 1112, 242, block: 16), P("prop_fence", 48, 24, 1196, 242, block: 16),
+                P("prop_fountain", 96, 80, 1140, 300, block: 44),
+                P("prop_tree_small", 64, 96, 1080, 380, block: 16),
+                P("prop_bush", 32, 32, 1210, 380, block: 20), P("prop_bush", 32, 32, 1060, 280, block: 20),
+                // 노점 줄 (길드 홀 왼쪽 앞)
+                P("prop_stall_red", 64, 64, 400, 390, block: 40), P("prop_stall_blue", 64, 64, 470, 390, block: 40), P("prop_stall_green", 64, 64, 540, 390, block: 40),
+                // 의뢰 게시판 (길드 홀 오른쪽 앞), 벤치, 가로등, 표지판
+                P("prop_quest_board", 64, 64, 900, 420, block: 24),
+                P("prop_bench", 48, 32, 500, 150, block: 16), P("prop_bench", 48, 32, 780, 150, block: 16),
+                P("prop_lamppost", 16, 80, 560, 452, block: 8), P("prop_lamppost", 16, 80, 720, 452, block: 8),
+                P("prop_lamppost", 16, 80, 560, 120, block: 8), P("prop_lamppost", 16, 80, 720, 120, block: 8),
+                P("prop_lamppost", 16, 80, 1000, 440, block: 8), P("prop_lamppost", 16, 80, 300, 440, block: 8),
+                P("prop_signpost", 24, 40, 700, 110, block: 12),
+                P("prop_banner_pole", 16, 80, 1120, 470, block: 8),
+                // 가게 앞 소품
+                P("prop_flowerpot", 16, 24, 960, 476, block: 12), P("prop_flowerpot", 16, 24, 1040, 476, block: 12),
+                P("prop_flowerpot", 16, 24, 262, 476, block: 12), P("prop_flowerpot", 16, 24, 340, 476, block: 12),
+                P("prop_barrel", 16, 24, 1082, 136, block: 16), P("prop_barrel", 16, 24, 1098, 136, block: 16), P("prop_crate", 16, 16, 1110, 150, block: 12),
+                // 북쪽 가장자리 나무
+                P("prop_tree_round", 96, 128, 200, 680, block: 24), P("prop_tree_round", 96, 128, 860, 690, block: 24), P("prop_tree_round", 96, 128, 1230, 690, block: 24),
+                P("prop_tree_small", 64, 96, 440, 690, block: 16),
             },
             Blocks =
             {
-                // 성문: 양쪽 탑만 막고 가운데 아치는 통로 (출구)
-                R(1032, 250, 96, 70),
-                R(1192, 250, 96, 70),
+                // 성문: 양쪽 탑만 막고 가운데 아치는 들판으로 가는 출구
+                R(512, 0, 96, 70),
+                R(672, 0, 96, 70),
             },
             Lights =
             {
                 // 가로등
-                L(560, 492, 48, flicker: true), L(720, 492, 48, flicker: true), L(430, 202, 48, flicker: true), L(850, 202, 48, flicker: true), L(1000, 322, 48, flicker: true),
-                // 길드 홀 창문 (1층·2층)
-                L(545, 500, 36), L(600, 500, 36), L(690, 500, 36), L(745, 500, 36), L(548, 584, 32), L(732, 584, 32), L(640, 596, 30),
+                L(560, 524, 48, flicker: true), L(720, 524, 48, flicker: true), L(560, 192, 48, flicker: true), L(720, 192, 48, flicker: true), L(1000, 512, 48, flicker: true), L(300, 512, 48, flicker: true),
+                // 길드 홀 창문
+                L(545, 530, 36), L(600, 530, 36), L(690, 530, 36), L(745, 530, 36), L(548, 614, 32), L(732, 614, 32), L(640, 626, 30),
                 // 여관·보급소·집·대장간
-                L(960, 520, 34), L(1090, 520, 34), L(968, 592, 30), L(1082, 592, 30),
-                L(250, 520, 32), L(330, 520, 32),
-                L(70, 610, 28), L(122, 610, 28), L(70, 270, 28), L(122, 270, 28), L(70, 90, 28), L(122, 90, 28),
-                L(1150, 90, 70, "#FF9A4A", flicker: true),
+                L(950, 552, 34), L(1050, 552, 34), L(958, 622, 30), L(1042, 622, 30),
+                L(260, 552, 32), L(340, 552, 32),
+                L(70, 570, 28), L(130, 570, 28), L(60, 370, 28), L(120, 370, 28), L(80, 180, 28), L(140, 180, 28),
+                L(1170, 170, 70, "#FF9A4A", flicker: true),
+                // 성문 횃불
+                L(600, 110, 36, flicker: true), L(680, 110, 36, flicker: true),
             },
         };
 
+        // ───────────────────────── 성문 밖 들판 ─────────────────────────
+        // 위쪽 가장자리가 마을 성벽(가운데 성문 = 광장으로), 흙길이 성문에서 내려와 오른쪽으로 굽이친다. 양옆·아래는 숲 가장자리.
         public static readonly TownScene Field = new TownScene
         {
             BaseTile = "ground_meadow",
             Grounds =
             {
-                G("ground_grass", 0, 560, 1280, 160),
-                G("ground_grass_flowers", 200, 120, 400, 180),
-                G("ground_grass_flowers", 760, 60, 360, 200),
-                // 성문에서 오른쪽으로 굽이치는 흙길
-                G("ground_dirt", 0, 396, 520, 72),
-                G("ground_dirt", 470, 300, 100, 230),
-                G("ground_dirt", 540, 430, 740, 72),
-                G("ground_dirt", 820, 180, 80, 260),
+                Gs("ground_grass_flowers", 150, 380, 260, 170, 12),
+                Gs("ground_grass", 900, 420, 300, 180, 12),
+                Gs("ground_grass_flowers", 300, 80, 300, 160, 12),
+                Road("ground_dirt", 60, 640, 650, 640, 520, 560, 430, 520, 330, 600, 250, 760, 230, 900, 300, 1040, 310, 1200, 260),
+                Road("ground_dirt", 44, 760, 230, 820, 170),
+                Gs("ground_cobble", 790, 96, 80, 72, 4),                // 구골 동상 받침 자리
             },
             Props =
             {
-                P("bld_gate", GateW, GateH, 60, 420),
-                P("field_golem_statue", 64, 96, 860, 520, block: 28),
-                P("prop_signpost", 24, 40, 560, 410, block: 12),
-                P("field_rock", 64, 48, 350, 250, block: 40),
-                P("field_rock", 64, 48, 960, 600, block: 40),
-                P("field_rock", 64, 48, 1150, 200, block: 40),
-                P("field_rock", 64, 48, 500, 520, block: 40),
-                P("field_rock", 64, 48, 1060, 330, block: 40),
-                // 숲 가장자리 (위·아래)
-                P("field_tree_tall", 128, 160, 120, 620, block: 24),
-                P("field_tree_tall", 128, 160, 280, 650, block: 24),
-                P("field_tree_tall", 128, 160, 440, 610, block: 24),
-                P("field_tree_tall", 128, 160, 620, 660, block: 24),
-                P("field_tree_tall", 128, 160, 780, 620, block: 24),
-                P("field_tree_tall", 128, 160, 980, 650, block: 24),
-                P("field_tree_tall", 128, 160, 1140, 610, block: 24),
-                P("field_tree_tall", 128, 160, 1250, 660, block: 24),
-                P("field_tree_tall", 128, 160, 240, 0, block: 24),
-                P("field_tree_tall", 128, 160, 560, 10, block: 24),
-                P("field_tree_tall", 128, 160, 880, 0, block: 24),
-                P("field_tree_tall", 128, 160, 1180, 10, block: 24),
-                P("prop_tree_round", 96, 128, 420, 150, block: 24),
-                P("prop_tree_round", 96, 128, 1000, 110, block: 24),
-                P("prop_tree_small", 64, 96, 700, 560, block: 16),
-                P("prop_tree_small", 64, 96, 1230, 440, block: 16),
-                P("prop_bush", 32, 32, 300, 470, block: 20),
-                P("prop_bush", 32, 32, 640, 300, block: 20),
-                P("prop_bush", 32, 32, 760, 250, block: 20),
-                P("prop_bush", 32, 32, 1100, 500, block: 20),
-                P("prop_bush", 32, 32, 180, 200, block: 20),
-                P("prop_fence", 48, 24, 200, 470, block: 16),
-                P("prop_fence", 48, 24, 248, 470, block: 16),
-                P("prop_fence", 48, 24, 200, 290, block: 16),
-                P("prop_fence", 48, 24, 248, 290, block: 16),
-                P("prop_lamppost", 16, 80, 200, 420, block: 8),
+                // 성벽 + 성문 (위 가장자리)
+                P("prop_wall_town", 176, 88, 88, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 264, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 440, 632, block: 60, z: 1),
+                P("prop_wall_town", 176, 88, 840, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 1016, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 1192, 632, block: 60, z: 1),
+                P("bld_gate", GateW, GateH, 640, 632),
+                P("prop_lamppost", 16, 80, 596, 596, block: 8), P("prop_lamppost", 16, 80, 684, 596, block: 8),
+                P("prop_fence", 48, 24, 500, 606, block: 16), P("prop_fence", 48, 24, 548, 606, block: 16), P("prop_fence", 48, 24, 732, 606, block: 16), P("prop_fence", 48, 24, 780, 606, block: 16),
+                // 구골 동상, 표지판, 바위
+                P("field_golem_statue", 64, 96, 830, 110, block: 28),
+                P("prop_signpost", 24, 40, 740, 270, block: 12),
+                P("field_rock", 64, 48, 420, 330, block: 40), P("field_rock", 64, 48, 700, 380, block: 40), P("field_rock", 64, 48, 1120, 420, block: 40),
+                P("field_rock", 64, 48, 250, 250, block: 40), P("field_rock", 64, 48, 960, 150, block: 40),
+                // 숲 가장자리: 왼쪽·오른쪽·아래
+                P("field_tree_tall", 128, 160, 40, 560, block: 24), P("field_tree_tall", 128, 160, 70, 420, block: 24), P("field_tree_tall", 128, 160, 30, 280, block: 24),
+                P("field_tree_tall", 128, 160, 60, 140, block: 24), P("field_tree_tall", 128, 160, 90, 10, block: 24),
+                P("field_tree_tall", 128, 160, 1240, 560, block: 24), P("field_tree_tall", 128, 160, 1210, 420, block: 24), P("field_tree_tall", 128, 160, 1250, 280, block: 24),
+                P("field_tree_tall", 128, 160, 1220, 140, block: 24), P("field_tree_tall", 128, 160, 1190, 20, block: 24),
+                P("field_tree_tall", 128, 160, 220, 0, block: 24), P("field_tree_tall", 128, 160, 420, 8, block: 24), P("field_tree_tall", 128, 160, 620, 0, block: 24),
+                P("field_tree_tall", 128, 160, 720, 0, block: 24), P("field_tree_tall", 128, 160, 1020, 0, block: 24),
+                P("prop_tree_round", 96, 128, 300, 520, block: 24), P("prop_tree_round", 96, 128, 1000, 560, block: 24),
+                P("prop_tree_round", 96, 128, 450, 200, block: 24), P("prop_tree_round", 96, 128, 1100, 110, block: 24),
+                P("prop_tree_small", 64, 96, 560, 560, block: 16), P("prop_tree_small", 64, 96, 880, 440, block: 16),
+                P("prop_bush", 32, 32, 600, 480, block: 20), P("prop_bush", 32, 32, 480, 380, block: 20), P("prop_bush", 32, 32, 680, 200, block: 20),
+                P("prop_bush", 32, 32, 950, 340, block: 20), P("prop_bush", 32, 32, 1130, 300, block: 20), P("prop_bush", 32, 32, 350, 450, block: 20),
             },
             Blocks =
             {
-                // 성문 양쪽 탑 (아치는 광장으로 가는 출구)
-                R(-68, 420, 96, 70),
-                R(92, 420, 96, 70),
+                R(512, 632, 96, 70),
+                R(672, 632, 96, 70),
                 R(0, 0, 1280, 8),
             },
             Lights =
             {
-                L(200, 492, 48, flicker: true), L(40, 520, 36, flicker: true), L(80, 520, 36, flicker: true),
+                L(596, 668, 48, flicker: true), L(684, 668, 48, flicker: true), L(600, 742, 36, flicker: true), L(680, 742, 36, flicker: true),
             },
         };
+
     }
 }
