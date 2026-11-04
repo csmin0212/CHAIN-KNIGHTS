@@ -392,6 +392,13 @@ namespace ChainKnights.Core.Town
             new TownQuest { Id = "hermit-1", Npc = "hermit", QuestId = "peak-1", After = "clerk-boss", RewardGold = 300, RewardMaterials = 2 },
             new TownQuest { Id = "scholar-1", Npc = "scholar", QuestId = "peak-2", After = "hermit-1", RewardTokens = 1, RewardMaterials = 2 },
             new TownQuest { Id = "hunter-1", Npc = "hunter", QuestId = "dungeon-exp-2", After = "ines-1", RewardGold = 300, RewardMaterials = 2 },
+            // 두 번째 줄기: 끝낸 사람에게 다음 의뢰가 이어진다 (마을이 계속 돈다)
+            new TownQuest { Id = "innkeeper-2", Npc = "innkeeper", QuestId = "coast-2", After = "innkeeper-1", RewardGold = 500, RewardTokens = 1 },
+            new TownQuest { Id = "guard-1", Npc = "guard", QuestId = "coast-3", After = "innkeeper-2", RewardGold = 600, RewardTokens = 2 },
+            new TownQuest { Id = "smith-2", Npc = "smith", QuestId = "dungeon-gold-2", After = "smith-1", RewardMaterials = 3 },
+            new TownQuest { Id = "scholar-2", Npc = "scholar", QuestId = "peak-3", After = "scholar-1", RewardGold = 800, RewardTokens = 2 },
+            new TownQuest { Id = "harley-1", Npc = "harley", QuestId = "raid-medium", After = "clerk-boss", RewardGold = 400, RewardMaterials = 4 },
+            new TownQuest { Id = "olga-1", Npc = "olga", QuestId = "dungeon-exp-3", After = "clerk-boss", RewardGold = 300, RewardMaterials = 3 },
         };
 
         public static TownQuest Quest(string id) => Quests.FirstOrDefault(q => q.Id == id);
