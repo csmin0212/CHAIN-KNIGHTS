@@ -59,6 +59,11 @@ namespace ChainKnights.Client.Battle
                 {
                     image.sprite = sprite;
                     image.preserveAspect = false;
+                    if (p.Key == "prop_wall_plain")
+                    {
+                        image.type = Image.Type.Tiled;
+                        image.pixelsPerUnitMultiplier = 1f / D;
+                    }
                 }
                 else
                 {

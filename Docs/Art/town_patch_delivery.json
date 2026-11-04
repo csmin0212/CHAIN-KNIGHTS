@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-05",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "name": "ground_dirt",
+      "size": [
+        64,
+        64
+      ],
+      "kind": "tile",
+      "source": "Docs/Art/Town_raw/ground_dirt_v3_source.png",
+      "output": "Assets/Resources/Art/Town/ground_dirt.png",
+      "refs": [
+        "Docs/Art/Town_raw/ground_dirt_source.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "prompt": "16-bit JRPG pixel art, same warm sandstone/wood medieval village palette and orthographic front-facing3/4 camera as approved guild hall/gate reference. Crisp square pixel clusters, darker same-hue outline, flat shading, max32colors, neutral upper-left daylight, no blur, glow, gradients, text, people or long shadows.\nImage1 is the BROKEN DIRT TILE to replace; Image2 is palette/pixel material style only. Create ONE seamless square top-down dirt road texture tile at64x64logical pixels, integer-upscaled. CRITICAL FIX: old image has an EMPTY LIGHT FRAME around all edges causing a grid. REMOVE that frame ENTIRELY. Texture density, midtone color and contrast at ALL4edges MUST be the SAME as in the interior. No solid-color border, no faded perimeter, no vignette, no bright edge strips. Irregular broad clusters of compacted warm tan earth in3-5close colors, sparse tiny stones, sparse shallow scuffs. Texture flows THROUGH edges and wraps seamlessly top-bottom and left-right. No central motif, no isolated square tile outline, no checker pattern, no grass border, no margins, full bleed opaque. Do not copy the faulty border of reference1. Use broad coherent native pixel shapes, not noisy speckles.",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-a9bce90d-fbaf-478d-9443-b4c8c8fb14df.png",
+      "sha256": "361bda734acf4a976af494c64c28f54eaf3a7e9f153d634bab4641cc679fc8bd",
+      "source_sha256": "ac4e4f17e66a73b2f3b9dae1d8533a427752a71d2a33bf4c23c0ace7a333f549",
+      "intake": {
+        "no": 14,
+        "name": "ground_dirt",
+        "raw": "Docs/Art/Town_raw/ground_dirt_v3_source.png",
+        "raw_stamp": [
+          1793811879,
+          1386630
+        ],
+        "size": [
+          64,
+          64
+        ],
+        "content": [
+          64,
+          64
+        ],
+        "background": "없음",
+        "src_px_per_dot": 19.59,
+        "colors": 8,
+        "cleaned": 155,
+        "seam": {
+          "x": 0.69,
+          "y": 0.83
+        },
+        "notes": []
+      }
+    },
+    {
+      "name": "prop_wall_plain",
+      "size": [
+        64,
+        88
+      ],
+      "kind": "strip",
+      "source": "Docs/Art/Town_raw/prop_wall_plain_source.png",
+      "output": "Assets/Resources/Art/Town/prop_wall_plain.png",
+      "refs": [
+        "Docs/Art/Town_raw/bld_gate_source.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "prompt": "16-bit JRPG pixel art, same warm sandstone/wood medieval village palette and orthographic front-facing3/4 camera as approved guild hall/gate reference. Crisp square pixel clusters, darker same-hue outline, flat shading, max32colors, neutral upper-left daylight, no blur, glow, gradients, text, people or long shadows.\nReference1 is the EXISTING TOWN GATE, material/stone courses/crenellations reference only. Reference2 approved guild hall style only. Draw ONE freestanding repeatable segment of tall town CASTLE WALL,64pixels WIDE by88pixels HIGH, upright narrow rectangle. Plain warm sandstone blocks matching gate's LOWER wall, simple crenellated battlement top, NO windows, NO arrow slits, NO arch, NO door, NO towers, NO roofs, NO banners, NO timber lattice, NO plants. Wall is high enough to stop a48pxchibi person; front wall plane plus thin top surfaces of battlements visible, no perspective convergence. Flat front segment ONLY, not entire castle or gate. LEFT/RIGHT stone courses continue exactly to image edges so copies join with no gap; no end caps or side pillars. Full bleed horizontal ends; transparent background ONLY around silhouette and between top crenellations, no ground or contact shadow needed. Identical block heights and shading at both horizontal boundaries. Crenellation rhythm continues across joins, broad readable blocks, large crisp pixel clusters, simple4-6stone tones. Native opaque bounds width:height64:88. No outer left/right transparent margin.",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-2525993f-f608-412e-addd-6a3ad394a395.png",
+      "sha256": "39d2e279a60740536a5ad90aff834ff7bd5b4c20c542eb470bc65e822516e1b5",
+      "source_sha256": "315885d0bc1350ef1e42dbcf8830e54fe56c1287abcb9daed075f08c2f3da0fc",
+      "intake": {
+        "no": 31,
+        "name": "prop_wall_plain",
+        "raw": "Docs/Art/Town_raw/prop_wall_plain_source.png",
+        "raw_stamp": [
+          1793812334,
+          2062986
+        ],
+        "size": [
+          64,
+          88
+        ],
+        "content": [
+          64,
+          88
+        ],
+        "background": "투명",
+        "src_px_per_dot": 16.7,
+        "colors": 12,
+        "cleaned": 147,
+        "seam": {
+          "x": 0.77
+        },
+        "notes": []
+      }
+    }
+  ]
+}

@@ -416,10 +416,10 @@
   {
     "no": 14,
     "name": "ground_dirt",
-    "raw": "Docs/Art/Town_raw/ground_dirt_source.png",
+    "raw": "Docs/Art/Town_raw/ground_dirt_v3_source.png",
     "raw_stamp": [
-      1793600258,
-      1372953
+      1793811879,
+      1386630
     ],
     "size": [
       64,
@@ -431,11 +431,11 @@
     ],
     "background": "없음",
     "src_px_per_dot": 19.59,
-    "colors": 9,
-    "cleaned": 196,
+    "colors": 8,
+    "cleaned": 155,
     "seam": {
-      "x": 0.0,
-      "y": 0.0
+      "x": 0.69,
+      "y": 0.83
     },
     "notes": []
   },
@@ -1326,5 +1326,30 @@
     "notes": [],
     "file": "Assets/Resources/Art/Lobby/lobby_sprite_priest.png",
     "shared_palette": "priest"
+  },
+  {
+    "no": 31,
+    "name": "prop_wall_plain",
+    "raw": "Docs/Art/Town_raw/prop_wall_plain_source.png",
+    "raw_stamp": [
+      1793812334,
+      2062986
+    ],
+    "size": [
+      64,
+      88
+    ],
+    "content": [
+      64,
+      88
+    ],
+    "background": "투명",
+    "src_px_per_dot": 16.7,
+    "colors": 12,
+    "cleaned": 147,
+    "seam": {
+      "x": 0.77
+    },
+    "notes": []
   }
 ]

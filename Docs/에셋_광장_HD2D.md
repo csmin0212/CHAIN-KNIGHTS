@@ -205,7 +205,7 @@ solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the
    - **못 하는 일**: 시점이 틀린 그림, 문이 너무 크거나 작은 그림, 원본 도트가 들쭉날쭉한 그림은 고치지 못한다. 그런 그림은 다시 뽑는다.
    - 첫 묶음(길드 홀 · 돌바닥)은 `pixelize_town.py` 가 `Docs/Art/town_pilot_delivery.json` 목록대로 만들었다. 그 목록의 원본은 받기 도구가 건드리지 않는다. 길드 홀 · 돌바닥을 새로 뽑아 넣으면 받기 도구가 덮어쓴다.
 4. **배치 미리보기**: `python -X utf8 Tools/ArtPipeline/preview_town.py` → `Docs/Art/TownPreviews/layout_plaza.png`·`layout_field.png`. `TownScenes`의 숫자를 고치고 이걸 다시 돌려 어색하지 않을 때까지 본 뒤 빌드한다. 게임과 같은 노이즈·붓 규칙이라 게임 화면과 같다 (사람·빛은 빼고).
-5. **성벽 토막 `Town/prop_wall_town.png`(176×88)**: 성문 그림의 왼쪽 벽 부분(13~24열)을 잘라 16번 이은 파생 조각. 성문과 결이 같아 그대로 쓰지만, 화살창이 11도트마다 반복된다 → 여유가 되면 창 없는 벽 64×88 한 장을 따로 뽑으면 좋다.
+5. **성벽 토막 `Town/prop_wall_plain.png`(64×88, 2026-11-05 완료)**: 창 없는 벽을 새로 제작했다. 가로 반복으로 사용하며, 기존 성문 파생 조각 `prop_wall_town`은 보존만 한다. 광장·필드 좌우 528칸 구간에 64칸 단위로 반복하고, 기존 충돌 범위와 성문 통로는 유지한다.
 6. **게임 쪽 (2026-11-05 들어감)**: `Core/Town/TownScene.cs`의 `TownScenes.Plaza`·`Field`가 바닥 구역·소품 기준점·막힌 띠·빛 자리를 도트 좌표로 적고, `BattleScreen.TownScene.cs`가 `Art/Town/<이름>.png`를 찾아 깐다 (없으면 어두운 상자에 이름). 그림을 바꿔 넣기만 하면 되고, 자리를 옮기려면 `TownScenes`의 숫자를 고친다. `town_layout.json`은 쓰지 않는다 (같은 정보가 `TownScenes`에 있다).
 
 **받을 때 확인**
@@ -253,3 +253,13 @@ solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the
 - 확인: `Docs/Art/TownPreviews/town_exterior_complete.png`, `town_interior_complete.png`, `town_field_complete.png`, `heroes_motion.gif`, `heroes_before_after.png`, `check.png`.
 - 검증: `python -X utf8 Tools/ArtPipeline/verify_town_complete.py`, `python -X utf8 Tools/ArtPipeline/verify_hd2d_heroes.py`.
 - 완료는 이미지 파일 제작·정리·검사 기준이다. 지도 배치·충돌·문 좌표·가림 영역 등 런타임 연동과 플레이 검증은 별도 작업이다. NPC의 새 그림체 전환은 아직 결정하지 않았다.
+
+
+## 8. 흙길 교체 · 무창 성벽 추가 (2026-11-05)
+
+- 기본 마을 50종에 `prop_wall_plain` 1종 추가: 총 **51종**. 흙길은 장수 추가 없이 기존 출력 교체.
+- 흙길 원본 `Town_raw/ground_dirt_v3_source.png` → 64×64, 8색. 기존 밝은 테두리를 제거했고, 네 변과 중앙의 밝기 차이는 최대 1.63 (이전 17.65)이다.
+- 무창 성벽 원본 `Town_raw/prop_wall_plain_source.png` → 64×88, 12색, 투명. 받기 도구 항목 31번에 추가했다.
+- 기록: `Docs/Art/town_patch_delivery.json`, `town_patch_audit.json`. 이전 흙길 원본·출력과 납품 기록도 보존했다.
+- 확인: `Docs/Art/QuestRankPreviews/dirt_before_after.png`, `wall_before_after.png`. 검증: `python -X utf8 Tools/ArtPipeline/verify_town_patch.py`.
+- 클라이언트 빌드 오류 0개, 마을 테스트 8개 통과. Unity 플레이 모드에서의 최종 육안 확인은 별도다.

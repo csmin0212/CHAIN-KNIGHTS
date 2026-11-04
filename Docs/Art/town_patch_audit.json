@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-05",
+  "completed": 2,
+  "assets": [
+    {
+      "name": "ground_dirt",
+      "size": [
+        64,
+        64
+      ],
+      "colors": 8,
+      "sha256": "361bda734acf4a976af494c64c28f54eaf3a7e9f153d634bab4641cc679fc8bd",
+      "seam": {
+        "x": 0.69,
+        "y": 0.83
+      }
+    },
+    {
+      "name": "prop_wall_plain",
+      "size": [
+        64,
+        88
+      ],
+      "colors": 12,
+      "sha256": "39d2e279a60740536a5ad90aff834ff7bd5b4c20c542eb470bc65e822516e1b5",
+      "seam": {
+        "x": 0.77
+      }
+    }
+  ],
+  "edge_brightness_delta": {
+    "before": [
+      17.65,
+      17.65,
+      17.65,
+      17.65
+    ],
+    "after": [
+      1.57,
+      0.34,
+      -0.36,
+      1.63
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: ccc6e3b9360e4548a7f4fc61d02d321c
+TextureImporter:
+  externalObjects: {}
+  serializedVersion: 13
+  textureType: 8
+  spriteMode: 1
+  spriteMeshType: 0
+  alphaIsTransparency: 1
+  nPOTScale: 0
+  maxTextureSize: 4096
+  textureCompression: 0
+  mipmaps:
+    enableMipMap: 0
+  textureSettings:
+    filterMode: 1
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}

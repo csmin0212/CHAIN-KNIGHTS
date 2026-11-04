@@ -1,0 +1,402 @@
+{
+  "started": "2026-11-02",
+  "updated": "2026-11-05",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "name": "quest_start_3",
+      "id": "start-3",
+      "order": 1,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_start_3.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_knight_bors.png",
+        "Assets/Resources/Art/Enemies/enemy_golem.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Sunset at the far end of an open grassland, collapsed ancient stone gateway. Bors, a powerful broad middle-aged bearded man with dark swept-back hair, black fur mantle, angular dark plate armor and burnt-orange cloth, carries his massive double-bladed axe over his shoulder at screen right. Two small round ONE-EYED rock golems stand near his boots: fire red-gold and wind light green. Windborne embers cross the scene. First major boss: strong heroic menace, dramatic orange sun, clear readable human face. The axe has one handle and exactly two blades, correct hands, no helmet.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_coast_3",
+      "id": "coast-3",
+      "order": 2,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_coast_3.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_knight_nadezhda.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Moonlit frozen wharf and distant lighthouse. Nadezhda, a silver-haired adult woman knight with long braid, icy blue eyes, silver-and-charcoal armor with orange-red accents and fur collar, holds her frost crystal spear on the right. A blue ocean wave has just frozen into sculptural ice behind her. Cool blue moonlight, dark calm water/wharf lower left. She matches the reference, no helmet, one coherent spear held naturally.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_peak_3",
+      "id": "peak-3",
+      "order": 3,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_peak_3.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_knight_lamorak.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Stormy mountain summit, broken ancient altar. Lamorak is a lean adult male assassin, tousled black-purple hair, violet eyes, dark armor with gold ornament, green scarf and purple-black cape. On right he holds TWO distinct green-edged short swords, one in each hand. Wind whips scarf/cape and cloud banks strongly in one direction. Lightning far away, threatening high-altitude storm, clearly readable face and blades. Do not add extra arms or blades.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_raid_medium",
+      "id": "raid-medium",
+      "order": 4,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_raid_medium.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/boss_glacies_body.png",
+        "Assets/Resources/Art/Enemies/boss_glacies_wing.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: At the entrance of a blue ice cavern, the ice dragon Glacies plants its crystalline foreclaws firmly into frosted ground and lifts its long armored head. Match reference: long horned draconic head, white segmented neck/belly plates, blue crystalline dorsal spikes and tail, white-cyan eyes, luminous blue chest core. Full coherent dragon anatomy at screen right; wings folded. Teal cold cave light, dark quiet icy ground lower left. Imposing but entrance-scale encounter.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_raid_hard",
+      "id": "raid-hard",
+      "order": 5,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_raid_hard.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/boss_glacies_body.png",
+        "Assets/Resources/Art/Enemies/boss_glacies_wing.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Deeper inside the ice cavern, Glacies spreads its broad crystalline frost wings fully, icy shards and hoarfrost drift from the wing tips. Same white-blue armored dragon as body reference; attach TWO matching crystal wings anatomically at shoulders, full dragon not floating parts. Dragon head/chest occupy right half, wings may spread through upper sky. Darker deeper cave than entrance, sharp blue-teal light, lower-left floor quiet. More threatening than medium.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_raid_extreme",
+      "id": "raid-extreme",
+      "order": 6,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_raid_extreme.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/boss_glacies_body.png",
+        "Assets/Resources/Art/Enemies/boss_glacies_wing.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: A colossal crystal hall at the heart of the frozen cavern. Glacies roars with whole armored body braced, gathering an immense icy breath within open jaws. SAME crystalline white-blue dragon identity, chest core blue, white eyes, two mighty attached wings, claws and long tail anatomically connected. The greatest most intimidating encounter, towering crystal columns establish scale. Focus head on upper right; bright concentrated breath light stays near jaws, dark ice lower left remains readable for title. No human heroes.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_start_1",
+      "id": "start-1",
+      "order": 7,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_start_1.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_golem.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Bright clear daytime on an inviting grassy plain path at a wooden direction sign with NO text. Two or three cute squat round ONE-EYED rock golems block the path on the right: one fire red-gold and one wind light green, same reference silhouette with oversized rocky fists, short legs and single diamond chest rune. Light easy first quest mood, blue sky, distant gentle hills; quiet path lower left.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_start_2",
+      "id": "start-2",
+      "order": 8,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_start_2.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_golem.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Late afternoon rocky hills, a small golem encampment made of scattered stone piles. Several small rounded ONE-EYED rock golems and one conspicuously larger golem behind them on right. Fire red-gold and wind green variants of the exact reference creature. More crowded and challenging than scout scene, warm slanting sun, open low-detail dirt path lower left. No humanoid stone giants with two eyes.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_coast_1",
+      "id": "coast-1",
+      "order": 9,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_coast_1.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_golem.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Morning fog over a pale sandy coastline. Two rounded ONE-EYED rock golems, ice sky-blue and light white-gold variants, walk along the surf line on right. Same squat body, big rocky fists, short legs, chest diamond rune. White and blue misty palette, quiet wet sand lower left, gentle sea and hazy headland; no lighthouse focus.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_coast_2",
+      "id": "coast-2",
+      "order": 10,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_coast_2.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_golem.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Low tide exposes a rocky sea cave entrance among wet tidal stones. A group of rounded ONE-EYED golems glimmers inside the cave on right, ice blue and white-gold variants, a larger silhouette behind them. Reflective tide pools, cave shadows contrast pale coastal light, quiet sand/shallow water lower left. Same reference monster design, not humanoid miners.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_peak_1",
+      "id": "peak-1",
+      "order": 11,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_peak_1.png",
+      "refs": [
+        "Docs/Art/QuestRank_raw/quest_peak_1_draft.png"
+      ],
+      "prompt": "Image1 is EDIT TARGET. Preserve this exact windy mountain trail, camera, tilted ruins, composition, TWO rock golems' anatomy and placements, anime cel shading. Correct ONLY their ELEMENT COLORS: the LARGE foreground golem at right is WIND: its stone body visibly LIGHT SAGE GREEN, single iris and diamond chest rune vivid GREEN, absolutely NO orange/yellow/gold eyes/rune. The SMALLER rear golem is DARK: stone body DEEP VIOLET PURPLE, iris and chest rune PURPLE, absolutely no orange/yellow/gold. Preserve foreground wind stream pale green and subtle purple aura at rear. Keep quiet lower-left path, same scene, no text, opaque1920x1080widescreen16:9. The original neutral-gold colors are wrong and must be fully replaced on both creatures.",
+      "original_prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Windy mountain trail with a tilted ruined stone column, low cloud cover sweeping the ridge. Wind light-green and dark purple rounded ONE-EYED rock golems stand on the trail at right. Same reference rocky fists, squat body and chest rune. Cold grey clouds, green wind ribbons and restrained purple glow near creatures, empty path lower left.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast.",
+      "original_refs": [
+        "Assets/Resources/Art/Enemies/enemy_golem.png"
+      ],
+      "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-4541d3a3-5a5c-40d6-8b10-2c395d7ecf0d.png",
+      "draft_source": "Docs/Art/QuestRank_raw/quest_peak_1_draft.png"
+    },
+    {
+      "name": "quest_peak_2",
+      "id": "peak-2",
+      "order": 12,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_peak_2.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_golem.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Collapsed mountaintop ruin plaza at violet dusk. A group of small rounded ONE-EYED rock golems and one large dark-purple golem dominate the right, broken altar slabs and leaning pillars behind them. Same creature identity, violet chest runes and eyes, imposing dark golem. More ominous than mountain scout, purple-grey sky, quiet broken flagstones lower left.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_dungeon_exp_1",
+      "id": "dungeon-exp-1",
+      "order": 13,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_dungeon_exp_1.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_chiari_fairy.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Sunlit entrance of an enchanted forest, one or two small green-glowing Chiari fairies hover near leafy branches on the right. Match reference: tiny chibi blonde fairy, big green eyes, leafy green outfit, white flowers and leaf crown, translucent leaf-shaped wings, holding a small green light. Fresh friendly early dungeon, bright filtered sun, quiet moss path lower left.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_dungeon_exp_2",
+      "id": "dungeon-exp-2",
+      "order": 14,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_dungeon_exp_2.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_chiari_fairy.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Deeper in the SAME enchanted forest at sunset, a small group of Chiari fairies in layered green foliage on right. Same blonde, green-eyed, leaf-clothed tiny winged design from reference. Amber dusk shafts and soft green magical glints, denser trees and roots, stronger sense of depth than beginner. Quiet moss path lower left.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_dungeon_exp_3",
+      "id": "dungeon-exp-3",
+      "order": 15,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_dungeon_exp_3.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_chiari_fairy.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Night at the heart of the SAME enchanted forest, a vast luminous ancient tree amid dense dark trunks. Many small Chiari fairies gather around the glowing tree at right, one or two larger foreground fairies with clearly readable blonde/green-eyed leaf costume and leaf wings, others small background lights with fairy silhouettes. Magical jade-green and moonlit blue, calm dark forest floor lower left.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_dungeon_gold_1",
+      "id": "dungeon-gold-1",
+      "order": 16,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_dungeon_gold_1.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_gold_fairy.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: A forest clearing full of golden flowers in soft daylight. One cheerful gold fairy on right cradles a large gold coin. Match reference: small round golden purse-bell fairy, amber eyes, flower-like golden dress, clasp/loop at head, brown purse-shaped wings decorated with gold flowers. Cute friendly dungeon opening, a few gold glints only, quiet grassy lower left.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_dungeon_gold_2",
+      "id": "dungeon-gold-2",
+      "order": 17,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_dungeon_gold_2.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_gold_fairy.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: A winding forest path through thickets strewn with gold coins. Several purse-wing gold fairies hover at right with coins clasped near them, same cute amber-eyed golden bell/purse fairy design. Rich amber light filtered through trees, more treasure and more fairies than beginner. Forest floor lower left calm with sparse coins, no text or currency logos.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_dungeon_gold_3",
+      "id": "dungeon-gold-3",
+      "order": 18,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_dungeon_gold_3.png",
+      "refs": [
+        "Assets/Resources/Art/Enemies/enemy_gold_fairy.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: An ancient treasure vault hidden inside the forest: broken stone doorway and roots, a chamber overflowing with golden coins and warm reflected gold light. A crowd of small golden purse-wing fairies on right, one prominent foreground fairy matching reference's amber eyes, gold flower dress and brown purse wings. Rewarding highest gold dungeon, quiet darker stone/roots lower left. No human characters.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_spar_born",
+      "id": "spar-born",
+      "order": 19,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_spar_born.png",
+      "refs": [
+        "Assets/Resources/Art/Characters/npc_born_full.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: Training ground before Bren village stone gate in daylight. Born, a stern50s male gatekeeper with short grey hair, thick grey moustache, weathered face, battered steel breastplate over dark navy tunic, brown leather gloves/belt/boots, aims a worn long spear in a controlled sparring stance on right. Exact reference NPC identity, adult realistic7-head anime proportions, not a king or a young knight. Low training fence and a target in background, no opponent visible, quiet packed dirt lower left. Remove the white sticker outline from NPC reference.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "quest_spar_ines",
+      "id": "spar-ines",
+      "order": 20,
+      "kind": "quest",
+      "size": [
+        1920,
+        1080
+      ],
+      "output": "Assets/Resources/Art/Quests/quest_spar_ines.png",
+      "refs": [
+        "Assets/Resources/Art/Characters/npc_ines_full.png"
+      ],
+      "prompt": "Use-case: illustration-story. Project CHAIN-KNIGHTS, finished quest key visual. Japanese anime cel-shaded fantasy RPG illustration: clean confident dark same-hue contours, two-step cel shadows plus restrained rim light, expressive clear faces, metal in three flat tones and thin white highlights. Match the attached existing enemy/character illustrations in identity, line quality and color. No painterly oil texture, photorealism, 3D render or rainbow gloss. Wide cinematic16:9, intended1920x1080 opaque PNG, complete illustrated background, no frame, no text, no letters, no logos or watermark. Main enemy/subject sits in RIGHT half, face/head slightly ABOVE center (around x72%, y35%). LOWER LEFT third is quiet low-detail atmospheric ground for a title overlay, not blank white and not an empty black panel. Keep focal details away from outer5%top/bottom. Do not include the four playable heroes. This is one continuous scene, not a collage or a reference sheet. References are design/identity/style guides, not cutouts to paste; redraw characters naturally integrated in the scene, no white sticker outline.\n\nScene brief: A hunting ground at the edge of the forest, Ines draws her bow on right, green cloak swept by wind. Match reference NPC: adult20s woman, chestnut brown ponytail, green eyes, olive hooded cape, off-white blouse and brown leather bodice/bracers, quiver at back. Correct archery anatomy: one bow, one drawn arrow aligned to string, two hands, no duplicate limbs. Determined quiet expression, natural daylight, empty forest track lower left, no victim or other heroes. Remove white sticker outline.\nReference roles: attached image(s) provide exact subject identity and costume/anatomy. Preserve these specific designs. Redraw for this cinematic composition, keep focal face on right, lower-left third low contrast."
+    },
+    {
+      "name": "rank_c",
+      "letter": "C",
+      "kind": "rank",
+      "size": [
+        512,
+        512
+      ],
+      "output": "Assets/Resources/Art/UI/rank_c.png",
+      "refs": [
+        "Docs/Art/QuestRank_raw/rank_c_draft.png"
+      ],
+      "prompt": "EDIT Image1: turn this C badge into a BASIC LOWEST-RANK IRON emblem. Replace EVERY golden surface, border, highlight and ribbon trim with matte GUNMETAL GREY / grey-brown iron. Absolutely NO GOLD, yellowmetal, bronze, silver white shine. REMOVE ALL four decorative pointed corner flourishes and curving gold scroll shapes; plain straight clean beveled iron diamond border only. Keep opaque diamond center grey-brown. Enlarge the dark purple Cinzel-style C letter HEIGHT by35percent, so C is45-50percent of the total emblem height, very dominant and legible. Ribbon beneath medal is crimson #B42A4C, a simple HORIZONTAL folded ribbon bandeau with one tail on each side; no gold trim, no extra letters. Keep whole emblem square composition,6percent empty transparent margin all around, no shadow, no glow, clean anime UI cel metal shading, alpha background. Exact text C only. This is C rank, plain unadorned iron, never gold.",
+      "original_prompt": "Use-case: stylized-concept. One finished fantasy RPG RESULT RANK EMBLEM, square512x512 transparent PNG. Match attached card frame/round medal's clean anime cel-shaded metal treatment and gold edge line quality, but draw a DIAMOND medallion plus a single crimson ribbon underneath. Rank design: gunmetal and grey-brown iron, plain diamond medallion, no wings, gems, rays or corner decorations. Crimson ribbon color #B42A4C for ALL ranks. Only text is EXACTLY \"C\", a very large elegant Cinzel-like upright ROMAN SERIF capital, dark purple #3D2B78 (or white on gold). Letter height45-50percent of total emblem height, clean instantly legible at300x300. For S+ main S large and plus small at upper right. No other letters, numbers or ribbon text. Full emblem centered, symmetry except letter, occupy88percent of square so6percent transparent margin at each edge. Keep wings and rays within this safe margin. Clean broad two-step cel highlights, no rainbow gloss, no busy textures, no soft glow baked behind (game adds halo), no ground shadow, no rectangular frame, no background at all. Genuine alpha, not checkerboard or white. References are only material/style guides; do not draw a card frame or circular badge.",
+      "original_refs": [
+        "Assets/Resources/Art/Cards/card_frame_gold.png",
+        "Assets/Resources/Art/UI/ui_medal.png"
+      ],
+      "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-ca063e28-f0aa-4976-8682-75ad00885f52.png",
+      "draft_source": "Docs/Art/QuestRank_raw/rank_c_draft.png"
+    },
+    {
+      "name": "rank_b",
+      "letter": "B",
+      "kind": "rank",
+      "size": [
+        512,
+        512
+      ],
+      "output": "Assets/Resources/Art/UI/rank_b.png",
+      "refs": [
+        "Assets/Resources/Art/Cards/card_frame_gold.png",
+        "Assets/Resources/Art/UI/ui_medal.png",
+        "Docs/Art/QuestRank_raw/rank_c_source.png"
+      ],
+      "prompt": "Use-case: stylized-concept. One finished fantasy RPG RESULT RANK EMBLEM, square512x512 transparent PNG. Match attached card frame/round medal's clean anime cel-shaded metal treatment and gold edge line quality, but draw a DIAMOND medallion plus a single crimson ribbon underneath. Rank design: warm bronze diamond medallion, small restrained ornamental corner details, no wings or gems. Crimson ribbon color #B42A4C for ALL ranks. Only text is EXACTLY \"B\", a very large elegant Cinzel-like upright ROMAN SERIF capital, dark purple #3D2B78 (or white on gold). Letter height45-50percent of total emblem height, clean instantly legible at300x300. For S+ main S large and plus small at upper right. No other letters, numbers or ribbon text. Full emblem centered, symmetry except letter, occupy88percent of square so6percent transparent margin at each edge. Keep wings and rays within this safe margin. Clean broad two-step cel highlights, no rainbow gloss, no busy textures, no soft glow baked behind (game adds halo), no ground shadow, no rectangular frame, no background at all. Genuine alpha, not checkerboard or white. References are only material/style guides; do not draw a card frame or circular badge. Input3 is the approved C-rank STRUCTURE AND TYPOGRAPHY guide. Same plain diamond core, same large letter proportion (abouthalf emblem height) and same horizontal crimson ribbon bandeau, then upgrade ONLY the metal and decorations specified for THIS grade. Do not retain the C letter or iron material. No extra text on ribbon. Strong material distinction: B is bronze, A is silver, S/S+ are gold. Emblem fit within central88percent of square."
+    },
+    {
+      "name": "rank_a",
+      "letter": "A",
+      "kind": "rank",
+      "size": [
+        512,
+        512
+      ],
+      "output": "Assets/Resources/Art/UI/rank_a.png",
+      "refs": [
+        "Assets/Resources/Art/Cards/card_frame_gold.png",
+        "Assets/Resources/Art/UI/ui_medal.png",
+        "Docs/Art/QuestRank_raw/rank_c_source.png"
+      ],
+      "prompt": "Use-case: stylized-concept. One finished fantasy RPG RESULT RANK EMBLEM, square512x512 transparent PNG. Match attached card frame/round medal's clean anime cel-shaded metal treatment and gold edge line quality, but draw a DIAMOND medallion plus a single crimson ribbon underneath. Rank design: cool silver diamond medallion, a pair of small stylized wings at left and right, no upper gemstone. Crimson ribbon color #B42A4C for ALL ranks. Only text is EXACTLY \"A\", a very large elegant Cinzel-like upright ROMAN SERIF capital, dark purple #3D2B78 (or white on gold). Letter height45-50percent of total emblem height, clean instantly legible at300x300. For S+ main S large and plus small at upper right. No other letters, numbers or ribbon text. Full emblem centered, symmetry except letter, occupy88percent of square so6percent transparent margin at each edge. Keep wings and rays within this safe margin. Clean broad two-step cel highlights, no rainbow gloss, no busy textures, no soft glow baked behind (game adds halo), no ground shadow, no rectangular frame, no background at all. Genuine alpha, not checkerboard or white. References are only material/style guides; do not draw a card frame or circular badge. Input3 is the approved C-rank STRUCTURE AND TYPOGRAPHY guide. Same plain diamond core, same large letter proportion (abouthalf emblem height) and same horizontal crimson ribbon bandeau, then upgrade ONLY the metal and decorations specified for THIS grade. Do not retain the C letter or iron material. No extra text on ribbon. Strong material distinction: B is bronze, A is silver, S/S+ are gold. Emblem fit within central88percent of square."
+    },
+    {
+      "name": "rank_s",
+      "letter": "S",
+      "kind": "rank",
+      "size": [
+        512,
+        512
+      ],
+      "output": "Assets/Resources/Art/UI/rank_s.png",
+      "refs": [
+        "Assets/Resources/Art/Cards/card_frame_gold.png",
+        "Assets/Resources/Art/UI/ui_medal.png",
+        "Docs/Art/QuestRank_raw/rank_c_source.png"
+      ],
+      "prompt": "Use-case: stylized-concept. One finished fantasy RPG RESULT RANK EMBLEM, square512x512 transparent PNG. Match attached card frame/round medal's clean anime cel-shaded metal treatment and gold edge line quality, but draw a DIAMOND medallion plus a single crimson ribbon underneath. Rank design: rich gold diamond medallion, a pair of elegant wings and one small gemstone centered at the top. Crimson ribbon color #B42A4C for ALL ranks. Only text is EXACTLY \"S\", a very large elegant Cinzel-like upright ROMAN SERIF capital, dark purple #3D2B78 (or white on gold). Letter height45-50percent of total emblem height, clean instantly legible at300x300. For S+ main S large and plus small at upper right. No other letters, numbers or ribbon text. Full emblem centered, symmetry except letter, occupy88percent of square so6percent transparent margin at each edge. Keep wings and rays within this safe margin. Clean broad two-step cel highlights, no rainbow gloss, no busy textures, no soft glow baked behind (game adds halo), no ground shadow, no rectangular frame, no background at all. Genuine alpha, not checkerboard or white. References are only material/style guides; do not draw a card frame or circular badge. Input3 is the approved C-rank STRUCTURE AND TYPOGRAPHY guide. Same plain diamond core, same large letter proportion (abouthalf emblem height) and same horizontal crimson ribbon bandeau, then upgrade ONLY the metal and decorations specified for THIS grade. Do not retain the C letter or iron material. No extra text on ribbon. Strong material distinction: B is bronze, A is silver, S/S+ are gold. Emblem fit within central88percent of square."
+    },
+    {
+      "name": "rank_splus",
+      "letter": "S+",
+      "kind": "rank",
+      "size": [
+        512,
+        512
+      ],
+      "output": "Assets/Resources/Art/UI/rank_splus.png",
+      "refs": [
+        "Assets/Resources/Art/Cards/card_frame_gold.png",
+        "Assets/Resources/Art/UI/ui_medal.png",
+        "Docs/Art/QuestRank_raw/rank_c_source.png"
+      ],
+      "prompt": "Use-case: stylized-concept. One finished fantasy RPG RESULT RANK EMBLEM, square512x512 transparent PNG. Match attached card frame/round medal's clean anime cel-shaded metal treatment and gold edge line quality, but draw a DIAMOND medallion plus a single crimson ribbon underneath. Rank design: prestigious gold diamond medallion with ornate wings, a prominent violet purple gemstone and short sharply defined metal ray ornaments extending behind the medal; the PLUS sign is small and raised at upper right of the S. Crimson ribbon color #B42A4C for ALL ranks. Only text is EXACTLY \"S+\", a very large elegant Cinzel-like upright ROMAN SERIF capital, dark purple #3D2B78 (or white on gold). Letter height45-50percent of total emblem height, clean instantly legible at300x300. For S+ main S large and plus small at upper right. No other letters, numbers or ribbon text. Full emblem centered, symmetry except letter, occupy88percent of square so6percent transparent margin at each edge. Keep wings and rays within this safe margin. Clean broad two-step cel highlights, no rainbow gloss, no busy textures, no soft glow baked behind (game adds halo), no ground shadow, no rectangular frame, no background at all. Genuine alpha, not checkerboard or white. References are only material/style guides; do not draw a card frame or circular badge. Input3 is the approved C-rank STRUCTURE AND TYPOGRAPHY guide. Same plain diamond core, same large letter proportion (abouthalf emblem height) and same horizontal crimson ribbon bandeau, then upgrade ONLY the metal and decorations specified for THIS grade. Do not retain the C letter or iron material. No extra text on ribbon. Strong material distinction: B is bronze, A is silver, S/S+ are gold. Emblem fit within central88percent of square."
+    }
+  ]
+}

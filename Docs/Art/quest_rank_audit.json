@@ -1,0 +1,460 @@
+{
+  "date": "2026-11-05",
+  "expected_quests": 20,
+  "expected_ranks": 5,
+  "completed": 25,
+  "assets": [
+    {
+      "name": "quest_start_3",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "12865f8fd3138a0aab5cf6d3cf8d1f36e233c1283d9ee42d0edc3a0913686170"
+    },
+    {
+      "name": "quest_coast_3",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "2cd8f48c41c83666e69772d2a49c485e0fd9703a08974538fb05c88335c0f9b2"
+    },
+    {
+      "name": "quest_peak_3",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "49b05bd5f0153c3d6ba18152dcd27723c2402eefba07faf99fe7f9277968092a"
+    },
+    {
+      "name": "quest_raid_medium",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "9fedcb6c84d102ade9ecb9fcfac3a391579b669aaa5644c4863d1a03960431bb"
+    },
+    {
+      "name": "quest_raid_hard",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "f23b9e49babf413bb9427ca36d18c884c093da8ed77b2f073ccc1935877dfdb3"
+    },
+    {
+      "name": "quest_raid_extreme",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "08c04058587f2a5bffebab138888e3b45e5fecbcbef428abee1d5c11b06afb71"
+    },
+    {
+      "name": "quest_start_1",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "38b1967c86c0e9a01191d8ec9e69b48596e1d91cc2b43fbd109cf8a826376c99"
+    },
+    {
+      "name": "quest_start_2",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "4287baae645a6d35154db4d5579adf613e1f136a305ef5b268fa5fde3a74a3c5"
+    },
+    {
+      "name": "quest_coast_1",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "7e10845ab271f0f23bd76afefe88dd3f3afc314d634824bcaf955c99f9fe2e80"
+    },
+    {
+      "name": "quest_coast_2",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "f92a6203584f452a55fbcd05c15ddace6e1b8d8bd22f506edfc98ba4d0d74321"
+    },
+    {
+      "name": "quest_peak_2",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "56c9eee703bc3e46facd2925a9a2cf215e9781898c8c47d8b4d961df814d9b28"
+    },
+    {
+      "name": "quest_dungeon_exp_1",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "03cf1b3698cc09da1ac612766f6b9ac53744b513b505b0c2cf8a03ad108ce547"
+    },
+    {
+      "name": "quest_dungeon_exp_2",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "2604e6281ca53f5b01a0db3b22a7c6922ef8540ea33f59b71ff03d8c43eeb662"
+    },
+    {
+      "name": "quest_dungeon_exp_3",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "a9642a6bb508584008169df1b611ce5982e4b76840f8f2c45feee196e9d74c29"
+    },
+    {
+      "name": "quest_dungeon_gold_1",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "545e45a82bc3d6e0b747a1ef5316da021c2c922e099718cfc51875c6b3afb8cb"
+    },
+    {
+      "name": "quest_dungeon_gold_2",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "1026cad40e77c36bf4f9cb9ac8895963f4e7967da3994e6a2d8d8589698d17fc"
+    },
+    {
+      "name": "quest_dungeon_gold_3",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "dfc4cf010f81dbf7d49d296e365bed03d204b14326fab0bc1777d3fcd296f241"
+    },
+    {
+      "name": "quest_spar_born",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "dd6f13280383ea120e6c2cc53dae6d52c36aec7f58f393604fc080138aa46b9d"
+    },
+    {
+      "name": "quest_spar_ines",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "c1b600725c95eb1eaf2e8012c3080c3e4c7b2d06d68412b705bd7ab734af4274"
+    },
+    {
+      "name": "quest_peak_1",
+      "size": [
+        1920,
+        1080
+      ],
+      "alpha_range": [
+        255,
+        255
+      ],
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "eb42b0d5a49483a1f8caaf4044b06d62115331be9945ab5248e08b620657c426"
+    },
+    {
+      "name": "rank_c",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        73,
+        33,
+        468,
+        476
+      ],
+      "sha256": "104f87e93ce0028bb34b60a238ed2980621f62b14fde7cc7dc165cb476c78cff"
+    },
+    {
+      "name": "rank_b",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        37,
+        33,
+        449,
+        474
+      ],
+      "sha256": "fd37ba159b54560c7b52d51b5acf8b52cb48f224f23ad5e16f4ad1e171eb3bdb"
+    },
+    {
+      "name": "rank_a",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        32,
+        33,
+        479,
+        457
+      ],
+      "sha256": "867db9ad7fbefca5ca288ab022531d2121f4cf72a3969fdb942146181f1c8b97"
+    },
+    {
+      "name": "rank_s",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        74,
+        57,
+        454,
+        448
+      ],
+      "sha256": "08f4bc093940a14f27dd6ff58aecdb72c0a73db729b8e852e68fcdf8e781747f"
+    },
+    {
+      "name": "rank_splus",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        34,
+        43,
+        470,
+        473
+      ],
+      "sha256": "6ba1c973a0b6ec1d7a76548e72830958c0ec81e90677abc636f2ca51754dd78c"
+    }
+  ],
+  "errors": [],
+  "visual_review": "Subject identity, element colors, scene composition and rank letter correctness reviewed manually; file checks do not replace in-game play verification."
+}

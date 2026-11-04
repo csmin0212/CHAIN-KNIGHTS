@@ -208,21 +208,21 @@
       ],
       "kind": "tile",
       "no": 14,
-      "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, packed dirt road with small pebbles\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows.",
-      "source": "Docs/Art/Town_raw/ground_dirt_source.png",
-      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-38a7072b-63ac-4605-8da3-9dca5ccc7c4e.png",
+      "prompt": "16-bit JRPG pixel art, same warm sandstone/wood medieval village palette and orthographic front-facing3/4 camera as approved guild hall/gate reference. Crisp square pixel clusters, darker same-hue outline, flat shading, max32colors, neutral upper-left daylight, no blur, glow, gradients, text, people or long shadows.\nImage1 is the BROKEN DIRT TILE to replace; Image2 is palette/pixel material style only. Create ONE seamless square top-down dirt road texture tile at64x64logical pixels, integer-upscaled. CRITICAL FIX: old image has an EMPTY LIGHT FRAME around all edges causing a grid. REMOVE that frame ENTIRELY. Texture density, midtone color and contrast at ALL4edges MUST be the SAME as in the interior. No solid-color border, no faded perimeter, no vignette, no bright edge strips. Irregular broad clusters of compacted warm tan earth in3-5close colors, sparse tiny stones, sparse shallow scuffs. Texture flows THROUGH edges and wraps seamlessly top-bottom and left-right. No central motif, no isolated square tile outline, no checker pattern, no grass border, no margins, full bleed opaque. Do not copy the faulty border of reference1. Use broad coherent native pixel shapes, not noisy speckles.",
+      "source": "Docs/Art/Town_raw/ground_dirt_v3_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-a9bce90d-fbaf-478d-9443-b4c8c8fb14df.png",
       "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
       "revision_prompt": "Image1: approved guild hall STYLE reference ONLY. Image2: EDIT TARGET, preserve this specific object identity/materials/pixel style/camera and make the following correction. Do NOT draw guild hall. Make this truly seamless on opposite edges. Draw64x64logical pixels,6flat earth colors. All four outermost2logical-pixel borders share identical mid tan base #C9A877, no rock/grass touching edges. Interior sparse broad dirt patches and few pebbles, not noisy. Full bleed, no frame, no transparency, no vignette. This must repeat without a visible seam. Crisp JRPG pixel clusters, simple flat max32colors, no soft gradients/dither, upper-left neutral daylight. No glow, text, people, scenery or long shadows.",
       "draft_source": "Docs/Art/Archive/town_hd2d_review_drafts/ground_dirt_draft.png",
-      "source_sha256": "685dbf64575e69620d9e86db92a08c863e2bb2a2d56bae279042352da0a3d146",
-      "sha256": "001ed5f15cb92798a5978328a72c3c853021657db5a481303277d640127e9073",
+      "source_sha256": "ac4e4f17e66a73b2f3b9dae1d8533a427752a71d2a33bf4c23c0ace7a333f549",
+      "sha256": "361bda734acf4a976af494c64c28f54eaf3a7e9f153d634bab4641cc679fc8bd",
       "intake": {
         "no": 14,
         "name": "ground_dirt",
-        "raw": "Docs/Art/Town_raw/ground_dirt_source.png",
+        "raw": "Docs/Art/Town_raw/ground_dirt_v3_source.png",
         "raw_stamp": [
-          1793600258,
-          1372953
+          1793811879,
+          1386630
         ],
         "size": [
           64,
@@ -234,16 +234,66 @@
         ],
         "background": "없음",
         "src_px_per_dot": 19.59,
-        "colors": 9,
-        "cleaned": 196,
+        "colors": 8,
+        "cleaned": 155,
         "seam": {
-          "x": 0.0,
-          "y": 0.0
+          "x": 0.69,
+          "y": 0.83
         },
         "notes": []
       },
       "output": "Assets/Resources/Art/Town/ground_dirt.png",
-      "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0bf443bc-e0b3-40fe-87cc-833c28ce9b8e.png"
+      "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0bf443bc-e0b3-40fe-87cc-833c28ce9b8e.png",
+      "refs": [
+        "Docs/Art/Town_raw/ground_dirt_source.png",
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "previous_delivery": {
+        "name": "ground_dirt",
+        "size": [
+          64,
+          64
+        ],
+        "kind": "tile",
+        "no": 14,
+        "prompt": "16-bit JRPG pixel art, top-down 3/4 view (front wall and roof top visible, no perspective),\ncrisp pixels, no anti-aliasing, no blur, no gradients, limited 32-color palette,\nwarm medieval European village, timber and stone, soft even daylight from the upper left,\nonly a short contact shadow at the base, no long cast shadows, windows unlit (dark navy glass),\nclean silhouette with a slightly darker same-hue outline, game asset, centered, no text, no watermark\n\nseamless tileable texture, top-down, square, packed dirt road with small pebbles\n\nReference image role: approved guild hall STYLE AND PALETTE ONLY. Do NOT draw the guild hall itself, only this ONE requested asset. Match its hand-pixelated connected clusters and flat warm materials. Native sprite resolution 64x64 dots, integer enlargement only, genuinely low-detail pixel art, not high-resolution textured illustration. Opaque bounding silhouette width:height 64:64. \nFULL BLEED square top-down texture fills entire canvas, no transparent margins, no frame, no vignette or lighting ramp. Seamless left/right AND top/bottom, exact matching border patterns, uniform density and brightness across all four edges. Tiny simple pixel clusters, max32flat colors.\nNo people, no characters, no text, no signature, no border, no perspective convergence, no isometric diamond camera, no soft painting, no gradients, no glow, no night light, no long shadows.",
+        "source": "Docs/Art/Town_raw/ground_dirt_source.png",
+        "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-38a7072b-63ac-4605-8da3-9dca5ccc7c4e.png",
+        "reference": "Docs/Art/Town_raw/bld_guild_hall_source.png",
+        "revision_prompt": "Image1: approved guild hall STYLE reference ONLY. Image2: EDIT TARGET, preserve this specific object identity/materials/pixel style/camera and make the following correction. Do NOT draw guild hall. Make this truly seamless on opposite edges. Draw64x64logical pixels,6flat earth colors. All four outermost2logical-pixel borders share identical mid tan base #C9A877, no rock/grass touching edges. Interior sparse broad dirt patches and few pebbles, not noisy. Full bleed, no frame, no transparency, no vignette. This must repeat without a visible seam. Crisp JRPG pixel clusters, simple flat max32colors, no soft gradients/dither, upper-left neutral daylight. No glow, text, people, scenery or long shadows.",
+        "draft_source": "Docs/Art/Archive/town_hd2d_review_drafts/ground_dirt_draft.png",
+        "source_sha256": "685dbf64575e69620d9e86db92a08c863e2bb2a2d56bae279042352da0a3d146",
+        "sha256": "001ed5f15cb92798a5978328a72c3c853021657db5a481303277d640127e9073",
+        "intake": {
+          "no": 14,
+          "name": "ground_dirt",
+          "raw": "Docs/Art/Town_raw/ground_dirt_source.png",
+          "raw_stamp": [
+            1793600258,
+            1372953
+          ],
+          "size": [
+            64,
+            64
+          ],
+          "content": [
+            64,
+            64
+          ],
+          "background": "없음",
+          "src_px_per_dot": 19.59,
+          "colors": 9,
+          "cleaned": 196,
+          "seam": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "notes": []
+        },
+        "output": "Assets/Resources/Art/Town/ground_dirt.png",
+        "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0bf443bc-e0b3-40fe-87cc-833c28ce9b8e.png"
+      },
+      "replacement_date": "2026-11-05"
     },
     {
       "name": "ground_grass",
@@ -1424,5 +1474,6 @@
       "output": "Assets/Resources/Art/Town/field_bridge.png",
       "previous_generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-504f6095-1dcc-4bc9-ae57-081dd49d08b0.png"
     }
-  ]
+  ],
+  "updated": "2026-11-05"
 }

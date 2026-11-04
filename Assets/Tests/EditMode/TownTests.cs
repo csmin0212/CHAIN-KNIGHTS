@@ -154,6 +154,21 @@ namespace ChainKnights.Tests
         }
 
         [Test]
+        public void PlainWalls_KeepTheOuterBarrierAndGatePassage()
+        {
+            foreach (var scene in new[] { TownScenes.Plaza, TownScenes.Field })
+            {
+                var walls = scene.Props.Where(p => p.Key == "prop_wall_plain").ToArray();
+                Assert.AreEqual(2, walls.Length);
+                float y = walls[0].Y + 44;
+                foreach (float x in new[] { 8f, 300f, 520f, 760f, 1000f, 1272f })
+                    Assert.IsTrue(walls.Any(w => w.Blocks(x, y)), "Wall gap at " + x);
+                foreach (float x in new[] { 540f, 640f, 740f })
+                    Assert.IsFalse(walls.Any(w => w.Blocks(x, y)), "Gate blocked at " + x);
+            }
+        }
+
+        [Test]
         public void SparQuests_BuildWaves_AndStayOutOfTheBoard()
         {
             Assert.AreEqual(2, QuestCatalog.Spars.Count);
