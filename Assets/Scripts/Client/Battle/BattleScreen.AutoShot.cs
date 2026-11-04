@@ -398,6 +398,11 @@ namespace ChainKnights.Client.Battle
                 }
                 Shot("60_town_plaza");
                 yield return null;
+                screen.ToggleWorldMap();
+                yield return new WaitForSeconds(0.4f);
+                Shot("60c_world_map");
+                yield return null;
+                screen.ToggleWorldMap();
                 // 이스터에그 대화 (NPC 없이 대표만): 입상이 대사창 뒤에 있어야 한다
                 screen.UseThing(ChainKnights.Core.Town.TownData.Things.First(t => t.Key == "compass"));
                 yield return new WaitForSeconds(1.2f);

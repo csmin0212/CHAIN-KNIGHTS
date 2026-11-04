@@ -762,6 +762,8 @@ namespace ChainKnights.Client.Battle
             bool typing = lobbyChatInput != null && lobbyChatInput.isFocused;
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
+            if (UpdateWorldMap(keyboard, pad))
+                return;
             bool busy = typing || settingsOpen || lobbyMenu != null || townList != null || dialogue != null || lobbyTraveling;
 
             // 걷기
@@ -888,6 +890,8 @@ namespace ChainKnights.Client.Battle
                     lobbyChatInput.ActivateInputField();
                     lobbyChatInput.Select();
                 }
+                if (keyboard.mKey.wasPressedThisFrame || (pad != null && pad.selectButton.wasPressedThisFrame))
+                    ToggleWorldMap();
                 if (keyboard.tabKey.wasPressedThisFrame)
                 {
                     lobbyPlayersHidden = !lobbyPlayersHidden;
@@ -1130,9 +1134,9 @@ namespace ChainKnights.Client.Battle
 
             // 오른쪽 아래: 조작
             float x = 0;
-            var keys = new[] { ("WASD", L.T("lobby.key.move")), ("Shift", L.T("lobby.key.run")), ("E", L.T("lobby.key.interact")), ("Enter", L.T("lobby.key.chat")), ("Tab", L.T("lobby.key.players")), ("Esc", L.T("lobby.key.menu")) };
+            var keys = new[] { ("WASD", L.T("lobby.key.move")), ("Shift", L.T("lobby.key.run")), ("E", L.T("lobby.key.interact")), ("Enter", L.T("lobby.key.chat")), ("Tab", L.T("lobby.key.players")), ("M", L.T("lobby.key.map")), ("Esc", L.T("lobby.key.menu")) };
             var hints = Ui.Rect(lobbyHud, "Keys");
-            hints.BottomRight(24, 24, 620, 30);
+            hints.BottomRight(24, 24, 700, 30);
             for (int i = keys.Length - 1; i >= 0; i--)
             {
                 var (key, label) = keys[i];
@@ -1268,6 +1272,7 @@ namespace ChainKnights.Client.Battle
             }
             lobbyMenu = OpenMenu(L.T("lobby.menu.title"), Close,
                 (L.T("lobby.menu.resume"), Close, false, true),
+                (L.T("lobby.menu.map"), () => { Close(); ToggleWorldMap(); }, false, false),
                 (L.T("lobby.menu.desk"), () => { Close(); ShowDesk(); }, false, false),
                 (L.T("lobby.menu.settings"), () => { Close(); OpenSettings(null); }, false, false),
                 (L.T("lobby.menu.toTitle"), () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, true, false));
