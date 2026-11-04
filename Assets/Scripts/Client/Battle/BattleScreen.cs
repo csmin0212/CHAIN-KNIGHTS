@@ -253,10 +253,10 @@ namespace ChainKnights.Client.Battle
             DeskScreen.Build(overlayLayer, profile, this, new DeskScreen.Actions
             {
                 Solo = ShowQuestCounter,
-                Party = ShowPlaza,
+                Party = () => ShowPlazaFrom(ShowDesk),
                 Deck = () => ShowDeck(ShowDesk),
-                Supply = ShowGacha,
-                Archive = ShowCollection,
+                Supply = () => ShowGacha(ShowDesk),
+                Archive = () => ShowCollection(ShowDesk),
                 Settings = () => OpenSettings(null),
                 Back = ShowHome,
                 Blocked = () => settingsOpen,
@@ -364,21 +364,26 @@ namespace ChainKnights.Client.Battle
             new DeckScreen(profile, Toast, back).Build(overlayLayer);
         }
 
-        private void ShowGacha()
+        private void ShowGacha() => ShowGacha(ShowHome);
+
+        /// <summary>길드 보급. back은 온 곳 (광장 보급소면 광장, 접수대면 접수대).</summary>
+        private void ShowGacha(Action back)
         {
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
-            gacha = new GachaScreen(profile, this, Toast, ShowHome);
+            gacha = new GachaScreen(profile, this, Toast, back);
             gacha.Build(overlayLayer);
         }
 
-        private void ShowCollection()
+        private void ShowCollection() => ShowCollection(ShowHome);
+
+        private void ShowCollection(Action back)
         {
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
-            new CollectionScreen(profile, this, Toast, ShowHome).Build(overlayLayer);
+            new CollectionScreen(profile, this, Toast, back).Build(overlayLayer);
         }
 
         // ───────────────────────── 출격 준비 (의뢰 게시판) ─────────────────────────
@@ -399,7 +404,7 @@ namespace ChainKnights.Client.Battle
                 Go = StartBattle,
                 EditDeck = () => ShowDeck(ShowSetup),
                 ChangeQuest = ShowQuestCounter,
-                Back = ShowHome,
+                Back = ShowQuestCounter, // 온 곳으로: 출격 준비는 의뢰 게시판에서 온다
                 Blocked = () => settingsOpen,
             });
         }
@@ -2330,6 +2335,7 @@ namespace ChainKnights.Client.Battle
 
                 case BattleEventType.WaveCleared:
                 {
+                    Sound.Play("sfx_wave", "sfx_stamp", 0.7f);
                     // 전열 교체: 적 그림을 지우고 새 무리를 세운다. 아서는 그대로.
                     Log($"<color=#8A5A1A><b>{e.Message}</b></color>");
                     // 쓰러진 적과 도장(연출층)을 치우고 새 무리를 세운다
@@ -2406,7 +2412,7 @@ namespace ChainKnights.Client.Battle
                 actions = new[]
                 {
                     new Kit.KeyAction { Cap = "Enter", Label = L.T("result.plaza"), Key = Key.Enter, Primary = true, Run = ShowPlaza },
-                    new Kit.KeyAction { Cap = "Q", Label = L.T("result.home"), Key = Key.Q, Run = () => { LeaveCoop(); ShowHome(); } },
+                    new Kit.KeyAction { Cap = "Q", Label = L.T("result.home"), Key = Key.Q, Run = () => { LeaveCoop(); ShowDesk(); } },
                 };
             }
             else
@@ -2734,7 +2740,7 @@ namespace ChainKnights.Client.Battle
 
             var group = band.gameObject.AddComponent<CanvasGroup>();
             var rect = band.rectTransform;
-            Sound.Play("sfx_critical", volume: 0.6f);
+            Sound.Play("sfx_cutin", "sfx_critical", 0.6f);
             yield return Tween(0.16f, t =>
             {
                 rect.localScale = new Vector3(1, t, 1);

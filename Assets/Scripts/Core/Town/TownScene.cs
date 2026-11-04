@@ -107,17 +107,17 @@ namespace ChainKnights.Core.Town
                 // 바닥 무늬
                 P("decal_compass", 192, 112, 640, 262, decal: true),
                 // 성벽 (아래 가장자리) + 성문. 벽은 성문보다 뒤에 그린다
-                P("prop_wall_town", 176, 88, 88, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 264, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 440, 0, block: 60, z: 1),
-                P("prop_wall_town", 176, 88, 840, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 1016, 0, block: 60, z: 1), P("prop_wall_town", 176, 88, 1192, 0, block: 60, z: 1),
+                P("prop_wall_town", 176, 88, 88, 0, block: 88, z: 1), P("prop_wall_town", 176, 88, 264, 0, block: 88, z: 1), P("prop_wall_town", 176, 88, 440, 0, block: 88, z: 1),
+                P("prop_wall_town", 176, 88, 840, 0, block: 88, z: 1), P("prop_wall_town", 176, 88, 1016, 0, block: 88, z: 1), P("prop_wall_town", 176, 88, 1192, 0, block: 88, z: 1),
                 P("bld_gate", GateW, GateH, 640, 0),
-                // 건물 (정면이 아래를 본다). 앞 벽 띠만 막는다
-                P("bld_guild_hall", HallW, HallH, 640, 470, block: 96),
-                P("bld_supply", SupplyW, SupplyH, 300, 480, block: 64),
-                P("bld_inn", InnW, InnH, 1000, 480, block: 72),
-                P("bld_house_c", HouseW, HouseH, 90, 500, block: 56),
-                P("bld_house_a", HouseW, HouseH, 90, 300, block: 56),
-                P("bld_house_b", HouseW, HouseH, 110, 110, block: 56),
-                P("bld_smithy", SmithyW, SmithyH, 1170, 120, block: 64),
+                // 건물 (정면이 아래를 본다). 그림 전체를 막는다: 지붕 뒤로 들어가 가려지는 일이 없게 (쯔꾸르식)
+                P("bld_guild_hall", HallW, HallH, 640, 470, block: HallH),
+                P("bld_supply", SupplyW, SupplyH, 300, 480, block: SupplyH),
+                P("bld_inn", InnW, InnH, 1000, 480, block: InnH),
+                P("bld_house_c", HouseW, HouseH, 90, 500, block: HouseH),
+                P("bld_house_a", HouseW, HouseH, 90, 300, block: HouseH),
+                P("bld_house_b", HouseW, HouseH, 110, 110, block: HouseH),
+                P("bld_smithy", SmithyW, SmithyH, 1170, 120, block: SmithyH),
                 // 정원: 울타리 · 우물 · 분수 · 나무
                 P("prop_fence", 48, 24, 214, 192, block: 16), P("prop_fence", 48, 24, 262, 192, block: 16), P("prop_fence", 48, 24, 334, 192, block: 16),
                 P("prop_well", 64, 64, 300, 260, block: 36),
@@ -148,8 +148,8 @@ namespace ChainKnights.Core.Town
             Blocks =
             {
                 // 성문: 양쪽 탑만 막고 가운데 아치는 들판으로 가는 출구
-                R(512, 0, 96, 70),
-                R(672, 0, 96, 70),
+                R(512, 0, 96, 192),
+                R(672, 0, 96, 192),
             },
             Lights =
             {
@@ -184,8 +184,8 @@ namespace ChainKnights.Core.Town
             Props =
             {
                 // 성벽 + 성문 (위 가장자리)
-                P("prop_wall_town", 176, 88, 88, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 264, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 440, 632, block: 60, z: 1),
-                P("prop_wall_town", 176, 88, 840, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 1016, 632, block: 60, z: 1), P("prop_wall_town", 176, 88, 1192, 632, block: 60, z: 1),
+                P("prop_wall_town", 176, 88, 88, 632, block: 88, z: 1), P("prop_wall_town", 176, 88, 264, 632, block: 88, z: 1), P("prop_wall_town", 176, 88, 440, 632, block: 88, z: 1),
+                P("prop_wall_town", 176, 88, 840, 632, block: 88, z: 1), P("prop_wall_town", 176, 88, 1016, 632, block: 88, z: 1), P("prop_wall_town", 176, 88, 1192, 632, block: 88, z: 1),
                 P("bld_gate", GateW, GateH, 640, 632),
                 P("prop_lamppost", 16, 80, 596, 596, block: 8), P("prop_lamppost", 16, 80, 684, 596, block: 8),
                 P("prop_fence", 48, 24, 500, 606, block: 16), P("prop_fence", 48, 24, 548, 606, block: 16), P("prop_fence", 48, 24, 732, 606, block: 16), P("prop_fence", 48, 24, 780, 606, block: 16),
@@ -209,8 +209,8 @@ namespace ChainKnights.Core.Town
             },
             Blocks =
             {
-                R(512, 632, 96, 70),
-                R(672, 632, 96, 70),
+                R(512, 632, 96, 192),
+                R(672, 632, 96, 192),
                 R(0, 0, 1280, 8),
             },
             Lights =
@@ -232,14 +232,14 @@ namespace ChainKnights.Core.Town
             Props =
             {
                 P("in_carpet", 96, 64, 384, 150, decal: true),
-                // 뒷벽 (맨 뒤). 벽에 붙는 것은 z를 당겨 벽보다 앞에 그린다
-                P("in_wall_back", 256, 96, 128, 264, block: 100, z: 10), P("in_wall_back", 256, 96, 384, 264, block: 100, z: 10), P("in_wall_back", 256, 96, 640, 264, block: 100, z: 10),
-                P("in_stairs", 64, 80, 48, 268, z: -20),
-                P("in_bookshelf", 64, 80, 120, 268, z: -20), P("in_bookshelf", 64, 80, 186, 268, z: -20),
-                P("in_board", 96, 64, 600, 280, z: -20),
-                P("in_fireplace", 80, 80, 704, 268, z: -20),
-                // 접수대 (마르그리트는 그 뒤에 선다)
-                P("in_desk", 128, 64, 384, 226, block: 34),
+                // 뒷벽은 맨 뒤(z 200), 벽에 붙는 것은 그 다음(z 50): 사람은 늘 이것들 앞에 그려진다
+                P("in_wall_back", 256, 96, 128, 264, block: 100, z: 200), P("in_wall_back", 256, 96, 384, 264, block: 100, z: 200), P("in_wall_back", 256, 96, 640, 264, block: 100, z: 200),
+                P("in_stairs", 64, 80, 48, 268, z: 50),
+                P("in_bookshelf", 64, 80, 120, 268, z: 50), P("in_bookshelf", 64, 80, 186, 268, z: 50),
+                P("in_board", 96, 64, 600, 280, z: 50),
+                P("in_fireplace", 80, 80, 704, 268, z: 50),
+                // 접수대 (마르그리트는 그 뒤에 선다). 뒤로 돌아 들어갈 틈이 없게 벽까지 막는다
+                P("in_desk", 128, 64, 384, 226, block: 40),
                 // 탁자와 의자, 화분
                 P("in_table", 64, 48, 200, 110, block: 30), P("in_chair", 16, 24, 174, 102, block: 12), P("in_chair", 16, 24, 226, 102, block: 12),
                 P("in_table", 64, 48, 580, 110, block: 30), P("in_chair", 16, 24, 554, 102, block: 12), P("in_chair", 16, 24, 606, 102, block: 12),

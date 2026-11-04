@@ -436,13 +436,13 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(1.4f);
                 Shot("65_town_born");
                 yield return null;
-                for (int i = 0; i < 3; i++)
+                // 선택지가 뜰 때까지 넘긴다 (줄 수는 대사가 바뀌면 달라진다)
+                for (int i = 0; i < 12 && screen.dialogue != null && !screen.dialogue.ChoicesShown; i++)
                 {
                     screen.AdvanceDialogue();
-                    yield return new WaitForSeconds(0.9f);
+                    yield return new WaitForSeconds(0.7f);
                 }
-                screen.AdvanceDialogue();
-                yield return new WaitForSeconds(0.6f);
+                yield return new WaitForSeconds(0.4f);
                 Shot("66_town_choices");
                 yield return null;
                 screen.PickDialogueChoice(0);

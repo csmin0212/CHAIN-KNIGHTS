@@ -186,7 +186,7 @@
   "lobby.chatHint": "Press Enter to chat…", "lobby.chatCommands": "Offline",
   "lobby.sysWelcome": "<color=#E0B64A>· Welcome to Bren</color>", "lobby.sysOffline": "<color=#E0B64A>· Offline · looking around alone</color>",
   "lobby.poi.guild": "Guild Hall · Quests", "lobby.poi.board": "Board · Party Up", "lobby.poi.supply": "Depot · Guild Supply", "lobby.poi.inn": "Inn · Decks",
-  "lobby.prompt.guild": "Enter the guild hall · Quest counter", "lobby.prompt.board": "Read the board · Party up", "lobby.prompt.supply": "Depot · Guild supply", "lobby.prompt.inn": "Inn · Decks", "lobby.prompt.clerk": "Talk · Marguerite", "lobby.offlineWhy": "Offline · reconnecting",
+  "lobby.prompt.guild": "Reception desk", "lobby.prompt.board": "Board · party", "lobby.prompt.supply": "Depot · Guild supply", "lobby.prompt.inn": "Inn · Decks", "lobby.prompt.clerk": "Talk · Marguerite", "lobby.offlineWhy": "Offline · reconnecting",
   "lobby.key.move": "Move", "lobby.key.run": "Run", "lobby.key.interact": "Interact", "lobby.key.chat": "Chat", "lobby.key.players": "Players", "lobby.key.menu": "Menu",
   "lobby.menu.title": "Menu", "lobby.menu.resume": "Resume", "lobby.menu.desk": "Desk · deck · supply · archive", "lobby.menu.settings": "Settings", "lobby.menu.toTitle": "To title",
   "lobby.tag": "{0} · Lv {1}", "lobby.clerkSub": "Guild receptionist", "lobby.me": "you", "desk.back": "◀ Plaza",

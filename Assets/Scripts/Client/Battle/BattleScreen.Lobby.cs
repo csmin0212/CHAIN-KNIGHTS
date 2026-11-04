@@ -262,20 +262,21 @@ namespace ChainKnights.Client.Battle
             void Add(string key, string icon, Vector2 pin, Vector2 trigger, Action open)
             {
                 var poi = new LobbyPoi { Key = key, Icon = icon, Pin = pin, Trigger = trigger, Open = open, Phase = lobbyPois.Count * 0.9f, Prompt = L.T("lobby.prompt." + key) };
-                poi.Marker = BuildLobbyMarker(poi);
+                poi.Marker = pin == Vector2.zero ? null : BuildLobbyMarker(poi); // 핀 자리가 없으면 다가갔을 때 안내만
                 lobbyPois.Add(poi);
             }
             // 좌표는 TownScenes 기준점 ×3. 길드 홀 문은 출구(실내로)라 표식이 없다
             if (townMapId == "plaza")
             {
-                Add("board", "Icons/icon_signal_chain", new Vector2(2700, 1380), new Vector2(2700, 1230), ShowPlaza);
+                Add("board", "Icons/icon_signal_chain", new Vector2(2700, 1380), new Vector2(2700, 1230), () => ShowPlazaFrom(ShowHome));
                 Add("supply", "Gacha/gacha_chest", new Vector2(900, 1500), new Vector2(900, 1380), ShowGacha);
                 Add("inn", "Cards/card_back", new Vector2(3000, 1500), new Vector2(3000, 1380), ShowDeck);
             }
             else if (townMapId == "hall")
             {
-                Add("guild", "Lobby/lobby_quest_board", new Vector2(900, 860), new Vector2(1152, 600), ShowQuestCounter); // 표식은 접수대 왼쪽 (접수원 이름표와 겹치지 않게)
-                Add("board", "Icons/icon_signal_chain", new Vector2(1800, 1050), new Vector2(1800, 780), ShowPlaza);
+                // 실내에는 핀을 띄우지 않는다 (들어온 사람 눈에 접수대·게시판이 보인다). 다가가면 안내만
+                Add("guild", "Lobby/lobby_quest_board", Vector2.zero, new Vector2(1152, 600), ShowDesk);
+                Add("board", "Icons/icon_signal_chain", Vector2.zero, new Vector2(1800, 780), () => ShowPlazaFrom(ShowHome));
             }
         }
 

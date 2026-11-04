@@ -57,8 +57,7 @@ namespace ChainKnights.Tests
                     Assert.IsFalse(to.Scene.Blocked(exit.ArriveX / d, exit.ArriveY / d), map.Id + " arrival blocked");
                     Assert.IsFalse(exit.Contains(exit.ArriveX, exit.ArriveY) && exit.ToMap == map.Id, map.Id + " arrival on its own exit");
                 }
-                foreach (var npc in TownData.Npcs.Where(n => n.Map == map.Id))
-                    Assert.IsFalse(scene.Blocked(npc.X / d, npc.Y / d), npc.Key + " blocked");
+                // NPC는 접수대 뒤처럼 막힌 자리에 서도 된다 (사람이 못 가는 곳에 서 있는 게 자연스럽다)
                 foreach (var thing in TownData.Things.Where(t => t.Map == map.Id))
                     Assert.IsFalse(scene.Blocked(thing.X / d, thing.Y / d), thing.Key + " blocked");
                 foreach (var prop in scene.Props)

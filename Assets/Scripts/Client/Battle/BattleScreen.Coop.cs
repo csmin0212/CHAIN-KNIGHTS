@@ -37,6 +37,15 @@ namespace ChainKnights.Client.Battle
 
         // ───────────────────────── 광장 화면 ─────────────────────────
 
+        /// <summary>파티 모집을 어디서 열었는지 (광장 게시판이면 광장, 접수대면 접수대). 나가기는 거기로 돌아간다.</summary>
+        private Action plazaBack;
+
+        private void ShowPlazaFrom(Action back)
+        {
+            plazaBack = back;
+            ShowPlaza();
+        }
+
         private void ShowPlaza()
         {
             ClearScreens();
@@ -72,7 +81,7 @@ namespace ChainKnights.Client.Battle
                 {
                     Host = HostRoom,
                     Join = JoinRoom,
-                    Back = () => { LeaveCoop(); ShowDesk(); },
+                    Back = () => { LeaveCoop(); (plazaBack ?? ShowDesk)(); },
                     TabChanged = join => plazaJoinTab = join,
                     AddressChanged = value => joinAddress = value,
                     Blocked = () => settingsOpen,

@@ -66,7 +66,7 @@ namespace ChainKnights.Client.Battle
                 new Kit.KeyAction { Key = Key.DownArrow, Run = () => ShiftQuest(1) },
                 new Kit.KeyAction { Key = Key.W, Run = () => ShiftQuest(-1) },
                 new Kit.KeyAction { Key = Key.S, Run = () => ShiftQuest(1) },
-                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = party ? (Action)ShowPlaza : ShowHome },
+                new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = party ? (Action)ShowPlaza : ShowDesk }, // 돌아가기는 접수대로 (게시판은 접수대에서 연다)
                 new Kit.KeyAction { Cap = "Enter", Label = L.T(party ? "plaza.pickThis" : "counter.accept"), Key = Key.Enter, Primary = true, Run = AcceptQuest });
         }
 
