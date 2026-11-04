@@ -369,9 +369,9 @@ namespace ChainKnights.Core.Town
             new TownNpc { Key = "shopkeeper", NameKey = "town.npc.shopkeeper", RoleKey = "town.role.shopkeeper", Map = "supply", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
             new TownNpc { Key = "smith", NameKey = "town.npc.smith", RoleKey = "town.role.smith", Map = "smithy", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
             // 3일차: 산 · 언덕 사람들
-            new TownNpc { Key = "hermit", NameKey = "town.npc.hermit", RoleKey = "town.role.hermit", Map = "pass", X = 900, Y = 1140, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "hermit", NameKey = "town.npc.hermit", RoleKey = "town.role.hermit", Map = "pass", X = 900, Y = 1140, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe(), Hero(Job.Priest, "comfort") } },
             new TownNpc { Key = "scholar", NameKey = "town.npc.scholar", RoleKey = "town.role.scholar", Map = "ruins", X = 1200, Y = 810, Facing = 2, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe(), Hero(Job.Mage, "inquire") } },
-            new TownNpc { Key = "hunter", NameKey = "town.npc.hunter", RoleKey = "town.role.hunter", Map = "hill", X = 3000, Y = 780, Facing = 1, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "hunter", NameKey = "town.npc.hunter", RoleKey = "town.role.hunter", Map = "hill", X = 3000, Y = 780, Facing = 1, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar") } },
         };
 
         public static TownNpc Npc(string key) => Npcs.FirstOrDefault(n => n.Key == key);

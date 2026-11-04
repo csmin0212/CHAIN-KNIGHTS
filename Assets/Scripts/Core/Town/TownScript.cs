@@ -745,6 +745,24 @@ namespace ChainKnights.Core.Town
                 .Say("olga", "핍이 숲 얘기를 안 하더라.", "smile")
                 .Say("olga", "…네 덕이다. 밥은 먹었니.");
 
+            // ───────── 대표 캐릭터만: 브람과 대련 (가렌), 로완 위로 (셀린) ─────────
+            N("hunter.spar")
+                .Say("hunter", "…대련?")
+                .Say("hunter", "활은 안 쓴다. 맨손이야.")
+                .Say("hunter", "다치면 네 탓.")
+                .Pick("해 보자.", "hunter.spar.go", "spar:hunter")
+                .Pick("다음에.", "hunter.spar.no");
+            N("hunter.spar.go")
+                .Say("hunter", "…좋아. 언덕 아래로.");
+            N("hunter.spar.no")
+                .Say("hunter", "그래. 사냥이나 하자.");
+            N("hermit.comfort")
+                .Say("hermit", "……무릎 말이냐.")
+                .Say("hermit", "산에서 오래 살면 다 이래.")
+                .Say("hermit", "…그래도 물어봐 준 건 네가 처음이다.", "smile")
+                .Say("hermit", "이거. 산에서 주운 거다. 길드 물건 같더군.");
+            nodes["hermit.comfort"].Effect = "flag:comfort:hermit|token:1";
+
             // ───────── 이스터에그 (확장 2) ─────────
             N("egg.stele")
                 .Hero("비문이다. 글자가 반쯤 지워졌다.", (Job.Warrior, "…글자? 못 읽겠다."), (Job.Guardian, "옛 길드의 글이군."), (Job.Mage, "지워진 글자도 보여요. 저한텐."), (Job.Priest, "누가 새겼을까요…"))

@@ -114,6 +114,7 @@ namespace ChainKnights.Core.Battle
             {
                 Spar("born", Element.Fire, 3500, 220),
                 Spar("ines", Element.Wind, 3000, 260),
+                Spar("hunter", Element.Ice, 3200, 240),
             };
         }
 

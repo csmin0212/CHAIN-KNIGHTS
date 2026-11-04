@@ -171,7 +171,7 @@ namespace ChainKnights.Tests
         [Test]
         public void SparQuests_BuildWaves_AndStayOutOfTheBoard()
         {
-            Assert.AreEqual(2, QuestCatalog.Spars.Count);
+            Assert.AreEqual(3, QuestCatalog.Spars.Count);
             foreach (var s in QuestCatalog.Spars)
             {
                 Assert.AreEqual(QuestKind.Spar, s.Kind);
