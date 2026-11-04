@@ -137,6 +137,12 @@ def render(scene, name):
         sp = tile(p['key'])
         if sp is None:
             sp = Image.new('RGBA', (int(p['w']), int(p['h'])), (40, 50, 90, 200))
+        elif p['w'] > sp.width:
+            # 게임처럼 가로로 이어 붙인다 (성벽: 64도트 조각을 528도트로)
+            strip = Image.new('RGBA', (int(p['w']), sp.height))
+            for i in range(-(-int(p['w']) // sp.width)):
+                strip.alpha_composite(sp, (i * sp.width, 0))
+            sp = strip
         img.alpha_composite(sp, (int(p['x'] - p['w'] / 2), int(H - p['y'] - p['h'])))
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, 'layout_%s.png' % name.lower())
