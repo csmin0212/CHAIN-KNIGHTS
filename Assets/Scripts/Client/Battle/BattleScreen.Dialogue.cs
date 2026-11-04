@@ -154,6 +154,7 @@ namespace ChainKnights.Client.Battle
         {
             float w = 1560, h = 210;
             var box = Ui.Plate(view.Root, "Box", 0.93f, 14, Ui.Ink, Ui.GoldDark);
+            Art.TryApply(box, "UI/ui_dialog_box", Color.white);
             box.rectTransform.anchorMin = box.rectTransform.anchorMax = new Vector2(0.5f, 0);
             box.rectTransform.pivot = new Vector2(0.5f, 0);
             box.rectTransform.anchoredPosition = new Vector2(0, 36);

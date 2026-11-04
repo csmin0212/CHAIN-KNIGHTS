@@ -18,6 +18,8 @@ namespace ChainKnights.Core.Town
         /// <summary>걸을 수 있는 다각형 (x, y 쌍).</summary>
         public float[] Floor;
         public List<TownExit> Exits = new List<TownExit>();
+        /// <summary>도트 조각으로 짜는 장면 (TownScenes). 있으면 Background 대신 쓴다.</summary>
+        public TownScene Scene;
     }
 
     public sealed class TownExit
@@ -137,21 +139,24 @@ namespace ChainKnights.Core.Town
     /// <summary>마을 데이터: 맵, NPC, 의뢰 줄기, 상자와 이스터에그. 대사는 TownScript.</summary>
     public static class TownData
     {
+        // 좌표는 px (도트×3). 두 맵 모두 1280×720도트 = 3840×2160px, 바닥은 가장자리 12도트를 뺀 사각형이고 건물·소품은 TownScene이 막는다.
         public static readonly IReadOnlyList<TownMap> Maps = new[]
         {
             new TownMap
             {
-                Id = "plaza", NameKey = "lobby.title", Background = "Backgrounds/bg_lobby", Width = 2560, Height = 1440, Scale = 1f,
-                SpawnX = 1280, SpawnY = 560,
-                Floor = new float[] { 717, 1018, 1920, 1018, 1997, 851, 2112, 710, 2253, 608, 2534, 390, 2509, 0, 384, 0, 320, 288, 422, 570, 538, 774, 640, 877 },
-                Exits = { new TownExit { X = 2380, Y = 330, W = 180, H = 320, ToMap = "field", ArriveX = 420, ArriveY = 520, ArriveFacing = 2 } },
+                Id = "plaza", NameKey = "lobby.title", Background = "Backgrounds/map_village", Width = 3840, Height = 2160, Scale = 1f,
+                SpawnX = 1920, SpawnY = 690, Scene = TownScenes.Plaza,
+                Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
+                // 성문 아치 (오른쪽) → 들판 성문 앞
+                Exits = { new TownExit { X = 3390, Y = 750, W = 180, H = 150, ToMap = "field", ArriveX = 630, ArriveY = 1320, ArriveFacing = 2 } },
             },
             new TownMap
             {
-                Id = "field", NameKey = "town.map.field", Background = "Backgrounds/bg_field_start", Width = 2880, Height = 1620, Scale = 1f,
-                SpawnX = 420, SpawnY = 520, Music = "bgm_lobby",
-                Floor = new float[] { 0, 0, 2880, 0, 2880, 1150, 0, 1150 },
-                Exits = { new TownExit { X = 0, Y = 300, W = 90, H = 700, ToMap = "plaza", ArriveX = 2330, ArriveY = 480, ArriveFacing = 1 } },
+                Id = "field", NameKey = "town.map.field", Background = "Backgrounds/map_field_start", Width = 3840, Height = 2160, Scale = 1f,
+                SpawnX = 630, SpawnY = 1320, Music = "bgm_lobby", Scene = TownScenes.Field,
+                Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
+                // 성문 아치 (왼쪽) → 광장 성문 앞
+                Exits = { new TownExit { X = 0, Y = 1260, W = 330, H = 180, ToMap = "plaza", ArriveX = 3480, ArriveY = 690, ArriveFacing = 0 } },
             },
         };
 
@@ -161,17 +166,17 @@ namespace ChainKnights.Core.Town
 
         public static readonly IReadOnlyList<TownNpc> Npcs = new[]
         {
-            new TownNpc { Key = "clerk", NameKey = "town.npc.clerk", RoleKey = "lobby.clerkSub", Map = "plaza", X = 1500, Y = 930, Facing = 0, SpriteKey = "clerk", ArtKey = "clerk",
+            new TownNpc { Key = "clerk", NameKey = "town.npc.clerk", RoleKey = "lobby.clerkSub", Map = "plaza", X = 2040, Y = 1170, Facing = 0, SpriteKey = "clerk", ArtKey = "clerk",
                 Actions = { Talk(), Observe() } },
-            new TownNpc { Key = "harley", NameKey = "town.npc.harley", RoleKey = "town.role.harley", Map = "plaza", X = 470, Y = 620, Facing = 2, SpriteKey = "harley", ArtKey = "harley",
+            new TownNpc { Key = "harley", NameKey = "town.npc.harley", RoleKey = "town.role.harley", Map = "plaza", X = 1080, Y = 870, Facing = 2, SpriteKey = "harley", ArtKey = "harley",
                 Actions = { Talk(), new TownAction { Kind = TownActionKind.Trade, Key = "trade", LabelKey = "town.act.trade" }, Observe(), Hero(Job.Guardian, "haggle") } },
-            new TownNpc { Key = "olga", NameKey = "town.npc.olga", RoleKey = "town.role.olga", Map = "plaza", X = 2080, Y = 560, Facing = 1, SpriteKey = "olga", ArtKey = "olga",
+            new TownNpc { Key = "olga", NameKey = "town.npc.olga", RoleKey = "town.role.olga", Map = "plaza", X = 2700, Y = 990, Facing = 1, SpriteKey = "olga", ArtKey = "olga",
                 Actions = { Talk(), Observe(), Hero(Job.Priest, "comfort"), Hero(Job.Mage, "inquire") } },
-            new TownNpc { Key = "pip", NameKey = "town.npc.pip", RoleKey = "town.role.pip", Map = "plaza", X = 980, Y = 300, Facing = 2, SpriteKey = "pip", ArtKey = "pip",
+            new TownNpc { Key = "pip", NameKey = "town.npc.pip", RoleKey = "town.role.pip", Map = "plaza", X = 2280, Y = 600, Facing = 2, SpriteKey = "pip", ArtKey = "pip",
                 Actions = { Talk(), Observe(), Hero(Job.Priest, "comfort") } },
-            new TownNpc { Key = "born", NameKey = "town.npc.born", RoleKey = "town.role.born", Map = "field", X = 1380, Y = 640, Facing = 0, SpriteKey = "born", ArtKey = "born",
+            new TownNpc { Key = "born", NameKey = "town.npc.born", RoleKey = "town.role.born", Map = "field", X = 780, Y = 1200, Facing = 0, SpriteKey = "born", ArtKey = "born",
                 Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar") } },
-            new TownNpc { Key = "ines", NameKey = "town.npc.ines", RoleKey = "town.role.ines", Map = "field", X = 2240, Y = 880, Facing = 1, SpriteKey = "ines", ArtKey = "ines",
+            new TownNpc { Key = "ines", NameKey = "town.npc.ines", RoleKey = "town.role.ines", Map = "field", X = 3000, Y = 900, Facing = 1, SpriteKey = "ines", ArtKey = "ines",
                 Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar"), Hero(Job.Mage, "inquire") } },
         };
 
@@ -191,15 +196,15 @@ namespace ChainKnights.Core.Town
 
         public static readonly IReadOnlyList<TownThing> Things = new[]
         {
-            new TownThing { Kind = TownThingKind.Chest, Key = "plaza-1", Map = "plaza", X = 2420, Y = 140, Gold = 300 },
-            new TownThing { Kind = TownThingKind.Chest, Key = "plaza-2", Map = "plaza", X = 760, Y = 990, Materials = 3, Hidden = true },
-            new TownThing { Kind = TownThingKind.Chest, Key = "field-1", Map = "field", X = 260, Y = 160, Gold = 500 },
-            new TownThing { Kind = TownThingKind.Chest, Key = "field-2", Map = "field", X = 2700, Y = 300, Tokens = 1, Hidden = true },
-            new TownThing { Kind = TownThingKind.Chest, Key = "field-3", Map = "field", X = 1600, Y = 1100, Gold = 200, Materials = 2 },
-            new TownThing { Kind = TownThingKind.Chest, Key = "field-4", Map = "field", X = 900, Y = 1120, CardId = 222, Hidden = true },
-            new TownThing { Kind = TownThingKind.Egg, Key = "cat", Map = "plaza", X = 1880, Y = 340, Node = "egg.cat" },
-            new TownThing { Kind = TownThingKind.Egg, Key = "compass", Map = "plaza", X = 1280, Y = 350, Node = "egg.compass" },
-            new TownThing { Kind = TownThingKind.Egg, Key = "statue", Map = "field", X = 1900, Y = 1060, Node = "egg.statue" },
+            new TownThing { Kind = TownThingKind.Chest, Key = "plaza-1", Map = "plaza", X = 3690, Y = 1680, Gold = 300 },
+            new TownThing { Kind = TownThingKind.Chest, Key = "plaza-2", Map = "plaza", X = 990, Y = 450, Materials = 3, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "field-1", Map = "field", X = 510, Y = 1680, Gold = 500 },
+            new TownThing { Kind = TownThingKind.Chest, Key = "field-2", Map = "field", X = 3690, Y = 300, Tokens = 1, Hidden = true },
+            new TownThing { Kind = TownThingKind.Chest, Key = "field-3", Map = "field", X = 1950, Y = 360, Gold = 200, Materials = 2 },
+            new TownThing { Kind = TownThingKind.Chest, Key = "field-4", Map = "field", X = 1260, Y = 1770, CardId = 222, Hidden = true },
+            new TownThing { Kind = TownThingKind.Egg, Key = "cat", Map = "plaza", X = 3480, Y = 1410, Node = "egg.cat" },
+            new TownThing { Kind = TownThingKind.Egg, Key = "compass", Map = "plaza", X = 1920, Y = 870, Node = "egg.compass" },
+            new TownThing { Kind = TownThingKind.Egg, Key = "statue", Map = "field", X = 2580, Y = 1500, Node = "egg.statue" },
         };
     }
 }

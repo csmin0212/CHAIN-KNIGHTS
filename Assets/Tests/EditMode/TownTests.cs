@@ -9,6 +9,70 @@ namespace ChainKnights.Tests
 {
     public class TownTests
     {
+        private static bool OnFloor(TownMap map, float x, float y)
+        {
+            bool inside = false;
+            int count = map.Floor.Length / 2;
+            for (int i = 0, j = count - 1; i < count; j = i++)
+            {
+                float ax = map.Floor[i * 2], ay = map.Floor[i * 2 + 1];
+                float bx = map.Floor[j * 2], by = map.Floor[j * 2 + 1];
+                if ((ay > y) != (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax)
+                    inside = !inside;
+            }
+            return inside;
+        }
+
+        [Test]
+        public void VillageArtLayout_SpawnsAndInteractionsRemainReachable()
+        {
+            foreach (var map in TownData.Maps)
+            {
+                Assert.IsTrue(OnFloor(map, map.SpawnX, map.SpawnY), map.Id + " spawn");
+                foreach (var exit in map.Exits)
+                {
+                    Assert.IsTrue(OnFloor(map, exit.X + exit.W / 2, exit.Y + exit.H / 2), map.Id + " exit");
+                    Assert.IsTrue(OnFloor(TownData.Map(exit.ToMap), exit.ArriveX, exit.ArriveY), map.Id + " arrival");
+                }
+            }
+            foreach (var npc in TownData.Npcs)
+                Assert.IsTrue(OnFloor(TownData.Map(npc.Map), npc.X, npc.Y), npc.Key);
+            foreach (var thing in TownData.Things)
+                Assert.IsTrue(OnFloor(TownData.Map(thing.Map), thing.X, thing.Y), thing.Key);
+        }
+
+        [Test]
+        public void Scene_NothingStandsInsideABlockedSpot_AndEveryPieceHasArt()
+        {
+            foreach (var map in TownData.Maps)
+            {
+                var scene = map.Scene;
+                Assert.IsNotNull(scene, map.Id + " scene");
+                float d = TownScene.Dot;
+                Assert.IsFalse(scene.Blocked(map.SpawnX / d, map.SpawnY / d), map.Id + " spawn blocked");
+                foreach (var exit in map.Exits)
+                {
+                    Assert.IsFalse(scene.Blocked((exit.X + exit.W / 2) / d, (exit.Y + exit.H / 2) / d), map.Id + " exit blocked");
+                    var to = TownData.Map(exit.ToMap);
+                    Assert.IsFalse(to.Scene.Blocked(exit.ArriveX / d, exit.ArriveY / d), map.Id + " arrival blocked");
+                    Assert.IsFalse(exit.Contains(exit.ArriveX, exit.ArriveY) && exit.ToMap == map.Id, map.Id + " arrival on its own exit");
+                }
+                foreach (var npc in TownData.Npcs.Where(n => n.Map == map.Id))
+                    Assert.IsFalse(scene.Blocked(npc.X / d, npc.Y / d), npc.Key + " blocked");
+                foreach (var thing in TownData.Things.Where(t => t.Map == map.Id))
+                    Assert.IsFalse(scene.Blocked(thing.X / d, thing.Y / d), thing.Key + " blocked");
+                foreach (var prop in scene.Props)
+                    Assert.IsTrue(prop.X - prop.W / 2 < map.Width / d && prop.X + prop.W / 2 > 0 && prop.Y < map.Height / d, map.Id + " off-map " + prop.Key);
+#if UNITY_EDITOR
+                // 그림 파일이 있는지는 유니티 안에서만 (Tools/CoreTests는 UnityEngine 없이 돈다)
+                foreach (var prop in scene.Props)
+                    Assert.IsNotNull(UnityEngine.Resources.Load<UnityEngine.Sprite>("Art/Town/" + prop.Key), map.Id + " art " + prop.Key);
+                foreach (var tile in scene.Grounds.Select(g => g.Tile).Append(scene.BaseTile).Distinct())
+                    Assert.IsNotNull(UnityEngine.Resources.Load<UnityEngine.Sprite>("Art/Town/" + tile), map.Id + " tile " + tile);
+#endif
+            }
+        }
+
         [Test]
         public void Script_EveryNextAndChoiceResolves_AndNoEmptyNodes()
         {

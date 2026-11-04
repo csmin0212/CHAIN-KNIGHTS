@@ -34,7 +34,8 @@ namespace ChainKnights.Client.Battle
         private const float StrideLength = 40;
         private Vector2 lobbyVel, lobbyLook;
         private bool lobbyAutoRun; // 확인용 실행이 넣는 달리기
-        private const float AvatarW = 128, AvatarH = 192;
+        // 도트 32×48을 3배로 (마을 그림과 같은 배율, 1도트 = 3px)
+        private const float AvatarW = 96, AvatarH = 144;
         private const float InteractRadius = 170;
         /// <summary>숨은 상자는 이 거리 안에 오거나 탐문 힌트를 들은 뒤에만 보인다.</summary>
         private const float RevealRadius = 240;
@@ -83,7 +84,7 @@ namespace ChainKnights.Client.Battle
         private Text lobbyPromptText, lobbyChatLog, lobbyStatus, lobbyChatNote, lobbyTitle;
         private InputField lobbyChatInput;
         private bool lobbyActive, lobbyPlayersHidden, lobbyTraveling;
-        private Vector2 lobbyPos = new Vector2(1280, 560);
+        private Vector2 lobbyPos = new Vector2(1920, 690);
         private Vector2 lobbyCam;
         private int lobbyFacing;
         private LobbyActor lobbyMe, lobbyClerk;
@@ -184,12 +185,15 @@ namespace ChainKnights.Client.Battle
             lobbyWorld.pivot = Vector2.zero;
             lobbyWorld.sizeDelta = new Vector2(townMap.Width, townMap.Height);
             lobbyWorld.localScale = Vector3.one * LobbyScale;
-            var ground = Ui.Rect(lobbyWorld, "Map").gameObject.AddComponent<Image>();
-            ground.rectTransform.Fill();
-            ground.raycastTarget = false;
-            if (!Art.TryApply(ground, townMap.Background, Color.white))
-                ground.color = Ui.Hex("#2A3A2E");
-            ground.preserveAspect = false;
+            if (!BuildTownScene(townMap))
+            {
+                var ground = Ui.Rect(lobbyWorld, "Map").gameObject.AddComponent<Image>();
+                ground.rectTransform.Fill();
+                ground.raycastTarget = false;
+                if (!Art.TryApply(ground, townMap.Background, Color.white))
+                    ground.color = Ui.Hex("#2A3A2E");
+                ground.preserveAspect = false;
+            }
 
             if (townMapId == "plaza")
                 BuildLobbyPois();
@@ -262,10 +266,11 @@ namespace ChainKnights.Client.Battle
                 poi.Marker = BuildLobbyMarker(poi);
                 lobbyPois.Add(poi);
             }
-            Add("guild", "Lobby/lobby_quest_board", new Vector2(1280, 1300), new Vector2(1280, 960), ShowQuestCounter);
-            Add("board", "Icons/icon_signal_chain", new Vector2(1720, 1140), new Vector2(1760, 940), ShowPlaza);
-            Add("supply", "Gacha/gacha_chest", new Vector2(266, 870), new Vector2(470, 740), ShowGacha);
-            Add("inn", "Cards/card_back", new Vector2(2267, 1040), new Vector2(2180, 760), ShowDeck);
+            // 길드 홀 문 · 의뢰 게시판 · 보급소 문 · 여관 문 (TownScenes.Plaza 기준점 ×3)
+            Add("guild", "Lobby/lobby_quest_board", new Vector2(1920, 1330), new Vector2(1920, 1290), ShowQuestCounter);
+            Add("board", "Icons/icon_signal_chain", new Vector2(2460, 1320), new Vector2(2460, 1180), ShowPlaza);
+            Add("supply", "Gacha/gacha_chest", new Vector2(870, 1400), new Vector2(870, 1300), ShowGacha);
+            Add("inn", "Cards/card_back", new Vector2(3072, 1420), new Vector2(3072, 1340), ShowDeck);
         }
 
         private RectTransform BuildLobbyMarker(LobbyPoi poi)
@@ -327,6 +332,11 @@ namespace ChainKnights.Client.Battle
             marker.AddOutline(0.95f, 2);
             marker.raycastTarget = false;
             actor.Marker = marker;
+            var markerIcon = Ui.Rect(marker.transform, "MarkerIcon").gameObject.AddComponent<Image>();
+            markerIcon.rectTransform.At(0.5f, 0, 0, 18, 30, 30);
+            markerIcon.raycastTarget = false;
+            markerIcon.gameObject.SetActive(false);
+            actor.MarkerIcon = markerIcon;
             if (npc.Key == "clerk")
                 lobbyClerk = actor;
             lobbyPois.Add(new LobbyPoi
@@ -341,7 +351,17 @@ namespace ChainKnights.Client.Battle
         {
             foreach (var actor in lobbyActors)
                 if (actor.Npc != null && actor.Marker != null)
-                    actor.Marker.text = TownProgress.Marker(profile, actor.Npc, myJob);
+                {
+                    string mark = TownProgress.Marker(profile, actor.Npc, myJob);
+                    string key = mark == "!" ? "quest" : mark == "?" ? "talk" : "chat";
+                    var sprite = string.IsNullOrEmpty(mark) ? null : Art.Get("Icons/mark_" + key);
+                    actor.Marker.text = sprite == null ? mark : "";
+                    if (actor.MarkerIcon != null)
+                    {
+                        actor.MarkerIcon.sprite = sprite;
+                        actor.MarkerIcon.gameObject.SetActive(sprite != null);
+                    }
+                }
         }
 
         private void BuildTownThings()
@@ -397,7 +417,7 @@ namespace ChainKnights.Client.Battle
                         eye2.rectTransform.At(0.5f, 0.5f, 4, 1, 3, 5);
                     }
                 }
-                else if (thing.Key == "statue")
+                else if (thing.Key == "statue" && townMap.Scene == null)
                 {
                     var stone = Ui.Box(root, "Stone", Ui.Hex("#6E7480"), 6);
                     stone.rectTransform.At(0.5f, 0, 0, 0, 70, 30);
@@ -579,7 +599,7 @@ namespace ChainKnights.Client.Battle
             var shadow = Ui.Circle(lobbyWorld, "Shadow", Color.black.WithAlpha(0.35f));
             shadow.rectTransform.anchorMin = shadow.rectTransform.anchorMax = Vector2.zero;
             shadow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            shadow.rectTransform.sizeDelta = new Vector2(100, 26);
+            shadow.rectTransform.sizeDelta = new Vector2(72, 18);
             shadow.raycastTarget = false;
             actor.Shadow = shadow.rectTransform;
 
@@ -828,12 +848,18 @@ namespace ChainKnights.Client.Battle
             else if (keyboard != null && typing && keyboard.escapeKey.wasPressedThisFrame)
                 lobbyChatInput.DeactivateInputField();
 
-            // 그리기: 아래(앞)에 있는 사람이 위에 그려지게 y 내림차순
+            // 그리기: 아래(앞)에 있는 사람이 위에 그려지게 y 내림차순 (도트 장면이면 소품과 함께 SortTownScene이 세운다)
+            bool sceneSorted = townMap?.Scene != null;
+            if (sceneSorted)
+                SortTownScene();
             foreach (var actor in lobbyActors.OrderByDescending(a => a.Pos.y))
             {
                 PlaceLobbyActor(actor);
-                actor.Shadow.SetAsLastSibling();
-                actor.Root.SetAsLastSibling();
+                if (!sceneSorted)
+                {
+                    actor.Shadow.SetAsLastSibling();
+                    actor.Root.SetAsLastSibling();
+                }
                 if (actor.Bubble.gameObject.activeSelf && Time.unscaledTime > actor.BubbleUntil)
                     actor.Bubble.gameObject.SetActive(false);
             }
@@ -843,6 +869,8 @@ namespace ChainKnights.Client.Battle
 
         private bool InsideFloor(Vector2 p)
         {
+            if (TownBlocked(p))
+                return false;
             var floor = lobbyFloor;
             if (floor == null || floor.Length < 3)
                 return true;
