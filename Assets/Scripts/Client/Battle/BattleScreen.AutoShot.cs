@@ -413,6 +413,11 @@ namespace ChainKnights.Client.Battle
                 screen.CloseDialogue();
                 yield return new WaitForSeconds(0.5f);
 
+                screen.TravelTo("hall", new Vector2(1152, 400), 3);
+                yield return new WaitForSeconds(0.7f);
+                Shot("63c_town_hall");
+                yield return null;
+
                 var born = ChainKnights.Core.Town.TownData.Npc("born");
                 screen.TravelTo("field", new Vector2(1980, 1620), 1);
                 yield return new WaitForSeconds(0.6f);

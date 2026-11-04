@@ -260,7 +260,7 @@ namespace ChainKnights.Core.Text
             ["lobby.sysLeave"] = "<color=#E0B64A>· {0} 님이 나갔습니다</color>", ["lobby.sysLost"] = "<color=#E2735A>· 서버 연결이 끊어졌습니다 ({0}) · 10초 뒤 다시 시도</color>", ["lobby.lost"] = "서버 연결이 끊어졌습니다",
             ["lobby.serverError"] = "서버 오류", ["settings.server"] = "광장 서버", ["settings.serverHint"] = "주소:포트 · 바꾸면 바로 다시 연결",
             // 마을 (Core.Town)
-            ["town.map.field"] = "성문 밖 들판", ["town.act.talk"] = "말 걸기", ["town.act.observe"] = "살펴보기", ["town.act.trade"] = "거래",
+            ["town.map.field"] = "성문 밖 들판", ["town.map.hall"] = "길드 홀 안", ["town.act.talk"] = "말 걸기", ["town.act.observe"] = "살펴보기", ["town.act.trade"] = "거래",
             ["town.act.haggle"] = "흥정", ["town.act.comfort"] = "위로", ["town.act.inquire"] = "탐문", ["town.act.spar"] = "대련",
             ["town.npc.clerk"] = "마르그리트", ["town.npc.harley"] = "할리", ["town.npc.olga"] = "올가", ["town.npc.pip"] = "핍", ["town.npc.born"] = "보른", ["town.npc.ines"] = "이네스",
             ["town.role.harley"] = "잡화 상인", ["town.role.olga"] = "촌장", ["town.role.pip"] = "동네 아이", ["town.role.born"] = "성문 문지기", ["town.role.ines"] = "사냥꾼",

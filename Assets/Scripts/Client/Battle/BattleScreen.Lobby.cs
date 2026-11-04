@@ -195,8 +195,7 @@ namespace ChainKnights.Client.Battle
                 ground.preserveAspect = false;
             }
 
-            if (townMapId == "plaza")
-                BuildLobbyPois();
+            BuildLobbyPois();
             BuildTownThings();
             foreach (var npc in TownData.Npcs.Where(n => n.Map == townMapId))
                 AddTownNpc(npc);
@@ -266,11 +265,18 @@ namespace ChainKnights.Client.Battle
                 poi.Marker = BuildLobbyMarker(poi);
                 lobbyPois.Add(poi);
             }
-            // 길드 홀 문 · 의뢰 게시판 · 보급소 문 · 여관 문 (TownScenes.Plaza 기준점 ×3)
-            Add("guild", "Lobby/lobby_quest_board", new Vector2(1920, 1440), new Vector2(1920, 1380), ShowQuestCounter);
-            Add("board", "Icons/icon_signal_chain", new Vector2(2700, 1380), new Vector2(2700, 1230), ShowPlaza);
-            Add("supply", "Gacha/gacha_chest", new Vector2(900, 1500), new Vector2(900, 1380), ShowGacha);
-            Add("inn", "Cards/card_back", new Vector2(3000, 1500), new Vector2(3000, 1380), ShowDeck);
+            // 좌표는 TownScenes 기준점 ×3. 길드 홀 문은 출구(실내로)라 표식이 없다
+            if (townMapId == "plaza")
+            {
+                Add("board", "Icons/icon_signal_chain", new Vector2(2700, 1380), new Vector2(2700, 1230), ShowPlaza);
+                Add("supply", "Gacha/gacha_chest", new Vector2(900, 1500), new Vector2(900, 1380), ShowGacha);
+                Add("inn", "Cards/card_back", new Vector2(3000, 1500), new Vector2(3000, 1380), ShowDeck);
+            }
+            else if (townMapId == "hall")
+            {
+                Add("guild", "Lobby/lobby_quest_board", new Vector2(900, 860), new Vector2(1152, 600), ShowQuestCounter); // 표식은 접수대 왼쪽 (접수원 이름표와 겹치지 않게)
+                Add("board", "Icons/icon_signal_chain", new Vector2(1800, 1050), new Vector2(1800, 780), ShowPlaza);
+            }
         }
 
         private RectTransform BuildLobbyMarker(LobbyPoi poi)

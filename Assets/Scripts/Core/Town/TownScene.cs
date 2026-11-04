@@ -52,6 +52,11 @@ namespace ChainKnights.Core.Town
     public sealed class TownScene
     {
         public const float Dot = 3f;
+        /// <summary>맵 크기 (도트). TownMap.Width/Height = W·H × Dot.</summary>
+        public float W = 1280, H = 720;
+        /// <summary>저녁 막 색과 진하기 (바깥은 남색, 실내는 따뜻한 갈색).</summary>
+        public string Tint = "#1C2A4C";
+        public float TintAlpha = 0.2f;
         public string BaseTile;
         public List<TownGround> Grounds = new List<TownGround>();
         public List<TownProp> Props = new List<TownProp>();
@@ -211,6 +216,41 @@ namespace ChainKnights.Core.Town
             Lights =
             {
                 L(596, 668, 48, flicker: true), L(684, 668, 48, flicker: true), L(600, 742, 36, flicker: true), L(680, 742, 36, flicker: true),
+            },
+        };
+
+        // ───────────────────────── 길드 홀 실내 ─────────────────────────
+        // 무대처럼 뒷벽만 있다. 가운데 접수대(마르그리트), 오른쪽 벽에 의뢰 게시판과 벽난로, 왼쪽에 책장과 2층 계단. 아래 가운데 돌바닥이 문(광장으로).
+        public static readonly TownScene Hall = new TownScene
+        {
+            W = 768, H = 360, Tint = "#2A1E14", TintAlpha = 0.16f,   // 한 화면(1920×1080)에 다 들어온다
+            BaseTile = "in_floor_wood",
+            Grounds =
+            {
+                G("in_floor_stone", 0, 0, 768, 56),
+            },
+            Props =
+            {
+                P("in_carpet", 96, 64, 384, 150, decal: true),
+                // 뒷벽 (맨 뒤). 벽에 붙는 것은 z를 당겨 벽보다 앞에 그린다
+                P("in_wall_back", 256, 96, 128, 264, block: 100, z: 10), P("in_wall_back", 256, 96, 384, 264, block: 100, z: 10), P("in_wall_back", 256, 96, 640, 264, block: 100, z: 10),
+                P("in_stairs", 64, 80, 48, 268, z: -20),
+                P("in_bookshelf", 64, 80, 120, 268, z: -20), P("in_bookshelf", 64, 80, 186, 268, z: -20),
+                P("in_board", 96, 64, 600, 280, z: -20),
+                P("in_fireplace", 80, 80, 704, 268, z: -20),
+                // 접수대 (마르그리트는 그 뒤에 선다)
+                P("in_desk", 128, 64, 384, 226, block: 34),
+                // 탁자와 의자, 화분
+                P("in_table", 64, 48, 200, 110, block: 30), P("in_chair", 16, 24, 174, 102, block: 12), P("in_chair", 16, 24, 226, 102, block: 12),
+                P("in_table", 64, 48, 580, 110, block: 30), P("in_chair", 16, 24, 554, 102, block: 12), P("in_chair", 16, 24, 606, 102, block: 12),
+                P("in_plant", 16, 32, 24, 230, block: 12), P("in_plant", 16, 32, 744, 230, block: 12), P("in_plant", 16, 32, 24, 70, block: 12), P("in_plant", 16, 32, 744, 70, block: 12),
+            },
+            Lights =
+            {
+                L(704, 304, 80, "#FF9A4A", flicker: true),
+                L(384, 190, 110, "#FFD9A0", flicker: true),
+                L(430, 262, 30), L(338, 262, 30),
+                L(190, 110, 26, "#FFE2B0"), L(590, 110, 26, "#FFE2B0"),
             },
         };
 

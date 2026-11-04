@@ -3,7 +3,7 @@
 바닥은 게임(BattleScreen.TownScene.cs)과 같은 해시 노이즈로 가장자리를 깎고, 길은 폴리라인 붓으로 긋는다.
 그림 조각은 Assets/Resources/Art/Town/<키>.png. 결과는 Docs/Art/TownPreviews/layout_<맵>.png (1920×1080, 3배 확대 후 축소 없음: 1280×720도트를 1.5배).
 
-사용: python -X utf8 Tools/ArtPipeline/preview_town.py [출력 폴더]
+사용: python -X utf8 Tools/ArtPipeline/preview_town.py [출력 폴더] [맵 이름 ...]
 """
 import io, os, re, sys
 from PIL import Image
@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ART = os.path.join(ROOT, 'Assets', 'Resources', 'Art', 'Town')
 SRC = os.path.join(ROOT, 'Assets', 'Scripts', 'Core', 'Town', 'TownScene.cs')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Docs', 'Art', 'TownPreviews')
+ONLY = [a.lower() for a in sys.argv[2:]]  # 맵 이름을 더 주면 그것만
 W, H = 1280, 720
 
 
@@ -47,6 +48,8 @@ def load_scenes():
     for name in re.findall(r'TownScene (\w+) = new TownScene', src):
         block = src.split('TownScene %s = new TownScene' % name, 1)[1].split('\n        };', 1)[0]
         base = re.search(r'BaseTile = "(\w+)"', block).group(1)
+        size = re.search(r'\bW = (\d+), H = (\d+)', block)
+        sw, sh = (int(size.group(1)), int(size.group(2))) if size else (1280, 720)
         grounds = []
         for m in re.finditer(r'\b(Gs?|Road)\(([^)]*)\)', block):
             kind, args = m.group(1), [a.strip() for a in m.group(2).split(',')]
@@ -56,8 +59,9 @@ def load_scenes():
         props = []
         for key, w, h, x, y, rest in re.findall(r'P\("(\w+)", (\w+), (\w+), ([-\d.]+), ([-\d.]+)([^)]*)\)', block):
             w = consts.get(w) or float(w); h = consts.get(h) or float(h)
-            props.append({'key': key, 'w': w, 'h': h, 'x': float(x), 'y': float(y), 'decal': 'decal: true' in rest})
-        scenes[name] = {'base': base, 'grounds': grounds, 'props': props}
+            zm = re.search(r'z: (-?[\d.]+)', rest)
+            props.append({'key': key, 'w': w, 'h': h, 'x': float(x), 'y': float(y), 'decal': 'decal: true' in rest, 'z': float(zm.group(1)) if zm else 0.0})
+        scenes[name] = {'base': base, 'grounds': grounds, 'props': props, 'w': sw, 'h': sh}
     return scenes
 
 
@@ -106,6 +110,7 @@ def ground_key_at(scene, x, y):
 
 
 def render_ground(scene):
+    W, H = scene['w'], scene['h']
     img = Image.new('RGBA', (W, H))
     px = img.load()
     cache = {}
@@ -123,10 +128,11 @@ def render_ground(scene):
 
 
 def render(scene, name):
+    W, H = scene['w'], scene['h']
     img = render_ground(scene)
     items = []
     for p in scene['props']:
-        items.append((0 if p['decal'] else 1, -p['y'], p))
+        items.append((0 if p['decal'] else 1, -(p['y'] + p['z']), p))  # 게임과 같이 y+z 내림차순
     for _, _, p in sorted(items, key=lambda i: (i[0], i[1])):
         sp = tile(p['key'])
         if sp is None:
@@ -134,10 +140,11 @@ def render(scene, name):
         img.alpha_composite(sp, (int(p['x'] - p['w'] / 2), int(H - p['y'] - p['h'])))
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, 'layout_%s.png' % name.lower())
-    img.convert('RGB').resize((1920, 1080), Image.NEAREST).save(out)
+    img.convert('RGB').resize((W * 3 // 2, H * 3 // 2), Image.NEAREST).save(out)
     print(name, len(scene['props']), 'props ->', out)
 
 
 if __name__ == '__main__':
     for name, scene in load_scenes().items():
-        render(scene, name)
+        if not ONLY or name.lower() in ONLY:
+            render(scene, name)

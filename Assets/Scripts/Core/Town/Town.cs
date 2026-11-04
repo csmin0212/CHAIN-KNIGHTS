@@ -147,8 +147,13 @@ namespace ChainKnights.Core.Town
                 Id = "plaza", NameKey = "lobby.title", Background = "Backgrounds/map_village", Width = 3840, Height = 2160, Scale = 1f,
                 SpawnX = 1920, SpawnY = 690, Scene = TownScenes.Plaza,
                 Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
-                // 아래 성문 아치 → 들판 성문 앞
-                Exits = { new TownExit { X = 1824, Y = 0, W = 192, H = 108, ToMap = "field", ArriveX = 1920, ArriveY = 1770, ArriveFacing = 0 } },
+                Exits =
+                {
+                    // 아래 성문 아치 → 들판 성문 앞
+                    new TownExit { X = 1824, Y = 0, W = 192, H = 108, ToMap = "field", ArriveX = 1920, ArriveY = 1770, ArriveFacing = 0 },
+                    // 길드 홀 문 → 실내 입구
+                    new TownExit { X = 1836, Y = 1365, W = 168, H = 45, ToMap = "hall", ArriveX = 1152, ArriveY = 120, ArriveFacing = 3 },
+                },
             },
             new TownMap
             {
@@ -158,6 +163,14 @@ namespace ChainKnights.Core.Town
                 // 위 성문 아치 → 광장 성문 앞
                 Exits = { new TownExit { X = 1824, Y = 1896, W = 192, H = 120, ToMap = "plaza", ArriveX = 1920, ArriveY = 330, ArriveFacing = 3 } },
             },
+            new TownMap
+            {
+                Id = "hall", NameKey = "town.map.hall", Background = "", Width = 2304, Height = 1080, Scale = 1f,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Hall,
+                Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
+                // 아래 가운데 문 → 광장 길드 홀 앞
+                Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 1920, ArriveY = 1320, ArriveFacing = 0 } },
+            },
         };
 
         private static TownAction Talk() => new TownAction { Kind = TownActionKind.Talk, Key = "talk", LabelKey = "town.act.talk" };
@@ -166,7 +179,7 @@ namespace ChainKnights.Core.Town
 
         public static readonly IReadOnlyList<TownNpc> Npcs = new[]
         {
-            new TownNpc { Key = "clerk", NameKey = "town.npc.clerk", RoleKey = "lobby.clerkSub", Map = "plaza", X = 2340, Y = 1290, Facing = 0, SpriteKey = "clerk", ArtKey = "clerk",
+            new TownNpc { Key = "clerk", NameKey = "town.npc.clerk", RoleKey = "lobby.clerkSub", Map = "hall", X = 1152, Y = 786, Facing = 0, SpriteKey = "clerk", ArtKey = "clerk",
                 Actions = { Talk(), Observe() } },
             new TownNpc { Key = "harley", NameKey = "town.npc.harley", RoleKey = "town.role.harley", Map = "plaza", X = 1410, Y = 990, Facing = 0, SpriteKey = "harley", ArtKey = "harley",
                 Actions = { Talk(), new TownAction { Kind = TownActionKind.Trade, Key = "trade", LabelKey = "town.act.trade" }, Observe(), Hero(Job.Guardian, "haggle") } },

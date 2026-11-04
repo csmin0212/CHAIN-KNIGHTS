@@ -193,7 +193,7 @@
   "lobby.connecting": "Connecting to server · {0}", "lobby.sysOnline": "<color=#7CCF95>· Connected to the server · {0}</color>", "lobby.sysJoin": "<color=#E0B64A>· {0} entered the plaza</color>",
   "lobby.sysLeave": "<color=#E0B64A>· {0} left</color>", "lobby.sysLost": "<color=#E2735A>· Lost the server ({0}) · retrying in 10s</color>", "lobby.lost": "Lost the server connection",
   "lobby.serverError": "Server error", "settings.server": "Plaza server", "settings.serverHint": "host:port · reconnects right away",
-  "town.map.field": "Fields outside the gate", "town.act.talk": "Talk", "town.act.observe": "Look", "town.act.trade": "Trade",
+  "town.map.field": "Fields outside the gate", "town.map.hall": "Guild hall", "town.act.talk": "Talk", "town.act.observe": "Look", "town.act.trade": "Trade",
   "town.act.haggle": "Haggle", "town.act.comfort": "Comfort", "town.act.inquire": "Inquire", "town.act.spar": "Spar",
   "town.npc.clerk": "Marguerite", "town.npc.harley": "Harley", "town.npc.olga": "Olga", "town.npc.pip": "Pip", "town.npc.born": "Born", "town.npc.ines": "Ines",
   "town.role.harley": "Shopkeeper", "town.role.olga": "Village elder", "town.role.pip": "Local kid", "town.role.born": "Gatekeeper", "town.role.ines": "Hunter",

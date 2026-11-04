@@ -75,7 +75,7 @@ namespace ChainKnights.Client.Battle
             // 저녁: 남색 막을 살짝 깔고, 창문·가로등 자리에 따뜻한 빛무리
             var overlay = Ui.Rect(lobbyWorld, "Evening").gameObject.AddComponent<Image>();
             overlay.rectTransform.Fill();
-            overlay.color = Ui.Hex("#1C2A4C").WithAlpha(0.2f);
+            overlay.color = Ui.Hex(scene.Tint).WithAlpha(scene.TintAlpha);
             overlay.raycastTarget = false;
             townOverlay = overlay.rectTransform;
             townGlow = Ui.Rect(lobbyWorld, "Glow").Fill();
