@@ -310,6 +310,10 @@ namespace ChainKnights.Client.Battle
             if (view.NpcStand != null)
                 view.NpcStand.SetSiblingIndex(hero ? 1 : 2);
             view.HeroStand.SetSiblingIndex(hero ? 2 : 1);
+            // 대사창·선택지·기록은 늘 입상보다 앞 (입상 발이 대사창 뒤로 들어간다)
+            view.Box.SetAsLastSibling();
+            if (view.Choices != null) view.Choices.SetAsLastSibling();
+            if (view.Log != null) view.Log.SetAsLastSibling();
 
             view.Name.text = speaker;
             view.Role.text = string.IsNullOrEmpty(role) ? "" : $"<color=#00000000><b><size={Ui.H2 - 4}>{speaker}</size></b></color>   {role}";

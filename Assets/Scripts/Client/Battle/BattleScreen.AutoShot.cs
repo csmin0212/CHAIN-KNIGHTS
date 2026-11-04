@@ -388,6 +388,13 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(1.0f);
                 Shot("60_town_plaza");
                 yield return null;
+                // 이스터에그 대화 (NPC 없이 대표만): 입상이 대사창 뒤에 있어야 한다
+                screen.UseThing(ChainKnights.Core.Town.TownData.Things.First(t => t.Key == "compass"));
+                yield return new WaitForSeconds(1.2f);
+                Shot("60b_town_egg");
+                yield return null;
+                screen.CloseDialogue();
+                yield return new WaitForSeconds(0.4f);
                 var harley = ChainKnights.Core.Town.TownData.Npc("harley");
                 screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(1410, 880);
                 screen.lobbyMe.Facing = 3;

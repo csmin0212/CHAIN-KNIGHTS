@@ -1014,6 +1014,7 @@ namespace ChainKnights.Client.Battle
             log.rectTransform.Fill(0, 0, 1, 1);
             log.rectTransform.offsetMin = new Vector2(0, 44);
             log.raycastTarget = false;
+            log.gameObject.AddComponent<RectMask2D>(); // 줄이 넘치면 위가 잘린다 (판 밖으로 새지 않게)
             lobbyChatLog = Ui.Label(log.transform, "", Ui.Small, Ui.Text, TextAnchor.LowerLeft);
             lobbyChatLog.rectTransform.Inset(14, 8, 14, 8);
             lobbyChatLog.lineSpacing = 1.5f;
@@ -1166,7 +1167,7 @@ namespace ChainKnights.Client.Battle
         private void RefreshLobbyChat()
         {
             if (lobbyChatLog != null)
-                lobbyChatLog.text = string.Join("\n", lobbyChat.Skip(Mathf.Max(0, lobbyChat.Count - 6)));
+                lobbyChatLog.text = string.Join("\n", lobbyChat.Skip(Mathf.Max(0, lobbyChat.Count - 5)));
         }
 
         // ───────────────────────── Esc 메뉴 ─────────────────────────
