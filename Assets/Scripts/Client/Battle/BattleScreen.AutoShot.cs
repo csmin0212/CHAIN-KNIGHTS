@@ -480,13 +480,18 @@ namespace ChainKnights.Client.Battle
                 Shot("69_town_chest_open");
                 yield return new WaitForSeconds(0.3f);
                 // 새 맵 둘러보기
-                foreach (var (map, at) in new (string, Vector2)[] { ("farm", new Vector2(1920, 1000)), ("forest", new Vector2(1920, 1080)), ("fairy", new Vector2(1920, 1200)), ("deep", new Vector2(1920, 900)), ("gate", new Vector2(1920, 900)), ("inn", new Vector2(1152, 420)), ("supply", new Vector2(1152, 420)), ("smithy", new Vector2(1152, 420)), ("house", new Vector2(1152, 420)) })
+                foreach (var (map, at) in new (string, Vector2)[] { ("farm", new Vector2(1920, 1000)), ("forest", new Vector2(1920, 1080)), ("fairy", new Vector2(1920, 1200)), ("deep", new Vector2(1920, 900)), ("gate", new Vector2(1920, 900)), ("inn", new Vector2(1152, 420)), ("supply", new Vector2(1152, 420)), ("smithy", new Vector2(1152, 420)), ("house", new Vector2(1152, 420)), ("pass", new Vector2(1920, 900)), ("ruins", new Vector2(1920, 900)), ("summit", new Vector2(1920, 900)), ("alley", new Vector2(1800, 600)), ("olgahouse", new Vector2(1152, 420)), ("storehouse", new Vector2(1152, 420)), ("hill", new Vector2(1920, 900)), ("spring", new Vector2(1920, 900)) })
                 {
                     screen.TravelTo(map, at, 3);
                     yield return new WaitForSeconds(0.6f);
                     Shot("70_map_" + map);
                     yield return null;
                 }
+                // 우듬지 뒤: 숲길 소나무(940,520도트) 뒤에 서면 그 나무가 반투명
+                screen.TravelTo("forest", new Vector2(2820, 1640), 3);
+                yield return new WaitForSeconds(1.2f);
+                Shot("71_canopy_fade");
+                yield return null;
                 Debug.Log("AutoShot town: flags=" + string.Join(",", screen.profile.TownFlags));
                 Application.Quit();
             }

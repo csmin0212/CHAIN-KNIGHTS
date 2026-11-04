@@ -22,6 +22,7 @@ namespace ChainKnights.Core.Town
                 G("ground_dirt", 190, 150, 250, 10), G("ground_dirt", 190, 182, 250, 10), G("ground_dirt", 190, 214, 250, 10), G("ground_dirt", 190, 246, 250, 10),
                 G("ground_dirt", 560, 118, 210, 10), G("ground_dirt", 560, 150, 210, 10), G("ground_dirt", 560, 182, 210, 10), G("ground_dirt", 560, 214, 210, 10),
                 Road("ground_dirt", 56, 1280, 330, 980, 340, 760, 300, 560, 320, 400, 380, 330, 430),
+                Road("ground_dirt", 44, 900, 300, 905, 720),            // 언덕길로 올라가는 샛길
             },
             Props =
             {
@@ -41,10 +42,10 @@ namespace ChainKnights.Core.Town
                 P("prop_tree_round", 96, 128, 100, 630, block: 24), P("prop_tree_round", 96, 128, 480, 650, block: 24), P("prop_tree_round", 96, 128, 1000, 660, block: 24), P("prop_tree_round", 96, 128, 1230, 600, block: 24),
                 P("field_tree_tall", 128, 160, 40, 420, block: 24), P("field_tree_tall", 128, 160, 60, 40, block: 24), P("field_tree_tall", 128, 160, 1220, 120, block: 24), P("field_tree_tall", 128, 160, 1000, 0, block: 24),
                 P("prop_tree_small", 64, 96, 80, 250, block: 16), P("prop_tree_small", 64, 96, 940, 300, block: 16),
-                P("prop_bush", 32, 32, 520, 560, block: 20), P("prop_bush", 32, 32, 900, 420, block: 20), P("prop_bush", 32, 32, 1120, 480, block: 20), P("prop_bush", 32, 32, 150, 470, block: 20), P("prop_bush", 32, 32, 860, 60, block: 20),
+                P("prop_bush", 32, 32, 520, 560, block: 20), P("prop_bush", 32, 32, 980, 400, block: 20), P("prop_bush", 32, 32, 1120, 480, block: 20), P("prop_bush", 32, 32, 150, 470, block: 20), P("prop_bush", 32, 32, 860, 60, block: 20),
                 P("field_rock", 64, 48, 1120, 190, block: 40), P("field_rock", 64, 48, 180, 40, block: 40),
             },
-            Blocks = { R(0, 0, 8, 720), R(0, 712, 1280, 8), R(0, 0, 1280, 8) },
+            Blocks = { R(0, 0, 8, 720), R(0, 712, 880, 8), R(940, 712, 340, 8), R(0, 0, 1280, 8) },
             Lights = { L(640, 462, 48, flicker: true), L(265, 520, 30), L(335, 520, 30), L(745, 550, 30), L(815, 550, 30) },
         };
 
@@ -120,6 +121,7 @@ namespace ChainKnights.Core.Town
             {
                 Gs("ground_grass", 480, 260, 320, 220, 18),
                 Road("ground_dirt", 40, 0, 330, 180, 340, 340, 300, 480, 340),
+                Road("ground_dirt", 40, 800, 360, 1000, 370, 1280, 385),   // 요정 샘으로
             },
             Props =
             {
@@ -132,11 +134,11 @@ namespace ChainKnights.Core.Town
                 P("field_tree_tall", 128, 160, 60, 0, block: 24), P("field_tree_tall", 128, 160, 200, 30, block: 24), P("field_tree_tall", 128, 160, 340, 0, block: 24), P("field_tree_tall", 128, 160, 480, 40, block: 24),
                 P("field_tree_tall", 128, 160, 620, 0, block: 24), P("field_tree_tall", 128, 160, 760, 30, block: 24), P("field_tree_tall", 128, 160, 900, 0, block: 24), P("field_tree_tall", 128, 160, 1040, 40, block: 24), P("field_tree_tall", 128, 160, 1180, 0, block: 24),
                 P("field_tree_tall", 128, 160, 40, 460, block: 24), P("field_tree_tall", 128, 160, 50, 160, block: 24),
-                P("field_tree_tall", 128, 160, 1240, 480, block: 24), P("field_tree_tall", 128, 160, 1230, 320, block: 24), P("field_tree_tall", 128, 160, 1240, 150, block: 24),
-                P("field_tree_tall", 128, 160, 250, 420, block: 24), P("field_tree_tall", 128, 160, 1000, 380, block: 24), P("field_tree_tall", 128, 160, 1020, 120, block: 24), P("field_tree_tall", 128, 160, 240, 120, block: 24),
+                P("field_tree_tall", 128, 160, 1240, 480, block: 24), P("field_tree_tall", 128, 160, 1240, 150, block: 24),
+                P("field_tree_tall", 128, 160, 250, 420, block: 24), P("field_tree_tall", 128, 160, 900, 440, block: 24), P("field_tree_tall", 128, 160, 1020, 120, block: 24), P("field_tree_tall", 128, 160, 240, 120, block: 24),
                 P("prop_bush", 32, 32, 420, 220, block: 20), P("prop_bush", 32, 32, 860, 500, block: 20), P("prop_bush", 32, 32, 640, 520, block: 20), P("prop_bush", 32, 32, 150, 300, block: 20),
             },
-            Blocks = { R(0, 712, 1280, 8), R(0, 0, 1280, 8), R(1272, 0, 8, 720) },
+            Blocks = { R(0, 712, 1280, 8), R(0, 0, 1280, 8), R(1272, 0, 8, 350), R(1272, 420, 8, 300) },
             Lights = { L(640, 376, 120, "#9FB8FF", flicker: true), L(540, 372, 30, "#9FB8FF"), L(740, 372, 30, "#9FB8FF") },
         };
 

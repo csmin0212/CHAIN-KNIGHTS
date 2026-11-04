@@ -122,6 +122,9 @@ namespace ChainKnights.Core.Town
                 case "innkeeper": return hero == Job.Mage ? "장부를 외우고 있다. 글자보다 사람을 기억하는 쪽." : "카운터 밑에 담요가 있다. 밤새 손님을 기다리나 보다.";
                 case "shopkeeper": return hero == Job.Priest ? "상자를 열 때마다 조금 긴장한다." : "증표를 세는 손이 빠르다.";
                 case "smith": return hero == Job.Warrior ? "팔뚝 흉터가 화상이다. 오래된 것." : "말보다 망치가 많다.";
+                case "hermit": return hero == Job.Priest ? "찻잔이 둘이다. 누굴 기다리나." : "무릎을 자꾸 문지른다.";
+                case "scholar": return hero == Job.Mage ? "필기가 세 권째다. 하루 종일 쓰는 사람." : "손끝이 잉크투성이다.";
+                case "hunter": return hero == Job.Warrior ? "활시위가 새것이다. 요즘 많이 쏘는 중." : "언덕 위 나무를 자꾸 올려다본다.";
                 default: return "별다른 건 없다.";
             }
         }
@@ -505,6 +508,142 @@ namespace ChainKnights.Core.Town
                 .Say("pip", "……응.", "smile")
                 .Say("pip", "고양이 밥은 매일 줘!", "smile");
             nodes["pip.if.egg:letter"].Effect = "flag:seen:egg:letter:pip";
+
+            // ───────── 로완 (은둔자, 산길) ─────────
+            N("hermit.talk")
+                .Say("hermit", "……길드냐.")
+                .Say("hermit", "산은 위로 갈수록 험하다.")
+                .Say("hermit", "…차나 한잔 하고 가.")
+                .Hero("고맙습니다.", (Job.Warrior, "차는 됐고. 위에 뭐 있어?"), (Job.Guardian, "한 잔만 하겠습니다. 길이 멀어서."), (Job.Mage, "차요? …뭐, 산 공기엔 어울리네요."), (Job.Priest, "고맙습니다. 따뜻하네요."));
+            N("hermit-1.offer")
+                .Say("hermit", "고봉 쪽이 이상해.")
+                .Say("hermit", "밤마다 불빛이 보인다.")
+                .Say("hermit", "한번 올라가 봐 줄래.")
+                .Say("hermit", "…나는 무릎이 안 좋아서.")
+                .Pick("가 볼게요.", "hermit-1.accepted", "accept:hermit-1")
+                .Pick("다음에요.", "hermit-1.later");
+            N("hermit-1.accepted")
+                .Say("hermit", "조심해라.")
+                .Say("hermit", "산은 사람을 안 가린다.");
+            N("hermit-1.later")
+                .Say("hermit", "…그래.");
+            N("hermit-1.wait")
+                .Say("hermit", "아직이냐.")
+                .Say("hermit", "서두르지 마라. 산은 안 도망가.");
+            N("hermit-1.report")
+                .Say("hermit", "…불빛, 봤냐.")
+                .Say("hermit", "그렇군.")
+                .Say("hermit", "이거. 산나물 말린 거다.")
+                .Hero("고맙습니다.", (Job.Warrior, "불빛? 그냥 모닥불이던데."), (Job.Guardian, "받겠습니다. 위는 제가 지켜보죠."), (Job.Mage, "산나물… 뭐, 받을게요."), (Job.Priest, "잘 먹을게요."));
+            nodes["hermit-1.report"].Effect = "report:hermit-1";
+            N("hermit.after")
+                .Say("hermit", "차 식는다. 앉아.", "smile");
+
+            // ───────── 엘리아스 (학자, 옛 성터) ─────────
+            N("scholar.talk")
+                .Say("scholar", "아! 길드 분이시군요!", "smile")
+                .Say("scholar", "여기, 옛 길드 터예요.")
+                .Say("scholar", "나침반 문양, 보이시죠?")
+                .Say("scholar", "마을 것보다 백 년은 앞서요!")
+                .Hero("백 년이요?", (Job.Warrior, "그래서 여기 뭐가 나와?"), (Job.Guardian, "길드의 뿌리군요. …잘 보고 가겠습니다."), (Job.Mage, "백 년? 더 돼요. 돌 결이 다르잖아요."), (Job.Priest, "여기서 누가 살았을까요…"));
+            N("scholar.inquire")
+                .Say("scholar", "비문을 읽어 보신다고요?")
+                .Say("scholar", "저… 저기 기둥이요! 오른쪽!")
+                .Say("scholar", "글자가 반쯤 남았어요.")
+                .Hero("…북을 잃은 자.", (Job.Mage, "…「북을 잃은 자」. 나머지는 바위 밑이네요."))
+                .Say("scholar", "…바위 밑이요? 거기 상자가…", "smile");
+            nodes["scholar.inquire"].Effect = "hint:ruins";
+            N("scholar-1.offer")
+                .Say("scholar", "부탁이 하나 있어요.")
+                .Say("scholar", "고봉 위 제단을 보고 싶은데…")
+                .Say("scholar", "혼자는 무서워서요.")
+                .Say("scholar", "길을 좀 쓸어 주시면, 제가 올라갈게요.")
+                .Pick("쓸어 드릴게요.", "scholar-1.accepted", "accept:scholar-1")
+                .Pick("나중에요.", "scholar-1.later");
+            N("scholar-1.accepted")
+                .Say("scholar", "고마워요!", "smile")
+                .Say("scholar", "기록은 제가 남길게요.");
+            N("scholar-1.later")
+                .Say("scholar", "네… 기다릴게요.");
+            N("scholar-1.wait")
+                .Say("scholar", "아직이죠? 괜찮아요.")
+                .Say("scholar", "저는 비문이나 더 읽을게요.");
+            N("scholar-1.report")
+                .Say("scholar", "올라가셨어요?!", "smile")
+                .Say("scholar", "그럼 저도…")
+                .Say("scholar", "…이거, 비문 밑에서 나온 거예요.")
+                .Say("scholar", "길드 거니까 드릴게요.")
+                .Hero("고마워요.", (Job.Warrior, "위에 또 뭐 있으면 불러."), (Job.Guardian, "잘 쓰겠습니다. 기록, 기대하죠."), (Job.Mage, "제 공이 더 커요. 기록에 꼭 쓰세요."), (Job.Priest, "조심해서 올라가세요."));
+            nodes["scholar-1.report"].Effect = "report:scholar-1";
+            N("scholar.after")
+                .Say("scholar", "제단, 정말 있었어요.", "smile")
+                .Say("scholar", "…책이 되면 첫 장에 당신 이름을 쓸게요.");
+
+            // ───────── 브람 (사냥꾼, 언덕길) ─────────
+            N("hunter.talk")
+                .Say("hunter", "…사냥터다. 조용히.")
+                .Say("hunter", "언덕 위 나무는 건드리지 마.")
+                .Say("hunter", "저긴 쉬는 자리야.")
+                .Hero("알았어요.", (Job.Warrior, "사냥? 뭐 잡는데?"), (Job.Guardian, "알겠습니다. 조용히 지나가죠."), (Job.Mage, "나무 하나에 유난이네요."), (Job.Priest, "네. 조용히 할게요."));
+            N("hunter-1.offer")
+                .Say("hunter", "요정 숲 안쪽에 덫이 있어.")
+                .Say("hunter", "구골이 다 망가뜨렸어.")
+                .Say("hunter", "안쪽까지 정리해 줘.")
+                .Say("hunter", "…가죽값은 나눠 주지.")
+                .Pick("정리할게요.", "hunter-1.accepted", "accept:hunter-1")
+                .Pick("다음에요.", "hunter-1.later");
+            N("hunter-1.accepted")
+                .Say("hunter", "덫은 밟지 말고.");
+            N("hunter-1.later")
+                .Say("hunter", "…그러든가.");
+            N("hunter-1.wait")
+                .Say("hunter", "숲 안쪽. 아직이지.");
+            N("hunter-1.report")
+                .Say("hunter", "…조용하네.")
+                .Say("hunter", "가죽값. 약속한 거.")
+                .Hero("고마워요.", (Job.Warrior, "덫은 안 밟았어."), (Job.Guardian, "받겠습니다. 숲은 지키세요."), (Job.Mage, "가죽값치곤 적네요."), (Job.Priest, "덫, 조심해서 놓으세요."));
+            nodes["hunter-1.report"].Effect = "report:hunter-1";
+            N("hunter.after")
+                .Say("hunter", "덫이 다시 돈다.")
+                .Say("hunter", "…고맙다.");
+
+            // ───────── 이스터에그 (확장 2) ─────────
+            N("egg.stele")
+                .Hero("비문이다. 글자가 반쯤 지워졌다.", (Job.Warrior, "…글자? 못 읽겠다."), (Job.Guardian, "옛 길드의 글이군."), (Job.Mage, "지워진 글자도 보여요. 저한텐."), (Job.Priest, "누가 새겼을까요…"))
+                .Say("stele", "「북을 잃은 자, 여기서 길을 찾으라」");
+            nodes["egg.stele"].Effect = "flag:egg:stele";
+            N("egg.view")
+                .Hero("…마을이 다 보인다.", (Job.Warrior, "작다. 마을이."), (Job.Guardian, "저기가 성문이군. 지켜야 할 곳."), (Job.Mage, "…나쁘지 않네요. 풍경은."), (Job.Priest, "……모두 저 안에 있구나."))
+                .Say("view", "(바람이 세다)");
+            nodes["egg.view"].Effect = "flag:egg:view";
+            N("egg.poster")
+                .Say("poster", "「길드 모집. 신분 불문. 접수대로.」")
+                .Hero("…이걸 보고 왔지.", (Job.Warrior, "이거 보고 왔지. 그날."), (Job.Guardian, "신분 불문. …고마운 말이다."), (Job.Mage, "글씨가 삐뚤어. 그래도 왔네요."), (Job.Priest, "…저도 이걸 보고 왔어요."));
+            nodes["egg.poster"].Effect = "flag:egg:poster";
+            N("egg.cane")
+                .Hero("지팡이가 하나 더 있다. 새것이다.", (Job.Warrior, "새 지팡이? 왜 안 쓰지."), (Job.Guardian, "손잡이에 글자가 있군."), (Job.Mage, "나무가 좋네요. 누가 깎았지?"), (Job.Priest, "…손잡이에 「핍」."))
+                .Say("cane", "(손잡이에 「핍」이라고 새겨져 있다)");
+            nodes["egg.cane"].Effect = "flag:egg:cane";
+            N("olga.if.egg:cane")
+                .Say("olga", "…집에 들어왔었니.")
+                .Say("olga", "지팡이 봤구나.")
+                .Say("olga", "핍이 깎아 줬다. 아직 안 쓴다.")
+                .Say("olga", "…아까워서.", "smile")
+                .Hero("……네.", (Job.Warrior, "쓰세요. 또 깎아 줄 텐데."), (Job.Guardian, "좋은 손주입니다."), (Job.Mage, "…솜씨는 그럭저럭이던데요."), (Job.Priest, "핍이 알면 좋아하겠네요."));
+            nodes["olga.if.egg:cane"].Effect = "flag:seen:egg:cane:olga";
+            N("egg.ledger")
+                .Say("ledger", "「외상: 보른 ─ 창 자루 셋. 아직.」")
+                .Hero("보른 아저씨…", (Job.Warrior, "창 자루 셋. 많이도 부쉈네."), (Job.Guardian, "외상은 갚아야지. 전해 주자."), (Job.Mage, "…세 개. 어디서 부수는지 궁금하네요."), (Job.Priest, "보른 아저씨, 돈이 없으신 걸까…"));
+            nodes["egg.ledger"].Effect = "flag:egg:ledger";
+            N("born.if.egg:ledger")
+                .Say("born", "…할리 장부 봤냐.")
+                .Say("born", "말하지 마. 월급 나오면 갚는다.")
+                .Hero("알았어요.", (Job.Warrior, "창 자루 셋? 뭘 어떻게 쓰면."), (Job.Guardian, "입 다물겠습니다. 갚으세요."), (Job.Mage, "비밀로 할게요. 비싸게."), (Job.Priest, "…네. 말 안 할게요."));
+            nodes["born.if.egg:ledger"].Effect = "flag:seen:egg:ledger:born";
+            N("egg.spring")
+                .Hero("샘물이 맑다.", (Job.Warrior, "마실 수 있나?"), (Job.Guardian, "…손을 씻고 가자."), (Job.Mage, "이 물, 마력이 돌아요. 요정 샘이네요."), (Job.Priest, "……소원, 하나만 빌어도 될까요."))
+                .Say("spring", "(물결이 한 번 일렁인다)");
+            nodes["egg.spring"].Effect = "flag:egg:spring";
 
             // ───────── 2일차: 의뢰가 끝날 때마다 마을 사람들이 한마디씩 (한 번만) ─────────
             N("olga.if.q:born-1:done")

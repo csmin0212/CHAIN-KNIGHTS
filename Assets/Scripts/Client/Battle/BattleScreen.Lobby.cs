@@ -300,6 +300,8 @@ namespace ChainKnights.Client.Battle
                 Add("dungeon", "Icons/icon_cat_dungeon", new Vector2(1920, 1560), new Vector2(1920, 1420), () => OpenQuestCounterAt(QuestCategory.Dungeon, ShowHome));
             else if (townMapId == "gate")
                 Add("boss", "Icons/icon_cat_boss", new Vector2(1920, 1290), new Vector2(1920, 1150), () => OpenQuestCounterAt(QuestCategory.Boss, ShowHome));
+            else if (townMapId == "summit")
+                Add("raid", "Icons/icon_cat_raid", new Vector2(1920, 1380), new Vector2(1920, 1200), () => OpenQuestCounterAt(QuestCategory.Raid, ShowHome));
             else if (townMapId == "inn")
                 Add("deck", "Cards/card_back", Vector2.zero, new Vector2(300, 720), () => ShowDeck(ShowHome));
             else if (townMapId == "supply")
@@ -362,6 +364,9 @@ namespace ChainKnights.Client.Battle
                 case "innkeeper": return Ui.Hex("#E0B0A0");
                 case "shopkeeper": return Ui.Hex("#B8D4E8");
                 case "smith": return Ui.Hex("#C8B49A");
+                case "hermit": return Ui.Hex("#B0B8A0");
+                case "scholar": return Ui.Hex("#D8C8F0");
+                case "hunter": return Ui.Hex("#B89878");
                 default: return Color.white;
             }
         }

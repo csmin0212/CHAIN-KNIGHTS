@@ -18,6 +18,10 @@ namespace ChainKnights.Client.Battle
         {
             public RectTransform Rect;
             public float Y;
+            /// <summary>내가 뒤에 서면 반투명해지는 것 (나무 우듬지·지붕). 쯔꾸르식: 사람이 가려지지 않는다.</summary>
+            public Image Image;
+            public bool Fade;
+            public float X, Bottom, W, H, BaseAlpha = 1f;
         }
 
         private RectTransform townGround, townOverlay, townGlow;
@@ -74,7 +78,11 @@ namespace ChainKnights.Client.Battle
                     tag.raycastTarget = false;
                 }
                 if (!p.Decal)
-                    townSortables.Add(new TownSortable { Rect = rt, Y = (p.Y + p.Z) * D });
+                    townSortables.Add(new TownSortable
+                    {
+                        Rect = rt, Y = (p.Y + p.Z) * D, Image = image, BaseAlpha = image.color.a,
+                        Fade = sprite != null && p.H >= 60 && p.Z < 100, X = p.X * D, Bottom = p.Y * D, W = p.W * D, H = p.H * D,
+                    });
             }
 
             // 저녁: 남색 막을 살짝 깔고, 창문·가로등 자리에 따뜻한 빛무리
@@ -263,6 +271,23 @@ namespace ChainKnights.Client.Battle
                 if (poi.Marker != null) poi.Marker.SetAsLastSibling();
             if (townOverlay != null) townOverlay.SetAsLastSibling();
             if (townGlow != null) townGlow.SetAsLastSibling();
+
+            // 내 아바타가 우듬지·지붕 뒤에 서면 그 조각만 반투명 (가려진 채로 걷지 않게)
+            if (lobbyMe != null)
+            {
+                var me = lobbyMe.Pos;
+                float step = Time.unscaledDeltaTime * 4f;
+                foreach (var s in townSortables)
+                {
+                    if (!s.Fade || s.Image == null) continue;
+                    bool behind = me.y > s.Bottom && me.y < s.Bottom + s.H && Mathf.Abs(me.x - s.X) < s.W * 0.5f + AvatarW * 0.25f;
+                    float target = (behind ? 0.42f : 1f) * s.BaseAlpha;
+                    var c = s.Image.color;
+                    if (Mathf.Approximately(c.a, target)) continue;
+                    c.a = Mathf.MoveTowards(c.a, target, step);
+                    s.Image.color = c;
+                }
+            }
 
             // 가로등·화덕은 살짝 일렁인다
             float now = Time.unscaledTime;

@@ -21,9 +21,11 @@ namespace ChainKnights.Client.Battle
         // 상자 자리 (1200×680 판 안, 왼쪽 위 기준)
         private static readonly Dictionary<string, Vector2> WorldMapSpots = new Dictionary<string, Vector2>
         {
-            ["farm"] = new Vector2(150, 150), ["field"] = new Vector2(400, 150), ["forest"] = new Vector2(650, 150), ["fairy"] = new Vector2(900, 150), ["deep"] = new Vector2(1110, 150),
-            ["plaza"] = new Vector2(400, 330), ["gate"] = new Vector2(650, 330),
-            ["hall"] = new Vector2(160, 520), ["inn"] = new Vector2(300, 520), ["supply"] = new Vector2(440, 520), ["smithy"] = new Vector2(580, 520), ["house"] = new Vector2(720, 520),
+            ["hill"] = new Vector2(150, 130), ["spring"] = new Vector2(1110, 130),
+            ["farm"] = new Vector2(150, 250), ["field"] = new Vector2(400, 250), ["forest"] = new Vector2(650, 250), ["fairy"] = new Vector2(900, 250), ["deep"] = new Vector2(1110, 250),
+            ["alley"] = new Vector2(150, 370), ["plaza"] = new Vector2(400, 370), ["gate"] = new Vector2(650, 370), ["pass"] = new Vector2(900, 370), ["ruins"] = new Vector2(1110, 370),
+            ["olgahouse"] = new Vector2(90, 490), ["storehouse"] = new Vector2(230, 490), ["summit"] = new Vector2(1110, 490),
+            ["hall"] = new Vector2(330, 600), ["inn"] = new Vector2(470, 600), ["supply"] = new Vector2(610, 600), ["smithy"] = new Vector2(750, 600), ["house"] = new Vector2(890, 600),
         };
 
         private void ToggleWorldMap()
