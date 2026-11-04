@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ChainKnights.Client.UI;
+using ChainKnights.Core.Battle;
 using ChainKnights.Core.Text;
 using ChainKnights.Core.Town;
 using TMPro;
@@ -45,7 +46,7 @@ namespace ChainKnights.Client.Battle
             dim.rectTransform.Fill(inset: -200);
             Ui.MakeButton(dim, ToggleWorldMap, hoverScale: 1f, sound: false);
 
-            float w = 1200, h = 680;
+            float w = 1540, h = 680;
             var panel = Kit.Glass(worldMap, "Panel", w, h);
             panel.rectTransform.At(0.5f, 0.5f, 0, 0, w, h);
             Kit.Emblem(panel.transform, 56).rectTransform.TopLeft(34, 22, 56, 56);
@@ -106,7 +107,70 @@ namespace ChainKnights.Client.Battle
                     me.raycastTarget = false;
                 }
             }
+            // 의뢰 일지 (오른쪽 기둥): 보고할 것 → 진행 중 → 받을 수 있는 것
+            var divider = Ui.Box(panel.transform, "Divider", Kit.Cyan.WithAlpha(0.25f), 1);
+            divider.rectTransform.TopLeft(1230, 110, 2, 540);
+            divider.raycastTarget = false;
+            Kit.Label(panel.transform, L.T("lobby.map.log"), 22, Kit.Gold, TextAlignmentOptions.MidlineLeft, Kit.Face.Bold).rectTransform.TopLeft(1256, 112, 260, 34);
+            var rows = new List<(TownQuest q, string status, Color color)>();
+            foreach (var q in TownData.Quests)
+            {
+                bool accepted = TownProgress.Accepted(profile, q), reported = TownProgress.Reported(profile, q);
+                if (accepted && !reported && TownProgress.Cleared(profile, q)) rows.Add((q, L.T("lobby.map.log.report"), Kit.Gold));
+            }
+            foreach (var q in TownData.Quests)
+                if (TownProgress.Accepted(profile, q) && !TownProgress.Reported(profile, q) && !TownProgress.Cleared(profile, q)) rows.Add((q, L.T("lobby.map.log.going"), Kit.Cyan));
+            foreach (var npc in TownData.Npcs)
+            {
+                var q = TownProgress.CurrentQuest(profile, npc.Key);
+                if (q != null && !TownProgress.Accepted(profile, q)) rows.Add((q, L.T("lobby.map.log.offer"), Kit.Dim));
+            }
+            if (rows.Count == 0)
+                Kit.Label(panel.transform, L.T("lobby.map.log.none"), 17, Kit.Dim).rectTransform.TopLeft(1256, 156, 260, 30);
+            float ry = 156;
+            foreach (var (q, status, color) in rows.Take(8))
+            {
+                var npc = TownData.Npc(q.Npc);
+                var row = Ui.Plate(panel.transform, "Log_" + q.Id, 0.6f, 6, Kit.Night, color.WithAlpha(0.3f));
+                row.rectTransform.TopLeft(1250, ry, 262, 56);
+                row.raycastTarget = false;
+                var chip = Ui.Box(row.transform, "Chip", color.WithAlpha(0.18f), 4);
+                chip.rectTransform.At(1, 0.5f, -8, 0, 58, 22);
+                chip.raycastTarget = false;
+                var chipText = Kit.Label(chip.transform, status, 13, color, TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
+                chipText.rectTransform.Fill();
+                chipText.raycastTarget = false;
+                var who = Kit.Label(row.transform, (npc != null ? L.T(npc.NameKey) : q.Npc) + " · " + ShortQuestName(q.QuestId), 16, Kit.Text, TextAlignmentOptions.MidlineLeft, Kit.Face.Bold, Kit.Look.Plain);
+                who.rectTransform.TopLeft(10, 6, 180, 24);
+                who.raycastTarget = false;
+                who.overflowMode = TextOverflowModes.Ellipsis;
+                var where = Kit.Label(row.transform, npc != null ? L.T(TownData.Map(npc.Map)?.NameKey ?? "") : "", 13, Kit.Dim, TextAlignmentOptions.MidlineLeft, Kit.Face.Regular, Kit.Look.Plain);
+                where.rectTransform.TopLeft(10, 30, 180, 20);
+                where.raycastTarget = false;
+                ry += 62;
+            }
+            // 모은 것: 마을 이야기(이스터에그) · 상자
+            int eggsFound = TownData.Things.Count(t => t.Kind == TownThingKind.Egg && TownProgress.EggCount(profile, t) > 0), eggsAll = TownData.Things.Count(t => t.Kind == TownThingKind.Egg);
+            int chestsFound = TownData.Things.Count(t => t.Kind == TownThingKind.Chest && TownProgress.ChestOpened(profile, t)), chestsAll = TownData.Things.Count(t => t.Kind == TownThingKind.Chest);
+            Kit.Hairline(panel.transform, 1250, h - 84, 262, 0.4f);
+            Kit.Label(panel.transform, L.F("lobby.map.eggs", eggsFound, eggsAll), 15, Kit.Dim).rectTransform.TopLeft(1256, h - 72, 260, 24);
+            Kit.Label(panel.transform, L.F("lobby.map.chests", chestsFound, chestsAll), 15, Kit.Dim).rectTransform.TopLeft(1256, h - 46, 260, 24);
             StartCoroutine(Pop(panel.rectTransform));
+        }
+
+        /// <summary>의뢰 이름에서 지역 이름을 뗀다 (「시작의 대지 · 구골 정찰」 → 「구골 정찰」). 던전·레이드 이름은 그대로.</summary>
+        private static string ShortQuestName(string questId)
+        {
+            var quest = QuestCatalog.Get(questId);
+            if (quest == null) return questId;
+            string name = quest.Name;
+            var region = QuestCatalog.RegionOf(quest);
+            if (region != null)
+            {
+                string prefix = L.T(region.NameKey) + " · ";
+                if (name.StartsWith(prefix)) return name.Substring(prefix.Length);
+            }
+            return name;
         }
 
         /// <summary>M · Esc로 닫는다. 지도가 열려 있으면 true (다른 입력은 막는다).</summary>

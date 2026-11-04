@@ -537,7 +537,9 @@ namespace ChainKnights.Core.Town
                 .Hero("고맙습니다.", (Job.Warrior, "불빛? 그냥 모닥불이던데."), (Job.Guardian, "받겠습니다. 위는 제가 지켜보죠."), (Job.Mage, "산나물… 뭐, 받을게요."), (Job.Priest, "잘 먹을게요."));
             nodes["hermit-1.report"].Effect = "report:hermit-1";
             N("hermit.after")
-                .Say("hermit", "차 식는다. 앉아.", "smile");
+                .Say("hermit", "차 식는다. 앉아.", "smile")
+                .Say("hermit", "…뒤쪽 풀밭에 뭐 묻어 뒀다. 가져가.");
+            nodes["hermit.after"].Effect = "hint:pass";
 
             // ───────── 엘리아스 (학자, 옛 성터) ─────────
             N("scholar.talk")
@@ -747,19 +749,19 @@ namespace ChainKnights.Core.Town
             N("egg.stele")
                 .Hero("비문이다. 글자가 반쯤 지워졌다.", (Job.Warrior, "…글자? 못 읽겠다."), (Job.Guardian, "옛 길드의 글이군."), (Job.Mage, "지워진 글자도 보여요. 저한텐."), (Job.Priest, "누가 새겼을까요…"))
                 .Say("stele", "「북을 잃은 자, 여기서 길을 찾으라」");
-            nodes["egg.stele"].Effect = "flag:egg:stele";
+            nodes["egg.stele"].Effect = "flag:egg:stele|hint:ruins";
             N("egg.view")
                 .Hero("…마을이 다 보인다.", (Job.Warrior, "작다. 마을이."), (Job.Guardian, "저기가 성문이군. 지켜야 할 곳."), (Job.Mage, "…나쁘지 않네요. 풍경은."), (Job.Priest, "……모두 저 안에 있구나."))
                 .Say("view", "(바람이 세다)");
-            nodes["egg.view"].Effect = "flag:egg:view";
+            nodes["egg.view"].Effect = "flag:egg:view|hint:summit";
             N("egg.poster")
                 .Say("poster", "「길드 모집. 신분 불문. 접수대로.」")
                 .Hero("…이걸 보고 왔지.", (Job.Warrior, "이거 보고 왔지. 그날."), (Job.Guardian, "신분 불문. …고마운 말이다."), (Job.Mage, "글씨가 삐뚤어. 그래도 왔네요."), (Job.Priest, "…저도 이걸 보고 왔어요."));
-            nodes["egg.poster"].Effect = "flag:egg:poster";
+            nodes["egg.poster"].Effect = "flag:egg:poster|hint:alley";
             N("egg.cane")
                 .Hero("지팡이가 하나 더 있다. 새것이다.", (Job.Warrior, "새 지팡이? 왜 안 쓰지."), (Job.Guardian, "손잡이에 글자가 있군."), (Job.Mage, "나무가 좋네요. 누가 깎았지?"), (Job.Priest, "…손잡이에 「핍」."))
                 .Say("cane", "(손잡이에 「핍」이라고 새겨져 있다)");
-            nodes["egg.cane"].Effect = "flag:egg:cane";
+            nodes["egg.cane"].Effect = "flag:egg:cane|hint:olgahouse";
             N("olga.if.egg:cane")
                 .Say("olga", "…집에 들어왔었니.")
                 .Say("olga", "지팡이 봤구나.")
@@ -779,7 +781,7 @@ namespace ChainKnights.Core.Town
             N("egg.spring")
                 .Hero("샘물이 맑다.", (Job.Warrior, "마실 수 있나?"), (Job.Guardian, "…손을 씻고 가자."), (Job.Mage, "이 물, 마력이 돌아요. 요정 샘이네요."), (Job.Priest, "……소원, 하나만 빌어도 될까요."))
                 .Say("spring", "(물결이 한 번 일렁인다)");
-            nodes["egg.spring"].Effect = "flag:egg:spring";
+            nodes["egg.spring"].Effect = "flag:egg:spring|hint:spring";
 
             // ───────── 2일차: 의뢰가 끝날 때마다 마을 사람들이 한마디씩 (한 번만) ─────────
             N("olga.if.q:born-1:done")

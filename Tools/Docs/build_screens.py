@@ -61,7 +61,7 @@ SECTIONS = [
              "issues": ["마을 사람 다섯(테오·말로·베르타·니나·그레그)은 공용 townsfolk 그림이라 얼굴이 같다 (색만 다름)"]},
             {"name": "세계 지도 (M)", "status": "구현됨", "shot": "world_map", "code": "BattleScreen.WorldMap.cs · Town.cs TownData.Maps (Exits)",
              "desc": "마을 어디서든 M(패드 Select) 또는 Esc 메뉴 「세계 지도」. 열두 맵을 상자로, 출구를 선으로 잇는 안내판. 지금 있는 곳은 금테와 「나」, 의뢰가 있는 사람이 있는 맵은 「!」. 그림 지도가 아니라 어디로 가야 하는지만.",
-             "items": ["열려 있는 동안 이동·대화 입력은 막힌다. M · Esc · 바깥 클릭으로 닫는다", "상자 자리는 WorldMapSpots에 손으로 (맵을 더하면 자리도 더한다)"],
+             "items": ["열려 있는 동안 이동·대화 입력은 막힌다. M · Esc · 바깥 클릭으로 닫는다", "상자 자리는 WorldMapSpots에 손으로 (맵을 더하면 자리도 더한다)", "오른쪽 의뢰 일지: 보고할 것 → 진행 중 → 새 의뢰 (누가 · 무엇 · 어디), 아래에 마을 이야기·상자 모은 수"],
              "next": ["닫으면 그 자리"],
              "issues": ["상자를 눌러 가는 건 없다 (걸어가야 한다)"]},
             {"name": "실내 4 (여관 · 보급소 · 대장간 · 핍의 집)", "status": "구현됨", "shot": "town_inn", "code": "Core/Town/TownScene.World.cs · BattleScreen.Lobby.cs (BuildLobbyPois)",

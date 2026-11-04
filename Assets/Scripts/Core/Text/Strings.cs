@@ -256,6 +256,7 @@ namespace ChainKnights.Core.Text
             ["lobby.prompt.guild"] = "접수대", ["lobby.prompt.board"] = "게시판 · 파티 모집", ["lobby.prompt.supply"] = "보급소 · 길드 보급", ["lobby.prompt.inn"] = "여관 · 덱 편성", ["lobby.prompt.clerk"] = "말 걸기 · 마르그리트", ["lobby.offlineWhy"] = "오프라인 · 다시 연결하는 중",
             ["lobby.key.move"] = "이동", ["lobby.key.run"] = "달리기", ["lobby.key.interact"] = "상호작용", ["lobby.key.chat"] = "채팅", ["lobby.key.players"] = "접속자", ["lobby.key.menu"] = "메뉴", ["lobby.key.map"] = "지도",
             ["lobby.map.title"] = "세계 지도", ["lobby.map.hint"] = "M · 닫기", ["lobby.menu.map"] = "세계 지도",
+            ["lobby.map.log"] = "의뢰 일지", ["lobby.map.log.none"] = "받은 의뢰 없음", ["lobby.map.log.report"] = "보고", ["lobby.map.log.going"] = "진행 중", ["lobby.map.log.offer"] = "새 의뢰", ["lobby.map.eggs"] = "마을 이야기 {0} / {1}", ["lobby.map.chests"] = "상자 {0} / {1}",
             ["lobby.menu.title"] = "메뉴", ["lobby.menu.resume"] = "계속", ["lobby.menu.desk"] = "접수대 · 덱 · 보급 · 도감", ["lobby.menu.settings"] = "설정", ["lobby.menu.toTitle"] = "타이틀로",
             ["lobby.tag"] = "{0} · Lv {1}", ["lobby.clerkSub"] = "길드 접수원", ["lobby.me"] = "나", ["desk.back"] = "◀ 광장",
             ["lobby.connecting"] = "연결하는 중…", ["lobby.sysOnline"] = "<color=#7CCF95>· 서버에 연결했습니다</color>", ["lobby.sysJoin"] = "<color=#E0B64A>· {0} 님이 광장에 들어왔습니다</color>",
