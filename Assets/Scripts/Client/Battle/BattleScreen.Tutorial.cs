@@ -34,7 +34,7 @@ namespace ChainKnights.Client.Battle
         {
             // 확인용 실행(-autoshot)은 늘 안내를 보여주고, 끝났다고 저장하지 않는다.
             bool preview = Array.IndexOf(Environment.GetCommandLineArgs(), "-autoshot") >= 0;
-            tutorialActive = (preview || !GameSettings.TutorialDone) && CurrentQuest.Id == "start-1";
+            tutorialActive = (preview || festival || !GameSettings.TutorialDone) && CurrentQuest.Id == "start-1";
         }
 
         /// <summary>턴이 시작될 때 그 턴의 안내를 큐에 넣고 첫 말풍선을 띄운다.</summary>
@@ -51,7 +51,9 @@ namespace ChainKnights.Client.Battle
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1c"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1e"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
+                    // 신호 보내기(1e)는 사람 동료가 있을 때만. 혼자서도 AI 동료의 신호는 오므로 읽는 법(1f)은 남긴다
+                    if (coop != null)
+                        tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1e"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1f"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1g"), AnchorX = 1, AnchorY = 0, X = -520, Y = 330, Highlight = "Controls/Actions/Confirm" });
                     break;
@@ -141,7 +143,8 @@ namespace ChainKnights.Client.Battle
 
         private static void MarkTutorialDone()
         {
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-autoshot") >= 0)
+            // 확인용 실행과 체험 모드는 저장을 쓰지 않는다 (다음 사람도 안내를 본다)
+            if (ProfileStore.ReadOnly)
                 return;
             GameSettings.TutorialDone = true;
             GameSettings.Save();

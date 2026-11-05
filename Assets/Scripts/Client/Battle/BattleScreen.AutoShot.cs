@@ -32,7 +32,9 @@ namespace ChainKnights.Client.Battle
             if (args.Contains("-raid"))
                 quest = QuestCatalog.Get(args.Contains("-hard") ? "raid-hard" : "raid-medium");
             int join = Array.IndexOf(args, "-coopjoin");
-            if (args.Contains("-plazatest"))
+            if (args.Contains("-festival"))
+                runner.BeginFestival(this, args[index + 1]);
+            else if (args.Contains("-plazatest"))
                 runner.BeginPlaza(this, args[index + 1]);
             else if (args.Contains("-town"))
                 runner.BeginTown(this, args[index + 1]);
@@ -88,6 +90,75 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunDesk());
+            }
+
+            public void BeginFestival(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunFestival());
+            }
+
+            /// <summary>체험 모드 동선 그대로: 타이틀 → 이름 → 출격 준비 → 첫 전투(안내 한 칸) → 끝까지 → 정산 → 광장.</summary>
+            private IEnumerator RunFestival()
+            {
+                screen.ShowTitle();
+                yield return new WaitForSeconds(1.4f);
+                Shot("f1_title");
+                yield return null;
+                screen.BeginFestival();
+                yield return new WaitForSeconds(0.8f);
+                Shot("f2_name");
+                yield return null;
+                screen.profile.Name = "손님";
+                screen.ShowFestivalSetup();
+                yield return new WaitForSeconds(1.0f);
+                Shot("f3_setup");
+                yield return null;
+                screen.StartBattle();
+                while (screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(0.8f);
+                Shot("f4_battle_tip");
+                yield return null;
+                int tips = 0;
+                while (screen.tutorialHold)
+                {
+                    tips++;
+                    screen.ShowNextTip();
+                    yield return null;
+                }
+                Debug.Log($"[festival] 1턴 안내 {tips}칸");
+                for (int turn = 1; turn <= 14 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
+                {
+                    foreach (var card in screen.session.Arthurs[screen.Me].Hand.ToList())
+                        if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
+                            screen.ToggleCard(card.InstanceId);
+                    screen.Confirm();
+                    while (screen.session != null && !screen.resolving && screen.session.Phase == BattlePhase.Planning)
+                        yield return null;
+                    while (screen.resolving)
+                        yield return null;
+                    yield return new WaitForSeconds(0.4f);
+                    while (screen.tutorialHold)
+                    {
+                        screen.ShowNextTip();
+                        yield return null;
+                    }
+                }
+                yield return new WaitForSeconds(2.6f);
+                Shot("f5_result");
+                yield return null;
+                screen.FestivalToTown();
+                yield return new WaitForSeconds(1.4f);
+                Shot("f6_town");
+                yield return null;
+                screen.OpenLobbyMenu();
+                yield return new WaitForSecondsRealtime(0.8f);
+                Shot("f7_town_menu");
+                yield return null;
+                Application.Quit();
             }
 
             public void BeginBattle(BattleScreen target, string outputFolder)

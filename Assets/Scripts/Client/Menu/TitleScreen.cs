@@ -15,7 +15,7 @@ namespace ChainKnights.Client.Menu
     /// </summary>
     public static class TitleScreen
     {
-        public static void Build(Transform layer, MonoBehaviour host, string saveSummary, Action onStart)
+        public static void Build(Transform layer, MonoBehaviour host, string saveSummary, Action onStart, Action onFestival = null)
         {
             var root = Ui.Rect(layer, "Title").Fill();
             // 가장자리와 아래를 어둡게: 로고와 안내 글자가 그림 위에서 읽히게
@@ -58,8 +58,9 @@ namespace ChainKnights.Client.Menu
             if (!string.IsNullOrEmpty(saveSummary))
                 Kit.Label(root, saveSummary, 19, Kit.Dim, TextAlignmentOptions.Center, look: Kit.Look.Plain).rectTransform.At(0.5f, 0, 0, 168, 1200, 28);
 
+            // 판 표시는 오른쪽 아래. 「체험 시작」 띠가 있으면 그 왼쪽에
             Kit.Label(root, L.F("title.version", Application.version), 15, Kit.Dim.WithAlpha(0.7f), TextAlignmentOptions.BottomRight, look: Kit.Look.Plain)
-                .rectTransform.BottomRight(40, 18, 400, 22);
+                .rectTransform.BottomRight(onFestival != null ? 256 : 40, 18, 400, 22);
 
             Kit.Sparkle(root, 520, 330, 0.8f, host);
             Kit.Sparkle(root, 1420, 260, 0.6f, host);
@@ -69,7 +70,9 @@ namespace ChainKnights.Client.Menu
             var hit = Ui.Rect(root, "Hit").gameObject.AddComponent<Image>();
             hit.color = Color.clear;
             hit.rectTransform.Fill();
-            var quit = QuitBand(root);
+            var quit = Band(root, L.T("ui.quit"), Application.Quit, left: true);
+            // 오른쪽 아래 「체험 시작」 (페스티벌 체험 모드). 체험 모드로 켜졌을 때는 없다
+            var demo = onFestival != null ? Band(root, L.T("festival.start"), () => { Sound.Play("sfx_stamp", "sfx_button"); onFestival(); }, left: false) : null;
 
             var group = root.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0;
@@ -87,24 +90,29 @@ namespace ChainKnights.Client.Menu
             click.Label = tagline;
             click.Rest = click.Hover = tagline.color;
             quit.SetAsLastSibling();
+            if (demo != null)
+                demo.SetAsLastSibling();
             var keys = root.gameObject.AddComponent<AnyKey>();
             keys.OnPress = Start;
             host.StartCoroutine(Intro(group, logoRect, pressGroup));
         }
 
-        /// <summary>왼쪽 아래 작은 남색 띠 "게임 종료".</summary>
-        private static RectTransform QuitBand(Transform root)
+        /// <summary>아래 구석의 작은 남색 띠. 왼쪽은 "게임 종료", 오른쪽은 "체험 시작". 눌러도 아무 키 시작이 되지 않는다.</summary>
+        private static RectTransform Band(Transform root, string text, Action run, bool left)
         {
             const int w = 200, h = 46;
-            var band = Ui.Rect(root, "Quit").gameObject.AddComponent<Image>();
-            band.sprite = KitArt.Chevron(w, h, 16, (0, 0.9f), (1, 0.2f));
+            var band = Ui.Rect(root, left ? "Quit" : "Demo").gameObject.AddComponent<Image>();
+            band.sprite = left ? KitArt.Chevron(w, h, 16, (0, 0.9f), (1, 0.2f)) : KitArt.Chevron(w, h, 16, (0, 0.2f), (1, 0.9f));
             band.color = Kit.Navy;
-            band.rectTransform.BottomLeft(40, 22, w, h);
-            var label = Kit.Label(band.transform, L.T("ui.quit"), 19, Kit.Text, look: Kit.Look.Plain);
-            label.rectTransform.TopLeft(34, 0, w - 40, h);
+            if (left)
+                band.rectTransform.BottomLeft(40, 22, w, h);
+            else
+                band.rectTransform.BottomRight(40, 22, w, h);
+            var label = Kit.Label(band.transform, text, 19, Kit.Text, left ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain);
+            label.rectTransform.TopLeft(left ? 34 : 6, 0, w - 40, h);
             var press = band.gameObject.AddComponent<KitPress>();
             press.Label = label;
-            press.Run = Application.Quit;
+            press.Run = run;
             return band.rectTransform;
         }
 

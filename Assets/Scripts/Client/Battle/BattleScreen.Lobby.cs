@@ -1280,7 +1280,7 @@ namespace ChainKnights.Client.Battle
                 (L.T("lobby.menu.map"), () => { Close(); ToggleWorldMap(); }, false, false),
                 (L.T("lobby.menu.desk"), () => { Close(); ShowDesk(); }, false, false),
                 (L.T("lobby.menu.settings"), () => { Close(); OpenSettings(null); }, false, false),
-                (L.T("lobby.menu.toTitle"), () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, true, false));
+                (L.T(festival ? "festival.restart" : "lobby.menu.toTitle"), () => { Close(); FestivalRestart(); }, true, false));
         }
 
         /// <summary>접수원의 한마디: 지금 할 일(다음 의뢰·덱 문제)을 말풍선으로. 대화 「말 걸기」가 끝난 뒤와 확인용 실행이 쓴다.</summary>

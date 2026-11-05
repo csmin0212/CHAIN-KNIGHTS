@@ -1,0 +1,155 @@
+using System;
+using System.Linq;
+using ChainKnights.Client.Menu;
+using ChainKnights.Client.UI;
+using ChainKnights.Core.Battle;
+using ChainKnights.Core.Profile;
+using ChainKnights.Core.Text;
+using ChainKnights.Core.Town;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace ChainKnights.Client.Battle
+{
+    /// <summary>
+    /// 체험 모드 (페스티벌, 손님 한 사람에 10분). 실행 인자 -festival 또는 타이틀의 「체험 시작」.
+    /// 동선: 타이틀 → 이름 → 출격 준비(직업) → 첫 의뢰 전투(안내) → 정산 → 광장(보른 의뢰를 끝낸 상태).
+    /// 저장은 디스크에 쓰지 않고(ProfileStore.ReadOnly) 타이틀로 돌아올 때마다 새 사람으로 시작한다.
+    /// 3분 동안 입력이 없으면 타이틀로 돌아간다 (손님이 자리를 떴을 때).
+    /// </summary>
+    public sealed partial class BattleScreen
+    {
+        private const float FestivalIdleSeconds = 180f;
+        private bool festival;
+        private bool atTitle;
+        private float lastInputAt;
+
+        private static bool HasArg(string name) => Array.IndexOf(Environment.GetCommandLineArgs(), name) >= 0;
+
+        /// <summary>-coopjoin 뒤의 주소. 없거나 다음 인자가 옵션이면 빈 문자열.</summary>
+        private static string CoopJoinArg()
+        {
+            var args = Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, "-coopjoin");
+            if (at < 0)
+                return null;
+            return at + 1 < args.Length && !args[at + 1].StartsWith("-") ? args[at + 1] : "";
+        }
+
+        /// <summary>타이틀에서 아무 키: 새 사람. 이름을 묻고 출격 준비로.</summary>
+        private void BeginFestival()
+        {
+            festival = true;
+            ProfileStore.ReadOnly = true;
+            profile = PlayerProfile.CreateNew();
+            var args = Environment.GetCommandLineArgs();
+            int nameArg = Array.IndexOf(args, "-name");
+            if (nameArg >= 0 && nameArg + 1 < args.Length && !string.IsNullOrWhiteSpace(args[nameArg + 1]))
+                profile.Name = args[nameArg + 1].Trim();
+            myJob = profile.MainJob;
+            quest = QuestCatalog.Regions[0].Quests[0];
+            setupRegion = null;
+            townMapId = "plaza";
+            lobbyPos = new Vector2(1920, 690);
+            lobbyFacing = 0;
+            lobbyChat.Clear();
+            lastInputAt = Time.unscaledTime;
+            ClearScreens();
+            ApplyBackground("Backgrounds/bg_title");
+            NameEntry.Build(overlayLayer, profile.Name, name =>
+            {
+                profile.Name = name;
+                ShowFestivalSetup();
+            });
+        }
+
+        /// <summary>출격 준비: 직업만 고른다. 의뢰는 첫 의뢰로 고정, Esc는 타이틀.</summary>
+        private void ShowFestivalSetup()
+        {
+            quest = QuestCatalog.Regions[0].Quests[0];
+            ClearScreens();
+            ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
+            Sound.Music("bgm_lobby");
+            SetupScreen.Build(overlayLayer, profile, CurrentQuest, myJob, this, new SetupScreen.Actions
+            {
+                Pick = job => { myJob = job; profile.MainJob = job; },
+                Go = StartBattle,
+                EditDeck = () => ShowDeck(ShowFestivalSetup),
+                ChangeQuest = () => Toast(L.T("festival.onlyFirst")),
+                Back = FestivalRestart,
+                Blocked = () => settingsOpen,
+            });
+        }
+
+        /// <summary>정산 뒤 광장. 올가의 첫 대화는 지나갔고 보른의 정찰 의뢰는 받아 둔 것으로 — 이겼으면 보고만 남는다.</summary>
+        private void FestivalToTown()
+        {
+            TownProgress.Set(profile, "intro");
+            var born = TownData.Quest("born-1");
+            if (born != null && !TownProgress.Accepted(profile, born))
+                TownProgress.Set(profile, "q:" + born.Id + ":accepted");
+            townMapId = "plaza";
+            lobbyPos = new Vector2(1920, 690);
+            lobbyFacing = 0;
+            ShowLobby();
+        }
+
+        /// <summary>협동 시연 노트북: -coophost면 방을 열고, -coopjoin이면 참가 화면(최근 방 목록)으로.</summary>
+        private void FestivalCoopEntry()
+        {
+            if (HasArg("-coophost"))
+            {
+                quest = QuestCatalog.Regions[0].Quests[0];
+                plazaBack = FestivalToTown;
+                HostRoom();
+                return;
+            }
+            string address = CoopJoinArg();
+            if (address == null)
+            {
+                FestivalToTown();
+                return;
+            }
+            if (address.Length > 0)
+                joinAddress = address;
+            plazaJoinTab = true;
+            ShowPlazaFrom(FestivalToTown);
+        }
+
+        private bool FestivalCoopLaptop => festival && (HasArg("-coophost") || CoopJoinArg() != null);
+
+        /// <summary>「처음부터」: 방·광장 연결을 끊고 타이틀로. 다음 아무 키가 새 사람이다.</summary>
+        private void FestivalRestart()
+        {
+            LeaveCoop();
+            LeavePlaza();
+            ShowTitle();
+        }
+
+        /// <summary>입력이 3분 없으면 타이틀로 (타이틀에서는 세지 않는다).</summary>
+        private void TickFestivalIdle()
+        {
+            if (!festival || atTitle)
+                return;
+            if (AnyInput())
+                lastInputAt = Time.unscaledTime;
+            else if (Time.unscaledTime - lastInputAt > FestivalIdleSeconds)
+                FestivalRestart();
+        }
+
+        private static bool AnyInput()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.anyKey.isPressed)
+                return true;
+            var mouse = Mouse.current;
+            if (mouse != null && (mouse.leftButton.isPressed || mouse.rightButton.isPressed || mouse.delta.ReadValue().sqrMagnitude > 0.5f || mouse.scroll.ReadValue().sqrMagnitude > 0.5f))
+                return true;
+            var pad = Gamepad.current;
+            if (pad != null && (pad.buttonSouth.isPressed || pad.buttonEast.isPressed || pad.buttonNorth.isPressed || pad.buttonWest.isPressed
+                || pad.leftStick.ReadValue().sqrMagnitude > 0.04f || pad.dpad.ReadValue().sqrMagnitude > 0.04f || pad.startButton.isPressed))
+                return true;
+            return false;
+        }
+    }
+}

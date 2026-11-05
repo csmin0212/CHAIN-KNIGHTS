@@ -45,6 +45,8 @@ namespace ChainKnights.Client.Battle
             public List<Hero> Heroes = new List<Hero>();
             /// <summary>졌을 때 한두 줄 조언.</summary>
             public string Hint;
+            /// <summary>내 대표의 한마디와 그 이름 (result.sayWin.{job} / result.sayLose.{job}). 비우면 없음.</summary>
+            public string Say, SayWho;
             public Kit.KeyAction[] Actions;
             public Func<bool> Blocked;
             /// <summary>흐린 배경 (의뢰 일러스트). null이면 길드 홀 저녁(bg_result).</summary>
@@ -65,6 +67,7 @@ namespace ChainKnights.Client.Battle
             Stats(layer, data, grade, host);
             Missions(layer, data);
             Rewards(layer, data);
+            Say(layer, data, host);
             Cards(layer, data, host);
             Kit.KeyActions(layer, data.Blocked, data.Actions);
             if (data.Victory && data.Rewards.Count > 0)
@@ -216,6 +219,17 @@ namespace ChainKnights.Client.Battle
                 hint.lineSpacing = 18;
                 hint.rectTransform.TopLeft(84, 420, 1180, 160);
             }
+        }
+
+        /// <summary>네 사람 카드 바로 위, 내 대표의 한마디: 금빛 이름 + 「말」. 조언 글과 카드 사이 한 줄.</summary>
+        private static void Say(Transform layer, Data data, MonoBehaviour host)
+        {
+            if (string.IsNullOrEmpty(data.Say))
+                return;
+            string who = string.IsNullOrEmpty(data.SayWho) ? "" : $"<color=#E0B64A>{data.SayWho}</color>  ";
+            var line = Kit.Label(layer, who + "「" + data.Say + "」", 24, Kit.Text, TextAlignmentOptions.MidlineLeft);
+            line.rectTransform.TopLeft(84, 586, 1200, 40);
+            host.StartCoroutine(Appear(line.rectTransform, 0.9f, -30, 0));
         }
 
         /// <summary>오른쪽 추가 목표 세 개 (목업 .missions): 이룬 것은 초록 체크, 못 이룬 것은 빈 칸.</summary>

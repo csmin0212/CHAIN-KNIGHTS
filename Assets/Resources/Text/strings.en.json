@@ -12,7 +12,7 @@
   "ui.back": "◀ Plaza", "ui.close": "Close", "ui.next": "Next", "ui.ok": "Got it", "ui.quit": "Quit", "ui.register": "Register",
   "title.tagline": "Invisible teamwork · 4-player chain card battle", "title.press": "Press any key", "title.version": "v{0} · festival build",
   "title.continue": "Continue · {0} ({1}) · {2}/{3} quests · renown {4:N0}",
-  "name.default": "Adventurer", "name.clerk": "Marguerite · Guild Receptionist", "name.ask": "First time at the guild? Tell me the name for your registration card.",
+  "festival.start": "Try it", "festival.title": "Demo · one quest · ten minutes", "festival.restart": "Start over", "festival.onlyFirst": "The demo starts with the first quest", "name.default": "Adventurer", "name.clerk": "Marguerite · Guild Receptionist", "name.ask": "First time at the guild? Tell me the name for your registration card.",
   "name.card": "Adventurer Registration", "name.label": "Name", "name.rule": "2–8 characters · blank = Adventurer", "name.tooShort": "Names need at least 2 characters.",
   "settings.title": "Settings", "settings.closeEsc": "Close  Esc", "settings.sound": "Sound", "settings.master": "Master", "settings.music": "Music", "settings.sfx": "Effects",
   "settings.screen": "Display", "settings.fullscreen": "Fullscreen", "settings.on": "On", "settings.off": "Off", "settings.resolution": "Resolution",

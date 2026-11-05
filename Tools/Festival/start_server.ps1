@@ -71,16 +71,26 @@ if (Test-Path $smoke) {
 $build = Join-Path $root "Builds\Windows"
 if (Test-Path (Join-Path $build "ChainKnights.exe")) {
     foreach ($who in @("A", "B")) {
+        # A opens the co-op room after the first battle, B lands on the join screen (recent rooms remember A's address)
+        $coop = if ($who -eq "A") { "-coophost" } else { "-coopjoin" }
         $launcher = @"
 @echo off
-rem CHAIN KNIGHTS - laptop $who client. Copy the whole Builds\Windows folder, then double-click this.
+rem CHAIN KNIGHTS - laptop $who client (festival demo). Copy the whole Builds\Windows folder, then double-click this.
+rem -festival: title -> name -> first battle with the guide -> result -> party board. Nothing is saved; every visitor starts fresh.
 rem The name after -name is what others see in the plaza; edit it if you like.
 cd /d "%~dp0"
-start "" ChainKnights.exe -server ${LanIp}:$port -name Laptop$who
+start "" ChainKnights.exe -festival $coop -server ${LanIp}:$port -name Laptop$who
 "@
         [IO.File]::WriteAllText((Join-Path $build "run_on_laptop_$who.cmd"), $launcher, (New-Object Text.ASCIIEncoding))
     }
-    Write-Host "Wrote: $build\run_on_laptop_A.cmd / run_on_laptop_B.cmd"
+    $here = @"
+@echo off
+rem CHAIN KNIGHTS - this PC (festival demo, solo). Server must be running (start_server.ps1).
+cd /d "%~dp0"
+start "" ChainKnights.exe -festival -server 127.0.0.1:$port
+"@
+    [IO.File]::WriteAllText((Join-Path $build "run_festival_here.cmd"), $here, (New-Object Text.ASCIIEncoding))
+    Write-Host "Wrote: $build\run_on_laptop_A.cmd / run_on_laptop_B.cmd / run_festival_here.cmd"
 }
 
 Write-Host ""

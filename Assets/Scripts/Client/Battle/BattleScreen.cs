@@ -137,8 +137,15 @@ namespace ChainKnights.Client.Battle
             // 확인용 실행(-autoshot)은 내 저장을 건드리지 않고 새 데이터로 돈다.
             ProfileStore.ReadOnly = Environment.GetCommandLineArgs().Contains("-autoshot");
             profile = ProfileStore.Load();
-            myJob = profile.MainJob;
             var cmd = Environment.GetCommandLineArgs();
+            // 체험 모드(-festival): 내 저장은 건드리지 않고, 손님마다 새 사람으로 시작한다 (BattleScreen.Festival.cs)
+            festival = cmd.Contains("-festival");
+            if (festival)
+            {
+                ProfileStore.ReadOnly = true;
+                profile = PlayerProfile.CreateNew();
+            }
+            myJob = profile.MainJob;
             int nameArg = Array.IndexOf(cmd, "-name");
             // -name 가렌: 광장에 보이는 이름. 확인용 실행뿐 아니라 시연용 노트북(run_on_laptop_A/B.cmd)도 쓴다.
             if (nameArg >= 0 && nameArg + 1 < cmd.Length && !string.IsNullOrWhiteSpace(cmd[nameArg + 1]))
@@ -206,6 +213,7 @@ namespace ChainKnights.Client.Battle
             Time.timeScale = 1f;
             settingsOpen = false;
             plazaOpen = false;
+            atTitle = false;
             lobbyActive = false;
             lobbyMenu = null;
             session = null;
@@ -223,8 +231,15 @@ namespace ChainKnights.Client.Battle
         private void ShowTitle()
         {
             ClearScreens();
+            atTitle = true;
             ApplyBackground("Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
+            if (festival)
+            {
+                // 체험 모드: 아무 키가 새 손님. 저장 요약 자리에 체험판 한 줄, 「체험 시작」 띠는 없다
+                TitleScreen.Build(overlayLayer, this, L.T("festival.title"), BeginFestival, null);
+                return;
+            }
             string summary = profile.ClearedQuests.Count > 0 || profile.Renown > 0
                 ? L.F("title.continue", profile.Name, CardText.JobName(profile.MainJob), profile.ClearedQuests.Count, QuestCatalog.All.Count, profile.Renown)
                 : null;
@@ -241,7 +256,7 @@ namespace ChainKnights.Client.Battle
                     });
                 else
                     ShowHome();
-            });
+            }, BeginFestival); // 오른쪽 아래 「체험 시작」: 이 실행이 끝날 때까지 체험 모드 (내 저장은 그대로)
         }
 
         /// <summary>접수대 (리링크풍 메뉴 띠). 메인은 광장(ShowHome → ShowLobby)이고, 여기는 Esc 메뉴에서 온다.</summary>
@@ -349,8 +364,8 @@ namespace ChainKnights.Client.Battle
             pause = OpenMenu(L.T("pause.title"), Close,
                 (L.T("pause.resume"), Close, false, true),
                 (L.T("pause.settings"), () => { Close(); OpenSettings(OpenPause); }, false, false),
-                (L.T(coop != null ? "pause.leaveParty" : "pause.giveUp"), () => { Close(); if (coop != null) { LeaveCoop(); ShowHome(); } else ShowSetup(); }, true, false),
-                (L.T("lobby.menu.toTitle"), () => { Close(); LeaveCoop(); LeavePlaza(); ShowTitle(); }, true, false));
+                (L.T(coop != null ? "pause.leaveParty" : "pause.giveUp"), () => { Close(); if (coop != null) { LeaveCoop(); ShowHome(); } else if (festival) ShowFestivalSetup(); else ShowSetup(); }, true, false),
+                (L.T(festival ? "festival.restart" : "lobby.menu.toTitle"), () => { Close(); FestivalRestart(); }, true, false));
         }
 
         private void ShowDeck() => ShowDeck(ShowHome);
@@ -1224,6 +1239,7 @@ namespace ChainKnights.Client.Battle
 
         private void Update()
         {
+            TickFestivalIdle();
             PulseTelegraphs();
             TickCoop();
             PumpPlaza();
@@ -1430,6 +1446,9 @@ namespace ChainKnights.Client.Battle
                 var group = lift.gameObject.AddComponent<CanvasGroup>();
                 StartCoroutine(Tween(0.32f, t =>
                 {
+                    // 공개가 빨리 끝나 손패를 다시 짓는 사이에 카드가 사라졌을 수 있다
+                    if (rect == null)
+                        return;
                     rect.anchoredPosition = start + new Vector2(0, 260 * t);
                     rect.localScale = Vector3.one * Mathf.Lerp(1f, 0.55f, t);
                     group.alpha = 1 - t * t;
@@ -2412,7 +2431,21 @@ namespace ChainKnights.Client.Battle
                 actions = new[]
                 {
                     new Kit.KeyAction { Cap = "Enter", Label = L.T("result.plaza"), Key = Key.Enter, Primary = true, Run = ShowPlaza },
-                    new Kit.KeyAction { Cap = "Q", Label = L.T("result.home"), Key = Key.Q, Run = () => { LeaveCoop(); ShowDesk(); } },
+                    festival
+                        ? new Kit.KeyAction { Cap = "Q", Label = L.T("festival.restart"), Key = Key.Q, Run = FestivalRestart }
+                        : new Kit.KeyAction { Cap = "Q", Label = L.T("result.home"), Key = Key.Q, Run = () => { LeaveCoop(); ShowDesk(); } },
+                };
+            }
+            else if (festival)
+            {
+                // 체험: 광장으로(노트북은 파티 모집으로) · 다시 하기 · 처음부터
+                actions = new[]
+                {
+                    FestivalCoopLaptop
+                        ? new Kit.KeyAction { Cap = "Enter", Label = L.T("home.plaza"), Key = Key.Enter, Primary = true, Run = FestivalCoopEntry }
+                        : new Kit.KeyAction { Cap = "Enter", Label = L.T("result.plaza"), Key = Key.Enter, Primary = true, Run = FestivalToTown },
+                    new Kit.KeyAction { Cap = "R", Label = L.T("result.again"), Key = Key.R, Run = StartBattle },
+                    new Kit.KeyAction { Cap = "Q", Label = L.T("festival.restart"), Key = Key.Q, Run = FestivalRestart },
                 };
             }
             else
@@ -2441,6 +2474,8 @@ namespace ChainKnights.Client.Battle
                 Rewards = lastReward,
                 Heroes = heroes,
                 Hint = victory ? null : DefeatHint(),
+                Say = L.T((victory ? "result.sayWin." : "result.sayLose.") + Ui.JobKey(myJob)),
+                SayWho = L.T("hero." + Ui.JobKey(myJob)),
                 Actions = actions,
                 Blocked = () => settingsOpen,
                 Backdrop = QuestArt.Get(q),
