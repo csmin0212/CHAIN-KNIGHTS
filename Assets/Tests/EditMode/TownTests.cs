@@ -182,6 +182,55 @@ namespace ChainKnights.Tests
         }
 
         [Test]
+        public void Eggs_EveryOneLeavesAFlag_AndEightUnlockOlgasStory()
+        {
+            var eggs = TownData.Things.Where(t => t.Kind == TownThingKind.Egg).ToList();
+            Assert.AreEqual(12, eggs.Count);
+            var p = PlayerProfile.CreateNew();
+            Assert.AreEqual(0, TownProgress.EggsFound(p));
+            foreach (var egg in eggs)
+            {
+                var node = TownScript.Get(egg.Node);
+                Assert.IsNotNull(node, egg.Key);
+                Assert.IsTrue((node.Effect ?? "").Split('|').Contains("flag:egg:" + egg.Key), egg.Key + " leaves no egg flag: " + node.Effect);
+                var (hero, place) = TownScript.EggLines(egg, Job.Mage);
+                Assert.IsFalse(string.IsNullOrEmpty(hero), egg.Key + " hero line");
+                Assert.IsFalse(string.IsNullOrEmpty(place), egg.Key + " place line");
+            }
+            var olga = TownData.Npc("olga");
+            TownProgress.Set(p, "intro");
+            foreach (var egg in eggs.Take(TownProgress.EggStoryNeed))
+                TownProgress.Set(p, "egg:" + egg.Key);
+            Assert.AreEqual(TownProgress.EggStoryNeed, TownProgress.EggsFound(p));
+            Assert.IsTrue(TownProgress.StoryUnlocked(p));
+            TownProgress.Set(p, "seen:egg:cane:olga"); // 지팡이를 본 반응은 따로 있다
+            Assert.IsNull(TownScript.PendingReaction(olga, p), "the story waits for the eggs:story flag the client sets");
+            TownProgress.Set(p, "eggs:story");
+            Assert.AreEqual("olga.if.eggs:story", TownScript.PendingReaction(olga, p));
+            Assert.AreEqual("!", TownProgress.Marker(p, olga, Job.Warrior), "a pending reaction shows as a quest mark");
+            Assert.AreEqual("olga.if.eggs:story", TownScript.StartFor(olga, p, Job.Warrior));
+            TownProgress.Set(p, "seen:eggs:story:olga");
+            Assert.IsNull(TownScript.PendingReaction(olga, p));
+            Assert.AreEqual("…", TownProgress.Marker(p, olga, Job.Warrior));
+        }
+
+        [Test]
+        public void TimeOfDay_TurnsWithWinsAndRests_StartingAtDay()
+        {
+            var p = PlayerProfile.CreateNew();
+            Assert.AreEqual(TimeOfDay.Day, TownProgress.TimeOfDay(p));
+            p.BattlesWon = 1;
+            Assert.AreEqual(TimeOfDay.Evening, TownProgress.TimeOfDay(p));
+            p.RestCount = 1;
+            Assert.AreEqual(TimeOfDay.Night, TownProgress.TimeOfDay(p));
+            p.RestCount = 2;
+            Assert.AreEqual(TimeOfDay.Day, TownProgress.TimeOfDay(p));
+            Assert.IsTrue(TownScenes.Inn.Indoor);
+            Assert.IsFalse(TownScenes.Plaza.Indoor);
+            Assert.IsTrue(TownData.Npc("innkeeper").Actions.Any(a => a.Kind == TownActionKind.Rest));
+        }
+
+        [Test]
         public void HeroLines_OverrideOnlyForTheirJob()
         {
             var node = TownScript.Get("born-1.offer");

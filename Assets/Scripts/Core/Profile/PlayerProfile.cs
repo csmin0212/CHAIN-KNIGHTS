@@ -50,6 +50,8 @@ namespace ChainKnights.Core.Profile
         public List<string> ClearedQuests = new List<string>();
         /// <summary>마을 진행 표식 (의뢰 수락·보고, 연 상자, 이스터에그, 힌트). Core.Town.TownProgress가 읽고 쓴다.</summary>
         public List<string> TownFlags = new List<string>();
+        /// <summary>여관에서 쉰 횟수 (마을 시간대를 한 칸 돌린다).</summary>
+        public int RestCount;
 
         public bool HasCleared(string questId) => ClearedQuests.Contains(questId);
 

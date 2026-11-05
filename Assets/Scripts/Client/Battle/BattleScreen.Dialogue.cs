@@ -39,6 +39,10 @@ namespace ChainKnights.Client.Battle
             public Text Name, Role, Body, Hint;
             public readonly List<(string who, string text)> History = new List<(string, string)>();
             public readonly List<(DialogueChoice choice, Action pick)> ChoiceActions = new List<(DialogueChoice, Action)>();
+            /// <summary>선택지 줄 그림 (커서 색을 바꾼다)과 커서. -1이면 아직 아무 데도 (Enter 연타로 잘못 고르지 않게).</summary>
+            public readonly List<Image> ChoiceRows = new List<Image>();
+            public int ChoiceCursor = -1;
+            public float ChoicesAt;
             public Action AfterClose;
             public Coroutine Typewriter;
         }
@@ -413,6 +417,9 @@ namespace ChainKnights.Client.Battle
             SetControlOn(view.SkipButton, false);
             view.Next.gameObject.SetActive(false);
             view.ChoiceActions.Clear();
+            view.ChoiceRows.Clear();
+            view.ChoiceCursor = -1;
+            view.ChoicesAt = Time.unscaledTime;
             var choices = VisibleChoices(view.Node).ToList();
             float w = 620, rowH = 54, gap = 10;
             view.Choices = Ui.Rect(view.Root, "Choices");
@@ -440,6 +447,7 @@ namespace ChainKnights.Client.Battle
                 var text = Ui.Label(row.transform, label, Ui.Body + 1, locked ? Ui.Dim : Ui.Text, TextAnchor.MiddleLeft, bold: !locked);
                 text.rectTransform.Inset(56, 0, 14, 0);
                 text.raycastTarget = false;
+                view.ChoiceRows.Add(row);
                 if (locked)
                 {
                     row.raycastTarget = false;
@@ -466,6 +474,32 @@ namespace ChainKnights.Client.Battle
             view.History.Add((Ui.CharacterName(myJob), "▶ " + choice.For(myJob)));
             ApplyDialogueEffect(choice.Effect);
             GoToDialogueNode(choice.Next);
+        }
+
+        /// <summary>선택지 커서를 한 칸 옮긴다 (잠긴 줄은 건너뛴다). 커서가 선 줄은 금빛 테두리.</summary>
+        private void MoveChoiceCursor(int step)
+        {
+            var view = dialogue;
+            if (view == null || view.ChoiceRows.Count == 0)
+                return;
+            int n = view.ChoiceRows.Count;
+            int at = view.ChoiceCursor < 0 ? (step > 0 ? -1 : n) : view.ChoiceCursor;
+            for (int tries = 0; tries < n; tries++)
+            {
+                at = ((at + step) % n + n) % n;
+                if (view.ChoiceActions[at].pick != null)
+                    break;
+            }
+            if (view.ChoiceActions[at].pick == null)
+                return;
+            view.ChoiceCursor = at;
+            for (int i = 0; i < n; i++)
+            {
+                bool on = i == at, locked = view.ChoiceActions[i].pick == null;
+                view.ChoiceRows[i].color = locked ? Ui.Panel2 : on ? Color.Lerp(Ui.Ink, Ui.GoldDark, 0.45f) : Ui.Ink;
+                view.ChoiceRows[i].rectTransform.localScale = Vector3.one * (on ? 1.02f : 1f);
+            }
+            Sound.Play("sfx_card_flip", "sfx_button", 0.25f);
         }
 
         /// <summary>확인용 실행이 쓴다: n번째 보이는 선택지.</summary>
@@ -685,6 +719,17 @@ namespace ChainKnights.Client.Battle
                 ToggleDialogueAuto();
             if (view.ChoicesShown && !view.LogOpen)
             {
+                // ↑↓(십자키·스틱)로 커서, Enter·E·A로 고르기. 선택지가 뜬 직후 0.25초는 넘긴 키가 그대로 고르지 않게 쉰다
+                bool up = keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame || (pad != null && (pad.dpad.up.wasPressedThisFrame || pad.leftStick.up.wasPressedThisFrame));
+                bool down = keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame || (pad != null && (pad.dpad.down.wasPressedThisFrame || pad.leftStick.down.wasPressedThisFrame));
+                if (up || down)
+                    MoveChoiceCursor(down ? 1 : -1);
+                bool pick = keyboard.enterKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame || (pad != null && pad.buttonSouth.wasPressedThisFrame);
+                if (pick && view.ChoiceCursor >= 0 && Time.unscaledTime - view.ChoicesAt > 0.25f)
+                {
+                    PickDialogueChoice(view.ChoiceCursor);
+                    return;
+                }
                 var digits = new[] { keyboard.digit1Key, keyboard.digit2Key, keyboard.digit3Key, keyboard.digit4Key };
                 for (int i = 0; i < digits.Length; i++)
                     if (digits[i].wasPressedThisFrame)

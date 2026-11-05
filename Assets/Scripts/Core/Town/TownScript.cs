@@ -92,7 +92,18 @@ namespace ChainKnights.Core.Town
                 if (TownProgress.Cleared(profile, q)) return q.ReportNode;
                 return q.WaitNode;
             }
-            // 「{npc}.if.{표식}」 노드: 그 표식이 있고 아직 안 본 사람이면 한 번 (노드 효과로 seen:{표식}:{npc}를 찍는다)
+            var reaction = PendingReaction(npc, profile);
+            if (reaction != null)
+                return reaction;
+            bool allDone = TownData.Quests.Where(x => x.Npc == npc.Key).All(x => TownProgress.Reported(profile, x));
+            if (allDone && TownData.Quests.Any(x => x.Npc == npc.Key) && nodes.ContainsKey(npc.Key + ".after"))
+                return npc.Key + ".after";
+            return npc.Key + ".talk";
+        }
+
+        /// <summary>「{npc}.if.{표식}」 노드: 그 표식이 있고 아직 안 들은 사람이면 한 번 (노드 효과로 seen:{표식}:{npc}를 찍는다). 없으면 null.</summary>
+        public static string PendingReaction(TownNpc npc, PlayerProfile profile)
+        {
             foreach (var node in nodes.Values)
                 if (node.Id.StartsWith(npc.Key + ".if."))
                 {
@@ -100,10 +111,17 @@ namespace ChainKnights.Core.Town
                     if (TownProgress.Has(profile, flag) && !TownProgress.Has(profile, "seen:" + flag + ":" + npc.Key))
                         return node.Id;
                 }
-            bool allDone = TownData.Quests.Where(x => x.Npc == npc.Key).All(x => TownProgress.Reported(profile, x));
-            if (allDone && TownData.Quests.Any(x => x.Npc == npc.Key) && nodes.ContainsKey(npc.Key + ".after"))
-                return npc.Key + ".after";
-            return npc.Key + ".talk";
+            return null;
+        }
+
+        /// <summary>마을 이야기 한 토막 (도감 페이지): 대표의 한마디와 그 자리의 한 줄.</summary>
+        public static (string hero, string place) EggLines(TownThing egg, Job hero)
+        {
+            var node = egg?.Node != null ? Get(egg.Node) : null;
+            if (node == null) return ("", "");
+            var mine = node.Lines.FirstOrDefault(l => l.Speaker == "hero");
+            var there = node.Lines.FirstOrDefault(l => l.Speaker != "hero");
+            return (mine?.For(hero) ?? "", there?.For(hero) ?? "");
         }
 
         /// <summary>「살펴보기」 한 줄 (대표 캐릭터의 눈으로).</summary>
@@ -365,11 +383,13 @@ namespace ChainKnights.Core.Town
                 .Say("cat", "…냐옹.");
             nodes["egg.cat"].Effect = "flag:egg:cat";
             N("egg.compass")
-                .Hero("나침반 문양. 북쪽이 길드 홀이다.", (Job.Warrior, "나침반. 뭐, 길 잃을 일은 없겠네."), (Job.Guardian, "나침반. 마을이 길드를 북으로 두었군."), (Job.Mage, "북이 조금 틀어져 있어. …나 말고는 아무도 모르겠지."), (Job.Priest, "나침반이네요. 길을 잃어도 여기로 오면 되겠어요."));
+                .Hero("나침반 문양. 북쪽이 길드 홀이다.", (Job.Warrior, "나침반. 뭐, 길 잃을 일은 없겠네."), (Job.Guardian, "나침반. 마을이 길드를 북으로 두었군."), (Job.Mage, "북이 조금 틀어져 있어. …나 말고는 아무도 모르겠지."), (Job.Priest, "나침반이네요. 길을 잃어도 여기로 오면 되겠어요."))
+                .Say("compass", "(바늘이 북쪽에서 조금 비켜 있다)");
+            nodes["egg.compass"].Effect = "flag:egg:compass";
             N("egg.statue")
                 .Hero("구골 동상. 「만지지 마시오」.", (Job.Warrior, "만지지 말라고? …만졌다."), (Job.Guardian, "만지지 마시오. …규칙은 규칙이지."), (Job.Mage, "「만지지 마시오」. 저한테 하는 말은 아니겠죠."), (Job.Priest, "만지지 마시오… 네, 안 만질게요. …조금만."))
                 .Say("statue", "(동상이 흔들린다)");
-            nodes["egg.statue"].Effect = "shake";
+            nodes["egg.statue"].Effect = "flag:egg:statue|shake";
 
             // ───────── 첫 입장 (올가) ─────────
             N("intro")
@@ -805,6 +825,20 @@ namespace ChainKnights.Core.Town
                 .Hero("샘물이 맑다.", (Job.Warrior, "마실 수 있나?"), (Job.Guardian, "…손을 씻고 가자."), (Job.Mage, "이 물, 마력이 돌아요. 요정 샘이네요."), (Job.Priest, "……소원, 하나만 빌어도 될까요."))
                 .Say("spring", "(물결이 한 번 일렁인다)");
             nodes["egg.spring"].Effect = "flag:egg:spring|hint:spring";
+
+            // ───────── 마을 이야기: 이스터에그 8개를 보면 촌장이 들려준다 (표식 eggs:story는 8번째 에그에서 찍힌다) ─────────
+            N("olga.if.eggs:story")
+                .Say("olga", "…마을을 꽤 돌아다녔구나.")
+                .Say("olga", "고양이, 지팡이, 벽보까지.")
+                .Say("olga", "이 마을은 길드가 세운 게 아니야.")
+                .Say("olga", "길 잃은 사람들이 모여서 된 거지.")
+                .Say("olga", "나침반이 북을 조금 틀어 둔 건,")
+                .Say("olga", "길드 홀이 아니라 샘을 가리키려고.")
+                .Say("olga", "처음 물을 찾은 자리야.")
+                .Hero("……", (Job.Warrior, "…좋은 얘기네."), (Job.Guardian, "…기억해 두겠습니다."), (Job.Mage, "북이 틀어진 이유가 그거였어요?"), (Job.Priest, "…샘에 한 번 더 가 볼게요."))
+                .Say("olga", "아는 사람만 아는 얘기다.")
+                .Say("olga", "자, 이건 마을이 주는 거야.");
+            nodes["olga.if.eggs:story"].Effect = "flag:seen:eggs:story:olga|token:2";
 
             // ───────── 2일차: 의뢰가 끝날 때마다 마을 사람들이 한마디씩 (한 번만) ─────────
             N("olga.if.q:born-1:done")

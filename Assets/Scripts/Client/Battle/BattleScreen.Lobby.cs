@@ -184,7 +184,7 @@ namespace ChainKnights.Client.Battle
                 lobbyFloor[i] = new Vector2(townMap.Floor[i * 2], townMap.Floor[i * 2 + 1]);
             Sound.Music(townMap.Music);
             if (lobbyTitle != null)
-                lobbyTitle.text = L.T(townMap.NameKey);
+                lobbyTitle.text = TownTitle();
 
             lobbyWorld = Ui.Rect(battleLayer, "TownWorld");
             lobbyWorld.anchorMin = lobbyWorld.anchorMax = new Vector2(0.5f, 0.5f);
@@ -217,6 +217,9 @@ namespace ChainKnights.Client.Battle
             RefreshTownMarkers();
             RefreshTownThings();
         }
+
+        /// <summary>왼쪽 위 장소 이름 + 시간대 (「길드 앞 광장 · 저녁」).</summary>
+        private string TownTitle() => L.T(townMap.NameKey) + " · " + L.T("town.time." + TownProgress.TimeOfDay(profile).ToString().ToLowerInvariant());
 
         /// <summary>출구마다 가는 곳 이름을 작게 (쯔꾸르 표지판처럼). 저녁 막 위에 둔다.</summary>
         private void BuildExitSigns()
@@ -539,8 +542,24 @@ namespace ChainKnights.Client.Battle
                 return;
             }
             TownProgress.Set(profile, "egg:" + thing.Key);
+            if (TownProgress.StoryUnlocked(profile) && !TownProgress.Has(profile, "eggs:story"))
+            {
+                // 여덟 개째: 촌장이 들려줄 이야기가 생긴다 (대화가 끝나면 알려 준다)
+                TownProgress.Set(profile, "eggs:story");
+                StartCoroutine(StoryHint());
+            }
             ProfileStore.Save(profile);
             StartDialogue(thing.Node, null, new Vector2(thing.X, thing.Y + 40));
+        }
+
+        private IEnumerator StoryHint()
+        {
+            yield return new WaitUntil(() => dialogue == null || !lobbyActive);
+            if (!lobbyActive) yield break;
+            yield return new WaitForSeconds(0.3f);
+            Toast(L.T("town.toast.story"));
+            Sound.Play("sfx_memo", "sfx_button", 0.6f);
+            RefreshTownMarkers();
         }
 
         /// <summary>골드·재료·증표·카드를 더하고 「골드 +300 · 강화 재료 +2」 꼴로 돌려준다.</summary>
@@ -871,8 +890,16 @@ namespace ChainKnights.Client.Battle
             // 할 일 목록 · 대화의 키
             if (townList != null && keyboard != null)
             {
-                if (keyboard.escapeKey.wasPressedThisFrame || keyboard.qKey.wasPressedThisFrame)
+                bool fresh = Time.unscaledTime - townListAt < 0.15f; // 목록을 연 E·A가 그대로 첫 줄을 고르지 않게
+                bool up = keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame || (pad != null && (pad.dpad.up.wasPressedThisFrame || pad.leftStick.up.wasPressedThisFrame));
+                bool down = keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame || (pad != null && (pad.dpad.down.wasPressedThisFrame || pad.leftStick.down.wasPressedThisFrame));
+                bool pick = !fresh && (keyboard.enterKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame || (pad != null && pad.buttonSouth.wasPressedThisFrame));
+                if (keyboard.escapeKey.wasPressedThisFrame || keyboard.qKey.wasPressedThisFrame || (pad != null && pad.buttonEast.wasPressedThisFrame))
                     CloseInteractList();
+                else if (up || down)
+                    MoveListCursor(down ? 1 : -1);
+                else if (pick && townListCursor >= 0 && townListCursor < townListActions.Count)
+                    townListActions[townListCursor]?.Invoke();
                 else
                 {
                     var digits = new[] { keyboard.digit1Key, keyboard.digit2Key, keyboard.digit3Key, keyboard.digit4Key, keyboard.digit5Key };
@@ -988,6 +1015,9 @@ namespace ChainKnights.Client.Battle
         // ───────────────────────── 할 일 목록 (NPC 앞 E) ─────────────────────────
 
         private readonly List<Action> townListActions = new List<Action>();
+        private readonly List<Image> townListRows = new List<Image>();
+        private int townListCursor;
+        private float townListAt;
 
         /// <summary>옥토패스식: NPC 이름·역할 아래 할 수 있는 일. 대표 고유 행동은 내 대표가 아니면 잠겨 보인다.</summary>
         private void OpenInteractList(TownNpc npc)
@@ -1000,6 +1030,8 @@ namespace ChainKnights.Client.Battle
             lobbyMe.Moving = false;
             Sound.Play("sfx_button");
             townListActions.Clear();
+            townListRows.Clear();
+            townListAt = Time.unscaledTime;
             var rows = npc.Actions;
             float h = 86 + rows.Count * 50;
             townList = Ui.Rect(lobbyHud, "InteractList");
@@ -1031,6 +1063,7 @@ namespace ChainKnights.Client.Battle
                 var text = Ui.Label(row.transform, label, Ui.Body, locked ? Ui.Dim : Ui.Text, TextAnchor.MiddleLeft, bold: !locked);
                 text.rectTransform.Inset(56, 0, 12, 0);
                 text.raycastTarget = false;
+                townListRows.Add(row);
                 if (locked)
                 {
                     row.raycastTarget = false;
@@ -1044,7 +1077,31 @@ namespace ChainKnights.Client.Battle
                     townListActions.Add(act);
                 }
             }
+            townListCursor = -1;
+            MoveListCursor(1, silent: true); // 첫 줄(잠기지 않은 것)에 커서
             StartCoroutine(Pop(townList));
+        }
+
+        /// <summary>목록 커서를 한 칸 (↑↓·십자키). 잠긴 줄은 건너뛰고, 선 줄은 금빛.</summary>
+        private void MoveListCursor(int step, bool silent = false)
+        {
+            int n = townListRows.Count;
+            if (n == 0) return;
+            int at = townListCursor < 0 ? (step > 0 ? -1 : n) : townListCursor;
+            for (int tries = 0; tries < n; tries++)
+            {
+                at = ((at + step) % n + n) % n;
+                if (townListActions[at] != null) break;
+            }
+            if (townListActions[at] == null) return;
+            townListCursor = at;
+            for (int i = 0; i < n; i++)
+            {
+                bool locked = townListActions[i] == null;
+                townListRows[i].color = locked ? Ui.Panel2.WithAlpha(0.45f) : i == at ? Color.Lerp(Ui.Panel2, Ui.GoldDark, 0.55f) : Ui.Panel2;
+            }
+            if (!silent)
+                Sound.Play("sfx_card_flip", "sfx_button", 0.25f);
         }
 
         private void CloseInteractList()
@@ -1053,6 +1110,7 @@ namespace ChainKnights.Client.Battle
                 Destroy(townList.gameObject);
             townList = null;
             townListActions.Clear();
+            townListRows.Clear();
         }
 
         private void PickInteract(TownNpc npc, TownAction action)
@@ -1070,6 +1128,9 @@ namespace ChainKnights.Client.Battle
                 case TownActionKind.Trade:
                     StartDialogue(npc.Key + ".trade", npc);
                     break;
+                case TownActionKind.Rest:
+                    OpenRestMenu(npc);
+                    break;
                 case TownActionKind.Hero:
                 {
                     string node = npc.Key + "." + action.Key;
@@ -1079,6 +1140,60 @@ namespace ChainKnights.Client.Battle
                     break;
                 }
             }
+        }
+
+        // ───────────────────────── 여관: 방에서 쉬기 (대표 바꾸기 · 시간이 흐른다) ─────────────────────────
+
+        /// <summary>네 영웅 중 대표를 고른다. 지금 대표는 첫 줄에 표시. 고르면 잠깐 어두워진 뒤 시간대가 한 칸 돌고 아바타가 바뀐다.</summary>
+        private void OpenRestMenu(TownNpc npc)
+        {
+            if (lobbyMenu != null)
+                return;
+            void Close()
+            {
+                if (lobbyMenu != null) Destroy(lobbyMenu.gameObject);
+                lobbyMenu = null;
+            }
+            var items = new List<(string, Action, bool, bool)>();
+            foreach (var job in PlayerProfile.Jobs)
+            {
+                var pick = job;
+                string label = $"{Ui.CharacterName(job)} · {CardText.JobName(job)}" + (job == myJob ? $"  <color=#7CC4E2>{L.T("town.rest.now")}</color>" : "");
+                items.Add((label, () => { Close(); StartCoroutine(RestAs(npc, pick)); }, false, job == myJob));
+            }
+            items.Add((L.T("town.rest.back"), Close, false, false));
+            lobbyMenu = OpenMenu(L.T("town.rest.title"), Close, items.ToArray());
+            var sub = Kit.Label(lobbyMenu.Find("Panel"), L.T("town.rest.sub"), 16, Kit.Dim, look: Kit.Look.Plain);
+            sub.rectTransform.TopLeft(104, 66, 600, 22);
+        }
+
+        private IEnumerator RestAs(TownNpc npc, Job job)
+        {
+            bool changed = job != myJob;
+            lobbyTraveling = true;
+            lobbyMe.Moving = false;
+            var veil = Ui.Box(overlayLayer, "RestVeil", Ui.Ink.WithAlpha(0), 1);
+            veil.rectTransform.Fill(inset: -200);
+            veil.transform.SetAsLastSibling();
+            Sound.Play("sfx_memo", "sfx_button", 0.6f);
+            yield return Tween(0.5f, t => veil.color = Ui.Ink.WithAlpha(t));
+            yield return new WaitForSeconds(0.5f);
+            myJob = job;
+            profile.MainJob = job;
+            profile.RestCount++;
+            if (!ProfileStore.ReadOnly)
+                ProfileStore.Save(profile);
+            // 같은 방에 다시 선다: 시간대 막·등불·내 아바타가 새로 그려진다
+            BuildTownWorld(townMapId, lobbyPos, lobbyFacing);
+            SendPlazaPosition();
+            veil.transform.SetAsLastSibling();
+            Toast(changed ? L.F("town.rest.toast", Ui.CharacterName(job)) : TownTitle());
+            yield return Tween(0.4f, t => veil.color = Ui.Ink.WithAlpha(1 - t));
+            Destroy(veil.gameObject);
+            lobbyTraveling = false;
+            var keeper = lobbyActors.FirstOrDefault(a => a.Npc == npc);
+            if (keeper != null)
+                LobbySay(keeper, changed ? "잘 잤어? …얼굴이 좀 달라 보이네." : "금방 나왔네. 잘 쉬었어?", 4.5f);
         }
 
         // ───────────────────────── HUD ─────────────────────────
@@ -1095,7 +1210,7 @@ namespace ChainKnights.Client.Battle
             var eyebrow = Ui.Label(place.transform, L.T("lobby.eyebrow"), Ui.Caption, Ui.Gold, TextAnchor.UpperLeft, bold: true);
             eyebrow.rectTransform.TopLeft(16, 10, 300, 14);
             eyebrow.font = Ui.BannerFont;
-            lobbyTitle = Ui.Heading(place.transform, L.T(townMap != null ? townMap.NameKey : "lobby.title"), Ui.H2 - 2, Ui.GoldHi, TextAnchor.UpperLeft);
+            lobbyTitle = Ui.Heading(place.transform, townMap != null ? TownTitle() : L.T("lobby.title"), Ui.H2 - 2, Ui.GoldHi, TextAnchor.UpperLeft);
             lobbyTitle.rectTransform.TopLeft(16, 26, 340, 30);
             lobbyStatus = Ui.Label(place.transform, "", Ui.Caption, Ui.Dim, TextAnchor.UpperLeft);
             lobbyStatus.rectTransform.TopLeft(16, 60, 350, 16);

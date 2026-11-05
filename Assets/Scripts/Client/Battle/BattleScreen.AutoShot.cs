@@ -252,6 +252,7 @@ namespace ChainKnights.Client.Battle
                     ("m2_gacha", () => screen.ShowGacha(), 1.3f),
                     ("m2b_gacha_open", () => screen.gacha.Pull(10), 6.5f),
                     ("m3_collection", () => screen.ShowCollection(), 1.3f),
+                    ("m3b_stories", () => { foreach (var k in new[] { "cat", "compass", "statue", "letter", "stele" }) ChainKnights.Core.Town.TownProgress.Set(screen.profile, "egg:" + k); screen.ShowCollection(); screen.StartCoroutine(OpenStoriesSoon()); }, 1.6f),
                     ("m4_title", () => screen.ShowTitle(), 1.3f),
                     ("m5_name", () => { screen.ShowDesk(); NameEntry.Build(screen.overlayLayer, "모험가", _ => { }); }, 1.3f),
                     ("m6_settings", () => { screen.ShowDesk(); screen.OpenSettings(null); }, 1.3f),
@@ -453,6 +454,13 @@ namespace ChainKnights.Client.Battle
             }
 
             /// <summary>마을 확인: 광장 → 할리 앞 할 일 목록 → 대화 카드 → 들판 → 보른 의뢰 대화·선택지·수락 → 상자.</summary>
+            private IEnumerator OpenStoriesSoon()
+            {
+                yield return new WaitForSeconds(0.5f);
+                var tab = screen.overlayLayer.GetComponentsInChildren<KitPress>().FirstOrDefault(p => p.Label != null && p.Label.text == ChainKnights.Core.Text.L.T("archive.storiesOpen"));
+                tab?.Run?.Invoke();
+            }
+
             private IEnumerator RunTown()
             {
                 screen.ShowHome();
@@ -528,6 +536,7 @@ namespace ChainKnights.Client.Battle
                     screen.AdvanceDialogue();
                     yield return new WaitForSeconds(0.7f);
                 }
+                screen.MoveChoiceCursor(1); // 패드·화살표 커서가 첫 줄에 선 모습
                 yield return new WaitForSeconds(0.4f);
                 Shot("66_town_choices");
                 yield return null;
@@ -563,6 +572,32 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(1.2f);
                 Shot("71_canopy_fade");
                 yield return null;
+                // 시간대: 낮·저녁·밤 광장과 여관 (이긴 수 + 쉰 수로 돈다)
+                int wonBefore = screen.profile.BattlesWon, restBefore = screen.profile.RestCount;
+                foreach (var (name, time) in new (string, int)[] { ("72_plaza_day", 0), ("72_plaza_evening", 1), ("72_plaza_night", 2) })
+                {
+                    screen.profile.BattlesWon = time; screen.profile.RestCount = 0;
+                    screen.TravelTo("plaza", new Vector2(1920, 900), 3);
+                    yield return new WaitForSeconds(0.7f);
+                    Shot(name);
+                    yield return null;
+                }
+                screen.TravelTo("inn", new Vector2(1152, 420), 3);
+                yield return new WaitForSeconds(0.6f);
+                Shot("73_inn_night");
+                yield return null;
+                var keeper = ChainKnights.Core.Town.TownData.Npc("innkeeper");
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(620, 700);
+                screen.UpdateCamera(0, true);
+                screen.OpenInteractList(keeper);
+                yield return new WaitForSeconds(0.4f);
+                Shot("74_inn_list");
+                yield return null;
+                screen.PickInteract(keeper, keeper.Actions.First(a => a.Kind == ChainKnights.Core.Town.TownActionKind.Rest));
+                yield return new WaitForSeconds(0.5f);
+                Shot("75_inn_rest");
+                yield return null;
+                screen.profile.BattlesWon = wonBefore; screen.profile.RestCount = restBefore;
                 Debug.Log("AutoShot town: flags=" + string.Join(",", screen.profile.TownFlags));
                 Application.Quit();
             }

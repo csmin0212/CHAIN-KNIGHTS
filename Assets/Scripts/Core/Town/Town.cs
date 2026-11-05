@@ -31,7 +31,10 @@ namespace ChainKnights.Core.Town
         public bool Contains(float x, float y) => x >= X && x <= X + W && y >= Y && y <= Y + H;
     }
 
-    public enum TownActionKind { Talk, Quest, Observe, Trade, Hero }
+    public enum TownActionKind { Talk, Quest, Observe, Trade, Hero, Rest }
+
+    /// <summary>마을의 시간대. 이긴 전투 수와 여관에서 쉰 횟수를 더해 낮 → 저녁 → 밤으로 돈다.</summary>
+    public enum TimeOfDay { Day, Evening, Night }
 
     /// <summary>NPC 앞에서 고를 수 있는 일 하나 (옥토패스의 패스 액션 자리).</summary>
     public sealed class TownAction
@@ -106,6 +109,16 @@ namespace ChainKnights.Core.Town
         public static int EggCount(PlayerProfile p, TownThing t) => p.TownFlags.Count(f => f == "egg:" + t.Key);
         public static bool Hinted(PlayerProfile p, string map) => Has(p, "hint:" + map);
 
+        /// <summary>마을 이야기(이스터에그) 몇 개를 봤는지.</summary>
+        public static int EggsFound(PlayerProfile p) => TownData.Things.Count(t => t.Kind == TownThingKind.Egg && EggCount(p, t) > 0);
+        public static int EggsAll => TownData.Things.Count(t => t.Kind == TownThingKind.Egg);
+        /// <summary>이만큼 보면 촌장이 마을 이야기를 들려준다 (표식 eggs:story).</summary>
+        public const int EggStoryNeed = 8;
+        public static bool StoryUnlocked(PlayerProfile p) => EggsFound(p) >= EggStoryNeed;
+
+        /// <summary>시간대: 이긴 전투 한 번, 여관에서 한 번 쉴 때마다 한 칸 돈다. 새 모험가는 낮.</summary>
+        public static TimeOfDay TimeOfDay(PlayerProfile p) => (TimeOfDay)(((p.BattlesWon + p.RestCount) % 3 + 3) % 3);
+
         /// <summary>이 NPC가 지금 줄 수 있는 의뢰 단계. 없으면 null.</summary>
         public static TownQuest CurrentQuest(PlayerProfile p, string npc)
         {
@@ -129,6 +142,9 @@ namespace ChainKnights.Core.Town
         {
             var q = CurrentQuest(p, npc.Key);
             if (q != null && (!Accepted(p, q) || Cleared(p, q)))
+                return "!";
+            // 아직 안 들은 반응(「{npc}.if.{표식}」)이 있으면 말을 걸어 볼 만하다
+            if (TownScript.PendingReaction(npc, p) != null)
                 return "!";
             if (npc.Actions.Any(a => a.Kind == TownActionKind.Hero && a.Hero == hero))
                 return "?";
@@ -346,6 +362,7 @@ namespace ChainKnights.Core.Town
 
         private static TownAction Talk() => new TownAction { Kind = TownActionKind.Talk, Key = "talk", LabelKey = "town.act.talk" };
         private static TownAction Observe() => new TownAction { Kind = TownActionKind.Observe, Key = "observe", LabelKey = "town.act.observe" };
+        private static TownAction Rest() => new TownAction { Kind = TownActionKind.Rest, Key = "rest", LabelKey = "town.act.rest" };
         private static TownAction Hero(Job job, string key) => new TownAction { Kind = TownActionKind.Hero, Key = key, Hero = job, LabelKey = "town.act." + key };
 
         public static readonly IReadOnlyList<TownNpc> Npcs = new[]
@@ -365,7 +382,7 @@ namespace ChainKnights.Core.Town
             // 2일차: 마을 사람들 (도트·그림은 공용 townsfolk, 색만 다르다)
             new TownNpc { Key = "farmer", NameKey = "town.npc.farmer", RoleKey = "town.role.farmer", Map = "farm", X = 990, Y = 660, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
             new TownNpc { Key = "guard", NameKey = "town.npc.guard", RoleKey = "town.role.guard", Map = "gate", X = 1560, Y = 900, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
-            new TownNpc { Key = "innkeeper", NameKey = "town.npc.innkeeper", RoleKey = "town.role.innkeeper", Map = "inn", X = 600, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "innkeeper", NameKey = "town.npc.innkeeper", RoleKey = "town.role.innkeeper", Map = "inn", X = 600, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Rest(), Observe() } },
             new TownNpc { Key = "shopkeeper", NameKey = "town.npc.shopkeeper", RoleKey = "town.role.shopkeeper", Map = "supply", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
             new TownNpc { Key = "smith", NameKey = "town.npc.smith", RoleKey = "town.role.smith", Map = "smithy", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
             // 3일차: 산 · 언덕 사람들

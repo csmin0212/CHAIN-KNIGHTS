@@ -181,10 +181,15 @@ namespace ChainKnights.Core.Net
             return free == Job.None ? wanted : free;
         }
 
+        /// <summary>호스트가 의뢰를 바꾼다. 다른 의뢰면 참가자의 준비를 풀어 다시 확인받는다 (같은 의뢰를 다시 고르면 그대로).</summary>
         public void SetQuest(string questId)
         {
             if (InBattle)
                 return;
+            if (questId != QuestId)
+                for (int i = 0; i < seats.Length; i++)
+                    if (seats[i] != null && !seats[i].IsAi && seatPeer[i] != HostPeer)
+                        seats[i].Ready = false;
             QuestId = questId;
             SendRoster();
         }
@@ -398,15 +403,11 @@ namespace ChainKnights.Core.Net
                 NextTurn();
                 return;
             }
-            // 전투 끝: 로비로 돌아간다. AI가 채운 자리는 비우고, 준비는 모두 푼다.
+            // 전투 끝: 로비로 돌아간다. AI가 채운 자리는 비우고, 사람의 준비는 그대로 둔다 (같은 의뢰를 바로 다시 갈 수 있게).
             Phase = RoomPhase.Lobby;
             for (int i = 0; i < seats.Length; i++)
-            {
                 if (seats[i] != null && seats[i].IsAi)
                     seats[i] = null;
-                else if (seats[i] != null)
-                    seats[i].Ready = false;
-            }
             SendRoster();
         }
 

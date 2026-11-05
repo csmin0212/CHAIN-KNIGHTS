@@ -91,6 +91,9 @@ namespace ChainKnights.Core.Text
             // 카드 도감
             ["archive.title"] = "카드 도감", ["archive.subtitle"] = "전체 84장 · 강화는 오른쪽에서",
             ["archive.collected"] = "수집", ["archive.gold"] = "골드", ["archive.materials"] = "강화 재료", ["archive.job"] = "직업", ["archive.element"] = "속성",
+            ["archive.stories"] = "마을 이야기", ["archive.storiesCount"] = "{0} / {1}", ["archive.storiesOpen"] = "펼치기", ["archive.storiesClose"] = "Esc · 닫기", ["archive.storiesTitle"] = "마을 이야기",
+            ["archive.storiesSub"] = "마을 곳곳에서 본 것들 · 대표의 눈으로", ["archive.storyUnknown"] = "아직 못 본 것", ["archive.storiesNeed"] = "{0}개를 보면 촌장이 이야기를 들려준다 ({1} / {0})",
+            ["archive.storiesOlga"] = "올가가 할 말이 있다. 광장으로.", ["archive.storiesTold"] = "올가의 이야기",
             ["archive.all"] = "전체", ["archive.allElements"] = "모든 속성", ["archive.noMatch"] = "조건에 맞는 카드가 없습니다", ["archive.pick"] = "카드를 고르세요",
             ["archive.unknown"] = "미발견", ["archive.category"] = "분류", ["archive.meta"] = "{0} · {1} · {2} · 코스트 {3}", ["archive.source"] = "획득", ["archive.sourceLine"] = "No. {0} · {1}",
             ["archive.owned"] = "보유", ["archive.oneCopy"] = "1장", ["archive.copies"] = "{0}장 · 겹친 {1}장은 명성으로",
@@ -270,10 +273,14 @@ namespace ChainKnights.Core.Text
             ["lobby.serverError"] = "서버 오류", ["settings.server"] = "광장 서버", ["settings.serverHint"] = "주소:포트 · 바꾸면 바로 다시 연결",
             // 마을 (Core.Town)
             ["town.map.field"] = "성문 밖 들판", ["town.map.hall"] = "길드 홀 안", ["town.act.talk"] = "말 걸기", ["town.act.observe"] = "살펴보기", ["town.act.trade"] = "거래",
-            ["town.act.haggle"] = "흥정", ["town.act.comfort"] = "위로", ["town.act.inquire"] = "탐문", ["town.act.spar"] = "대련",
+            ["town.act.haggle"] = "흥정", ["town.act.comfort"] = "위로", ["town.act.inquire"] = "탐문", ["town.act.spar"] = "대련", ["town.act.rest"] = "방에서 쉬기",
+            ["town.rest.title"] = "방에서 쉬기", ["town.rest.sub"] = "쉬고 나면 시간이 흐르고, 대표가 바뀐다", ["town.rest.now"] = "지금 대표", ["town.rest.back"] = "그냥 나가기", ["town.rest.toast"] = "대표 · {0}",
+            ["town.time.day"] = "낮", ["town.time.evening"] = "저녁", ["town.time.night"] = "밤",
+            ["town.egg.cat"] = "노란 고양이", ["town.egg.compass"] = "광장의 나침반", ["town.egg.statue"] = "구골 동상", ["town.egg.oldsign"] = "옛 표지판", ["town.egg.altar"] = "숲 속 제단", ["town.egg.letter"] = "핍의 편지",
+            ["town.egg.stele"] = "성터의 비석", ["town.egg.view"] = "고원의 전망", ["town.egg.poster"] = "길드 벽보", ["town.egg.cane"] = "새 지팡이", ["town.egg.ledger"] = "할리의 장부", ["town.egg.spring"] = "요정 샘",
             ["town.npc.clerk"] = "마르그리트", ["town.npc.harley"] = "할리", ["town.npc.olga"] = "올가", ["town.npc.pip"] = "핍", ["town.npc.born"] = "보른", ["town.npc.ines"] = "이네스",
             ["town.role.harley"] = "잡화 상인", ["town.role.olga"] = "촌장", ["town.role.pip"] = "동네 아이", ["town.role.born"] = "성문 문지기", ["town.role.ines"] = "사냥꾼",
-            ["town.npc.cat"] = "노란 고양이", ["town.npc.statue"] = "구골 동상", ["town.npc.sign"] = "옛 표지판", ["town.npc.altar"] = "옛 제단", ["town.npc.letter"] = "편지",
+            ["town.npc.cat"] = "노란 고양이", ["town.npc.compass"] = "나침반 문양", ["town.npc.statue"] = "구골 동상", ["town.npc.sign"] = "옛 표지판", ["town.npc.altar"] = "옛 제단", ["town.npc.letter"] = "편지",
             ["town.map.farm"] = "농가 길", ["town.map.forest"] = "숲길", ["town.map.fairy"] = "요정 숲", ["town.map.deep"] = "숲 깊은 곳", ["town.map.gate"] = "옛 관문",
             ["town.map.inn"] = "여관 안", ["town.map.supply"] = "보급소 안", ["town.map.smithy"] = "대장간 안", ["town.map.house"] = "핍의 집",
             ["town.npc.farmer"] = "테오", ["town.npc.guard"] = "말로", ["town.npc.innkeeper"] = "베르타", ["town.npc.shopkeeper"] = "니나", ["town.npc.smith"] = "그레그",
@@ -286,11 +293,11 @@ namespace ChainKnights.Core.Text
             ["lobby.poi.dungeon"] = "요정 숲 입구 · 재료 던전", ["lobby.poi.boss"] = "옛 관문 · 기사 토벌",
             ["lobby.prompt.dungeon"] = "재료 던전", ["lobby.prompt.boss"] = "기사 토벌", ["lobby.prompt.deck"] = "덱 편성", ["lobby.prompt.chest"] = "보급 상자", ["lobby.prompt.forge"] = "카드 강화",
             ["quest.spar"] = "대련 · {0}", ["quest.sparDesc"] = "마을 사람과 대련. 한 무리, 전체 공격 없음. 이기면 골드와 재료를 조금.", ["enemy.sparHit"] = "대련 일격",
-            ["town.prompt.chest"] = "상자 열기", ["town.prompt.look"] = "살펴보기", ["town.list.hint"] = "1~4 고르기 · Esc 닫기", ["town.list.only"] = "{0}만", ["town.list.hero"] = "대표 행동",
-            ["town.dialog.hint"] = "E 다음 · Tab 기록 · Esc 그만", ["town.dialog.choose"] = "번호로 고르기",
+            ["town.prompt.chest"] = "상자 열기", ["town.prompt.look"] = "살펴보기", ["town.list.hint"] = "↑↓ Enter · 숫자 · Esc 닫기", ["town.list.only"] = "{0}만", ["town.list.hero"] = "대표 행동",
+            ["town.dialog.hint"] = "E 다음 · Tab 기록 · Esc 그만", ["town.dialog.choose"] = "↑↓ Enter · 숫자로 고르기",
             ["town.dialog.log"] = "기록", ["town.dialog.auto"] = "자동", ["town.dialog.autoOn"] = "자동 진행 켬", ["town.dialog.autoOff"] = "자동 진행 끔", ["town.dialog.logTitle"] = "지난 대사", ["town.dialog.logHint"] = "Tab · 닫기",
             ["town.toast.chest"] = "상자 · {0}", ["town.toast.nothing"] = "비어 있습니다", ["town.toast.accepted"] = "의뢰 수락 · {0}", ["town.toast.reported"] = "의뢰 완료 · {0} · {1}",
-            ["town.toast.got"] = "{0}", ["town.toast.needMat"] = "강화 재료가 {0}개 필요해요", ["town.toast.hint"] = "어딘가 반짝이는 곳이 생겼다", ["town.toast.trade"] = "거래 · {0}",
+            ["town.toast.story"] = "올가가 할 말이 있는 것 같다", ["town.toast.got"] = "{0}", ["town.toast.needMat"] = "강화 재료가 {0}개 필요해요", ["town.toast.hint"] = "어딘가 반짝이는 곳이 생겼다", ["town.toast.trade"] = "거래 · {0}",
         };
     }
 }

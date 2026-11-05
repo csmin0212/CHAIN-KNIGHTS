@@ -7,6 +7,7 @@ using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
 using ChainKnights.Core.Text;
+using ChainKnights.Core.Town;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,7 +38,8 @@ namespace ChainKnights.Client.Menu
         private Element? elementFilter;
         private int selectedId;
 
-        private RectTransform gridContent, detail, jobColumn, elementRows, wallet;
+        private RectTransform gridContent, detail, jobColumn, elementRows, wallet, stories;
+        private TextMeshProUGUI storiesCount;
         private TextMeshProUGUI countLabel;
         private RectTransform countFill;
 
@@ -69,7 +71,7 @@ namespace ChainKnights.Client.Menu
             detail = Ui.Rect(panel.transform, "Content");
             detail.Fill();
 
-            Kit.KeyActions(layer, null,
+            Kit.KeyActions(layer, () => stories != null,
                 new Kit.KeyAction { Cap = "F", Label = L.T("archive.upgradeFive"), Key = Key.F, Run = () => Upgrade(5) },
                 new Kit.KeyAction { Cap = "Esc", Label = L.T("setup.keyBack"), Key = Key.Escape, Run = onBack },
                 new Kit.KeyAction { Cap = "Enter", Label = L.T("archive.upgrade"), Key = Key.Enter, Primary = true, Run = () => Upgrade(1) });
@@ -104,6 +106,13 @@ namespace ChainKnights.Client.Menu
             Heading(layer, L.T("archive.element"), ColumnX, Top + 564, ColumnWidth);
             elementRows = Ui.Rect(layer, "Elements");
             elementRows.TopLeft(ColumnX, Top + 608, ColumnWidth, 80);
+
+            // 마을 이야기: 본 이스터에그 수와 펼치기
+            Heading(layer, L.T("archive.stories"), ColumnX, Top + 712, ColumnWidth);
+            storiesCount = Kit.Label(layer, "", 30, Color.white, face: Kit.Face.Title);
+            storiesCount.rectTransform.TopLeft(ColumnX, Top + 752, 160, 40);
+            var open = Kit.PillTab(layer, L.T("archive.storiesOpen"), false, OpenStories);
+            open.TopLeft(ColumnX + ColumnWidth - open.sizeDelta.x, Top + 756, open.sizeDelta.x, 34);
         }
 
         /// <summary>소제목: 하늘색 글자 + 아래 사라지는 실선.</summary>
@@ -245,6 +254,115 @@ namespace ChainKnights.Client.Menu
             RefreshFilters();
             RefreshGrid();
             RefreshDetail();
+            if (storiesCount != null)
+                storiesCount.text = $"{TownProgress.EggsFound(profile)}<size=55%><color=#B8C0CD>  / {TownProgress.EggsAll}</color></size>";
+        }
+
+        // ───────────────────────── 마을 이야기 (이스터에그 수첩) ─────────────────────────
+
+        /// <summary>
+        /// 마을 곳곳에서 본 것 12칸. 본 것은 제목·장소·대표의 한마디·그 자리의 한 줄, 못 본 것은 장소만 흐리게 (어디를 더 돌아볼지 알 수 있게).
+        /// 여덟 개를 보면 촌장이 들려주는 이야기가 아래에 붙는다 (들은 뒤에만 글이 남는다).
+        /// </summary>
+        private void OpenStories()
+        {
+            if (stories != null)
+                return;
+            Sound.Play("sfx_memo", "sfx_button", 0.6f);
+            stories = Ui.Rect(layer, "Stories").Fill();
+            var dim = Ui.Rect(stories, "Dim").gameObject.AddComponent<Image>();
+            dim.color = Kit.Night.WithAlpha(0.78f);
+            dim.rectTransform.Fill();
+            Ui.MakeButton(dim, CloseStories, hoverScale: 1f, sound: false);
+            const float w = 1320, h = 860, cardW = 300, cardH = 196, gap = 14;
+            var panel = Kit.Glass(stories, "Panel", w, h);
+            panel.color = Ui.Hex("#0C1424").WithAlpha(0.94f);
+            panel.rectTransform.At(0.5f, 0.5f, 0, 0, w, h);
+            panel.raycastTarget = true; // 판 안을 눌러도 닫히지 않게
+            Kit.Emblem(panel.transform, 56).rectTransform.TopLeft(34, 22, 56, 56);
+            Kit.Label(panel.transform, L.T("archive.storiesTitle"), 34, Kit.Text).rectTransform.TopLeft(104, 22, 600, 56);
+            Kit.Label(panel.transform, L.T("archive.storiesSub"), 16, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(104, 66, 700, 22);
+            int found = TownProgress.EggsFound(profile);
+            Kit.Label(panel.transform, L.F("archive.storiesCount", found, TownProgress.EggsAll), 26, Kit.Cyan, TextAlignmentOptions.MidlineRight, Kit.Face.Title).rectTransform.TopLeft(w - 520, 30, 220, 40);
+            var close = Kit.PillTab(panel.transform, L.T("archive.storiesClose"), false, CloseStories);
+            close.TopLeft(w - 34 - close.sizeDelta.x, 34, close.sizeDelta.x, 34);
+            Kit.Hairline(panel.transform, 34, 94, w - 68, 0.6f);
+
+            var eggs = TownData.Things.Where(t => t.Kind == TownThingKind.Egg).ToList();
+            float x0 = (w - (4 * cardW + 3 * gap)) / 2, y0 = 112;
+            for (int i = 0; i < eggs.Count; i++)
+            {
+                var egg = eggs[i];
+                bool seen = TownProgress.EggCount(profile, egg) > 0;
+                var card = Ui.Plate(panel.transform, "Egg", 0.92f, 8, seen ? Ui.Ink : Ui.Panel2.WithAlpha(0.5f), seen ? Ui.GoldDark : Ui.Line);
+                card.rectTransform.TopLeft(x0 + (i % 4) * (cardW + gap), y0 + (i / 4) * (cardH + gap), cardW, cardH);
+                card.raycastTarget = false;
+                var map = TownData.Map(egg.Map);
+                string title = seen ? L.T("town.egg." + egg.Key) : L.T("archive.storyUnknown");
+                Kit.Label(card.transform, title, 20, seen ? Ui.GoldHi : Kit.Dim, face: Kit.Face.Regular).rectTransform.TopLeft(18, 14, cardW - 36, 28);
+                Kit.Label(card.transform, map != null ? L.T(map.NameKey) : "", 14, Kit.Dim.WithAlpha(seen ? 1f : 0.6f), look: Kit.Look.Plain).rectTransform.TopLeft(18, 44, cardW - 36, 20);
+                Kit.Hairline(card.transform, 18, 70, cardW - 36, 0.35f);
+                if (!seen)
+                    continue;
+                var (mine, there) = TownScript.EggLines(egg, profile.MainJob);
+                var heroLine = Kit.Label(card.transform, $"<color=#9FE1F7>{Ui.CharacterName(profile.MainJob)}</color>  {mine}", 16, Kit.Text, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
+                heroLine.textWrappingMode = TextWrappingModes.Normal;
+                heroLine.rectTransform.TopLeft(18, 82, cardW - 36, 60);
+                var thereLine = Kit.Label(card.transform, there, 14, Kit.Dim, TextAlignmentOptions.BottomLeft, look: Kit.Look.Plain);
+                thereLine.fontStyle = FontStyles.Italic;
+                thereLine.textWrappingMode = TextWrappingModes.Normal;
+                thereLine.rectTransform.TopLeft(18, 142, cardW - 36, 40);
+            }
+
+            // 아래: 촌장의 이야기
+            float yStory = y0 + 3 * cardH + 2 * gap + 18;
+            Kit.Hairline(panel.transform, 34, yStory, w - 68, 0.45f);
+            string story;
+            Color storyColor = Kit.Dim;
+            if (!TownProgress.StoryUnlocked(profile))
+                story = L.F("archive.storiesNeed", TownProgress.EggStoryNeed, found);
+            else if (!TownProgress.Has(profile, "seen:eggs:story:olga"))
+            {
+                story = L.T("archive.storiesOlga");
+                storyColor = Kit.Cyan;
+            }
+            else
+            {
+                var node = TownScript.Get("olga.if.eggs:story");
+                var lines = node != null ? node.Lines.Where(l => l.Speaker == "olga").Select(l => l.Text) : Enumerable.Empty<string>();
+                story = $"<color=#E9C97F>{L.T("archive.storiesTold")}</color>  {string.Join(" ", lines)}";
+                storyColor = Kit.Text;
+            }
+            var storyLabel = Kit.Label(panel.transform, story, 17, storyColor, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
+            storyLabel.textWrappingMode = TextWrappingModes.Normal;
+            storyLabel.rectTransform.TopLeft(34, yStory + 14, w - 68, h - yStory - 30);
+            host.StartCoroutine(Anim.Pop(panel.transform));
+            host.StartCoroutine(WatchStoriesEsc());
+        }
+
+        private System.Collections.IEnumerator WatchStoriesEsc()
+        {
+            yield return null;
+            while (stories != null)
+            {
+                var keyboard = Keyboard.current;
+                var pad = Gamepad.current;
+                if ((keyboard != null && keyboard.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame))
+                {
+                    CloseStories();
+                    yield break;
+                }
+                yield return null;
+            }
+        }
+
+        private void CloseStories()
+        {
+            if (stories == null)
+                return;
+            Sound.Play("sfx_button");
+            UnityEngine.Object.Destroy(stories.gameObject);
+            stories = null;
         }
 
         private void RefreshGrid()

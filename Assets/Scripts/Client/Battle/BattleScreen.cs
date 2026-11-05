@@ -2367,6 +2367,9 @@ namespace ChainKnights.Client.Battle
                         if (child.name == "StampAt" || child.name == "FloatText")
                             Destroy(child.gameObject);
                     yield return Banner($"WAVE {e.Value}", Ui.Gold, 0.5f, e.Message, small: true);
+                    foreach (Transform child in fxLayer)
+                        if (child.name == "StampAt" || child.name == "FloatText")
+                            Destroy(child.gameObject);
                     BuildEnemies();
                     enemyTarget = TargetRef.None;
                     FixTargets();
@@ -2876,13 +2879,16 @@ namespace ChainKnights.Client.Battle
             var rect = label.rectTransform;
             var start = rect.anchoredPosition;
             var color = label.color;
-            yield return Tween(0.18f, t => rect.localScale = Vector3.one * (1.5f - 0.5f * t));
+            // 웨이브가 바뀌면 연출층의 숫자를 먼저 지운다. 그 뒤로는 손대지 않는다
+            yield return Tween(0.18f, t => { if (rect != null) rect.localScale = Vector3.one * (1.5f - 0.5f * t); });
             yield return Tween(0.8f, t =>
             {
+                if (rect == null) return;
                 rect.anchoredPosition = start + new Vector2(0, 70 * t);
                 label.color = color.WithAlpha(t < 0.5f ? 1 : 1 - (t - 0.5f) * 2);
             });
-            Destroy(label.gameObject);
+            if (label != null)
+                Destroy(label.gameObject);
         }
 
         /// <summary>

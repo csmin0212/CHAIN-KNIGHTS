@@ -62,6 +62,8 @@ namespace ChainKnights.Core.Town
         public List<TownProp> Props = new List<TownProp>();
         public List<TownRect> Blocks = new List<TownRect>();
         public List<TownLight> Lights = new List<TownLight>();
+        /// <summary>실내(여관·보급소처럼 작은 방). 낮에도 등불이 켜져 있고 밤 막이 바깥보다 옅다.</summary>
+        public bool Indoor => W < 1000;
 
         public bool Blocked(float x, float y)
         {

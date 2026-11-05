@@ -25,6 +25,32 @@ namespace ChainKnights.Client.Battle
         }
 
         private RectTransform townGround, townOverlay, townGlow;
+        private TimeOfDay townTime = TimeOfDay.Evening;
+        /// <summary>빛무리 기본 진하기 (시간대별). 일렁임은 이 값 둘레에서.</summary>
+        private float townGlowAlpha = 0.55f;
+
+        /// <summary>
+        /// 시간대별 보기: 낮은 막이 거의 없고 바깥 등불이 꺼진다, 저녁은 지금 그대로, 밤은 짙은 남색 막에 등불이 크고 밝다.
+        /// 실내는 낮에도 등불을 켜 두고 밤 막은 바깥보다 옅다 (창이 없어도 방 안은 밝다).
+        /// </summary>
+        private static (Color tint, float glow, float glowScale, float vignette) TownLook(TownScene scene, TimeOfDay time)
+        {
+            var tint = Ui.Hex(scene.Tint);
+            switch (time)
+            {
+                case TimeOfDay.Day:
+                    return scene.Indoor
+                        ? (tint.WithAlpha(scene.TintAlpha * 0.5f), 0.35f, 1f, 0.3f)
+                        : (Ui.Hex("#FFE9C0").WithAlpha(0.05f), 0f, 1f, 0.28f);
+                case TimeOfDay.Night:
+                    // 선형 색공간이라 알파가 눈에는 절반쯤으로 보인다: 바깥 0.68이 체감 절반 어둡기 (낮 194 → 밤 ~110)
+                    return scene.Indoor
+                        ? (tint.WithAlpha(Mathf.Min(0.62f, scene.TintAlpha * 2.6f)), 0.7f, 1.15f, 0.5f)
+                        : (Ui.Hex("#060B22").WithAlpha(0.68f), 0.9f, 1.4f, 0.55f);
+                default:
+                    return (tint.WithAlpha(scene.TintAlpha), 0.55f, 1f, 0.4f);
+            }
+        }
         private readonly List<TownSortable> townSortables = new List<TownSortable>();
         private readonly List<(Image image, TownLight light, float phase)> townLights = new List<(Image, TownLight, float)>();
 
@@ -85,10 +111,13 @@ namespace ChainKnights.Client.Battle
                     });
             }
 
-            // 저녁: 남색 막을 살짝 깔고, 창문·가로등 자리에 따뜻한 빛무리
+            // 시간대 막(낮·저녁·밤)을 깔고, 창문·가로등 자리에 따뜻한 빛무리
+            townTime = TownProgress.TimeOfDay(profile);
+            var look = TownLook(scene, townTime);
+            townGlowAlpha = look.glow;
             var overlay = Ui.Rect(lobbyWorld, "Evening").gameObject.AddComponent<Image>();
             overlay.rectTransform.Fill();
-            overlay.color = Ui.Hex(scene.Tint).WithAlpha(scene.TintAlpha);
+            overlay.color = look.tint;
             overlay.raycastTarget = false;
             townOverlay = overlay.rectTransform;
             townGlow = Ui.Rect(lobbyWorld, "Glow").Fill();
@@ -96,16 +125,17 @@ namespace ChainKnights.Client.Battle
             {
                 var glow = Ui.Rect(townGlow, "Light").gameObject.AddComponent<Image>();
                 glow.sprite = KitArt.Glow;
-                glow.color = Ui.Hex(light.Color).WithAlpha(0.55f);
+                glow.color = Ui.Hex(light.Color).WithAlpha(look.glow);
                 glow.raycastTarget = false;
                 glow.rectTransform.anchorMin = glow.rectTransform.anchorMax = Vector2.zero;
                 glow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
                 glow.rectTransform.anchoredPosition = new Vector2(light.X * D, light.Y * D);
-                glow.rectTransform.sizeDelta = Vector2.one * light.Size * D;
+                glow.rectTransform.sizeDelta = Vector2.one * light.Size * D * look.glowScale;
+                glow.gameObject.SetActive(look.glow > 0.01f);
                 townLights.Add((glow, light, light.X * 0.37f + light.Y * 0.11f));
             }
 
-            BuildTownVignette();
+            BuildTownVignette(look.vignette);
             return true;
         }
 
@@ -227,16 +257,19 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>화면 위아래를 조금 어둡게 (틸트시프트 느낌). HUD 맨 아래에 한 번만 둔다.</summary>
-        private void BuildTownVignette()
+        private void BuildTownVignette(float strength = 0.4f)
         {
-            if (lobbyHud == null || lobbyHud.Find("TownVignette") != null)
+            if (lobbyHud == null)
                 return;
+            var old = lobbyHud.Find("TownVignette");
+            if (old != null)
+                Destroy(old.gameObject);
             var root = Ui.Rect(lobbyHud, "TownVignette").Fill();
             root.SetAsFirstSibling();
-            var top = Ui.Scrim(root, "Top", Ui.Hex("#0B0E1A").WithAlpha(0.4f), Ui.Side.Top);
+            var top = Ui.Scrim(root, "Top", Ui.Hex("#0B0E1A").WithAlpha(strength), Ui.Side.Top);
             top.rectTransform.Fill(0, 0.84f, 1, 1);
             top.raycastTarget = false;
-            var bottom = Ui.Scrim(root, "Bottom", Ui.Hex("#0B0E1A").WithAlpha(0.35f), Ui.Side.Bottom);
+            var bottom = Ui.Scrim(root, "Bottom", Ui.Hex("#0B0E1A").WithAlpha(strength * 0.875f), Ui.Side.Bottom);
             bottom.rectTransform.Fill(0, 0, 1, 0.14f);
             bottom.raycastTarget = false;
         }
