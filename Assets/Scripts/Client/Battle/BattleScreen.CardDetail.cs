@@ -55,7 +55,7 @@ namespace ChainKnights.Client.Battle
 
             // 오른쪽 위: 이름 · 별 · 직업 · 속성 · 분류 | COST · Lv
             float x = DetailTextX, w = DetailTextW;
-            Kit.Fit(Kit.Label(t, def.NameKo, 46, Kit.Text), 28).rectTransform.TopLeft(x, 30, w, 60);
+            Kit.Fit(Kit.Label(t, def.Name, 46, Kit.Text), 26).rectTransform.TopLeft(x, 30, w, 60);
             var meta = Kit.Label(t, $"<color=#E9C97F>{CardText.Stars(def.Rarity)}</color>    {L.F("detail.metaLine", CardText.JobName(def.Job), CardText.ElementName(def.Element), CardFace.CategoryName(def.Category))}",
                 19, Kit.Dim, look: Kit.Look.Plain);
             meta.rectTransform.TopLeft(x + 2, 94, w, 30);

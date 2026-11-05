@@ -1,3 +1,5 @@
+using ChainKnights.Core.Text;
+
 namespace ChainKnights.Core.Cards
 {
     /// <summary>카드 한 장의 고정 데이터. 플레이어가 가진 카드의 레벨이나 명성은 따로 저장한다.</summary>
@@ -7,6 +9,8 @@ namespace ChainKnights.Core.Cards
         public int Id { get; }
         public string NameKo { get; }
         public string NameJp { get; }
+        /// <summary>화면에 보이는 이름: 지금 언어의 표에 card.name.{Id}가 있으면 그것, 없으면 한국어. 덱의 같은 카드 검사 같은 식별에는 NameKo를 쓴다.</summary>
+        public string Name => L.Has("card.name." + Id) ? L.T("card.name." + Id) : NameKo;
         public Job Job { get; }
         public Element Element { get; }
 

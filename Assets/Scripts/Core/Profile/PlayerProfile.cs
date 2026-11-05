@@ -130,12 +130,12 @@ namespace ChainKnights.Core.Profile
             {
                 var card = CardCatalog.Get(reward.DropCardId);
                 if (AddCard(reward.DropCardId))
-                    lines.Add((card.NameKo, "카드 획득"));
+                    lines.Add((card.Name, "카드 획득"));
                 else
                 {
                     int bonus = GuildSupply.RenownFor(card.Rarity);
                     Renown += bonus;
-                    lines.Add((card.NameKo, $"중복 · 명성 +{bonus}"));
+                    lines.Add((card.Name, $"중복 · 명성 +{bonus}"));
                 }
             }
             if (first)

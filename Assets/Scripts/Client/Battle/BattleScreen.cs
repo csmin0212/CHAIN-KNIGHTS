@@ -482,7 +482,7 @@ namespace ChainKnights.Client.Battle
             if (r.Materials > 0) parts.Add(L.F("battle.reward.materials", r.Materials));
             if (r.Tokens > 0) parts.Add(L.F("battle.reward.tokens", r.Tokens));
             if (r.Renown > 0) parts.Add(L.F("battle.reward.renown", r.Renown));
-            if (r.DropCardId > 0) parts.Add(L.F("battle.reward.card", CardCatalog.Get(r.DropCardId).NameKo));
+            if (r.DropCardId > 0) parts.Add(L.F("battle.reward.card", CardCatalog.Get(r.DropCardId).Name));
             var reward = Ui.Label(parent, L.T("battle.quest.rewardPrefix") + string.Join(" · ", parts), Ui.Small, Ui.GoldHi, TextAnchor.UpperLeft, bold: true);
             reward.rectTransform.TopLeft(x + 4, ly + 10, width - 8, 44);
             reward.lineSpacing = 1.25f;
@@ -1844,7 +1844,7 @@ namespace ChainKnights.Client.Battle
                 var position = new Vector2(offset * 172, -Mathf.Abs(offset) * 12 + (selected ? 60 : 0));
                 var lift = rect.gameObject.AddComponent<HoverLift>();
                 lift.Place(position, selected ? 0 : -offset * 4, i, selected);
-                string description = $"<color=#E6C98A>{card.Card.NameKo}</color>   " + string.Join("  ·  ", CardText.DescribeSkill(card.Card.SkillFor(me.Job), card.Level, card.Card.MaxLevel));
+                string description = $"<color=#E6C98A>{card.Card.Name}</color>   " + string.Join("  ·  ", CardText.DescribeSkill(card.Card.SkillFor(me.Job), card.Level, card.Card.MaxLevel));
                 lift.RightClicked = () => ShowCardDetail(card);
                 lift.Hovered = on =>
                 {

@@ -400,7 +400,7 @@ namespace ChainKnights.Core.Battle
                     Element = card.Element,
                     Chain = context.Chain,
                     IsAwakened = awakened,
-                    Message = $"{play.Arthur.Name}: {card.NameKo}{(awakened ? " (각성)" : "")}",
+                    Message = $"{play.Arthur.Name}: {card.Name}{(awakened ? " (각성)" : "")}",
                 });
 
                 int damageDealt = 0;

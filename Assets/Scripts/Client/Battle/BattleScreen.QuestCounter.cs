@@ -442,7 +442,7 @@ namespace ChainKnights.Client.Battle
             if (r.Materials > 0) parts.Add(L.F("battle.reward.materials", r.Materials));
             if (r.Tokens > 0) parts.Add(L.F("battle.reward.tokens", r.Tokens));
             if (r.Renown > 0) parts.Add(L.F("battle.reward.renown", r.Renown));
-            if (r.DropCardId > 0) parts.Add(L.F("battle.reward.card", CardCatalog.Get(r.DropCardId).NameKo));
+            if (r.DropCardId > 0) parts.Add(L.F("battle.reward.card", CardCatalog.Get(r.DropCardId).Name));
             int enemies = q.Waves().Sum(w => w.Count);
             var rows = new[]
             {

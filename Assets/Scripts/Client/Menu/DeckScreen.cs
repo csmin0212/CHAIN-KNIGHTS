@@ -431,7 +431,7 @@ namespace ChainKnights.Client.Menu
             var detail = Kit.Glass(preview, "Detail", w, h);
             detail.rectTransform.At(0.5f, 1, 0, 16 + h / 2, w, h);
             bool awakened = def.IsAwakenedFor(job);
-            Kit.Label(detail.transform, awakened ? $"{def.NameKo}  <size=75%><color=#9FE1F7>{L.T("deck.awakened")}</color></size>" : def.NameKo, 26, Kit.Text)
+            Kit.Fit(Kit.Label(detail.transform, awakened ? $"{def.Name}  <size=75%><color=#9FE1F7>{L.T("deck.awakened")}</color></size>" : def.Name, 26, Kit.Text), 17)
                 .rectTransform.TopLeft(18, 10, w - 36, 36);
             Kit.Label(detail.transform, L.F("deck.meta", CardText.JobName(def.Job), CardText.ElementName(def.Element), CardFace.CategoryName(def.Category), def.Cost, instance.Level, def.MaxLevel),
                 17, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(18, 46, w - 36, 26);

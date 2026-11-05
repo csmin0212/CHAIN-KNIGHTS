@@ -326,9 +326,15 @@ namespace ChainKnights.Client.UI
             var elementLetter = Ui.Number(element.transform, CardText.ElementGlyph(def.Element), Px(17), Color.white, TextAnchor.MiddleCenter);
             elementLetter.AddOutline(0.8f, 1);
 
-            string nameText = awakened ? def.NameKo + " <color=#E6C98A>◆</color>" : def.NameKo;
-            int nameSize = def.NameKo.Length > 9 ? Px(13) : Px(15);
+            string nameText = awakened ? def.Name + " <color=#E6C98A>◆</color>" : def.Name;
+            // 한국어 10자, 영어 「Type-II Bagdemagus」 18자쯤이 한 줄에 들어가게 (더 길면 한 단계 더)
+            int nameSize = def.Name.Length > 20 ? Px(11) : def.Name.Length > 13 ? Px(12) : def.Name.Length > 9 ? Px(13) : Px(15);
             var name = Ui.Label(body.transform, nameText, nameSize, Color.white, TextAnchor.LowerLeft, bold: true);
+            // 그래도 칸을 넘는 긴 이름(영어 「Type-II Gromer Somer Joure」)은 글자를 줄여 한 줄에 넣는다
+            name.resizeTextForBestFit = true;
+            name.resizeTextMaxSize = nameSize;
+            name.resizeTextMinSize = Px(8);
+            name.horizontalOverflow = HorizontalWrapMode.Wrap;
             name.rectTransform.Inset(9 * s + glyph + 6 * s, plateHeight + 7 * s, 8 * s, 0);
             name.rectTransform.anchorMax = new Vector2(1, 0);
             name.rectTransform.offsetMax = new Vector2(-8 * s, plateHeight + 7 * s + glyph);

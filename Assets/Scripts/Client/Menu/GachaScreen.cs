@@ -130,11 +130,14 @@ namespace ChainKnights.Client.Menu
                 band.color = on ? Kit.Sky.WithAlpha(0.85f) : Kit.Navy.WithAlpha(0.88f);
                 band.rectTransform.TopLeft(0, row * 84, LeftWidth, 74);
                 Kit.Fade(band.transform, "Top", on ? Color.white : Kit.Edge.WithAlpha(0.45f), (0, 1), (1, 0)).rectTransform.TopLeft(22, 0, LeftWidth - 22, 1);
-                var title = Kit.Label(band.transform, L.F("supply.count", count), 28, Color.white, look: on ? Kit.Look.Glow : Kit.Look.Shadow);
-                title.rectTransform.TopLeft(48, 0, 200, 74);
+                // 한국어는 「10장 보급   ★4 보장」을 나란히, 긴 언어(영어)는 제목 아래 한 줄로
+                bool stack = L.Language != "ko";
+                var title = Kit.Fit(Kit.Label(band.transform, L.F("supply.count", count), 28, Color.white, look: on ? Kit.Look.Glow : Kit.Look.Shadow), 20);
+                title.rectTransform.TopLeft(48, stack ? 4 : 0, LeftWidth - 60, stack ? 40 : 74);
                 string note = count == GuildSupply.TenPull ? L.T("supply.tenShort") : L.F("supply.costShort", count * GuildSupply.TokensPerPull);
-                Kit.Label(band.transform, note, 17, on ? Ui.Hex("#EAF8FF") : Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain)
-                    .rectTransform.TopRight(24, 0, 200, 74);
+                var noteLabel = Kit.Fit(Kit.Label(band.transform, note, stack ? 15 : 17, on ? Ui.Hex("#EAF8FF") : Kit.Dim, stack ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain), 12);
+                if (stack) noteLabel.rectTransform.TopLeft(50, 42, LeftWidth - 80, 26);
+                else noteLabel.rectTransform.TopRight(24, 0, 200, 74);
                 var press = band.gameObject.AddComponent<KitPress>();
                 press.Label = title;
                 press.Rest = title.color;
@@ -166,7 +169,7 @@ namespace ChainKnights.Client.Menu
             goBand.sprite = KitArt.Chevron(GoWidth, GoHeight, 30, (0, 0.85f), (1, 1));
             goBand.rectTransform.BottomRight(0, 102, GoWidth, GoHeight);
             Kit.Fade(goBand.transform, "Top", Color.white, (0, 0.6f), (1, 0.2f)).rectTransform.TopLeft(30, 0, GoWidth - 30, 1);
-            goLabel = Kit.Label(goBand.transform, L.T("supply.go"), 34, Color.white, face: Kit.Face.Bold);
+            goLabel = Kit.Fit(Kit.Label(goBand.transform, L.T("supply.go"), 34, Color.white, face: Kit.Face.Bold), 24);
             goLabel.rectTransform.TopLeft(80, 0, 260, GoHeight);
             Kit.Label(goBand.transform, "SUPPLY", 20, Color.white.WithAlpha(0.75f), TextAlignmentOptions.MidlineRight, Kit.Face.Title, Kit.Look.Plain, spacing: 24)
                 .rectTransform.TopRight(56, 0, 160, GoHeight);
@@ -348,7 +351,7 @@ namespace ChainKnights.Client.Menu
             busy = false;
             RefreshTabs();
             receipt.text = string.Join("\n", results.Select(r =>
-                $"{CardCatalog.Get(r.CardId).NameKo}  ·  {(r.IsNew ? L.T("supply.newCard") : L.F("supply.dup", r.Renown))}"));
+                $"{CardCatalog.Get(r.CardId).Name}  ·  {(r.IsNew ? L.T("supply.newCard") : L.F("supply.dup", r.Renown))}"));
             receipt.color = Kit.Text;
             RefreshWallet();
         }

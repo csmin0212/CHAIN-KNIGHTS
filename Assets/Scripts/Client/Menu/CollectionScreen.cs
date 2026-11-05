@@ -460,7 +460,7 @@ namespace ChainKnights.Client.Menu
         {
             const float y = 306, w = DetailWidth - 40;
             var t = detail;
-            Kit.Label(t, def.NameKo, 28, Kit.Text).rectTransform.TopLeft(20, y, w - 160, 40);
+            Kit.Fit(Kit.Label(t, def.Name, 28, Kit.Text), 18).rectTransform.TopLeft(20, y, w - 160, 40);
             string stars = owned != null ? $"{CardText.Stars(def.Rarity)}  <color=#9FE1F7>Lv {level} / {def.MaxLevel}</color>" : CardText.Stars(def.Rarity);
             Kit.Label(t, stars, 18, def.Rarity >= 4 ? Kit.Gold : Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain).rectTransform.TopLeft(20, y, w, 40);
             Kit.Hairline(t, 20, y + 44, w, 0.5f);

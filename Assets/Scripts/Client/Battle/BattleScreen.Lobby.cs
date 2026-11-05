@@ -572,7 +572,7 @@ namespace ChainKnights.Client.Battle
             if (cardId != 0 && CardCatalog.TryGet(cardId, out var card))
             {
                 profile.AddCard(cardId);
-                parts.Add(card.NameKo);
+                parts.Add(card.Name);
             }
             return parts.Count > 0 ? string.Join(" · ", parts) : L.T("town.toast.nothing");
         }
