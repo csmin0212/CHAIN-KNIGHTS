@@ -113,9 +113,9 @@ namespace ChainKnights.Core.Town
             {
                 case "clerk": return hero == Job.Mage ? "도장 찍는 손이 빠르다. 하루에 몇 번이나 찍을까." : "접수대 뒤 서류가 산처럼 쌓였는데, 손은 쉬지 않는다.";
                 case "harley": return hero == Job.Guardian ? "값표가 지워진 자리가 있다. 흥정하라는 뜻이다." : "앞치마 주머니가 두둑하다. 장사가 잘되나 보다.";
-                case "olga": return hero == Job.Priest ? "숄 끝이 닳았다. 오래 두른 것이다." : "지팡이를 짚고도 등이 꼿꼿하다.";
+                case "olga": return hero == Job.Priest ? "숄 끝이 닳았다. 오래 둘렀나 보다." : "지팡이를 짚고도 등이 꼿꼿하다.";
                 case "pip": return "나무칼 손잡이에 끈을 감아 놨다. 누가 해 준 걸까.";
-                case "born": return hero == Job.Warrior ? "창을 쥔 손에 굳은살. 쓸 줄 아는 사람이다." : "흉갑에 긁힌 자국이 많다. 전부 오래된 것이다.";
+                case "born": return hero == Job.Warrior ? "창을 쥔 손에 굳은살. 쓸 줄 아는 사람이다." : "흉갑에 긁힌 자국이 많다. 전부 오래된 거다.";
                 case "ines": return hero == Job.Mage ? "화살 깃이 셋 다 색이 다르다. 주운 걸 쓰는구나." : "활시위를 자꾸 만진다. 손이 심심한 사람.";
                 case "farmer": return hero == Job.Guardian ? "장화에 흙이 마르지 않았다. 매일 나가는 사람이다." : "밭을 자꾸 돌아본다.";
                 case "guard": return hero == Job.Warrior ? "창 잡은 손이 떨린다. 첫 임무구나." : "관문 쪽을 자꾸 본다.";
@@ -136,7 +136,8 @@ namespace ChainKnights.Core.Town
             // ───────── 마르그리트 (접수원) ─────────
             N("clerk.talk")
                 .Say("clerk", "오늘 할 일요?")
-                .Say("clerk", "게시판에 새 의뢰가 붙었어요. 접수대에서 보여 드릴게요.")
+                .Say("clerk", "게시판에 새 의뢰가 붙었어요.")
+                .Say("clerk", "접수대에서 보여 드릴게요.")
                 .Hero("응, 볼게.", (Job.Warrior, "바로 가지."), (Job.Guardian, "고맙습니다. 바로 보죠."), (Job.Mage, "또 구골이겠죠. 뭐, 금방 끝낼게요."), (Job.Priest, "네. 고마워요."));
             N("clerk-boss.offer")
                 .Say("clerk", "돌아오셨네요. 다친 데는요?")
@@ -148,7 +149,8 @@ namespace ChainKnights.Core.Town
                 .Pick("준비 좀 하고 올게요.", "clerk-boss.later");
             N("clerk-boss.accepted")
                 .Say("clerk", "접수할게요. 「기사 토벌」에 올려 두었어요.")
-                .Say("clerk", "3턴마다 전체 공격이 온대요. 방어 카드 한 장은 꼭요.")
+                .Say("clerk", "3턴마다 전체 공격이 온대요.")
+                .Say("clerk", "방어 카드 한 장은 꼭요.")
                 .Hero("알았어.", (Job.Warrior, "방어는 이사한테 맡기지."), (Job.Guardian, "방어는 제 몫입니다."), (Job.Mage, "전체 공격 정도야. 제가 있잖아요."), (Job.Priest, "회복은 제가 맡을게요."));
             N("clerk-boss.later")
                 .Say("clerk", "그러세요. 의뢰서는 안 도망가요.");
@@ -159,9 +161,11 @@ namespace ChainKnights.Core.Town
                 .Say("clerk", "……돌아오셨네요.", "smile")
                 .Say("clerk", "전부요?")
                 .Say("clerk", "기사 보어스 토벌, 접수 완료로 올릴게요.")
-                .Say("clerk", "길드장이 보수를 더 얹으라고 하셨어요. 받으세요.")
+                .Say("clerk", "길드장이 보수를 더 얹으라고 하셨어요.")
+                .Say("clerk", "받으세요.")
                 .Hero("…고마워.", (Job.Warrior, "다음엔 더 센 놈으로."), (Job.Guardian, "과분합니다. 길드장께 전해 주세요."), (Job.Mage, "당연한 결과죠. 제가 있었으니까."), (Job.Priest, "다들 무사해서 다행이에요."))
-                .Lines.Add(new DialogueLine { Speaker = "clerk", Text = "해안 쪽에서도 연락이 왔어요. 다음은 거기예요.", Expression = "smile" });
+                .Say("clerk", "해안 쪽에서도 연락이 왔어요.", "smile")
+                .Say("clerk", "다음은 거기예요.", "smile");
             nodes["clerk-boss.report"].Effect = "report:clerk-boss";
             N("clerk.after")
                 .Say("clerk", "해안 쪽 의뢰가 올라와 있어요.", "smile")
@@ -203,7 +207,8 @@ namespace ChainKnights.Core.Town
                 .Say("olga", "……그래, 잠을 못 잤다.", "smile")
                 .Say("olga", "성문 밖 소리가 밤마다 들려서.")
                 .Say("olga", "네가 그리 말해 주니 좀 낫구나.")
-                .Say("olga", "이거, 받아 두거라. 길드에서 쓰는 증표란다.")
+                .Say("olga", "이거, 받아 두거라.")
+                .Say("olga", "길드에서 쓰는 증표란다.")
                 .Say("olga", "옛날 것이지만 아직 통할 게야.");
             nodes["olga.comfort"].Effect = "flag:comfort:olga|token:1";
             N("olga.comfort.again")
@@ -246,7 +251,7 @@ namespace ChainKnights.Core.Town
                 .Say("born", "구골 녀석들이 길목까지 내려왔다니까.")
                 .Say("born", "가려면 둘 이상 데리고 가. 아니, 넷이면 더 좋고.")
                 .Say("born", "길목 정찰이나 한 번 돌아 줘.")
-                .Hero("정찰이라.", (Job.Warrior, "둘 이상? 넷이면 되겠네. 가자."), (Job.Guardian, "길목이라면 마을 사람들이 다니는 길이죠. 맡겠습니다."), (Job.Mage, "구골이 내려올 이유가 있을 텐데요. 위에서 뭔가 밀어낸 거 아니에요?"), (Job.Priest, "다친 분은 없죠? …다행이에요. 저희가 보고 올게요."))
+                .Hero("정찰이라.", (Job.Warrior, "둘 이상? 넷이면 되겠네. 가자."), (Job.Guardian, "길목이라면 마을 사람들이 다니는 길이죠. 맡겠습니다."), (Job.Mage, "구골이 괜히 내려왔겠어요? 위에서 뭔가 밀어낸 거죠."), (Job.Priest, "다친 분은 없죠? …저희가 보고 올게요."))
                 .Pick("맡을게.", "born-1.accepted", "accept:born-1")
                 .Pick("보수부터 얘기하자.", "born-1.pay")
                 .Pick("(이사를 본다) 네가 말해 봐.", "born-1.isa", null, Job.Warrior);
@@ -274,7 +279,7 @@ namespace ChainKnights.Core.Town
                 .Say("born", "돌아왔군.")
                 .Say("born", "…둘 다 멀쩡해? 셋? 넷? 흠.")
                 .Say("born", "길목이 조용해졌어. 약속한 거다, 받아.")
-                .Hero("고마워.", (Job.Warrior, "다음은?"), (Job.Guardian, "약속을 지키시는군요. 저도 지키겠습니다."), (Job.Mage, "구골이 왜 내려왔는지는 알아냈어요. 뒤에 뭐가 있어요. …저니까 알아낸 거죠."), (Job.Priest, "아저씨도 좀 쉬세요."))
+                .Hero("고마워.", (Job.Warrior, "다음은?"), (Job.Guardian, "약속을 지키시는군요. 저도 지키겠습니다."), (Job.Mage, "뒤에 뭐가 있어요. …저니까 알아낸 거죠."), (Job.Priest, "아저씨도 좀 쉬세요."))
                 .Say("born", "…본진이 있다.")
                 .Say("born", "소탕까지 해 줄 거면 다시 와.");
             nodes["born-1.report"].Effect = "report:born-1";
@@ -320,7 +325,7 @@ namespace ChainKnights.Core.Town
                 .Say("ines", "숲에 요정이 는다. 강화 재료를 떨구는 놈들.")
                 .Say("ines", "몇 마리 잡아 와라.")
                 .Say("ines", "내가 쓸 게 아니다. 네 카드에 쓸 거다.")
-                .Hero("요정 사냥이라.", (Job.Warrior, "요정? 그런 것도 때려?"), (Job.Guardian, "해를 끼치는 것이라면. 알겠습니다."), (Job.Mage, "요정이 느는 이유도 궁금한데요. 뭐, 가 보면 알겠죠. 제가."), (Job.Priest, "…다치게 하고 싶진 않은데요."))
+                .Hero("요정 사냥이라.", (Job.Warrior, "요정? 그런 것도 때려?"), (Job.Guardian, "해를 끼치는 것이라면. 알겠습니다."), (Job.Mage, "요정이 왜 느는지는 제가 가 보면 알겠죠."), (Job.Priest, "…다치게 하고 싶진 않은데요."))
                 .Pick("가지.", "ines-1.accepted", "accept:ines-1")
                 .Pick("나중에.", "ines-1.later");
             N("ines-1.accepted")
@@ -543,14 +548,14 @@ namespace ChainKnights.Core.Town
 
             // ───────── 엘리아스 (학자, 옛 성터) ─────────
             N("scholar.talk")
-                .Say("scholar", "아! 길드 분이시군요!", "smile")
+                .Say("scholar", "아, 길드 분이시군요!", "smile")
                 .Say("scholar", "여기, 옛 길드 터예요.")
                 .Say("scholar", "나침반 문양, 보이시죠?")
                 .Say("scholar", "마을 것보다 백 년은 앞서요!")
                 .Hero("백 년이요?", (Job.Warrior, "그래서 여기 뭐가 나와?"), (Job.Guardian, "길드의 뿌리군요. …잘 보고 가겠습니다."), (Job.Mage, "백 년? 더 돼요. 돌 결이 다르잖아요."), (Job.Priest, "여기서 누가 살았을까요…"));
             N("scholar.inquire")
                 .Say("scholar", "비문을 읽어 보신다고요?")
-                .Say("scholar", "저… 저기 기둥이요! 오른쪽!")
+                .Say("scholar", "저… 저기 기둥이요. 오른쪽!")
                 .Say("scholar", "글자가 반쯤 남았어요.")
                 .Hero("…북을 잃은 자.", (Job.Mage, "…「북을 잃은 자」. 나머지는 바위 밑이네요."))
                 .Say("scholar", "…바위 밑이요? 거기 상자가…", "smile");
@@ -579,7 +584,7 @@ namespace ChainKnights.Core.Town
             nodes["scholar-1.report"].Effect = "report:scholar-1";
             N("scholar.after")
                 .Say("scholar", "제단, 정말 있었어요.", "smile")
-                .Say("scholar", "…책이 되면 첫 장에 당신 이름을 쓸게요.");
+                .Say("scholar", "…책이 되면 첫 장에 길드 분 이름을 쓸게요.");
 
             // ───────── 브람 (사냥꾼, 언덕길) ─────────
             N("hunter.talk")
@@ -690,7 +695,7 @@ namespace ChainKnights.Core.Town
                 .Say("scholar", "기사… 아직이죠?")
                 .Say("scholar", "무리하지 마세요.");
             N("scholar-2.report")
-                .Say("scholar", "이기셨어요?!", "smile")
+                .Say("scholar", "기사를… 이기셨어요?", "smile")
                 .Say("scholar", "…제단 밑에서 이걸 찾았어요.")
                 .Say("scholar", "길드 거예요. 받으세요.")
                 .Hero("고마워요.", (Job.Warrior, "기사치곤 약하던데."), (Job.Guardian, "제단은 이제 조용할 겁니다."), (Job.Mage, "기록에 꼭 쓰세요. 제 이름 크게."), (Job.Priest, "이제 올라가셔도 돼요."));
@@ -811,7 +816,7 @@ namespace ChainKnights.Core.Town
                 .SayTo("pip", "형… 아니 누나!", (Job.Warrior, "형!"), (Job.Guardian, "기사님!"), (Job.Mage, "누나!"), (Job.Priest, "누나!"))
                 .Say("pip", "기사 이겼다며? 진짜?")
                 .Say("pip", "나도 커서 길드 갈래!", "smile")
-                .Hero("그래. 열심히 해.", (Job.Warrior, "검부터 제대로 잡아."), (Job.Guardian, "길드는 도리를 지키는 곳이다. 잘 생각해 보거라."), (Job.Mage, "너도? 음… 나만큼은 어렵겠지만."), (Job.Priest, "응. 그때까지 다치지 말고."));
+                .Hero("그래. 열심히 해.", (Job.Warrior, "검부터 제대로 잡아."), (Job.Guardian, "길드는 도리를 지키는 곳이다. 잘 생각해 보고."), (Job.Mage, "너도? 음… 나만큼은 어렵겠지만."), (Job.Priest, "응. 그때까지 다치지 말고."));
             nodes["pip.if.q:clerk-boss:done"].Effect = "flag:seen:q:clerk-boss:done:pip";
             N("harley.if.q:born-2:done")
                 .Say("harley", "본진까지 쓸었다며?")

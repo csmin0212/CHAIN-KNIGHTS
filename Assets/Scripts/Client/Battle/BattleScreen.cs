@@ -553,7 +553,7 @@ namespace ChainKnights.Client.Battle
 
         private void ApplyBackground(string path = null)
         {
-            path = path ?? CurrentQuest.Background;
+            path = path ?? QuestArt.BackdropPath(CurrentQuest);
             if (Art.TryApply(background, path, Color.white))
             {
                 background.preserveAspect = false;
@@ -607,7 +607,7 @@ namespace ChainKnights.Client.Battle
             nextTransition = ScreenTransition.Kind.Slash;
             nextCard = new ScreenTransition.Card
             {
-                Art = QuestArt.Get(q) ?? Art.Get(q.Background),
+                Art = QuestArt.Get(q) ?? QuestArt.Backdrop(q),
                 Kicker = L.F("transition.kicker", L.T("result.kind." + q.Kind.ToString().ToLowerInvariant())),
                 Title = q.Name,
                 Detail = q.Description,
@@ -968,7 +968,7 @@ namespace ChainKnights.Client.Battle
         {
             var piece = PieceWidget.Build(enemyArea, name, color, art, artTint, w, h, () => OnPieceClicked(enemyIndex, partIndex), flip, side, tokensAt, element);
             if (partIndex < 0)
-                piece.DestroyedText = "쓰러짐";
+                piece.DestroyedText = L.T("widget.down");
             // 위젯 바닥에서 그림 중심까지 h/2, 위젯 높이는 h+70이라 그림 중심은 위젯 중심보다 35 아래에 있다.
             piece.Root.At(0.5f, 0.5f, center.x, center.y + 35, w, h + 70);
             pieces[(enemyIndex, partIndex)] = piece;

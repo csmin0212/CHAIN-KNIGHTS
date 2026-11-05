@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Text;
 
 namespace ChainKnights.Core.Profile
 {
@@ -97,14 +98,14 @@ namespace ChainKnights.Core.Profile
         {
             var owned = profile.Find(cardId);
             if (owned == null)
-                return "가지지 않은 카드입니다";
+                return L.T("upgrade.notOwned");
             var card = CardCatalog.Get(cardId);
             if (owned.Level >= card.MaxLevel)
-                return "최대 레벨입니다";
+                return L.T("upgrade.max");
             if (profile.Materials < MaterialCost(card, owned.Level))
-                return "강화 재료가 모자랍니다";
+                return L.T("upgrade.needMat");
             if (profile.Gold < GoldCost(owned.Level))
-                return "골드가 모자랍니다";
+                return L.T("upgrade.needGold");
             return null;
         }
 

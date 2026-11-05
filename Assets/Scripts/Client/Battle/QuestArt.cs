@@ -26,6 +26,17 @@ namespace ChainKnights.Client.Battle
             }
         }
 
+        /// <summary>전투 중 뒤 그림. 의뢰 배경이 아직 없으면 BackgroundFallback을, 그것도 없으면 null.</summary>
+        public static string BackdropPath(QuestDef quest)
+        {
+            if (quest == null) return null;
+            if (Art.Get(quest.Background) != null) return quest.Background;
+            if (quest.BackgroundFallback != null && Art.Get(quest.BackgroundFallback) != null) return quest.BackgroundFallback;
+            return quest.Background;
+        }
+
+        public static Sprite Backdrop(QuestDef quest) => quest == null ? null : (Art.Get(quest.Background) ?? (quest.BackgroundFallback != null ? Art.Get(quest.BackgroundFallback) : null));
+
         public static Sprite Get(QuestDef quest)
         {
             if (quest == null)

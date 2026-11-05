@@ -37,6 +37,7 @@ namespace ChainKnights.Core.Battle
         public string NameKey;
         public string Name => L.T(NameKey);
         public string Background;
+        public string BackgroundFallback;
         public IReadOnlyList<QuestDef> Quests;
     }
 
@@ -52,6 +53,8 @@ namespace ChainKnights.Core.Battle
         public string Name => NameFn();
         public string Description => DescriptionFn();
         public string Background;
+        /// <summary>Background 그림이 아직 없을 때 빌려 쓰는 그림. 에셋 목록 A-2의 "지금은" 칸.</summary>
+        public string BackgroundFallback;
         public string Music;
         /// <summary>랭크 키 (rank.bronze / silver / gold). 도장에 쓴다.</summary>
         public string RankKey;
@@ -81,11 +84,11 @@ namespace ChainKnights.Core.Battle
         {
             var regions = new List<Region>
             {
-                MakeRegion("start", "Backgrounds/bg_field_start", Element.Fire, Element.Wind,
+                MakeRegion("start", "Backgrounds/bg_field_start", null, Element.Fire, Element.Wind,
                     hpBase: 2000, powerBase: 300, boss: ("bors", 25, Element.Fire, 10000, 600)),
-                MakeRegion("coast", "Backgrounds/bg_field_forest", Element.Ice, Element.Light,
+                MakeRegion("coast", "Backgrounds/bg_field_coast", "Backgrounds/bg_field_forest", Element.Ice, Element.Light,
                     hpBase: 3000, powerBase: 400, boss: ("nadezhda", 67, Element.Ice, 12500, 750)),
-                MakeRegion("peak", "Backgrounds/bg_field_ruins", Element.Wind, Element.Dark,
+                MakeRegion("peak", "Backgrounds/bg_field_ruins", null, Element.Wind, Element.Dark,
                     hpBase: 4000, powerBase: 500, boss: ("lamorak", 101, Element.Wind, 15000, 900)),
             };
             // 지역은 앞 지역의 보스를 깨야 열린다.
@@ -126,7 +129,7 @@ namespace ChainKnights.Core.Battle
             {
                 Id = "spar-" + npcKey, Kind = QuestKind.Spar, NameFn = () => L.F("quest.spar", L.T("town.npc." + npcKey)), RankKey = "rank.bronze",
                 DescriptionFn = () => L.T("quest.sparDesc"),
-                Background = "Backgrounds/bg_field_start", Music = "bgm_battle",
+                Background = "Backgrounds/bg_spar_gate", BackgroundFallback = "Backgrounds/bg_field_start", Music = "bgm_battle",
                 Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Sparring(L.T("town.npc." + npcKey), element, hp, power) } },
                 Reward = new QuestReward { Gold = 200, Materials = 1, Renown = 5 },
             };
@@ -146,7 +149,7 @@ namespace ChainKnights.Core.Battle
             return Regions.SelectMany(r => r.Quests).FirstOrDefault(q => IsUnlocked(q, cleared) && !cleared.Contains(q.Id));
         }
 
-        private static Region MakeRegion(string id, string background, Element a, Element b, int hpBase, int powerBase,
+        private static Region MakeRegion(string id, string background, string fallback, Element a, Element b, int hpBase, int powerBase,
             (string key, int cardId, Element element, int hp, int power) boss)
         {
             var quests = new List<QuestDef>();
@@ -159,7 +162,7 @@ namespace ChainKnights.Core.Battle
             {
                 Id = Id(1), Kind = QuestKind.Normal, RegionId = id, NameFn = () => L.F("quest.scout", Name()), RankKey = "rank.bronze",
                 DescriptionFn = () => L.F("quest.scoutDesc", ElementName(a), ElementName(b)),
-                Background = background, Music = "bgm_battle",
+                Background = background, BackgroundFallback = fallback, Music = "bgm_battle",
                 Waves = () => new[]
                 {
                     (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase) },
@@ -171,7 +174,7 @@ namespace ChainKnights.Core.Battle
             {
                 Id = Id(2), Kind = QuestKind.Normal, RegionId = id, NameFn = () => L.F("quest.sweep", Name()), RankKey = "rank.bronze",
                 DescriptionFn = () => L.T("quest.sweepDesc"),
-                Background = background, Music = "bgm_battle", Requires = Id(1),
+                Background = background, BackgroundFallback = fallback, Music = "bgm_battle", Requires = Id(1),
                 Waves = () => new[]
                 {
                     (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(b, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase) },
@@ -184,7 +187,7 @@ namespace ChainKnights.Core.Battle
             {
                 Id = Id(3), Kind = QuestKind.Normal, RegionId = id, NameFn = () => L.F("quest.boss", Name(), BossName()), RankKey = "rank.silver", IsBoss = true,
                 DescriptionFn = () => L.F("quest.bossDesc", BossName(), L.T(bossAll)),
-                Background = background, Music = "bgm_boss", Requires = Id(2),
+                Background = background, BackgroundFallback = fallback, Music = "bgm_boss", Requires = Id(2),
                 Waves = () => new[]
                 {
                     (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase) },
@@ -192,7 +195,7 @@ namespace ChainKnights.Core.Battle
                 },
                 Reward = new QuestReward { Gold = 1500, Materials = 5, Tokens = 3, Renown = 100, DropCardId = boss.cardId },
             });
-            return new Region { Id = id, NameKey = "region." + id, Background = background, Quests = quests };
+            return new Region { Id = id, NameKey = "region." + id, Background = background, BackgroundFallback = fallback, Quests = quests };
         }
 
         private static QuestDef Dungeon(string id, int tier, string requires, int scale, Element element, bool materials)
@@ -207,7 +210,7 @@ namespace ChainKnights.Core.Battle
             {
                 Id = $"dungeon-{id}-{tier}", Kind = QuestKind.Dungeon, NameFn = () => L.F("quest.dungeonName", L.T(nameKey), L.T(tierKey)), RankKey = tier >= 3 ? "rank.silver" : "rank.bronze", Requires = requires,
                 DescriptionFn = () => L.T(materials ? "quest.expDesc" : "quest.goldDesc") + L.F("quest.dungeonTail", hp),
-                Background = "Backgrounds/bg_field_forest", Music = "bgm_battle",
+                Background = materials ? "Backgrounds/bg_dungeon_fairy_wood" : "Backgrounds/bg_dungeon_gold_hollow", BackgroundFallback = "Backgrounds/bg_field_forest", Music = "bgm_battle",
                 Waves = () => new[] { (IReadOnlyList<EnemySetup>)Enumerable.Range(0, count).Select(_ => Encounters.Fairy(L.T(enemyKey), element, hp, power)).ToList() },
                 Reward = materials ? new QuestReward { Materials = 4 * scale + 2, Renown = 10 * tier } : new QuestReward { Gold = 800 * scale + 400, Renown = 10 * tier },
             };

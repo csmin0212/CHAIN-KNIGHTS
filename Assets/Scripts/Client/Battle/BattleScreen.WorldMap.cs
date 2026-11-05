@@ -55,6 +55,17 @@ namespace ChainKnights.Client.Battle
             var hint = Kit.Label(panel.transform, L.T("lobby.map.hint"), 18, Kit.Dim, TextAlignmentOptions.MidlineRight);
             hint.rectTransform.TopLeft(w - 460, 34, 420, 32);
 
+            // 그림 지도 (UI/world_map.png, 1200×580). 파일만 넣으면 선·상자 밑에 깔린다. 없으면 지금처럼 선과 상자만.
+            var mapArt = Art.Get("UI/world_map");
+            if (mapArt != null)
+            {
+                var art = Ui.Rect(panel.transform, "MapArt").gameObject.AddComponent<Image>();
+                art.sprite = mapArt;
+                art.color = Color.white.WithAlpha(0.92f);
+                art.raycastTarget = false;
+                art.rectTransform.TopLeft(0, 100, 1200, 580);
+            }
+
             // 선 (출구). 양쪽 다 상자가 있을 때만
             var drawn = new HashSet<string>();
             foreach (var map in TownData.Maps)

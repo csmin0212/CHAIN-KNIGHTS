@@ -300,7 +300,7 @@ namespace ChainKnights.Client.Battle
             bool allReady = roster.Where(r => r != null && !r.IsAi).All(r => r.Ready);
             string hostName = roster[0] != null ? roster[0].Name : "…";
 
-            Kit.Blurred(layer, QuestArt.Get(view.Quest) ?? Art.Get(view.Quest.Background) ?? Art.Get("Backgrounds/bg_guild_desk"), 0.45f);
+            Kit.Blurred(layer, QuestArt.Get(view.Quest) ?? QuestArt.Backdrop(view.Quest) ?? Art.Get("Backgrounds/bg_guild_desk"), 0.45f);
             Kit.FadeUp(layer, "Shade", Kit.Night, (0, 0.35f), (0.7f, 0.1f), (1, 0.55f)).rectTransform.Fill();
             Kit.TitleBlock(layer, L.T("plaza.title"),
                 allReady && humans == BattleRules.MaxArthurs ? L.F("plaza.roomSubAll", humans) : L.F("plaza.roomSub", humans, BattleRules.MaxArthurs - humans));
