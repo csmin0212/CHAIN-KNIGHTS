@@ -107,12 +107,12 @@ namespace ChainKnights.Client.Battle
                 if (lobbyActive)
                 {
                     // 끊김은 한 번만 알린다. 10초마다 조용히 다시 붙고, 붙으면 그때 알린다
-                    if (!plazaLostTold)
+                    if (!plazaLostTold && !festival)
                         AddLobbyChat(L.F("lobby.sysLost", ChatSafe(reason)));
                     plazaLostTold = true;
                     RefreshLobbyPlayers();
                 }
-                if (wasOnline)
+                if (wasOnline && !festival)
                     Toast(L.T("lobby.lost"));
                 return;
             }

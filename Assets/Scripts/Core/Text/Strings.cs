@@ -65,6 +65,7 @@ namespace ChainKnights.Core.Text
             ["title.continue"] = "이어서 · {0} ({1}) · 깬 의뢰 {2} / {3} · 명성 {4:N0}",
             // 이름 입력
             ["festival.start"] = "체험 시작", ["festival.title"] = "체험판 · 첫 의뢰 한 판 · 10분", ["festival.restart"] = "처음부터", ["festival.onlyFirst"] = "체험은 첫 의뢰부터예요",
+            ["festival.idleWarn"] = "아무 키나 누르면 계속 · {0}초", ["festival.townHint"] = "성문 밖 보른에게 보고 · M 세계 지도", ["festival.pipHint"] = "보른 아저씨가 성문 밖에서 기다려!",
             ["name.default"] = "모험가", ["name.clerk"] = "마르그리트 · 길드 접수원", ["name.ask"] = "길드에 처음 오셨네요. 등록증에 적을 이름을 알려 주세요.",
             ["name.card"] = "모험가 등록증", ["name.label"] = "이름", ["name.rule"] = "2~8글자 · 비우면 「모험가」", ["name.tooShort"] = "이름은 2글자 이상이어야 해요.",
             // 설정

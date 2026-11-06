@@ -158,6 +158,11 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSecondsRealtime(0.8f);
                 Shot("f7_town_menu");
                 yield return null;
+                // 5분 무입력 복귀 15초 전 띠 (실제로 기다리지 않고 띄워만 본다)
+                screen.ShowIdleWarn(12);
+                yield return new WaitForSecondsRealtime(0.4f);
+                Shot("f8_idle_warn");
+                yield return null;
                 Application.Quit();
             }
 

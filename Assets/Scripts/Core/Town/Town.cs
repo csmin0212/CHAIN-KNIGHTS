@@ -137,15 +137,15 @@ namespace ChainKnights.Core.Town
             return null;
         }
 
-        /// <summary>머리 위 표식: "!" 의뢰 줄/받을 것 있음, "?" 대표 고유 행동 가능, "…" 잡담뿐.</summary>
+        /// <summary>머리 위 표식: "!" 의뢰 줄/받을 것 있음, "?" 대표 고유 행동 가능, "~" 아직 안 들은 반응이 있음, "…" 잡담뿐.</summary>
         public static string Marker(PlayerProfile p, TownNpc npc, Job hero)
         {
             var q = CurrentQuest(p, npc.Key);
             if (q != null && (!Accepted(p, q) || Cleared(p, q)))
                 return "!";
-            // 아직 안 들은 반응(「{npc}.if.{표식}」)이 있으면 말을 걸어 볼 만하다
+            // 아직 안 들은 반응(「{npc}.if.{표식}」)이 있으면 말을 걸어 볼 만하다 (의뢰 「!」와는 다른 표식)
             if (TownScript.PendingReaction(npc, p) != null)
-                return "!";
+                return "~";
             if (npc.Actions.Any(a => a.Kind == TownActionKind.Hero && a.Hero == hero))
                 return "?";
             return "…";

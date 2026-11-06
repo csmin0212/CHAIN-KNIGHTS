@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
@@ -8,6 +9,7 @@ using ChainKnights.Core.Text;
 using ChainKnights.Core.Town;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace ChainKnights.Client.Battle
 {
@@ -19,7 +21,11 @@ namespace ChainKnights.Client.Battle
     /// </summary>
     public sealed partial class BattleScreen
     {
-        private const float FestivalIdleSeconds = 180f;
+        private const float FestivalIdleSeconds = 300f;
+        /// <summary>돌아가기 이만큼 전부터 「아무 키나 누르면 계속」 띠를 띄운다.</summary>
+        private const float FestivalWarnSeconds = 15f;
+        private RectTransform idleWarn;
+        private Text idleWarnText;
         private bool festival;
         private bool atTitle;
         private float lastInputAt;
@@ -92,6 +98,22 @@ namespace ChainKnights.Client.Battle
             lobbyPos = new Vector2(1920, 690);
             lobbyFacing = 0;
             ShowLobby();
+            // 올가 인트로를 건너뛰고 들어오므로 할 일을 알려 준다: 토스트 한 줄 + 핍이 한마디
+            Toast(L.T("festival.townHint"));
+            StartCoroutine(FestivalTownGreeting());
+        }
+
+        private IEnumerator FestivalTownGreeting()
+        {
+            yield return new WaitForSeconds(1.2f);
+            if (!lobbyActive || dialogue != null)
+                yield break;
+            var pip = lobbyActors.FirstOrDefault(a => a.Npc != null && a.Npc.Key == "pip");
+            if (pip != null)
+            {
+                pip.Facing = lobbyMe != null && lobbyMe.Pos.x < pip.Pos.x ? 1 : 2;
+                LobbySay(pip, L.T("festival.pipHint"), 6f);
+            }
         }
 
         /// <summary>협동 시연 노트북: -coophost면 방을 열고, -coopjoin이면 참가 화면(최근 방 목록)으로.</summary>
@@ -126,15 +148,57 @@ namespace ChainKnights.Client.Battle
             ShowTitle();
         }
 
-        /// <summary>입력이 3분 없으면 타이틀로 (타이틀에서는 세지 않는다).</summary>
+        /// <summary>입력이 5분 없으면 타이틀로 (타이틀에서는 세지 않는다). 마지막 15초는 화면 위에 남은 초를 띄운다.</summary>
         private void TickFestivalIdle()
         {
             if (!festival || atTitle)
+            {
+                HideIdleWarn();
                 return;
+            }
             if (AnyInput())
+            {
                 lastInputAt = Time.unscaledTime;
-            else if (Time.unscaledTime - lastInputAt > FestivalIdleSeconds)
+                HideIdleWarn();
+                return;
+            }
+            float left = FestivalIdleSeconds - (Time.unscaledTime - lastInputAt);
+            if (left <= 0)
+            {
+                HideIdleWarn();
                 FestivalRestart();
+                return;
+            }
+            if (left <= FestivalWarnSeconds)
+                ShowIdleWarn(Mathf.CeilToInt(left));
+        }
+
+        /// <summary>화면 위 가운데 띠: 「아무 키나 누르면 계속 · 12초」. 어떤 화면 위에서도 보이게 overlayLayer 맨 위.</summary>
+        private void ShowIdleWarn(int seconds)
+        {
+            if (idleWarn == null)
+            {
+                idleWarn = Ui.Rect(overlayLayer, "IdleWarn");
+                idleWarn.At(0.5f, 1, 0, -46, 620, 52);
+                var plate = Ui.Plate(idleWarn, "Bg", 0.94f, 10, Ui.Ink, Ui.GoldDark);
+                plate.rectTransform.Fill();
+                plate.raycastTarget = false;
+                plate.AddShadow(0.6f, 6);
+                idleWarnText = Ui.Label(idleWarn, "", Ui.H3, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+                idleWarnText.rectTransform.Fill();
+                idleWarnText.raycastTarget = false;
+                StartCoroutine(Pop(idleWarn));
+            }
+            idleWarn.SetAsLastSibling();
+            idleWarnText.text = L.F("festival.idleWarn", seconds);
+        }
+
+        private void HideIdleWarn()
+        {
+            if (idleWarn != null)
+                Destroy(idleWarn.gameObject);
+            idleWarn = null;
+            idleWarnText = null;
         }
 
         private static bool AnyInput()

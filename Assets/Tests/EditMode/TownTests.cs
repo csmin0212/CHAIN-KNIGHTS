@@ -207,7 +207,7 @@ namespace ChainKnights.Tests
             Assert.IsNull(TownScript.PendingReaction(olga, p), "the story waits for the eggs:story flag the client sets");
             TownProgress.Set(p, "eggs:story");
             Assert.AreEqual("olga.if.eggs:story", TownScript.PendingReaction(olga, p));
-            Assert.AreEqual("!", TownProgress.Marker(p, olga, Job.Warrior), "a pending reaction shows as a quest mark");
+            Assert.AreEqual("~", TownProgress.Marker(p, olga, Job.Warrior), "a pending reaction gets its own mark, not the quest one");
             Assert.AreEqual("olga.if.eggs:story", TownScript.StartFor(olga, p, Job.Warrior));
             TownProgress.Set(p, "seen:eggs:story:olga");
             Assert.IsNull(TownScript.PendingReaction(olga, p));

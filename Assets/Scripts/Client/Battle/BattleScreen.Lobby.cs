@@ -404,7 +404,7 @@ namespace ChainKnights.Client.Battle
             });
         }
 
-        /// <summary>머리 위 표식: ! 의뢰, ? 대표 고유 행동, … 잡담. 진행이 바뀔 때마다.</summary>
+        /// <summary>머리 위 표식: ! 의뢰, ? 대표 고유 행동, ~ 새로 할 말(금빛 말풍선), … 잡담. 진행이 바뀔 때마다.</summary>
         private void RefreshTownMarkers()
         {
             foreach (var actor in lobbyActors)
@@ -412,12 +412,15 @@ namespace ChainKnights.Client.Battle
                 {
                     string mark = TownProgress.Marker(profile, actor.Npc, myJob);
                     string key = mark == "!" ? "quest" : mark == "?" ? "talk" : "chat";
+                    bool fresh = mark == "~";
                     var sprite = string.IsNullOrEmpty(mark) ? null : Art.Get("Icons/mark_" + key);
                     actor.Marker.text = sprite == null ? mark : "";
                     if (actor.MarkerIcon != null)
                     {
                         actor.MarkerIcon.sprite = sprite;
                         actor.MarkerIcon.gameObject.SetActive(sprite != null);
+                        actor.MarkerIcon.color = fresh ? Ui.GoldHi : Color.white;
+                        actor.MarkerIcon.rectTransform.localScale = Vector3.one * (fresh ? 1.25f : 1f);
                     }
                 }
         }
@@ -1331,7 +1334,7 @@ namespace ChainKnights.Client.Battle
                 ? $"<color=#7CCF95>●</color> {L.F("lobby.online", plaza.Address, plazaPeers.Count + 1)}"
                 : plaza != null && plaza.State == PlazaLink.LinkState.Connecting
                     ? $"<color=#E0B64A>●</color> {L.F("lobby.connecting", plaza.Address)}"
-                    : $"<color=#9A9AA6>●</color> {(plazaLastError != null ? L.F("lobby.offlineWhy", plazaLastError) : L.T("lobby.offline"))}";
+                    : $"<color=#9A9AA6>●</color> {(plazaLastError != null && !festival ? L.F("lobby.offlineWhy", plazaLastError) : L.T("lobby.offline"))}";
         }
 
         private void SubmitLobbyChat(string text)

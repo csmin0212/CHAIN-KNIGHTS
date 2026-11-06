@@ -189,7 +189,8 @@ namespace ChainKnights.Client.Battle
         {
             if (coop != null)
                 return;
-            var client = CoopClient.Host(Coop.DefaultPort, CurrentQuest.Id, GameSettings.PlanSeconds,
+            // 체험 모드 협동은 처음 하는 둘이라 턴 시간을 넉넉히 (설정이 더 길면 그것)
+            var client = CoopClient.Host(Coop.DefaultPort, CurrentQuest.Id, festival ? Math.Max(40, GameSettings.PlanSeconds) : GameSettings.PlanSeconds,
                 job => DeckRules.Validate(profile, profile.DeckFor(job)) == null ? profile.BattleDeck(job) : StarterDecks.For(job),
                 job => CardText.JobName(job), out string error);
             if (client == null)
