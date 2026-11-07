@@ -612,6 +612,8 @@ namespace ChainKnights.Client.Battle
                 Enemies = waves[0],
                 NextWaves = waves.Skip(1).ToList(),
                 Random = new SeededBattleRandom(Environment.TickCount),
+                // 첫 전투 안내: 1턴에 동료 신호와 같은 속성이 내 손에도 있어 체인이 반드시 한 번 보인다
+                OpeningChain = (festival || !GameSettings.TutorialDone) && q.Id == "start-1",
             });
         }
 
@@ -877,7 +879,9 @@ namespace ChainKnights.Client.Battle
                     name += " " + (char)('A' + enemies.Take(i).Count(e => e.Name == enemy.Name));
                 var color = Color.Lerp(Ui.ElementColor(enemy.Element), Ui.Ink, 0.3f);
                 var tint = Color.Lerp(Color.white, Ui.ElementColor(enemy.Element), 0.45f);
-                AddPiece(i, -1, name, color, "Enemies/enemy_golem", tint, new Vector2((i - (enemies.Count - 1) / 2f) * 320, -55), 240, 240, element: enemy.Element);
+                // 요정처럼 제 그림이 있는 적은 그 그림을 제 색으로, 구골은 속성 색을 입힌다
+                string art = enemy.Art ?? "Enemies/enemy_golem";
+                AddPiece(i, -1, name, color, art, enemy.Art != null ? Color.white : tint, new Vector2((i - (enemies.Count - 1) / 2f) * 320, -55), 240, 240, element: enemy.Element);
             }
             BuildBossBar();
         }
@@ -1234,6 +1238,17 @@ namespace ChainKnights.Client.Battle
             StartCoroutine(FadeGroup(actionsGroup, 1, 0.25f));
             handGroup.interactable = controlsGroup.interactable = true;
             StartCoroutine(Banner(L.F("battle.turnBanner", session.Turn), Kit.Gold, 0.45f, L.F("battle.costSub", session.Cost), small: true));
+            // 첫 전투 안내(개막 체인): 손패·동료 칸이 다 선 뒤, 그 속성을 쥔 동료가 바로 체인 신호를 보낸다 (안내 1f가 가리킬 수 있게)
+            if (coop == null && session.Turn == 1 && session.OpeningChainElement.HasValue)
+            {
+                int ally = Enumerable.Range(0, session.Arthurs.Count).FirstOrDefault(i => i != Me && session.Arthurs[i].IsAlive
+                    && session.Arthurs[i].Hand.Any(c => c.Card.Element == session.OpeningChainElement.Value));
+                if (ally != Me)
+                {
+                    aiSignalAt[ally] = -1;
+                    Signal(ally, SignalKind.Chain, session.OpeningChainElement.Value);
+                }
+            }
             TutorialOnTurn(session.Turn);
         }
 
@@ -1440,6 +1455,9 @@ namespace ChainKnights.Client.Battle
             var flying = handArea.GetComponentsInChildren<HoverLift>().Where(l => l.KeepOnTop).ToList();
             foreach (var lift in flying)
             {
+                // 공개가 빨리 끝나 손패를 다시 짓는 사이에 카드가 이미 사라졌을 수 있다 (한 장씩 0.05초 간격으로 보내므로)
+                if (lift == null)
+                    continue;
                 lift.enabled = false;
                 var rect = (RectTransform)lift.transform;
                 var start = rect.anchoredPosition;
@@ -1447,7 +1465,7 @@ namespace ChainKnights.Client.Battle
                 StartCoroutine(Tween(0.32f, t =>
                 {
                     // 공개가 빨리 끝나 손패를 다시 짓는 사이에 카드가 사라졌을 수 있다
-                    if (rect == null)
+                    if (rect == null || group == null)
                         return;
                     rect.anchoredPosition = start + new Vector2(0, 260 * t);
                     rect.localScale = Vector3.one * Mathf.Lerp(1f, 0.55f, t);

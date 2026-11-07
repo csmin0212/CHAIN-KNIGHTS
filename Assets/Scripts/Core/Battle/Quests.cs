@@ -166,7 +166,10 @@ namespace ChainKnights.Core.Battle
                 Waves = () => new[]
                 {
                     (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase) },
-                    new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase), Encounters.Golem(a, hpBase, powerBase) },
+                    // 첫 지역(첫 전투)은 2웨이브에 요정 하나: 세 번째 속성과 마법 공격이 한 번 보인다
+                    id == "start"
+                        ? new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Fairy(L.T("enemy.chiari"), Element.Light, hpBase * 3 / 4, powerBase / 2), Encounters.Golem(b, hpBase, powerBase) }
+                        : new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase), Encounters.Golem(a, hpBase, powerBase) },
                 },
                 Reward = new QuestReward { Gold = 300 + hpBase / 10, Materials = 2, Renown = 20 },
             });
@@ -211,7 +214,7 @@ namespace ChainKnights.Core.Battle
                 Id = $"dungeon-{id}-{tier}", Kind = QuestKind.Dungeon, NameFn = () => L.F("quest.dungeonName", L.T(nameKey), L.T(tierKey)), RankKey = tier >= 3 ? "rank.silver" : "rank.bronze", Requires = requires,
                 DescriptionFn = () => L.T(materials ? "quest.expDesc" : "quest.goldDesc") + L.F("quest.dungeonTail", hp),
                 Background = materials ? "Backgrounds/bg_dungeon_fairy_wood" : "Backgrounds/bg_dungeon_gold_hollow", BackgroundFallback = "Backgrounds/bg_field_forest", Music = "bgm_battle",
-                Waves = () => new[] { (IReadOnlyList<EnemySetup>)Enumerable.Range(0, count).Select(_ => Encounters.Fairy(L.T(enemyKey), element, hp, power)).ToList() },
+                Waves = () => new[] { (IReadOnlyList<EnemySetup>)Enumerable.Range(0, count).Select(_ => Encounters.Fairy(L.T(enemyKey), element, hp, power, materials ? "Enemies/enemy_chiari_fairy" : "Enemies/enemy_gold_fairy")).ToList() },
                 Reward = materials ? new QuestReward { Materials = 4 * scale + 2, Renown = 10 * tier } : new QuestReward { Gold = 800 * scale + 400, Renown = 10 * tier },
             };
         }

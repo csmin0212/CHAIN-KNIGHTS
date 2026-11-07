@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ChainKnights.Core.Cards;
 
@@ -46,6 +47,23 @@ namespace ChainKnights.Core.Battle
         }
 
         public CardInstance FindInHand(int instanceId) => hand.Find(c => c.InstanceId == instanceId);
+
+        /// <summary>뽑을 더미에서 조건에 맞는 첫 카드를 손패로 끌어오고, 손패의 마지막 카드(조건에 안 맞는 것)를 더미 맨 아래로 돌린다. 못 찾으면 false.</summary>
+        internal bool SwapIn(Func<CardInstance, bool> match)
+        {
+            int at = drawPile.FindIndex(c => match(c));
+            if (at < 0 || hand.Count == 0)
+                return false;
+            int give = hand.FindLastIndex(c => !match(c));
+            if (give < 0)
+                return false;
+            var card = drawPile[at];
+            drawPile.RemoveAt(at);
+            drawPile.Add(hand[give]);
+            hand.RemoveAt(give);
+            hand.Add(card);
+            return true;
+        }
 
         internal void Draw(int count, IBattleRandom random)
         {

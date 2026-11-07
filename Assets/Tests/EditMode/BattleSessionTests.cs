@@ -82,6 +82,32 @@ namespace ChainKnights.Core.Tests
             });
         }
 
+        [Test]
+        public void OpeningChain_PutsASharedElementInMyHandAndAnAllysHand_AndTheAiLeadsWithIt()
+        {
+            var jobs = new[] { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                var battle = new BattleSession(new BattleSetup
+                {
+                    Arthurs = jobs.Select((job, i) => new ArthurSetup { Name = job.ToString(), Job = job, MaxHp = 6000, PhysicalDefense = 100, MagicDefense = 100, Deck = StarterDecks.For(job) }).ToList(),
+                    Enemies = new[] { Encounters.Golem(Element.Fire), Encounters.Golem(Element.Wind) },
+                    Random = new SeededBattleRandom(seed),
+                    OpeningChain = true,
+                });
+                battle.StartTurn();
+                Assert.IsTrue(battle.OpeningChainElement.HasValue, "seed " + seed);
+                var element = battle.OpeningChainElement.Value;
+                Assert.IsTrue(battle.Arthurs[0].Hand.Any(c => c.Card.Element == element), "my hand, seed " + seed);
+                Assert.IsTrue(battle.Arthurs.Skip(1).Any(a => a.Hand.Any(c => c.Card.Element == element)), "an ally's hand, seed " + seed);
+                Assert.AreEqual(BattleRules.HandSize, battle.Arthurs[1].Hand.Count, "hand size after swap");
+                // 그 속성을 쥔 동료의 AI는 1턴에 그 카드를 낸다
+                bool someAllyLeads = battle.Arthurs.Skip(1).Any(ally =>
+                    BattleAI.ChoosePlays(battle, ally.Index).Any(p => ally.FindInHand(p.InstanceId).Card.Element == element));
+                Assert.IsTrue(someAllyLeads, "an ai ally leads with the chain element, seed " + seed);
+            }
+        }
+
         private static int InHand(BattleSession battle, int arthurIndex, int cardId)
         {
             return battle.Arthurs[arthurIndex].Hand.First(c => c.Card.Id == cardId).InstanceId;

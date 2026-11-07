@@ -28,9 +28,20 @@ namespace ChainKnights.Core.Battle
 
             var plays = new List<CardPlay>();
             int budget = session.Cost;
+            // 첫 전투 안내: 1턴엔 개막 체인 속성 카드를 먼저 낸다 (신호와 같은 속성이 실제로 나와야 체인이 보인다)
+            var lead = session.Turn == 1 && session.OpeningChainElement.HasValue
+                ? arthur.Hand.FirstOrDefault(c => c.Card.Element == session.OpeningChainElement.Value && c.Card.Cost <= budget)
+                : null;
+            if (lead != null)
+            {
+                budget -= lead.Card.Cost;
+                var leadSkill = lead.Card.SkillFor(arthur.Job);
+                plays.Add(new CardPlay(lead.InstanceId, leadSkill.Effects.Any(e => e.Target == EffectTarget.EnemySingle) ? enemyTarget
+                    : leadSkill.Effects.Any(e => e.Target == EffectTarget.AllySingle) ? TargetRef.Ally(allyTarget.Index) : TargetRef.None));
+            }
             foreach (var (card, _) in scored)
             {
-                if (card.Card.Cost > budget)
+                if (card == lead || card.Card.Cost > budget)
                     continue;
                 budget -= card.Card.Cost;
 

@@ -24,6 +24,7 @@ namespace ChainKnights.Core.Battle
     public sealed class BattleSession
     {
         private readonly IBattleRandom random;
+        private readonly bool openingChain;
         private readonly List<Arthur> arthurs = new List<Arthur>();
         private readonly List<Enemy> enemies = new List<Enemy>();
         private readonly Dictionary<int, IReadOnlyList<CardPlay>> submissions = new Dictionary<int, IReadOnlyList<CardPlay>>();
@@ -35,6 +36,8 @@ namespace ChainKnights.Core.Battle
         public int WaveCount { get; }
 
         public int Turn { get; private set; }
+        /// <summary>첫 전투 안내가 1턴에 맞추게 한 속성 (BattleSetup.OpeningChain). 없으면 null.</summary>
+        public Element? OpeningChainElement { get; private set; }
         public int Cost => BattleRules.CostForTurn(Turn);
         public BattlePhase Phase { get; private set; } = BattlePhase.NotStarted;
         public BattleOutcome Outcome { get; private set; } = BattleOutcome.Ongoing;
@@ -97,6 +100,7 @@ namespace ChainKnights.Core.Battle
                 throw new ArgumentException("적이 최소 1명 있어야 합니다.", nameof(setup));
 
             random = setup.Random ?? new SeededBattleRandom(Environment.TickCount);
+            openingChain = setup.OpeningChain;
 
             int nextInstanceId = 1;
             for (int i = 0; i < setup.Arthurs.Count; i++)
@@ -158,6 +162,8 @@ namespace ChainKnights.Core.Battle
                 arthur.Draw(Turn == 1 ? BattleRules.HandSize : 1 + arthur.PendingDraws, random);
                 arthur.PendingDraws = 0;
             }
+            if (openingChain && Turn == 1)
+                OpeningChainElement = ArrangeOpeningChain();
 
             foreach (var enemy in enemies.Where(e => e.IsAlive))
             {
@@ -336,6 +342,27 @@ namespace ChainKnights.Core.Battle
         }
 
         /// <summary>속성마다 그 속성 카드를 낸 서로 다른 아서의 수. 한 아서가 여러 장 내도 1로 센다.</summary>
+        /// <summary>
+        /// 개막 체인: 내(0번) 손패의 속성 중 다른 아서도 쥔 것을 고른다. 아무도 안 쥐었으면 1번 아서의 덱에서 끌어와 손에 쥐어 준다.
+        /// 결정론적(무작위 없음)이라 협동에서도 모두 같은 결과.
+        /// </summary>
+        private Element? ArrangeOpeningChain()
+        {
+            if (arthurs.Count < 2 || arthurs[0].Hand.Count == 0)
+                return null;
+            // 1턴 코스트 안에서 낼 수 있는 카드만 센다 (못 내는 카드는 체인이 안 된다)
+            bool Playable(CardInstance c) => c.Card.Cost <= Cost;
+            var mine = arthurs[0].Hand.Where(Playable).Select(c => c.Card.Element).Distinct().ToList();
+            foreach (var element in mine)
+                if (arthurs.Skip(1).Any(a => a.IsAlive && a.Hand.Any(c => Playable(c) && c.Card.Element == element)))
+                    return element;
+            foreach (var element in mine)
+                foreach (var ally in arthurs.Skip(1).Where(a => a.IsAlive))
+                    if (ally.SwapIn(c => Playable(c) && c.Card.Element == element))
+                        return element;
+            return null;
+        }
+
         private static Dictionary<Element, int> CountChains(List<PendingPlay> plays, List<BattleEvent> events)
         {
             var chains = new Dictionary<Element, int>();

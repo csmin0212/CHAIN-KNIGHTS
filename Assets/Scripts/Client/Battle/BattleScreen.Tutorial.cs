@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
+using ChainKnights.Core.Cards;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -49,27 +50,32 @@ namespace ChainKnights.Client.Battle
                 case 1:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1c"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
+                    // 11/07 여덟 장으로: 대상 바꾸기(1c)와 보스 부위(3b)는 첫 전투에 없는 것이라 뺐고, 체인 두 장은 하나로
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
                     // 신호 보내기(1e)는 사람 동료가 있을 때만. 혼자서도 AI 동료의 신호는 오므로 읽는 법(1f)은 남긴다
                     if (coop != null)
                         tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1e"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1f"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
+                    tutorialQueue.Enqueue(new Tip { Text = OpeningChainTip(), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1g"), AnchorX = 1, AnchorY = 0, X = -520, Y = 330, Highlight = "Controls/Actions/Confirm" });
                     break;
                 case 2:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
                     break;
                 case 3:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3a"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3b"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3c"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
                     break;
                 default:
                     return;
             }
             ShowNextTip();
+        }
+
+        /// <summary>신호 읽기 안내: 개막 체인 속성이 정해져 있으면 그 속성 이름으로 (「화 체인 가자」면 화를 맞춰 보세요).</summary>
+        private string OpeningChainTip()
+        {
+            var element = session?.OpeningChainElement;
+            return element.HasValue ? L.F("tut.1fChain", CardText.ElementName(element.Value)) : L.T("tut.1f");
         }
 
         private void ShowNextTip()

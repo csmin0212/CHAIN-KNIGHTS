@@ -74,10 +74,10 @@ namespace ChainKnights.Core.Battle
         }
 
         /// <summary>재료 던전 요정. HP가 높고 공격이 약하다.</summary>
-        public static EnemySetup Fairy(string name, Element element, int maxHp, int power)
+        public static EnemySetup Fairy(string name, Element element, int maxHp, int power, string art = "Enemies/enemy_chiari_fairy")
         {
             var tap = EnemyAction.Attack(L.T("enemy.fairyHit"), StatType.Magic, power);
-            return new EnemySetup { Name = name, Element = element, MaxHp = maxHp, Brain = new PatternBrain(_ => new[] { tap }) };
+            return new EnemySetup { Name = name, Element = element, MaxHp = maxHp, Brain = new PatternBrain(_ => new[] { tap }), Art = art };
         }
 
         /// <summary>

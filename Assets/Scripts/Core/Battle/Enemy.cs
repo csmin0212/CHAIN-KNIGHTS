@@ -66,6 +66,8 @@ namespace ChainKnights.Core.Battle
 
         public override BattleSide Side => BattleSide.Enemy;
         public Element Element { get; }
+        /// <summary>그림 키 (EnemySetup.Art). null이면 구골.</summary>
+        public string Art { get; }
         public IReadOnlyList<EnemyPart> Parts { get; }
         public IEnemyBrain Brain { get; }
 
@@ -79,6 +81,7 @@ namespace ChainKnights.Core.Battle
             : base(index, setup.Name, setup.MaxHp, setup.PhysicalDefense, setup.MagicDefense)
         {
             Element = setup.Element;
+            Art = setup.Art;
             Brain = setup.Brain;
             Parts = setup.Parts.Select((p, i) => new EnemyPart(i, p)).ToList();
         }
