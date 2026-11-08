@@ -85,8 +85,8 @@ namespace ChainKnights.Client.Menu
             }
             var click = hit.gameObject.AddComponent<KitPress>();
             click.Run = Start;
-            click.Label = tagline;
-            click.Rest = click.Hover = tagline.color;
+            click.Label = press;
+            click.Rest = click.Hover = press.color;
             quit.SetAsLastSibling();
             if (demo != null)
                 demo.SetAsLastSibling();
