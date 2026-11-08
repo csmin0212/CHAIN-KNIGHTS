@@ -32,7 +32,9 @@ namespace ChainKnights.Client.Battle
             if (args.Contains("-raid"))
                 quest = QuestCatalog.Get(args.Contains("-hard") ? "raid-hard" : "raid-medium");
             int join = Array.IndexOf(args, "-coopjoin");
-            if (args.Contains("-festival"))
+            if (args.Contains("-demo"))
+                runner.BeginDemo(this, args[index + 1], args.Contains("-demopeer"));
+            else if (args.Contains("-festival"))
                 runner.BeginFestival(this, args[index + 1]);
             else if (args.Contains("-plazatest"))
                 runner.BeginPlaza(this, args[index + 1]);
@@ -163,6 +165,248 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSecondsRealtime(0.4f);
                 Shot("f8_idle_warn");
                 yield return null;
+                Application.Quit();
+            }
+
+            // ───────────────────────── 시연 영상 ─────────────────────────
+            // -demo: 체험 흐름 → 마을 → 메뉴 → 파티 모집 → 협력 전투를 실제 속도로 돌리며 매 프레임을 JPG로 저장한다.
+            // Time.captureFramerate = 30 이라 프레임마다 게임 시간이 1/30초씩 흐르고, 저장이 느려도 영상은 끊기지 않는다.
+            // 장면 시작 프레임은 timeline.txt 에 적어 자막을 맞춘다. 방을 열면 room_open 파일을 써서 바깥 스크립트가 참가자를 띄운다.
+            // -demopeer: 광장에 들어와 걷고 말하는 두 번째 사람 (서버가 있어야 보인다).
+            private int demoFrame;
+            private bool demoRecording;
+            private StreamWriter demoTimeline;
+
+            public void BeginDemo(BattleScreen target, string outputFolder, bool peer)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(peer ? RunDemoPeer() : RunDemo());
+            }
+
+            private IEnumerator RecordFrames()
+            {
+                string dir = Path.Combine(folder, "frames");
+                Directory.CreateDirectory(dir);
+                while (demoRecording)
+                {
+                    yield return new WaitForEndOfFrame();
+                    var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                    var bytes = tex.EncodeToJPG(90);
+                    UnityEngine.Object.Destroy(tex);
+                    string path = Path.Combine(dir, $"f_{demoFrame:D6}.jpg");
+                    System.Threading.Tasks.Task.Run(() => File.WriteAllBytes(path, bytes));
+                    demoFrame++;
+                }
+            }
+
+            private void Mark(string name)
+            {
+                demoTimeline.WriteLine($"{demoFrame}\t{name}");
+                demoTimeline.Flush();
+                Debug.Log($"[demo] {name} @ frame {demoFrame}");
+            }
+
+            private IEnumerator PlayMyTurn(bool chainSignal)
+            {
+                foreach (var card in screen.session.Arthurs[screen.Me].Hand.ToList())
+                    if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
+                        screen.ToggleCard(card.InstanceId);
+                if (chainSignal)
+                    screen.SendMySignal(SignalKind.Chain);
+                yield return new WaitForSeconds(1.6f);
+                screen.Confirm();
+                while (screen.session != null && !screen.resolving && screen.session.Phase == BattlePhase.Planning)
+                    yield return null;
+                while (screen.session != null && screen.resolving)
+                    yield return null;
+                yield return new WaitForSeconds(0.5f);
+            }
+
+            private IEnumerator RunDemo()
+            {
+                Time.captureFramerate = 30;
+                demoTimeline = new StreamWriter(Path.Combine(folder, "timeline.txt"), false);
+                demoRecording = true;
+                StartCoroutine(RecordFrames());
+
+                screen.ShowTitle();
+                Mark("title");
+                yield return new WaitForSeconds(5f);
+                screen.BeginFestival();
+                Mark("name");
+                yield return new WaitForSeconds(3f);
+                screen.profile.Name = "모험가";
+                screen.ShowFestivalSetup();
+                Mark("setup");
+                yield return new WaitForSeconds(6f);
+
+                screen.StartBattle();
+                while (screen.introHold)
+                    yield return null;
+                Mark("battle");
+                yield return new WaitForSeconds(3.5f);
+                int tips = 0;
+                while (screen.tutorialHold)
+                {
+                    screen.ShowNextTip();
+                    tips++;
+                    if (tips == 1)
+                        yield return new WaitForSeconds(3.5f);
+                    else
+                        yield return null;
+                }
+                Mark("battle_turns");
+                for (int turn = 1; turn <= 14 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
+                {
+                    yield return PlayMyTurn(turn == 1);
+                    while (screen.tutorialHold)
+                    {
+                        screen.ShowNextTip();
+                        yield return null;
+                    }
+                }
+                yield return new WaitForSeconds(3f);
+                Mark("result");
+                yield return new WaitForSeconds(8f);
+
+                screen.FestivalToTown();
+                Mark("town");
+                yield return new WaitForSeconds(2.5f);
+                screen.lobbyAutoMove = new Vector2(1, 0.2f);
+                yield return new WaitForSeconds(2f);
+                screen.lobbyAutoMove = Vector2.zero;
+                screen.SubmitLobbyChat("보급소에 새 물건 들어왔대요");
+                yield return new WaitForSeconds(3f);
+
+                var harley = ChainKnights.Core.Town.TownData.Npc("harley");
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(1410, 880);
+                screen.lobbyMe.Facing = 3;
+                screen.UpdateCamera(0, true);
+                yield return new WaitForSeconds(0.6f);
+                screen.OpenInteractList(harley);
+                Mark("talk");
+                yield return new WaitForSeconds(2.5f);
+                screen.PickInteract(harley, harley.Actions[0]);
+                yield return new WaitForSeconds(4f);
+                screen.AdvanceDialogue();
+                yield return new WaitForSeconds(4f);
+                screen.AdvanceDialogue();
+                yield return new WaitForSeconds(3f);
+                screen.CloseDialogue();
+                yield return new WaitForSeconds(0.6f);
+
+                screen.ToggleWorldMap();
+                Mark("map");
+                yield return new WaitForSeconds(6f);
+                screen.ToggleWorldMap();
+                yield return new WaitForSeconds(0.5f);
+
+                screen.TravelTo("inn", new Vector2(1152, 420), 3);
+                Mark("inn");
+                yield return new WaitForSeconds(2f);
+                var keeper = ChainKnights.Core.Town.TownData.Npc("innkeeper");
+                screen.lobbyMe.Pos = screen.lobbyPos = new Vector2(620, 700);
+                screen.UpdateCamera(0, true);
+                screen.OpenInteractList(keeper);
+                yield return new WaitForSeconds(2f);
+                screen.PickInteract(keeper, keeper.Actions.First(a => a.Kind == ChainKnights.Core.Town.TownActionKind.Rest));
+                yield return new WaitForSeconds(5f);
+                screen.CloseDialogue();
+                yield return new WaitForSeconds(0.5f);
+                screen.TravelTo("plaza", new Vector2(1920, 900), 3);
+                Mark("night");
+                yield return new WaitForSeconds(3.5f);
+
+                screen.ShowDesk();
+                Mark("desk");
+                yield return new WaitForSeconds(4f);
+                screen.ShowDeck();
+                Mark("deck");
+                yield return new WaitForSeconds(6f);
+                screen.ShowGacha();
+                Mark("gacha");
+                yield return new WaitForSeconds(2.5f);
+                screen.gacha.Pull(10);
+                yield return new WaitForSeconds(11f);
+                screen.ShowCollection();
+                Mark("collection");
+                yield return new WaitForSeconds(6f);
+
+                screen.ShowDesk();
+                yield return new WaitForSeconds(1.2f);
+                screen.ShowPlaza();
+                Mark("party");
+                yield return new WaitForSeconds(3f);
+                File.WriteAllText(Path.Combine(folder, "room_open"), "1");
+                screen.HostRoom();
+                float deadline = Time.realtimeSinceStartup + 90;
+                while (Time.realtimeSinceStartup < deadline && (screen.coop == null || screen.coop.Seat < 0 || screen.coop.Roster.Count(r => r != null && !r.IsAi) < 2))
+                    yield return null;
+                Mark("room");
+                yield return new WaitForSeconds(3f);
+                screen.ToggleReady();
+                while (Time.realtimeSinceStartup < deadline && (screen.coop == null || !screen.coop.Room.CanStart(out _)))
+                    yield return null;
+                yield return new WaitForSeconds(1.5f);
+                if (screen.coop != null && screen.coop.Room.CanStart(out _))
+                {
+                    screen.StartCoopFromHost();
+                    while (Time.realtimeSinceStartup < deadline && screen.session == null)
+                        yield return null;
+                    while (screen.introHold)
+                        yield return null;
+                    Mark("coop_battle");
+                    for (int turn = 1; turn <= 2 && screen.session != null; turn++)
+                    {
+                        float turnDeadline = Time.realtimeSinceStartup + 90;
+                        while (Time.realtimeSinceStartup < turnDeadline && screen.session != null && !screen.coopClockRunning && !screen.resolving)
+                            yield return null;
+                        // 체험 모드의 첫 의뢰 안내는 협력 전투에선 넘긴다 (앞에서 이미 보여 줬다)
+                        while (screen.tutorialHold)
+                        {
+                            screen.ShowNextTip();
+                            yield return null;
+                        }
+                        if (screen.session == null || screen.session.Phase != BattlePhase.Planning)
+                            break;
+                        yield return new WaitForSeconds(1.2f);
+                        yield return PlayMyTurn(turn == 1);
+                        while (screen.tutorialHold)
+                        {
+                            screen.ShowNextTip();
+                            yield return null;
+                        }
+                    }
+                    yield return new WaitForSeconds(2f);
+                }
+                Mark("end");
+                yield return new WaitForSeconds(4f);
+                demoRecording = false;
+                demoTimeline.WriteLine($"{demoFrame}\tquit");
+                demoTimeline.Close();
+                yield return new WaitForSeconds(1f);
+                Application.Quit();
+            }
+
+            /// <summary>광장의 두 번째 사람: 들어와서 걷고 한마디 하고, 한동안 머문다.</summary>
+            private IEnumerator RunDemoPeer()
+            {
+                screen.ShowHome();
+                float deadline = Time.realtimeSinceStartup + 20;
+                while (Time.realtimeSinceStartup < deadline && !screen.PlazaOnline)
+                    yield return null;
+                Debug.Log("[demo peer] online=" + screen.PlazaOnline);
+                for (int i = 0; i < 40; i++)
+                {
+                    screen.lobbyAutoMove = new Vector2(i % 2 == 0 ? 1 : -1, i % 4 == 0 ? 0.3f : -0.3f);
+                    yield return new WaitForSeconds(1.5f);
+                    screen.lobbyAutoMove = Vector2.zero;
+                    if (i % 6 == 1)
+                        screen.SubmitLobbyChat(i % 12 == 1 ? "도연 왔어요~" : "보급 뽑으러 가요");
+                    yield return new WaitForSeconds(4.5f);
+                }
                 Application.Quit();
             }
 

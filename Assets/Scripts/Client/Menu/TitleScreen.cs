@@ -42,8 +42,6 @@ namespace ChainKnights.Client.Menu
                 title.colorGradient = new VertexGradient(Ui.Hex("#FFF4CF"), Ui.Hex("#FFF4CF"), Ui.Hex("#B5853E"), Ui.Hex("#B5853E"));
                 title.rectTransform.Fill();
             }
-            var tagline = Kit.Label(root, L.T("title.tagline"), 26, Kit.Text, TextAlignmentOptions.Center, spacing: 8);
-            tagline.rectTransform.At(0.5f, 0.5f, 0, -52, 1000, 40);
 
             // PRESS ANY KEY: 양쪽 실선 사이, 아래에 한국어 한 줄
             var prompt = Ui.Rect(root, "Prompt");

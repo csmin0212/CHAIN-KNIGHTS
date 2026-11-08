@@ -312,12 +312,7 @@ namespace ChainKnights.Client.Menu
                 text.rectTransform.TopLeft(cx + 32, cy, 80, 34);
                 cx += itemWidth + 18;
             }
-            float adviceTop = cy + 48;
-            Kit.Hairline(elements.transform, 20, adviceTop - 8, plateWidth - 40, 0.35f);
-            var advice = Kit.Label(elements.transform, ChainAdvice(counts), 19, Kit.Dim, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
-            advice.textWrappingMode = TextWrappingModes.Normal;
-            advice.lineSpacing = 12;
-            advice.rectTransform.TopLeft(20, adviceTop, plateWidth - 40, StatsHeight - adviceTop - 8);
+            // 속성 수 아래 조언 두 줄은 뺐다 (2026-11-08): 숫자가 이미 말하는 것을 다시 적지 않는다
         }
 
         private static string ChainAdvice(List<(Element element, int n)> counts)
