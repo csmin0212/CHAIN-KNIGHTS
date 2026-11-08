@@ -38,6 +38,6 @@ if (Test-Path (Join-Path $root "Builds\출품_보고서.pdf")) { Copy-Item (Join
 
 # 3) Zip
 $zip = Join-Path $root ("Builds\[{0}]{1}_협동 카드 배틀 MMORPG_출품결과.zip" -f $Section, $Team)
-if (Test-Path $zip) { Remove-Item $zip -Force }
+if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
 Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip -CompressionLevel Optimal
-Write-Host ("Wrote {0} ({1:N0} MB)" -f $zip, ((Get-Item $zip).Length / 1MB))
+Write-Host ("Wrote {0} ({1:N0} MB)" -f $zip, ((Get-Item -LiteralPath $zip).Length / 1MB))
