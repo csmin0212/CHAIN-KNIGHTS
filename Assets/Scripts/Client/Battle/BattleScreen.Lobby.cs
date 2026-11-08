@@ -306,7 +306,10 @@ namespace ChainKnights.Client.Battle
             else if (townMapId == "summit")
                 Add("raid", "Icons/icon_cat_raid", new Vector2(1920, 1380), new Vector2(1920, 1200), () => OpenQuestCounterAt(QuestCategory.Raid, ShowHome));
             else if (townMapId == "inn")
+            {
                 Add("deck", "Cards/card_back", Vector2.zero, new Vector2(300, 720), () => ShowDeck(ShowHome));
+                Add("stairs", null, Vector2.zero, new Vector2(144, 800), () => Toast(L.T("town.toast.stairs")));
+            }
             else if (townMapId == "supply")
                 Add("chest", "Gacha/gacha_chest", Vector2.zero, new Vector2(1152, 600), () => ShowGacha(ShowHome));
             else if (townMapId == "smithy")
@@ -316,6 +319,8 @@ namespace ChainKnights.Client.Battle
                 // 실내에는 핀을 띄우지 않는다 (들어온 사람 눈에 접수대·게시판이 보인다). 다가가면 안내만
                 Add("guild", "Lobby/lobby_quest_board", Vector2.zero, new Vector2(1152, 600), ShowDesk);
                 Add("board", "Icons/icon_signal_chain", Vector2.zero, new Vector2(1800, 780), () => ShowPlazaFrom(ShowHome));
+                // 2층 계단은 그림뿐: 올라가 보려는 손님에게 한 줄
+                Add("stairs", null, Vector2.zero, new Vector2(144, 800), () => Toast(L.T("town.toast.stairs")));
             }
         }
 

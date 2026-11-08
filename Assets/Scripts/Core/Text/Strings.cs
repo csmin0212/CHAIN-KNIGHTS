@@ -292,7 +292,7 @@ namespace ChainKnights.Core.Text
             ["town.npc.stele"] = "비석", ["town.npc.view"] = "전망", ["town.npc.poster"] = "벽보", ["town.npc.cane"] = "지팡이", ["town.npc.ledger"] = "장부", ["town.npc.spring"] = "샘",
             ["lobby.poi.raid"] = "제단 고원 · 레이드", ["lobby.prompt.raid"] = "레이드",
             ["lobby.poi.dungeon"] = "요정 숲 입구 · 재료 던전", ["lobby.poi.boss"] = "옛 관문 · 기사 토벌",
-            ["lobby.prompt.dungeon"] = "재료 던전", ["lobby.prompt.boss"] = "기사 토벌", ["lobby.prompt.deck"] = "덱 편성", ["lobby.prompt.chest"] = "보급 상자", ["lobby.prompt.forge"] = "카드 강화",
+            ["lobby.prompt.stairs"] = "2층 · 숙소", ["town.toast.stairs"] = "2층은 숙소 · 지금은 닫혀 있다", ["lobby.prompt.dungeon"] = "재료 던전", ["lobby.prompt.boss"] = "기사 토벌", ["lobby.prompt.deck"] = "덱 편성", ["lobby.prompt.chest"] = "보급 상자", ["lobby.prompt.forge"] = "카드 강화",
             ["quest.spar"] = "대련 · {0}", ["quest.sparDesc"] = "마을 사람과 대련. 한 무리, 전체 공격 없음. 이기면 골드와 재료를 조금.", ["enemy.sparHit"] = "대련 일격",
             ["town.prompt.chest"] = "상자 열기", ["town.prompt.look"] = "살펴보기", ["town.list.hint"] = "↑↓ Enter · 숫자 · Esc 닫기", ["town.list.only"] = "{0}만", ["town.list.hero"] = "대표 행동",
             ["town.dialog.hint"] = "E 다음 · Tab 기록 · Esc 그만", ["town.dialog.choose"] = "↑↓ Enter · 숫자로 고르기",
