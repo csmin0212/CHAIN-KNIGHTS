@@ -1,0 +1,20 @@
+{
+  "name": "Backgrounds/bg_guild_desk.png",
+  "size": "1920x1080",
+  "prompt": "Anime background: an adventurer guild reception counter seen from the lobby, the desk occupying the left third, quest board with pinned papers, warm lamp light, evening. No characters, no text. Painterly anime background, slightly blurred for UI overlay.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-dfa8876e-e04b-487e-94d9-ed022dcfb819.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Anime background: an adventurer guild reception counter seen from the lobby, the desk occupying the left third, quest board with pinned papers, warm lamp light, evening. No characters, no text. Painterly anime background, slightly blurred for UI overlay.\nProduction asset, exactly one deliverable, intended canvas 1920x1080. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss. Wide 16:9, fully opaque image edge to edge, no characters, no text; leave useful space for game UI and character standees.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "cb0fdf89ffd5959c6275f153c67fdeda9451206d9617094d625e0099065ac9c4"
+}

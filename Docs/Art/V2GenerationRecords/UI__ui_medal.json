@@ -1,0 +1,20 @@
+{
+  "name": "UI/ui_medal.png",
+  "size": "128x128",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round gold medallion rim with an empty dark center, flat cel style.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6aa330cd-ebce-43fb-b595-59c23b2687e6.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round gold medallion rim with an empty dark center, flat cel style.\nProduction asset, exactly one deliverable, intended canvas 128x128. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss. Flat clean UI sprite, transparent beyond its silhouette, visually centered, no decorative background, no text, no glossy glass reflection.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "35bf1b7b89eeb53d4d80115d9a058471dfd84ea3bfdd9288a51b058359bc0a66"
+}

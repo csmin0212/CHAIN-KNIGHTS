@@ -1,0 +1,22 @@
+{
+  "name": "Enemies/enemy_knight_bors.png",
+  "size": "600x600",
+  "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Bors: a burly middle-aged warrior adventurer with a scar across the nose, two-handed axe, burnt-orange accents, no helmet (face visible). Rough angular linework. Full body, battle stance. Transparent background.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-747ef25a-0c27-4d26-8ce3-83befc212f88.png",
+  "method": "built-in image_gen",
+  "references": [
+    "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4ce402fc-d863-4a6a-883c-44879a76a19c.png"
+  ],
+  "productionPrompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Bors: a burly middle-aged warrior adventurer with a scar across the nose, two-handed axe, burnt-orange accents, no helmet (face visible). Rough angular linework. Full body, battle stance. Transparent background.\nProduction asset, exactly one deliverable, intended canvas 600x600. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nReference roles: for card variants or rival enemies, preserve the SAME person's face, hair color, silhouette and signature weapon while following the requested costume accents and attribute effects. For UI variants, preserve exact geometry and alter only requested colors. For background variants, preserve the same guild architecture and change lighting/composition as requested. For dragon parts, preserve the original silhouette and attached-part orientation, match the new body's icy crystal material. True transparent background, whole creature and equipment inside canvas with small padding, no white sticker outline, no ground shadow. Face unobscured for rival adventurers.",
+  "transparent": true,
+  "mode": "contain",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "1c1ecb8555d1d0df3a58c4b081a03d6d393564208e1b97f4de8109a468968524"
+}

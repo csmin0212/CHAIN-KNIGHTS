@@ -1,0 +1,20 @@
+{
+  "name": "UI/ui_element_wheel.png",
+  "size": "160x160",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A thin dark ring with five evenly spaced small circular sockets, no glyphs (the game draws them).",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-682cbc9d-746f-46a1-8e3b-9ada078522f8.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A thin dark ring with five evenly spaced small circular sockets, no glyphs (the game draws them).\nProduction asset, exactly one deliverable, intended canvas 160x160. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss. Flat clean UI sprite, transparent beyond its silhouette, visually centered, no decorative background, no text, no glossy glass reflection.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "ebf37414ae01a951a361b5dc9348f294c719ac0996b32b9a7f7c83ef1a344a6e"
+}

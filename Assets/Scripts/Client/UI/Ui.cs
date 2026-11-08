@@ -400,16 +400,19 @@ namespace ChainKnights.Client.UI
         }
 
         /// <summary>황동 주화 (ui_cost_coin, 없으면 카드 코스트 배지).</summary>
-        public static Image Coin(Transform parent, float size)
+        public static Image Coin(Transform parent, float size, bool filled = true)
         {
             var coin = Rect(parent, "Coin").gameObject.AddComponent<Image>();
             coin.rectTransform.sizeDelta = new Vector2(size, size);
             coin.raycastTarget = false;
-            if (!Art.TryApply(coin, "UI/ui_cost_coin", Color.white) && !Art.TryApply(coin, "Cards/card_cost_badge", Color.white))
+            bool emptyArt = !filled && Art.TryApply(coin, "UI/ui_cost_gem_empty", Color.white);
+            if (!emptyArt && !Art.TryApply(coin, "UI/ui_cost_gem", Color.white))
             {
-                coin.sprite = UiSprites.Circle;
-                coin.color = Gold;
+                coin.sprite = UiSprites.Gem;
+                coin.color = Hex("#8FD9F5");
             }
+            if (!filled && !emptyArt)
+                coin.color = coin.color.WithAlpha(0.22f);
             coin.preserveAspect = true;
             return coin;
         }
@@ -730,9 +733,6 @@ namespace ChainKnights.Client.UI
                 var faceImage = Circle(rim.transform, "Face", face);
                 faceImage.rectTransform.Fill(inset: 4);
                 faceImage.raycastTarget = false;
-                var shine = Circle(faceImage.transform, "Shine", Color.white.WithAlpha(0.16f));
-                shine.rectTransform.Fill(0.12f, 0.5f, 0.88f, 0.9f);
-                shine.raycastTarget = false;
                 var ring = Rect(rim.transform, "Ring").gameObject.AddComponent<Image>();
                 ring.sprite = UiSprites.Ring(5);
                 ring.color = Color.white.WithAlpha(0.35f);
@@ -748,8 +748,17 @@ namespace ChainKnights.Client.UI
         /// <summary>말풍선 (ui_speech_bubble). 왼쪽 아래 꼬리. 아군 신호에 쓴다.</summary>
         public static Image Bubble(Transform parent, string name)
         {
-            var bubble = Box(parent, name, Hex("#F7F3EA"), 10);
-            Art.TryApply(bubble, "UI/ui_speech_bubble", Color.white, 2f);
+            // v1 말풍선 그림은 양피지이므로 문서 밖에서는 쓰지 않는다.
+            var bubble = Box(parent, name, Color.white, 12);
+            if (Art.TryApply(bubble, "UI/ui_speech_bubble", Color.white))
+            {
+                bubble.raycastTarget = false;
+                return bubble;
+            }
+            var tail = Rect(bubble.transform, "Tail").gameObject.AddComponent<Image>();
+            tail.sprite = UiSprites.SpeechTail;
+            tail.rectTransform.At(0, 0, 32, -6, 24, 20);
+            tail.raycastTarget = false;
             bubble.raycastTarget = false;
             return bubble;
         }

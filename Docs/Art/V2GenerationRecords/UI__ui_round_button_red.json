@@ -1,0 +1,20 @@
+{
+  "name": "UI/ui_round_button_red.png",
+  "size": "256x256",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round red game button with a dark rim and a soft top highlight, empty center for text, flat cel style.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-09312d64-b4dd-4907-a8c2-7157dd9f668b.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round red game button with a dark rim and a soft top highlight, empty center for text, flat cel style.\nProduction asset, exactly one deliverable, intended canvas 256x256. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss. Flat clean UI sprite, transparent beyond its silhouette, visually centered, no decorative background, no text, no glossy glass reflection.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    96,
+    96,
+    96,
+    96
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "fd85b25bb92841851e85416e5d45403631dcafb5d390f967a55b3ba22a1cb3c7"
+}

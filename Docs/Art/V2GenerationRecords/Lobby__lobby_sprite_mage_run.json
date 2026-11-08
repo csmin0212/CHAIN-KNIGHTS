@@ -1,0 +1,9 @@
+{
+  "key": "mage",
+  "motion": "run",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4b0a5184-48c2-41f4-8318-8ddc56033312.png",
+  "prompt": "Convert this character's WALK sprite sheet into a genuinely energetic RUN cycle sprite sheet, preserving EXACT same character identity, hair, palette, clothing and pixel-art style. 4 columns by4 rows =16 fullbody frames. Rows down/front, LEFT profile, RIGHT profile, UP/back, all4poses same direction per row. Columns run cycle 4 sequential poses, wide alternating strides and bent swinging elbows, torso leaning forward, clear airborne/passing poses, hair/cape trailing; robe lifts slightly to expose running boots without changing outfit. NO walking idle poses, no stationary copies. Logicalcanvas128x192, eachframe32x48, render at integer upscale. Same size eachframe, feet baseline y45 in48pixelcell, centered withpadding, no cell overlap. Chibi2.5heads,1logicalpixel darkoutline #221C1E,24color max,hardpixelclusters,no antialias gradients. All16heads andfeet entirelyvisible. Transparentbackground, no groundshadow, no text, no gridlines, no props added. Match referenced character and fourrowdirectionlayout exactly.",
+  "references": [
+    "C:/Users/joy64/.codex/generated_images/01a183d4-9ad1-71e2-ab28-a959532070ae/exec-151c3861-0bc3-4bf9-9079-6b4f026d063f.png"
+  ]
+}

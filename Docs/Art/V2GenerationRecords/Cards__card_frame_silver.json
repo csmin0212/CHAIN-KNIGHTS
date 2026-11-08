@@ -1,0 +1,20 @@
+{
+  "name": "Cards/card_frame_silver.png",
+  "size": "460x644",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Card frame only, portrait, transparent interior, slim silver rounded border with a top-left circular medal socket and a top-right COST plate socket, bottom 18% a dark number plate area. Flat, clean, no text.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3589e98c-7587-418d-95d4-9e16fa02b5a8.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Card frame only, portrait, transparent interior, slim silver rounded border with a top-left circular medal socket and a top-right COST plate socket, bottom 18% a dark number plate area. Flat, clean, no text.\nProduction asset, exactly one deliverable, intended canvas 460x644. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss. Frame-only UI sprite: true alpha outside AND across the large illustration opening. Consistent slim 9-slice edges. Corners 10–12px. All slots and bottom 18% number plate blank, no letters. Subtle white-gold highlights only, never rainbow.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    36,
+    116,
+    36,
+    72
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "145dd0817ec3b9d977576f0e41bbe4c4df1d4b07574480a5b1c5f4fb0170b6d3"
+}

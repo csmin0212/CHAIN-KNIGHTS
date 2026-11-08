@@ -222,7 +222,7 @@ def fixed_assets():
                     prompt=f"Character sheet render for CHAIN KNIGHTS. {BASE_STYLE} {desc}. Expression: {expr}. {pose}. "
                            f"Linework: {job['line']}. Accent color: {job['color']}. Transparent background, 6px white sticker outline around the whole figure."))
         assets.append(dict(name=f"Arthurs/arthur_portrait_{key}.png", size="512x512",
-                           prompt=f"Square portrait icon for CHAIN KNIGHTS, head and shoulders, centered. {BASE_STYLE} {desc}. Linework: {job['line']}. Opaque simple backdrop in a darker tone of {job['color']}."))
+                           prompt=f"Square portrait icon for CHAIN KNIGHTS, head and shoulders, centered. {BASE_STYLE} {desc}. Linework: {job['line']}. Transparent background, no white sticker outline, no frame."))
     clerk = "Marguerite, 23, grey-brown hair in an updo with a quill tucked in, grey-green eyes behind round glasses, guild uniform of a dark navy vest over a white shirt with brass buttons, arm sleeves, holding a stack of papers and a wax-seal stamp"
     for expr, tag in (("polite professional smile", "normal"), ("beaming, pushing up her glasses", "smile"), ("troubled, hiding half her face behind the papers", "trouble")):
         full = "Characters/npc_clerk_full.png" if tag == "normal" else f"Characters/npc_clerk_full_{tag}.png"

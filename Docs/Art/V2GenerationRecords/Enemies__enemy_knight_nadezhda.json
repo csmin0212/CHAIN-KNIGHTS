@@ -1,0 +1,22 @@
+{
+  "name": "Enemies/enemy_knight_nadezhda.png",
+  "size": "600x600",
+  "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Nadezhda: a cool woman knight with a long braid, spear and round shield, ice-blue accents, no helmet. Angular linework. Full body, guard stance. Transparent background.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-0966eab1-ba97-4a9e-8ebf-6fa84fef6cfe.png",
+  "method": "built-in image_gen",
+  "references": [
+    "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-732900b0-47f6-44c2-839b-7472e042b9dc.png"
+  ],
+  "productionPrompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Nadezhda: a cool woman knight with a long braid, spear and round shield, ice-blue accents, no helmet. Angular linework. Full body, guard stance. Transparent background.\nProduction asset, exactly one deliverable, intended canvas 600x600. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nReference roles: for card variants or rival enemies, preserve the SAME person's face, hair color, silhouette and signature weapon while following the requested costume accents and attribute effects. For UI variants, preserve exact geometry and alter only requested colors. For background variants, preserve the same guild architecture and change lighting/composition as requested. For dragon parts, preserve the original silhouette and attached-part orientation, match the new body's icy crystal material. True transparent background, whole creature and equipment inside canvas with small padding, no white sticker outline, no ground shadow. Face unobscured for rival adventurers.",
+  "transparent": true,
+  "mode": "contain",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "25ce8867d04901d907b00bc6b828518838fbc9f165cbee1e4c73285a48128a15"
+}

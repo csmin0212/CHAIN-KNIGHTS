@@ -1,0 +1,23 @@
+{
+  "name": "Enemies/boss_glacies_claw.png",
+  "size": "400x300",
+  "prompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Glacies' ice claw only, a forearm ending in three crystal talons, matching the body's crystalline linework. Transparent background.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4679299e-5bd4-495e-a9ce-aa96f9841b74.png",
+  "method": "built-in image_gen",
+  "references": [
+    "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-dcaa5e17-82f6-4303-95c0-5066e434572d.png",
+    "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Docs/Art/Archive/before_v2_pass/Enemies/boss_glacies_claw.png"
+  ],
+  "productionPrompt": "Enemy sprite for CHAIN KNIGHTS. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Glacies' ice claw only, a forearm ending in three crystal talons, matching the body's crystalline linework. Transparent background.\nProduction asset, exactly one deliverable, intended canvas 400x300. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nReference roles: for card variants or rival enemies, preserve the SAME person's face, hair color, silhouette and signature weapon while following the requested costume accents and attribute effects. For UI variants, preserve exact geometry and alter only requested colors. For background variants, preserve the same guild architecture and change lighting/composition as requested. For dragon parts, preserve the original silhouette and attached-part orientation, match the new body's icy crystal material. True transparent background, whole creature and equipment inside canvas with small padding, no white sticker outline, no ground shadow. Face unobscured for rival adventurers.",
+  "transparent": true,
+  "mode": "contain",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "4061d5cc60ba9a4ab9e69ef8a397d2bc79354bc62d236cad517e4a4c793e71c5"
+}

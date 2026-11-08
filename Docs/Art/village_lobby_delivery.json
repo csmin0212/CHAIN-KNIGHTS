@@ -1,0 +1,64 @@
+{
+  "assets": [
+    {
+      "key": "harley",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_harley.png",
+      "prompt": "Reference is character identity and palette guide, NOT target style. Produce a production PIXEL ART sprite sheet of Harley, friendly 40s stocky male merchant, short chestnut hair with gray temples, hazel eyes, short beard, cream rolled sleeve shirt, muted terracotta waistcoat, olive brown apron, notebook and pencil, dark trousers and leather boots. 16-bit JRPG chibi 2.5 heads tall. EXACT 4 columns and 4 rows = 16 separate full-body sprites, evenly spaced equal cells, sheet aspect 2:3. Rows strictly facing DOWN, LEFT, RIGHT, UP in that order. Columns walk cycle left foot forward, standing idle (frame index 1), right foot forward, passing. Side rows exact side profiles, final row back of head with no face. Dark 1 pixel outline #221C1E, hard pixel edges, flat limited 24 color palette, no anti-aliasing, actual transparent background. Each frame intended 32x48 native pixels, total128x192; can use integer upscale. Keep all frames isolated with clear margins and feet aligned. Simplify notebook into belt pouch. No grid lines, no labels, no text, no white sticker border.",
+      "name": "Lobby/lobby_sprite_harley.png",
+      "sha256": "7745fd61e73eccfa0ea8dd84dc4792ed0164407465aff2f283c72101f58d8ac5",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/harley_full.png"
+      ]
+    },
+    {
+      "key": "born",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_born.png",
+      "prompt": "Reference is character identity guide only. Production PIXEL ART walk sprite sheet of Born, grumbling 50s male veteran gate guard, broad sturdy build, short steel gray hair, thick gray mustache, dark brown eyes, scar on right eyebrow, battered dull iron breastplate over muted navy gambeson, old plain spear held upright, dark leather boots. 16-bit JRPG, chibi 2.5 heads tall, hard pixel edges, flat limited 24 color palette. EXACTLY 4 columns x4 rows of separate full-body sprites in evenly spaced cells on TRANSPARENT empty background (no painted background). Canvas ratio2:3, intended128x192 with32x48 cells, integer upscaling allowed. Rows DOWN, LEFT, RIGHT, UP strictly. Columns left stride, standing idle, right stride, passing. Side rows show profiles, up row shows back of head no face. Keep spear compact beside body within each cell. 1px dark outline #221C1E, no white border, no ground shadows, no labels or grids. Feet aligned across each row with clear padding.",
+      "name": "Lobby/lobby_sprite_born.png",
+      "sha256": "a72f02490cff5f99dcb6dd231c65b8cced405816e51a977ad36bdde491b93ea0",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/born_full.png"
+      ]
+    },
+    {
+      "key": "ines",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_ines.png",
+      "prompt": "Reference is identity guide only. Create a production PIXEL ART walking sprite sheet of Ines, quiet 20s adult female hunter, lean athletic build, dark moss green eyes, dark auburn hair in low ponytail, muted forest green hooded cloak, tan leather hunting tunic and bracers, bow and quiver, brown leggings and boots. 16-bit JRPG, chibi2.5 heads tall, hard pixel edges, no antialiasing, flat 24 color palette. EXACT4 columns x4 rows =16 full-body sprites, equal cells, canvas2:3, intended128x192 native32x48 cells (integer upscaling allowed). Rows strictly DOWN, LEFT, RIGHT, UP. Columns left foot stride, standing idle, right foot stride, passing. Side profiles and back view must face correctly. Each sprite isolated with transparent padding, feet aligned. 1px dark outline #221C1E, actual transparent background, no shadows, no grid, no labels, no white sticker outline. Simplify props to compact readable silhouettes inside each cell.",
+      "name": "Lobby/lobby_sprite_ines.png",
+      "sha256": "67da26d74dfd2b063713d3e2df690dbaf921a230c260470c5ffc654e53519865",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/ines_full.png"
+      ]
+    },
+    {
+      "key": "olga",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_olga.png",
+      "prompt": "Edit target: Olga 4x4 pixel sprite sheet. Correct ONLY row 2 (second horizontal row): ALL FOUR sprites must face LEFT, including columns3 and4 currently facing right. Keep row1 all down, row3 all right, row4 all back, exact16 cell grid, same walking poses, identity/palette/size. Ensure every sprite background is fully transparent, NO colored backdrop, no cast shadows, no text. Preserve pixel art hard edges.",
+      "name": "Lobby/lobby_sprite_olga.png",
+      "sha256": "959443a56f048c061762136dc4a4b3e07a81b0dc5f6e9d389e8de9a48f8dddf6",
+      "reference_sources": [
+        "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0c6ce0ba-5f4c-40ac-8db9-7d18efaa9792.png"
+      ]
+    },
+    {
+      "key": "pip",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_pip.png",
+      "prompt": "Edit target Pip 4x4 pixel sprite sheet. Correct ONLY row2 columns3 and4: mirror their characters so ALL FOUR sprites in second row face LEFT. Rows must be down/left/right/up, one direction per whole row. Preserve all other cells, pixel character identity, costume, walking poses, 4x4 grid. Actual fully transparent background, no backdrop, no labels, no ground shadow.",
+      "name": "Lobby/lobby_sprite_pip.png",
+      "sha256": "4dd76574ef356fe24101d90b2592d9f5caa54ff36b49381274abc96fb029741b",
+      "reference_sources": [
+        "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-1465d80d-7fe1-4ebf-906a-96654e3440a4.png"
+      ]
+    },
+    {
+      "key": "townsfolk",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_townsfolk.png",
+      "prompt": "Reference is identity guide only. Create a production PIXEL ART walking sprite sheet of generic village resident, adult woman in her 30s, dark brown hair in loose braid, warm brown eyes, muted dusty blue dress with cream sleeves and beige apron, simple basket with bread held at waist, brown shoes, relaxed friendly face. 16-bit JRPG, chibi2.5 heads tall, hard pixel edges, no antialiasing, flat 24 color palette. EXACT4 columns x4 rows =16 full-body sprites, equal cells, canvas2:3, intended128x192 native32x48 cells (integer upscaling allowed). Rows strictly DOWN, LEFT, RIGHT, UP. Columns left foot stride, standing idle, right foot stride, passing. Side profiles and back view must face correctly. Each sprite isolated with transparent padding, feet aligned. 1px dark outline #221C1E, actual transparent background, no shadows, no grid, no labels, no white sticker outline. Simplify props to compact readable silhouettes inside each cell. CRITICAL: in SECOND ROW every one of all4 sprites faces LEFT, do not turn halfway across row. Standing idle column2 has feet together.",
+      "name": "Lobby/lobby_sprite_townsfolk.png",
+      "sha256": "d57eeac4b0aab4a23e1d16cd04fef650f11dfbe4d60c4a1e13eb35869e7ec62f",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/townsfolk_full.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Cards/card_75.png",
+  "size": "800x632",
+  "card": 75,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a valkyrie in winged helm with a frost spear. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9b4d9c51-6856-47d2-b938-8762a7c18192.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a valkyrie in winged helm with a frost spear. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 시그룬, NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "35e92bff7f619a06529ee6304b6174091fc021d977b27e49edb3328c9984ec40"
+}

@@ -1,0 +1,350 @@
+{
+  "date": "2026-11-02",
+  "expected": 38,
+  "completed": 38,
+  "assets": [
+    {
+      "name": "Characters/npc_harley_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "5c1d290a8784893029b3654d85697daad05812f1de6dc97c7bbfb3204ec308e8",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_harley_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "c257dde1b285e14b1c6112813335ee326201efebf515793e23cbfb7ac8bad1da",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_harley_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "ddab89311eb24af82c35a85c5146a2d616a9b7c3987c82e362997a0ce896c5fe",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_harley_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "ef64ae20a36a10ef0dfd58d50e41c87b309d1cf281da276fd4523063d2835025",
+      "errors": []
+    },
+    {
+      "name": "Lobby/lobby_sprite_harley.png",
+      "size": [
+        128,
+        192
+      ],
+      "sha256": "7745fd61e73eccfa0ea8dd84dc4792ed0164407465aff2f283c72101f58d8ac5",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_born_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "c4e224a55a5dc3dcd69f93f837149c8964977885a69819b3ff06939b84f67db8",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_born_full_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "bbf10a9a8c4710c98ef7cd51132e1ecfd97b9ae1f59095118cef16c9ec51fa0c",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_born_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "fb5290eaa678f5f7c12b7d0db2442ccacc13a68bf501ef0c90df882f1f855ba4",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_born_bust_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "67085a90f76b0b9441e9f9acb2676527f3ae1f6a3a7653c9b06793c0fb9f571a",
+      "errors": []
+    },
+    {
+      "name": "Lobby/lobby_sprite_born.png",
+      "size": [
+        128,
+        192
+      ],
+      "sha256": "a72f02490cff5f99dcb6dd231c65b8cced405816e51a977ad36bdde491b93ea0",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_ines_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "ddc68c4f9e4d6b29feda0741cd379cd2f4274043398ee226511e0ec5a4c40fa7",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_ines_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "e2445b257dbce2509e4ac095454953044021d5ba424e2a8956c51192ac9900d0",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_ines_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "d487631784f7d28e5eb3ff2cc4eccdad6ee9b2f55edce9e66568b673e40697d0",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_ines_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "e767a4dba2f7210765ae67d31d57e965db44a2d07dacb7d50ab2652856a6cb48",
+      "errors": []
+    },
+    {
+      "name": "Lobby/lobby_sprite_ines.png",
+      "size": [
+        128,
+        192
+      ],
+      "sha256": "67da26d74dfd2b063713d3e2df690dbaf921a230c260470c5ffc654e53519865",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_olga_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "de1a2296d6dfde1a6a8f41abc43655cbf5e879013e6b49e7b482143d60d2de6b",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_olga_full_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "b7da72392e2d73eff88071d33cbf409531bbe80c19a45f61bf3ddafd139b9b58",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_olga_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "729abd95cd871bc9c69bfd140ab5a8b2ce056dc689907f7796ae72b43cb62019",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_olga_bust_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "3a6accaff8e97f2cfe957dd6b676d2e642da0e4b11096eb6f2e33971ccc67c61",
+      "errors": []
+    },
+    {
+      "name": "Lobby/lobby_sprite_olga.png",
+      "size": [
+        128,
+        192
+      ],
+      "sha256": "959443a56f048c061762136dc4a4b3e07a81b0dc5f6e9d389e8de9a48f8dddf6",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_pip_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "f908dd68e983c768693d6427e8ac5c9fa4ddb4667c3f9a6ccc40d2d8083379c6",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_pip_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "7ec797ea2e5fe8e04d07854794f11cd60e78c0408cb6a8fbc7988631be2454d7",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_pip_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "2e612e708e04db653856645a25c80c7359f7d4557583ec49fd940d2fbce095fe",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_pip_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "c49aa487d1a6f430ae98e5aef1ab6c3db14a8395fba02a953b31e50a7c4dd0c9",
+      "errors": []
+    },
+    {
+      "name": "Lobby/lobby_sprite_pip.png",
+      "size": [
+        128,
+        192
+      ],
+      "sha256": "4dd76574ef356fe24101d90b2592d9f5caa54ff36b49381274abc96fb029741b",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_townsfolk_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "282804d8d3e201e8ed8b3a84d56ced57efb0f6f91dbd96b4fba140f9b85be163",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_townsfolk_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "sha256": "989a1c919c53f9048d18b4dc48d6ed6554ba61dbf8734d9c42049749353aa9c7",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_townsfolk_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "3fc65c438c7e806f61ee13cdd6e031e45f5b7997241c9d0641e6afe26df4682f",
+      "errors": []
+    },
+    {
+      "name": "Characters/npc_townsfolk_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "sha256": "59c9e982d69e46e183d656d360c0ea7998c069d5ddc82c2c9674c6c4d8b612d5",
+      "errors": []
+    },
+    {
+      "name": "Lobby/lobby_sprite_townsfolk.png",
+      "size": [
+        128,
+        192
+      ],
+      "sha256": "d57eeac4b0aab4a23e1d16cd04fef650f11dfbe4d60c4a1e13eb35869e7ec62f",
+      "errors": []
+    },
+    {
+      "name": "Backgrounds/map_village.png",
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "6723eb1832583ad42f4124d8b8d954f3024c2c746d770efea987ef7ed5f0a569",
+      "errors": []
+    },
+    {
+      "name": "Backgrounds/map_field_start.png",
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "7d89a064a8fe189a2fb0b2af28daacb021a5a087aff340051a9430d076f9b48d",
+      "errors": []
+    },
+    {
+      "name": "Lobby/chest_closed.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "8d4dbd2a7546ac1577d6537776ccaf654fa1c34876fbf6a1f08e04b16d89c1f3",
+      "errors": []
+    },
+    {
+      "name": "Lobby/cat.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "26c6b0b3820971228ca5ab455c9fb26f16ff5ed2d369076d45893c44f0ee5d74",
+      "errors": []
+    },
+    {
+      "name": "UI/ui_dialog_box.png",
+      "size": [
+        256,
+        128
+      ],
+      "sha256": "3cd78e1bc15baeb53d52ffff26903fdf6bf7392aa4fcd4be3d7c40bf77c8672a",
+      "errors": []
+    },
+    {
+      "name": "Icons/mark_quest.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "ec1c58fb859218d6150ee6abe86aeb36a61a1fa1081f1d390fec0a274a765543",
+      "errors": []
+    },
+    {
+      "name": "Icons/mark_talk.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "44ea46c03679a412406ed28a0c81c5d799667f694fb912a0ccfd8beb38d1c915",
+      "errors": []
+    },
+    {
+      "name": "Icons/mark_chat.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "3f25186a1eb4d3c8146934c1936ef0e079c262134ec750588fde5400fac10654",
+      "errors": []
+    }
+  ],
+  "errors": []
+}

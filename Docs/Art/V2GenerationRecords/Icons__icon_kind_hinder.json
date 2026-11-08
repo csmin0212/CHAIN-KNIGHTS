@@ -1,0 +1,22 @@
+{
+  "name": "Icons/icon_kind_hinder.png",
+  "size": "128x128",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white downward arrow glyph on a magenta disc.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-29b049b5-9386-4056-99cb-1a46cb5b72bd.png",
+  "method": "built-in image_gen",
+  "references": [
+    "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c30d9a95-82a1-42b8-8ef1-ddcfdf024247.png"
+  ],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. Round medal icon, flat: a white downward arrow glyph on a magenta disc.\nProduction asset, exactly one deliverable, intended canvas 128x128. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nReference roles: for card variants or rival enemies, preserve the SAME person's face, hair color, silhouette and signature weapon while following the requested costume accents and attribute effects. For UI variants, preserve exact geometry and alter only requested colors. For background variants, preserve the same guild architecture and change lighting/composition as requested. For dragon parts, preserve the original silhouette and attached-part orientation, match the new body's icy crystal material. Flat clean UI sprite, transparent beyond its silhouette, visually centered, no decorative background, no text, no glossy glass reflection.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "ca0401ca81510d4f156f3944332e772a5dbb157788ac3aaaabe2638394bc0d16"
+}

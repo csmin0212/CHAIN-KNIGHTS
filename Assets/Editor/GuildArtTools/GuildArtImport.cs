@@ -12,6 +12,8 @@ namespace ChainKnights.GuildArtTools
     public static class GuildArtImport
     {
         [Serializable] private class Manifest { public Entry[] assets; }
+        [Serializable] private class V2Manifest { public V2Entry[] assets; }
+        [Serializable] private class V2Entry { public string name, size; }
         [Serializable] private class Entry
         {
             public string folder, name, kind;
@@ -32,6 +34,29 @@ namespace ChainKnights.GuildArtTools
             var errors = new List<string>();
             var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText("Docs/Art/guild_assets_manifest.json"));
             var entries = manifest.assets.ToDictionary(x => x.folder + "/" + x.name);
+            // Authored v2 exports supersede the v1 size and 9-slice specifications.
+            if (File.Exists("Docs/Art/v2_prompts.json"))
+            {
+                var v2 = JsonUtility.FromJson<V2Manifest>(File.ReadAllText("Docs/Art/v2_prompts.json"));
+                foreach (var asset in v2.assets)
+                {
+                    string record = "Docs/Art/V2GenerationRecords/" + asset.name.Replace("/", "__").Replace(".png", ".json");
+                    bool character = asset.name.StartsWith("Characters/") || asset.name.StartsWith("Arthurs/");
+                    if ((!character && !File.Exists(record)) || !File.Exists(ArtRoot + "/" + asset.name)) continue;
+                    var size = asset.size.Split('x');
+                    int slash = asset.name.LastIndexOf('/');
+                    string key = asset.name.Substring(0, asset.name.Length - 4);
+                    entries[key] = new Entry
+                    {
+                        folder = asset.name.Substring(0, slash), name = Path.GetFileNameWithoutExtension(asset.name),
+                        width = int.Parse(size[0]), height = int.Parse(size[1]),
+                        borders = key.StartsWith("Cards/card_frame_") ? new[] { 36, 116, 36, 72 }
+                            : key == "UI/ui_speech_bubble" ? new[] { 32, 32, 32, 24 }
+                            : key.StartsWith("UI/ui_round_button_") ? new[] { 96, 96, 96, 96 } : new[] { 0, 0, 0, 0 }
+                    };
+                }
+            }
+            entries["UI/ui_dialog_box"] = new Entry { folder = "UI", name = "ui_dialog_box", width = 256, height = 128, border = 16 };
             var report = new Report();
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             foreach (var path in Directory.GetFiles(ArtRoot, "*.png", SearchOption.AllDirectories))
@@ -49,7 +74,7 @@ namespace ChainKnights.GuildArtTools
                 importer.mipmapEnabled = false;
                 importer.sRGBTexture = true;
                 importer.npotScale = TextureImporterNPOTScale.None;
-                importer.filterMode = FilterMode.Bilinear;
+                importer.filterMode = assetPath.Contains("/Art/Lobby/lobby_sprite_") ? FilterMode.Point : FilterMode.Bilinear;
                 importer.wrapMode = TextureWrapMode.Clamp;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.maxTextureSize = 4096;

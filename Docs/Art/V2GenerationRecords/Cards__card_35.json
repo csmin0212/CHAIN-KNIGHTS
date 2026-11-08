@@ -1,0 +1,21 @@
+{
+  "name": "Cards/card_35.png",
+  "size": "800x632",
+  "card": 35,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a radiant priestess with a sun-disc staff. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c3cb8589-1c9e-4963-9d8c-1ef329379fdb.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a radiant priestess with a sun-disc staff. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 클레어, NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "10dc9eac1cef36fbbbc1f01d1656453f20c1a807fc67fc2969eec441a9a8506f"
+}

@@ -1,0 +1,41 @@
+﻿{
+    "method":  "Original vector primitives rasterized at 4x, matching existing lobby UI",
+    "assets":  [
+                   {
+                       "sha256":  "ec1c58fb859218d6150ee6abe86aeb36a61a1fa1081f1d390fec0a274a765543",
+                       "name":  "Icons/mark_quest.png",
+                       "border":  0,
+                       "size":  [
+                                    24,
+                                    24
+                                ]
+                   },
+                   {
+                       "sha256":  "44ea46c03679a412406ed28a0c81c5d799667f694fb912a0ccfd8beb38d1c915",
+                       "name":  "Icons/mark_talk.png",
+                       "border":  0,
+                       "size":  [
+                                    24,
+                                    24
+                                ]
+                   },
+                   {
+                       "sha256":  "3f25186a1eb4d3c8146934c1936ef0e079c262134ec750588fde5400fac10654",
+                       "name":  "Icons/mark_chat.png",
+                       "border":  0,
+                       "size":  [
+                                    24,
+                                    24
+                                ]
+                   },
+                   {
+                       "sha256":  "3cd78e1bc15baeb53d52ffff26903fdf6bf7392aa4fcd4be3d7c40bf77c8672a",
+                       "name":  "UI/ui_dialog_box.png",
+                       "border":  16,
+                       "size":  [
+                                    256,
+                                    128
+                                ]
+                   }
+               ]
+}

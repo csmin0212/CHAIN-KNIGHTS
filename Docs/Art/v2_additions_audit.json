@@ -1,0 +1,228 @@
+{
+  "date": "2026-10-30",
+  "images": 17,
+  "audio": 20,
+  "fonts": 4,
+  "assets": [
+    {
+      "name": "Lobby/lobby_sprite_warrior.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_guardian.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_mage.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_priest.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_clerk.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_guardian_run.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_mage_run.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_priest_run.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Lobby/lobby_sprite_warrior_run.png",
+      "size": [
+        128,
+        192
+      ]
+    },
+    {
+      "name": "Icons/icon_cat_region.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Icons/icon_cat_boss.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Icons/icon_cat_dungeon.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Icons/icon_cat_raid.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Icons/icon_poi_guild.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "name": "Icons/icon_poi_board.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "name": "Icons/icon_poi_supply.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "name": "Icons/icon_poi_inn.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "name": "sfx_button.wav",
+      "seconds": 0.1,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_card_play.wav",
+      "seconds": 0.3,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_card_flip.wav",
+      "seconds": 0.25,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_stamp.wav",
+      "seconds": 0.4,
+      "peak": 0.67950439453125
+    },
+    {
+      "name": "sfx_memo.wav",
+      "seconds": 0.2,
+      "peak": 0.68353271484375
+    },
+    {
+      "name": "sfx_hit.wav",
+      "seconds": 0.4,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_magic.wav",
+      "seconds": 0.5,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_heal.wav",
+      "seconds": 0.6,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_buff.wav",
+      "seconds": 0.5,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_chain.wav",
+      "seconds": 0.8,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_critical.wav",
+      "seconds": 0.5,
+      "peak": 0.616729736328125
+    },
+    {
+      "name": "sfx_part_break.wav",
+      "seconds": 0.8,
+      "peak": 0.71759033203125
+    },
+    {
+      "name": "sfx_victory.wav",
+      "seconds": 2.5,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_defeat.wav",
+      "seconds": 2.5,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_wave.wav",
+      "seconds": 0.65,
+      "peak": 0.7081298828125
+    },
+    {
+      "name": "sfx_cutin.wav",
+      "seconds": 0.7,
+      "peak": 0.75
+    },
+    {
+      "name": "sfx_reward.wav",
+      "seconds": 0.8,
+      "peak": 0.75
+    },
+    {
+      "name": "bgm_lobby.ogg",
+      "seconds": 85.33333333333333,
+      "peak": 0.7557970881462097
+    },
+    {
+      "name": "bgm_battle.ogg",
+      "seconds": 85.71428571428571,
+      "peak": 0.7575375437736511
+    },
+    {
+      "name": "bgm_boss.ogg",
+      "seconds": 120.0,
+      "peak": 0.7756724953651428
+    }
+  ],
+  "errors": []
+}

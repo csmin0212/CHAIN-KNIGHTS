@@ -1,0 +1,604 @@
+{
+  "date": "2026-11-02",
+  "scope": "User-pasted asset list section 10: village",
+  "count": 38,
+  "assets": [
+    {
+      "key": "harley_full",
+      "path": "Docs\\Art\\VillageGenerationRecords\\harley_full.png",
+      "prompt": "Use case: stylized-concept. Production game asset: a single full-body visual novel NPC cutout, Harley, friendly 40s male fantasy village merchant, stocky, short chestnut hair with gray temples, hazel eyes, short beard, cream rolled sleeve shirt, muted terracotta waistcoat, olive brown apron, leather belt pouches, dark trousers and boots. Holding small blank notebook and pencil, easy welcoming smile. Japanese anime clean colored linework, 2-step cel shading, subtle rim light, accurate hands, muted supporting-character palette. Entire figure head to boots visible centered, straight-on slight three-quarter pose, nothing cropped, thin white sticker outline. Transparent background, no ground shadow, no text or watermark. Tall portrait canvas 3:5, feet close to bottom with small margin. Match polished fantasy guild receptionist illustration style.",
+      "name": "Characters/npc_harley_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\harley_full.png",
+      "sha256": "5c1d290a8784893029b3654d85697daad05812f1de6dc97c7bbfb3204ec308e8",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "born_full",
+      "prompt": "Use case: stylized-concept. Production fantasy guild game visual novel NPC, single full body cutout: Born, grumbling 50s male veteran gate guard, broad sturdy build, short steel gray hair, thick gray mustache, dark brown eyes, scar on right eyebrow, battered dull iron breastplate over muted navy gambeson, old plain spear held upright, dark leather boots. Neutral characteristic expression, relaxed standing pose. Japanese anime clean colored outlines 3-4px, 2-step cel shading and restrained rim light, detailed eyes, accurate anatomy/hands. Same style as existing guild receptionist, muted supporting-character colors. Adult seven-head proportions except Pip child. Entire head and shoes visible, centered on tall 3:5 portrait canvas, feet near bottom with margin, thin white sticker border, transparent background, no ground shadow, no text, no watermark.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\born_full.png",
+      "name": "Characters/npc_born_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\born_full.png",
+      "sha256": "c4e224a55a5dc3dcd69f93f837149c8964977885a69819b3ff06939b84f67db8",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "ines_full",
+      "prompt": "Use case: stylized-concept. Production fantasy guild game visual novel NPC, single full body cutout: Ines, quiet 20s adult female hunter, lean athletic build, dark moss green eyes, dark auburn hair in low ponytail, muted forest green hooded cloak, tan leather hunting tunic and bracers, bow and quiver, brown leggings and boots. Neutral characteristic expression, relaxed standing pose. Japanese anime clean colored outlines 3-4px, 2-step cel shading and restrained rim light, detailed eyes, accurate anatomy/hands. Same style as existing guild receptionist, muted supporting-character colors. Adult seven-head proportions except Pip child. Entire head and shoes visible, centered on tall 3:5 portrait canvas, feet near bottom with margin, thin white sticker border, transparent background, no ground shadow, no text, no watermark.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\ines_full.png",
+      "name": "Characters/npc_ines_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\ines_full.png",
+      "sha256": "ddc68c4f9e4d6b29feda0741cd379cd2f4274043398ee226511e0ec5a4c40fa7",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "olga_full",
+      "prompt": "Use case: stylized-concept. Production fantasy guild game visual novel NPC, single full body cutout: Olga, elderly female village chief in her 70s, kind lined face, gray hair braided into bun, warm brown eyes, muted plum wool shawl, cream blouse and long desaturated blue gray skirt, wooden walking staff, sensible brown shoes. Neutral characteristic expression, relaxed standing pose. Japanese anime clean colored outlines 3-4px, 2-step cel shading and restrained rim light, detailed eyes, accurate anatomy/hands. Same style as existing guild receptionist, muted supporting-character colors. Adult seven-head proportions except Pip child. Entire head and shoes visible, centered on tall 3:5 portrait canvas, feet near bottom with margin, thin white sticker border, transparent background, no ground shadow, no text, no watermark.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\olga_full.png",
+      "name": "Characters/npc_olga_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\olga_full.png",
+      "sha256": "de1a2296d6dfde1a6a8f41abc43655cbf5e879013e6b49e7b482143d60d2de6b",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "pip_full",
+      "prompt": "Use case: stylized-concept. Production fantasy guild game visual novel NPC, single full body cutout: Pip, excited 10 year old boy, child proportions 4.5 heads tall, tousled copper brown hair, amber eyes, freckles, mustard short tunic with muted teal vest, brown shorts and small boots, toy wooden sword, playful eager smile, wholesome fantasy village child. Neutral characteristic expression, relaxed standing pose. Japanese anime clean colored outlines 3-4px, 2-step cel shading and restrained rim light, detailed eyes, accurate anatomy/hands. Same style as existing guild receptionist, muted supporting-character colors. Adult seven-head proportions except Pip child. Entire head and shoes visible, centered on tall 3:5 portrait canvas, feet near bottom with margin, thin white sticker border, transparent background, no ground shadow, no text, no watermark.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\pip_full.png",
+      "name": "Characters/npc_pip_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\pip_full.png",
+      "sha256": "f908dd68e983c768693d6427e8ac5c9fa4ddb4667c3f9a6ccc40d2d8083379c6",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "townsfolk_full",
+      "prompt": "Use case: stylized-concept. Production fantasy guild game visual novel NPC, single full body cutout: generic village resident, adult woman in her 30s, dark brown hair in loose braid, warm brown eyes, muted dusty blue dress with cream sleeves and beige apron, simple basket with bread held at waist, brown shoes, relaxed friendly face. Neutral characteristic expression, relaxed standing pose. Japanese anime clean colored outlines 3-4px, 2-step cel shading and restrained rim light, detailed eyes, accurate anatomy/hands. Same style as existing guild receptionist, muted supporting-character colors. Adult seven-head proportions except Pip child. Entire head and shoes visible, centered on tall 3:5 portrait canvas, feet near bottom with margin, thin white sticker border, transparent background, no ground shadow, no text, no watermark.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\townsfolk_full.png",
+      "name": "Characters/npc_townsfolk_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\townsfolk_full.png",
+      "sha256": "282804d8d3e201e8ed8b3a84d56ced57efb0f6f91dbd96b4fba140f9b85be163",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "harley_full_smile",
+      "prompt": "Edit target: referenced Harley full body cutout. Change only facial expression to a broad cheerful laughing smile with gently closed eyes. Preserve exact face identity, hair, age, clothes, notebook, hands, pose, entire body framing and feet position, clean anime cel shading, white outline and transparent background. Single full-body portrait, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\harley_full_smile.png",
+      "name": "Characters/npc_harley_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\harley_full_smile.png",
+      "sha256": "c257dde1b285e14b1c6112813335ee326201efebf515793e23cbfb7ac8bad1da",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "born_full_trouble",
+      "prompt": "Edit target: Born guard full-body reference. Change only expression to troubled grumbling concern, furrowed brow, slightly open mouth and small sweat bead. Keep identity, gray mustache and hair, scar, exact armor, spear, body pose and full-body canvas framing. Clean anime cel shading and thin white sticker border, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\born_full_trouble.png",
+      "name": "Characters/npc_born_full_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\born_full_trouble.png",
+      "sha256": "bbf10a9a8c4710c98ef7cd51132e1ecfd97b9ae1f59095118cef16c9ec51fa0c",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "ines_full_smile",
+      "prompt": "Edit target: referenced Ines hunter full-body cutout. Change only facial expression to a small warm reserved smile, softened eyes. Preserve exact identity, auburn ponytail, green cloak, leather equipment, bow, entire pose and feet framing, clean anime cel shading and white sticker outline. Transparent background, single full-body figure, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\ines_full_smile.png",
+      "name": "Characters/npc_ines_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\ines_full_smile.png",
+      "sha256": "e2445b257dbce2509e4ac095454953044021d5ba424e2a8956c51192ac9900d0",
+      "source_size": [
+        971,
+        1619
+      ]
+    },
+    {
+      "key": "olga_full_trouble",
+      "prompt": "Edit target: Olga elderly chief full body reference. Change only expression to concerned weary worry, raised inner brows and lightly downturned mouth. Preserve wrinkles, elderly age, bun, plum shawl, skirt, walking staff, hands, exact pose and canvas framing. Anime cel shading, thin white sticker outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\olga_full_trouble.png",
+      "name": "Characters/npc_olga_full_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\olga_full_trouble.png",
+      "sha256": "b7da72392e2d73eff88071d33cbf409531bbe80c19a45f61bf3ddafd139b9b58",
+      "source_size": [
+        971,
+        1619
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/olga_full.png"
+      ]
+    },
+    {
+      "key": "pip_full_smile",
+      "prompt": "Edit target: Pip child full body reference. Change only facial expression to joyful eyes-closed laughing grin. Preserve boy age ten, face identity, copper hair, child proportions, mustard tunic and teal vest, wooden toy sword, pose, boots and canvas framing. Wholesome anime cel shaded sticker cutout, white border, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\pip_full_smile.png",
+      "name": "Characters/npc_pip_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\pip_full_smile.png",
+      "sha256": "7ec797ea2e5fe8e04d07854794f11cd60e78c0408cb6a8fbc7988631be2454d7",
+      "source_size": [
+        971,
+        1619
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/pip_full.png"
+      ]
+    },
+    {
+      "key": "townsfolk_full_smile",
+      "prompt": "Edit target: referenced village woman full body. Change only expression to bright eyes-closed cheerful smile. Preserve exact braid, face identity, blue dress, apron, bread basket, pose and framing. Same cel shaded anime illustration, white sticker outline and transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\townsfolk_full_smile.png",
+      "name": "Characters/npc_townsfolk_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\townsfolk_full_smile.png",
+      "sha256": "989a1c919c53f9048d18b4dc48d6ed6554ba61dbf8734d9c42049749353aa9c7",
+      "source_size": [
+        971,
+        1619
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/townsfolk_full.png"
+      ]
+    },
+    {
+      "key": "harley_bust",
+      "prompt": "Reference image is identity and costume guide. Generate one square 1:1 waist-up bust illustration of exactly Harley the middle-aged merchant from reference, same face, hair, beard, notebook and clothes, neutral friendly small smile. Head near top with small margin, face large upper center, full shoulders and upper torso visible, waist cropped at bottom. Clean colored anime lines, 2-step cel shading, muted colors, thin white sticker outline, genuine transparent background, no ground/no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\harley_bust.png",
+      "name": "Characters/npc_harley_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\harley_bust.png",
+      "sha256": "ddab89311eb24af82c35a85c5146a2d616a9b7c3987c82e362997a0ce896c5fe",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/harley_full.png"
+      ]
+    },
+    {
+      "key": "harley_bust_smile",
+      "prompt": "Edit target: square Harley bust. Change only face to broad cheerful laugh, gently closed eyes, matching his full-body smile expression. Preserve exact identity, hair, beard, costume, notebook, pose and square waist-up framing, cel shading, white outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\harley_bust_smile.png",
+      "name": "Characters/npc_harley_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\harley_bust_smile.png",
+      "sha256": "ef64ae20a36a10ef0dfd58d50e41c87b309d1cf281da276fd4523063d2835025",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/harley_bust.png"
+      ]
+    },
+    {
+      "key": "born_bust",
+      "prompt": "Reference is identity guide. Generate one square 1:1 waist-up bust of exactly Born veteran guard, same gray hair, mustache, eyebrow scar, worn iron armor/navy gambeson and upright spear. Neutral stern face. Face large upper center, head fully visible close to top, complete shoulders, torso cropped at waist bottom. Clean colored anime lines and 2-step cel shading, muted NPC palette, white sticker outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\born_bust.png",
+      "name": "Characters/npc_born_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\born_bust.png",
+      "sha256": "fb5290eaa678f5f7c12b7d0db2442ccacc13a68bf501ef0c90df882f1f855ba4",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/born_full.png"
+      ]
+    },
+    {
+      "key": "born_bust_trouble",
+      "prompt": "Edit target: square Born guard bust. Change only expression to troubled grumbling concern, furrowed eyebrows, small sweat bead and slightly open mouth. Preserve face identity, age, hair, mustache, scar, armor, spear, pose, square framing and white sticker outline. Anime cel shading, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\born_bust_trouble.png",
+      "name": "Characters/npc_born_bust_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\born_bust_trouble.png",
+      "sha256": "67085a90f76b0b9441e9f9acb2676527f3ae1f6a3a7653c9b06793c0fb9f571a",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/born_bust.png"
+      ]
+    },
+    {
+      "key": "ines_bust",
+      "prompt": "Reference image is identity and costume guide. Create single square 1:1 waist-up bust of exactly Ines hunter from reference, auburn ponytail, green eyes, forest green cloak, tan hunting tunic, bow and quiver, calm reserved neutral face. Head close to top fully visible, face large upper center, full shoulders, upper body fills square, waist cropped bottom. Clean colored anime lines, 2-step cel shading, white sticker outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\ines_bust.png",
+      "name": "Characters/npc_ines_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\ines_bust.png",
+      "sha256": "d487631784f7d28e5eb3ff2cc4eccdad6ee9b2f55edce9e66568b673e40697d0",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/ines_full.png"
+      ]
+    },
+    {
+      "key": "ines_bust_smile",
+      "prompt": "Edit target: square Ines hunter bust. Change only expression to small warm reserved smile and softened eyes. Preserve identity, auburn ponytail, green eyes, cloak, bow, costume, pose, square framing and white outline. Clean anime cel shading, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\ines_bust_smile.png",
+      "name": "Characters/npc_ines_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\ines_bust_smile.png",
+      "sha256": "e767a4dba2f7210765ae67d31d57e965db44a2d07dacb7d50ab2652856a6cb48",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/ines_bust.png"
+      ]
+    },
+    {
+      "key": "olga_bust",
+      "prompt": "Reference is identity guide. Create single square 1:1 waist-up bust of exactly Olga elderly village chief from reference, same lined elderly face, gray bun, plum shawl, cream blouse, blue gray dress, staff and hands. Kind neutral face. Head fully visible near top, face large upper center, shoulders visible, waist cropped bottom. Clean anime 2-step cel shading, muted supporting character palette, thin white sticker outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\olga_bust.png",
+      "name": "Characters/npc_olga_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\olga_bust.png",
+      "sha256": "729abd95cd871bc9c69bfd140ab5a8b2ce056dc689907f7796ae72b43cb62019",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/olga_full.png"
+      ]
+    },
+    {
+      "key": "olga_bust_trouble",
+      "prompt": "Edit target: square Olga chief bust. Change only facial expression to concerned weary worry, raised inner brows and slightly downturned mouth. Preserve elderly wrinkles, face identity, gray bun, plum shawl, staff, costume, pose, square framing, cel shading and white sticker outline. Transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\olga_bust_trouble.png",
+      "name": "Characters/npc_olga_bust_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\olga_bust_trouble.png",
+      "sha256": "3a6accaff8e97f2cfe957dd6b676d2e642da0e4b11096eb6f2e33971ccc67c61",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/olga_bust.png"
+      ]
+    },
+    {
+      "key": "pip_bust",
+      "prompt": "Reference is identity guide. Create single square 1:1 waist-up bust of exactly Pip, wholesome excited ten year old boy, same copper brown hair, freckles, amber eyes, mustard tunic, teal vest, toy wooden sword. Friendly eager open-eyed smile, clearly child proportions. Head fully visible near top, face large upper center, full shoulders and upper torso, waist cropped at bottom. Anime clean colored lines, 2-step cel shading, thin white sticker outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\pip_bust.png",
+      "name": "Characters/npc_pip_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\pip_bust.png",
+      "sha256": "2e612e708e04db653856645a25c80c7359f7d4557583ec49fd940d2fbce095fe",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/pip_full.png"
+      ]
+    },
+    {
+      "key": "pip_bust_smile",
+      "prompt": "Edit target square Pip child bust. Change only facial expression to joyful eyes-closed laughing grin. Preserve exact boy identity, age ten, copper hair, freckles, tunic, vest, toy wooden sword, hands, pose, square framing and white sticker outline. Wholesome anime cel shading, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\pip_bust_smile.png",
+      "name": "Characters/npc_pip_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\pip_bust_smile.png",
+      "sha256": "c49aa487d1a6f430ae98e5aef1ab6c3db14a8395fba02a953b31e50a7c4dd0c9",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/pip_bust.png"
+      ]
+    },
+    {
+      "key": "townsfolk_bust",
+      "prompt": "Reference is identity guide. Create single square 1:1 waist-up bust of exactly village woman from reference: dark brown braid, warm brown eyes, dusty blue dress, cream sleeves, beige apron, bread basket. Gentle neutral smile. Head fully visible near top, face large upper center, full shoulders, upper body fills square, waist cropped at bottom. Clean colored anime lines, 2-step cel shading, muted NPC palette, white sticker outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\townsfolk_bust.png",
+      "name": "Characters/npc_townsfolk_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\townsfolk_bust.png",
+      "sha256": "3fc65c438c7e806f61ee13cdd6e031e45f5b7997241c9d0641e6afe26df4682f",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/townsfolk_full.png"
+      ]
+    },
+    {
+      "key": "townsfolk_bust_smile",
+      "prompt": "Edit target square village woman bust. Change only expression to bright eyes-closed cheerful smile. Preserve exact identity, braid, blue dress, beige apron, bread basket, hands, pose and square framing. Anime cel shading, thin white outline, transparent background, no text.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\townsfolk_bust_smile.png",
+      "name": "Characters/npc_townsfolk_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\townsfolk_bust_smile.png",
+      "sha256": "59c9e982d69e46e183d656d360c0ea7998c069d5ddc82c2c9674c6c4d8b612d5",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/townsfolk_bust.png"
+      ]
+    },
+    {
+      "key": "map_village",
+      "prompt": "Reference image: use ONLY architecture, warm late-afternoon palette and elevated 3/4 top-down camera style of guild plaza. Create a NEW large scrollable village hub map, Bren village, full-bleed landscape16:9,3840x2160. Orthographic 3/4 top-down game background, NO horizon or sky. Charming medieval half-timbered houses, warm sandstone, red and slate roofs, anime game hand-painted clean linework and cel-like light. LAYOUT gameplay critical: upper central guild hall blue compass banners with front door at50% width,30% height; market stalls far LEFT at10%,45%; inn at85%,35%; several houses/alleys across upper strip and outer margins. Small stone well tucked upper-left at18%,25% outside main plaza. Broad EMPTY walkable cobblestone plaza occupies center and LOWER two thirds, compass mosaic around50%,76%, clear connected walkways. Stone village gate on FAR RIGHT edge around96%,70% opening out of screen. Keep center/lower plaza uncluttered for avatars. Benches/flowers/barrels at building edges only, trees at corners. Village feels bigger than a single square, coherent perspective, same scale across map, detailed continuous ground. No characters, no NPCs, no cats, no treasure chests, no lettering, no UI, no map labels or watermark. Opaque background.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\map_village.png",
+      "name": "Backgrounds/map_village.png",
+      "size": [
+        3840,
+        2160
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\map_village.png",
+      "sha256": "6723eb1832583ad42f4124d8b8d954f3024c2c746d770efea987ef7ed5f0a569",
+      "source_size": [
+        1672,
+        941
+      ],
+      "reference_sources": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Backgrounds/bg_lobby.png"
+      ]
+    },
+    {
+      "key": "map_field_start",
+      "prompt": "Use referenced village only as rendering style/palette and overhead3/4 camera guide. NEW full-bleed16:9 landscape scrollable field map3840x2160, orthographic topdown3/4 fantasy JRPG background with NO sky/horizon. Warm late-afternoon cel-like illustrated clean lines, grassy countryside outside village wall. Village STONE GATE at far LEFT edge around65% height, broad dirt road enters from LEFT at65% height and curves through center and toward RIGHT edge, side footpaths and open short grass clear for avatars. Low stone walls, hedges, small wildflower patches at outer margins, a few trees along UPPER border, a small distant farmhouse in upper right corner. Top third contains scenery; lower70% mostly navigable open grass and paths. Rounded one-eyed stone golem STATUE on square plinth located near66% width,34% height, isolated off main road, a small plain wooden signpost near57%,46%. No actual monsters, no people, no treasure chests, no text on sign, no labels, no UI, no watermark. Soft grounded shadows, same scale throughout map, continuous world ground, opaque background.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\map_field_start.png",
+      "name": "Backgrounds/map_field_start.png",
+      "size": [
+        3840,
+        2160
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\map_field_start.png",
+      "sha256": "7d89a064a8fe189a2fb0b2af28daacb021a5a087aff340051a9430d076f9b48d",
+      "source_size": [
+        1672,
+        941
+      ],
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/map_village.png"
+      ]
+    },
+    {
+      "key": "chest_closed",
+      "prompt": "Use case stylized-concept. Single small closed wooden treasure chest game world prop sprite. Elevated3/4 top-down view matching fantasy village JRPG. Honey brown wooden planks, dark iron bands and small brass lock, simple clearly readable chunky silhouette, clean anime linework and 2-step cel shading, restrained highlights. Entire object centered with padding in square canvas, intended64x64 pixel display, dark outline, actual transparent background, no ground or cast shadow, no glow, no text, no watermark.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\chest_closed.png",
+      "name": "Lobby/chest_closed.png",
+      "size": [
+        64,
+        64
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\chest_closed.png",
+      "sha256": "8d4dbd2a7546ac1577d6537776ccaf654fa1c34876fbf6a1f08e04b16d89c1f3",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": []
+    },
+    {
+      "key": "cat",
+      "prompt": "Single tiny orange tabby cat game sprite, wholesome sleepy village cat sitting curled tail around paws, facing3/4 toward viewer, small cream muzzle/chest, warm amber fur and dark brown tabby stripes, tiny dark eyes, cute readable silhouette. 16-bit JRPG pixel art, hard pixel edges, 1px dark outline, limited palette, intended48x48 native pixels or integer upscale. Entire cat centered in square with transparent margins, genuinely transparent background, no ground, no ground shadow, no props, no collar text, no watermark.",
+      "path": "Docs\\Art\\VillageGenerationRecords\\cat.png",
+      "name": "Lobby/cat.png",
+      "size": [
+        48,
+        48
+      ],
+      "source": "Docs\\Art\\VillageGenerationRecords\\cat.png",
+      "sha256": "26c6b0b3820971228ca5ab455c9fb26f16ff5ed2d369076d45893c44f0ee5d74",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "reference_sources": []
+    },
+    {
+      "key": "harley",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_harley.png",
+      "prompt": "Reference is character identity and palette guide, NOT target style. Produce a production PIXEL ART sprite sheet of Harley, friendly 40s stocky male merchant, short chestnut hair with gray temples, hazel eyes, short beard, cream rolled sleeve shirt, muted terracotta waistcoat, olive brown apron, notebook and pencil, dark trousers and leather boots. 16-bit JRPG chibi 2.5 heads tall. EXACT 4 columns and 4 rows = 16 separate full-body sprites, evenly spaced equal cells, sheet aspect 2:3. Rows strictly facing DOWN, LEFT, RIGHT, UP in that order. Columns walk cycle left foot forward, standing idle (frame index 1), right foot forward, passing. Side rows exact side profiles, final row back of head with no face. Dark 1 pixel outline #221C1E, hard pixel edges, flat limited 24 color palette, no anti-aliasing, actual transparent background. Each frame intended 32x48 native pixels, total128x192; can use integer upscale. Keep all frames isolated with clear margins and feet aligned. Simplify notebook into belt pouch. No grid lines, no labels, no text, no white sticker border.",
+      "name": "Lobby/lobby_sprite_harley.png",
+      "sha256": "7745fd61e73eccfa0ea8dd84dc4792ed0164407465aff2f283c72101f58d8ac5",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/harley_full.png"
+      ]
+    },
+    {
+      "key": "born",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_born.png",
+      "prompt": "Reference is character identity guide only. Production PIXEL ART walk sprite sheet of Born, grumbling 50s male veteran gate guard, broad sturdy build, short steel gray hair, thick gray mustache, dark brown eyes, scar on right eyebrow, battered dull iron breastplate over muted navy gambeson, old plain spear held upright, dark leather boots. 16-bit JRPG, chibi 2.5 heads tall, hard pixel edges, flat limited 24 color palette. EXACTLY 4 columns x4 rows of separate full-body sprites in evenly spaced cells on TRANSPARENT empty background (no painted background). Canvas ratio2:3, intended128x192 with32x48 cells, integer upscaling allowed. Rows DOWN, LEFT, RIGHT, UP strictly. Columns left stride, standing idle, right stride, passing. Side rows show profiles, up row shows back of head no face. Keep spear compact beside body within each cell. 1px dark outline #221C1E, no white border, no ground shadows, no labels or grids. Feet aligned across each row with clear padding.",
+      "name": "Lobby/lobby_sprite_born.png",
+      "sha256": "a72f02490cff5f99dcb6dd231c65b8cced405816e51a977ad36bdde491b93ea0",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/born_full.png"
+      ]
+    },
+    {
+      "key": "ines",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_ines.png",
+      "prompt": "Reference is identity guide only. Create a production PIXEL ART walking sprite sheet of Ines, quiet 20s adult female hunter, lean athletic build, dark moss green eyes, dark auburn hair in low ponytail, muted forest green hooded cloak, tan leather hunting tunic and bracers, bow and quiver, brown leggings and boots. 16-bit JRPG, chibi2.5 heads tall, hard pixel edges, no antialiasing, flat 24 color palette. EXACT4 columns x4 rows =16 full-body sprites, equal cells, canvas2:3, intended128x192 native32x48 cells (integer upscaling allowed). Rows strictly DOWN, LEFT, RIGHT, UP. Columns left foot stride, standing idle, right foot stride, passing. Side profiles and back view must face correctly. Each sprite isolated with transparent padding, feet aligned. 1px dark outline #221C1E, actual transparent background, no shadows, no grid, no labels, no white sticker outline. Simplify props to compact readable silhouettes inside each cell.",
+      "name": "Lobby/lobby_sprite_ines.png",
+      "sha256": "67da26d74dfd2b063713d3e2df690dbaf921a230c260470c5ffc654e53519865",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/ines_full.png"
+      ]
+    },
+    {
+      "key": "olga",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_olga.png",
+      "prompt": "Edit target: Olga 4x4 pixel sprite sheet. Correct ONLY row 2 (second horizontal row): ALL FOUR sprites must face LEFT, including columns3 and4 currently facing right. Keep row1 all down, row3 all right, row4 all back, exact16 cell grid, same walking poses, identity/palette/size. Ensure every sprite background is fully transparent, NO colored backdrop, no cast shadows, no text. Preserve pixel art hard edges.",
+      "name": "Lobby/lobby_sprite_olga.png",
+      "sha256": "959443a56f048c061762136dc4a4b3e07a81b0dc5f6e9d389e8de9a48f8dddf6",
+      "reference_sources": [
+        "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0c6ce0ba-5f4c-40ac-8db9-7d18efaa9792.png"
+      ]
+    },
+    {
+      "key": "pip",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_pip.png",
+      "prompt": "Edit target Pip 4x4 pixel sprite sheet. Correct ONLY row2 columns3 and4: mirror their characters so ALL FOUR sprites in second row face LEFT. Rows must be down/left/right/up, one direction per whole row. Preserve all other cells, pixel character identity, costume, walking poses, 4x4 grid. Actual fully transparent background, no backdrop, no labels, no ground shadow.",
+      "name": "Lobby/lobby_sprite_pip.png",
+      "sha256": "4dd76574ef356fe24101d90b2592d9f5caa54ff36b49381274abc96fb029741b",
+      "reference_sources": [
+        "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-1465d80d-7fe1-4ebf-906a-96654e3440a4.png"
+      ]
+    },
+    {
+      "key": "townsfolk",
+      "source": "Docs\\Art\\VillageGenerationRecords\\lobby_sprite_townsfolk.png",
+      "prompt": "Reference is identity guide only. Create a production PIXEL ART walking sprite sheet of generic village resident, adult woman in her 30s, dark brown hair in loose braid, warm brown eyes, muted dusty blue dress with cream sleeves and beige apron, simple basket with bread held at waist, brown shoes, relaxed friendly face. 16-bit JRPG, chibi2.5 heads tall, hard pixel edges, no antialiasing, flat 24 color palette. EXACT4 columns x4 rows =16 full-body sprites, equal cells, canvas2:3, intended128x192 native32x48 cells (integer upscaling allowed). Rows strictly DOWN, LEFT, RIGHT, UP. Columns left foot stride, standing idle, right foot stride, passing. Side profiles and back view must face correctly. Each sprite isolated with transparent padding, feet aligned. 1px dark outline #221C1E, actual transparent background, no shadows, no grid, no labels, no white sticker outline. Simplify props to compact readable silhouettes inside each cell. CRITICAL: in SECOND ROW every one of all4 sprites faces LEFT, do not turn halfway across row. Standing idle column2 has feet together.",
+      "name": "Lobby/lobby_sprite_townsfolk.png",
+      "sha256": "d57eeac4b0aab4a23e1d16cd04fef650f11dfbe4d60c4a1e13eb35869e7ec62f",
+      "reference_sources": [
+        "Docs/Art/VillageGenerationRecords/townsfolk_full.png"
+      ]
+    },
+    {
+      "sha256": "ec1c58fb859218d6150ee6abe86aeb36a61a1fa1081f1d390fec0a274a765543",
+      "name": "Icons/mark_quest.png",
+      "border": 0,
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "sha256": "44ea46c03679a412406ed28a0c81c5d799667f694fb912a0ccfd8beb38d1c915",
+      "name": "Icons/mark_talk.png",
+      "border": 0,
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "sha256": "3f25186a1eb4d3c8146934c1936ef0e079c262134ec750588fde5400fac10654",
+      "name": "Icons/mark_chat.png",
+      "border": 0,
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "sha256": "3cd78e1bc15baeb53d52ffff26903fdf6bf7392aa4fcd4be3d7c40bf77c8672a",
+      "name": "UI/ui_dialog_box.png",
+      "border": 16,
+      "size": [
+        256,
+        128
+      ]
+    }
+  ]
+}

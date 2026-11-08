@@ -1,0 +1,20 @@
+{
+  "name": "UI/ui_speech_bubble.png",
+  "size": "512x160",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A white rounded speech bubble with a small tail at the bottom-left, thin dark outline, 9-slice friendly straight edges.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ce6c62c3-c4c3-4ade-a5ef-10be61a2349f.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A white rounded speech bubble with a small tail at the bottom-left, thin dark outline, 9-slice friendly straight edges.\nProduction asset, exactly one deliverable, intended canvas 512x160. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss. Flat clean UI sprite, transparent beyond its silhouette, visually centered, no decorative background, no text, no glossy glass reflection.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    32,
+    32,
+    32,
+    24
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "8f32a4522c1042d7689c864b3af4cbe1f7c9ac00bcdf0908196b793f05407063"
+}

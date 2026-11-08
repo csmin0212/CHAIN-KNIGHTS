@@ -32,10 +32,10 @@
 | 5 Echo → **Chat** | broadcast. 머리 위 말풍선 + 로그 |
 | 새 패킷 | Status(광장/파티/전투), Room(목록·생성·참가), 전투는 협력 프로토콜을 패킷으로 옮김 |
 
-## 에셋 (도트 5장) — 규격
+## 에셋 (걷기 5장·달리기 4장) — 규격
 - 시트 128×192: 가로 4프레임(걷기 0·1·2·3, **1번이 서 있는 자세**), 세로 4줄(**아래·왼쪽·오른쪽·위**). 프레임 32×48, 투명 배경, 1px 어두운 외곽선, 발끝은 아래 2px 위.
 - 머리 2.5등신, 팔레트 24색 이내. 색은 각 캐릭터 일러스트에서 가져온다 (가렌 적갈색 머리·붉은 스카프·은빛 갑옷 등).
-- 자리표시자는 `Tools/ArtPipeline/make_lobby_placeholders.py`가 만든 `Assets/Resources/Art/Lobby/lobby_sprite_{warrior,guardian,mage,priest,clerk}.png`. 같은 이름으로 덮어쓰면 바로 바뀐다.
+- 2026-10-30 실제 제작 시트로 자리표시자를 교체했다. 걷기는 `Assets/Resources/Art/Lobby/lobby_sprite_{warrior,guardian,mage,priest,clerk}.png`, 달리기는 아서 4종의 `_run.png`. 납품·생성 정보는 `Docs/Art/v2_lobby_delivery.json`, 기술 내보내기는 `Tools/ArtPipeline/export_lobby_sheets.ps1`.
 - 프롬프트는 `Docs/에셋_목록.md` 9절.
 
 ## 구현 메모

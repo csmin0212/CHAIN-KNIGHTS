@@ -29,6 +29,8 @@ namespace ChainKnights.Client.Battle
 
         private void BuildResultCharacters(bool victory)
         {
+            if (lastReward.Count > 0)
+                Sound.Play("sfx_reward", "sfx_button", 0.5f);
             var backdrop = Ui.Box(overlayLayer, "ResultBackdrop", Ui.Ink, 1);
             backdrop.rectTransform.Fill();
             backdrop.raycastTarget = false;

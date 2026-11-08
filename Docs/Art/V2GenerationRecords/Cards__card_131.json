@@ -1,0 +1,21 @@
+{
+  "name": "Cards/card_131.png",
+  "size": "800x632",
+  "card": 131,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the knight of the lion, a lion cub at his side. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-208b7df3-cc05-4a93-986b-9c6eda8c4a5b.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the knight of the lion, a lion cub at his side. a court knight or noblewoman in light elegant gear. Costume accent color: mint green #6FC08A accents on white. Linework: round soft linework with no hard corners, slightly blurred watercolor-like shadow edges. Pose: both hands cupped, healing light flowing toward the viewer. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 에베인, NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "04928ccc964d94a23aa49164bfe6c4572dcc572d9df8b93f1cba0ba2bbded37c"
+}

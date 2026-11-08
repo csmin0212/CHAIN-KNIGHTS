@@ -1,0 +1,448 @@
+{
+  "assets": [
+    {
+      "name": "Characters/arthur_full_warrior.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "38c2f002ba3231ba9a837169141c272771e330674dc82cdd45d862bafcf50c92"
+    },
+    {
+      "name": "Characters/arthur_full_guardian.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "e16ab0134ed738b31f14d5ce8913a93161049855a384d43f327992fc09fe8dbc"
+    },
+    {
+      "name": "Characters/arthur_full_mage.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "97419c4496afd7055ccca00cf741e2ee3656290daea9a1d986a7fe5980a15e79"
+    },
+    {
+      "name": "Characters/arthur_full_priest.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "b07a2349059d292bc506eaec548b11bc7fffd394a569f74bf6f028a5b3ea0af1"
+    },
+    {
+      "name": "Characters/npc_clerk_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "21c78166a98ce08d738fe47d784b20343b6588c7881c831d1f843c39b8a04efd"
+    },
+    {
+      "name": "Characters/arthur_full_warrior_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "e9455454ab8a954a646b6386cf52fc20b43a9e8e30c7653e9d47038f6de159b7"
+    },
+    {
+      "name": "Characters/arthur_full_warrior_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "7b6cf3001fc5f6174cd8f47d9305d6d212ad894f8558890e9bbbd67bd0df71b6"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "c0962aadd99accae24b310869765b4be57e702379d0ac9c5675fea2eda652cbb"
+    },
+    {
+      "name": "Characters/arthur_full_guardian_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "2b6f34707f456357fbd2ba0217d55639abec84c136b2466afdfb051f6c7d86ec"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "03087f38a7398996793fc0797746e5ae869c41ba22575b2b397eea1faefbe013"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "a239fc40c017899cff6f25f661bbb04273477c48217ac1b7c8f54904c12e276e"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "8ffdc4eaf2e35d8b1b3cc30d480a6561e011b5535d07c758b9ab6b9d7001dab5"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "1f534ea5737c8432851b7ebd2866289d3344b60c0e14fd053213ebb47bec158a"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_guardian.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "350ec8b1711383db1498ce6bc89b8b8de3b0b75df459cf1d60dd8afc0cc08bc1"
+    },
+    {
+      "name": "Characters/arthur_full_mage_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "b2168d42fe201f7678756eb995865e556d990102f8779e3357be41f91217a7e5"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_warrior.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "8e17a1a154c473695e11e67ba1fc0cec74d5858f202c7c582618c8fb8d8d76fa"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "117c4ec23aac5298e5461fe142bede23d4e9acdbffa458918d9446d223a0cc67"
+    },
+    {
+      "name": "Characters/arthur_full_mage_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "78f72fad8daafb5d90f8d7a05e149918bc99862d1aaa358dc758ec438f6f4db7"
+    },
+    {
+      "name": "Characters/arthur_bust_mage_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "7e56393824eef19060abd33cec0b0640ec74dd8bd60675ada192f06c6d1dd1c9"
+    },
+    {
+      "name": "Characters/arthur_full_guardian_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "07ca55c87baa1c485f75e3ca0b832ad2ee61e58e2dddc1eb8373382430892924"
+    },
+    {
+      "name": "Characters/arthur_bust_mage_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "0ab8cacb484886fb484ab5359fd8a96d32fb93c8ae9fc3e70946f3cac061bad3"
+    },
+    {
+      "name": "Characters/arthur_full_priest_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "5d254bd12daa003a0b9223591c20417c76abb129759bbddd75c8daef67cbf88b"
+    },
+    {
+      "name": "Characters/arthur_bust_mage.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "1da7a2b0964332078e2302fd425008f45540dbaabfa18b4b13f053546484c8fc"
+    },
+    {
+      "name": "Characters/arthur_full_priest_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "1dda7e1213a865d82ac0aef1c541265fc5874ccca7252139ac8a3657d70cd280"
+    },
+    {
+      "name": "Characters/arthur_bust_priest_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "68e3c92bf5fa8e88ebdce52255961d6b6a4a816bb3efb672a99aaf18bfc00297"
+    },
+    {
+      "name": "Characters/arthur_bust_priest.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "20f40d6e4d9fd7809a77dfc7c8386b9d7654c2fd9f398df555b72f7c682943ac"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_mage.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "6e280d29ed16ab961a382b76db1a7731702e48824b8075ba07bdad00c386ccf9"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_priest.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "1afba6089d2ce148a386631523ea6d04955a59b5f0388115298ecb25c12482d3"
+    },
+    {
+      "name": "Characters/arthur_bust_priest_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "5782cf2ff9ef35fdedff6164ee1420dc88531f09f1b4d14761ebdffd8f1657f6"
+    },
+    {
+      "name": "Characters/npc_clerk_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "b507c952575cdc91caf88e49b4e5293b9b1376ac29e6208034b7a29a20f9c990"
+    },
+    {
+      "name": "Characters/npc_clerk_bust_smile.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "517040266cb1ad6d8317094acb09e74fc21c34e659717099c270a7261faf3444"
+    },
+    {
+      "name": "Characters/npc_clerk_full_trouble.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "a753f05cdfde61b9451f95d95edb77a0b3c9b0cf2e33353a1bc2553c37b0b6ba"
+    },
+    {
+      "name": "Characters/npc_clerk_full_smile.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "aa8a9ec9d74386c02446c8506c8d0859e4dc3633272aefdb9d740f6655a780c6"
+    },
+    {
+      "name": "Characters/npc_clerk_bust_trouble.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "valid": true,
+      "sha256": "dfa0ee1e11f0cdb833d9aaf1e887cc84ddc4b95697b53a283af34cf9c2ac7c0c"
+    }
+  ],
+  "errors": [],
+  "count": 34
+}

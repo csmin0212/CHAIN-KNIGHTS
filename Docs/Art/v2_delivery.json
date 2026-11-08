@@ -1,0 +1,1023 @@
+{
+  "version": 2,
+  "method": "built-in image_gen",
+  "count": 145,
+  "promptSet": "Docs/Art/v2_prompts.json",
+  "assets": [
+    {
+      "name": "Characters/arthur_full_warrior.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-10eeaea8-bab9-41a0-8a4e-354a4560b94c.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "38c2f002ba3231ba9a837169141c272771e330674dc82cdd45d862bafcf50c92"
+    },
+    {
+      "name": "Characters/arthur_full_warrior_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-0eea4e70-776d-417c-b070-336b849239f5.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "e9455454ab8a954a646b6386cf52fc20b43a9e8e30c7653e9d47038f6de159b7"
+    },
+    {
+      "name": "Characters/arthur_full_warrior_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c6574e13-ffce-4183-81de-4b204810b521.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "7b6cf3001fc5f6174cd8f47d9305d6d212ad894f8558890e9bbbd67bd0df71b6"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c35a4009-1c5e-4c9f-8063-ec336e09ccfb.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "c0962aadd99accae24b310869765b4be57e702379d0ac9c5675fea2eda652cbb"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9a9f3fd4-fe67-4979-a5d0-9615b365c3a3.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "03087f38a7398996793fc0797746e5ae869c41ba22575b2b397eea1faefbe013"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-31f1cef0-4b1e-44e4-a59a-33eb65d4004d.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "8ffdc4eaf2e35d8b1b3cc30d480a6561e011b5535d07c758b9ab6b9d7001dab5"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_warrior.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e9787344-c286-47be-af7a-d6a64ecdb74b.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "8e17a1a154c473695e11e67ba1fc0cec74d5858f202c7c582618c8fb8d8d76fa"
+    },
+    {
+      "name": "Characters/arthur_full_guardian.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9541f801-6153-42f5-92fd-0c204cf0b72c.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "e16ab0134ed738b31f14d5ce8913a93161049855a384d43f327992fc09fe8dbc"
+    },
+    {
+      "name": "Characters/arthur_full_guardian_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-7678c4c0-1b40-43f2-8729-8fd38a77bcba.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "07ca55c87baa1c485f75e3ca0b832ad2ee61e58e2dddc1eb8373382430892924"
+    },
+    {
+      "name": "Characters/arthur_full_guardian_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6950646f-4bfe-4dc6-af8d-8a4e07936506.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "2b6f34707f456357fbd2ba0217d55639abec84c136b2466afdfb051f6c7d86ec"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ec9ba0d7-5e73-428a-81bc-2c78a9fa066f.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "a239fc40c017899cff6f25f661bbb04273477c48217ac1b7c8f54904c12e276e"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-16ef96b2-3c0b-4e54-b5b2-c388d55204d6.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "1f534ea5737c8432851b7ebd2866289d3344b60c0e14fd053213ebb47bec158a"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e9c39392-6fbe-4365-b8af-c582c525f85e.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "117c4ec23aac5298e5461fe142bede23d4e9acdbffa458918d9446d223a0cc67"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_guardian.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9c27d937-55b4-430c-9f68-ba5e582f12ae.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "350ec8b1711383db1498ce6bc89b8b8de3b0b75df459cf1d60dd8afc0cc08bc1"
+    },
+    {
+      "name": "Characters/arthur_full_mage.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-fe4d7b91-e851-48ca-b040-c3c8ac2f64f5.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "97419c4496afd7055ccca00cf741e2ee3656290daea9a1d986a7fe5980a15e79"
+    },
+    {
+      "name": "Characters/arthur_full_mage_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6a2474e3-c99e-42da-a6c0-d8eb00d7c695.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "b2168d42fe201f7678756eb995865e556d990102f8779e3357be41f91217a7e5"
+    },
+    {
+      "name": "Characters/arthur_full_mage_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-580913d8-8e56-47b4-8608-da04298199b0.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "78f72fad8daafb5d90f8d7a05e149918bc99862d1aaa358dc758ec438f6f4db7"
+    },
+    {
+      "name": "Characters/arthur_bust_mage.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-da9d5608-3327-44a5-9564-f2f418b6ab17.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "1da7a2b0964332078e2302fd425008f45540dbaabfa18b4b13f053546484c8fc"
+    },
+    {
+      "name": "Characters/arthur_bust_mage_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-7df24d45-243f-4d1e-b286-712d6d117701.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "7e56393824eef19060abd33cec0b0640ec74dd8bd60675ada192f06c6d1dd1c9"
+    },
+    {
+      "name": "Characters/arthur_bust_mage_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-35818434-a6a9-4ab1-ad5d-f16f3816df59.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "0ab8cacb484886fb484ab5359fd8a96d32fb93c8ae9fc3e70946f3cac061bad3"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_mage.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6fcc4dc1-535c-4a20-aec8-8665de6c0f22.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "6e280d29ed16ab961a382b76db1a7731702e48824b8075ba07bdad00c386ccf9"
+    },
+    {
+      "name": "Characters/arthur_full_priest.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4087f7e3-c85f-4a92-9731-3b280c80818d.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "b07a2349059d292bc506eaec548b11bc7fffd394a569f74bf6f028a5b3ea0af1"
+    },
+    {
+      "name": "Characters/arthur_full_priest_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c3f74f6a-de25-41b4-9495-1616d19f2fc9.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "5d254bd12daa003a0b9223591c20417c76abb129759bbddd75c8daef67cbf88b"
+    },
+    {
+      "name": "Characters/arthur_full_priest_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-fd8476f6-679b-4183-9c42-08943a58cf42.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "1dda7e1213a865d82ac0aef1c541265fc5874ccca7252139ac8a3657d70cd280"
+    },
+    {
+      "name": "Characters/arthur_bust_priest.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ba96e108-6f06-47cf-abab-9dc73d9e74aa.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "20f40d6e4d9fd7809a77dfc7c8386b9d7654c2fd9f398df555b72f7c682943ac"
+    },
+    {
+      "name": "Characters/arthur_bust_priest_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4f4e5e75-862c-4181-a2d5-2629fda1f50f.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "68e3c92bf5fa8e88ebdce52255961d6b6a4a816bb3efb672a99aaf18bfc00297"
+    },
+    {
+      "name": "Characters/arthur_bust_priest_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-a9e75798-643b-4a89-b7fc-9c850b922def.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "5782cf2ff9ef35fdedff6164ee1420dc88531f09f1b4d14761ebdffd8f1657f6"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_priest.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-86fffbb5-8a18-41d0-8c48-cc3fca7e531d.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "1afba6089d2ce148a386631523ea6d04955a59b5f0388115298ecb25c12482d3"
+    },
+    {
+      "name": "Characters/npc_clerk_full.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-36190883-bd21-4e12-a45f-ca7d59a518c3.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "21c78166a98ce08d738fe47d784b20343b6588c7881c831d1f843c39b8a04efd"
+    },
+    {
+      "name": "Characters/npc_clerk_bust.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-69e72b95-4be3-4217-8231-b620f391948b.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "b507c952575cdc91caf88e49b4e5293b9b1376ac29e6208034b7a29a20f9c990"
+    },
+    {
+      "name": "Characters/npc_clerk_full_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e2ea10c1-aecf-45e9-8621-ec030507b1db.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "aa8a9ec9d74386c02446c8506c8d0859e4dc3633272aefdb9d740f6655a780c6"
+    },
+    {
+      "name": "Characters/npc_clerk_bust_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-cf085efd-a1bf-42f4-8e83-e2d2552e41e3.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "517040266cb1ad6d8317094acb09e74fc21c34e659717099c270a7261faf3444"
+    },
+    {
+      "name": "Characters/npc_clerk_full_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-062c75b7-874c-45f1-bbea-1c2f77cce04b.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "a753f05cdfde61b9451f95d95edb77a0b3c9b0cf2e33353a1bc2553c37b0b6ba"
+    },
+    {
+      "name": "Characters/npc_clerk_bust_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e59dcfbe-aeac-4891-bdd9-f4c80b6dad0f.png",
+      "record": "Docs/Art/v2_character_delivery.json",
+      "sha256": "dfa0ee1e11f0cdb833d9aaf1e887cc84ddc4b95697b53a283af34cf9c2ac7c0c"
+    },
+    {
+      "name": "Enemies/enemy_golem.png",
+      "size": "400x400",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-a48f5816-0631-4a2d-bc0e-b2602b20fe52.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__enemy_golem.json",
+      "sha256": "f345a6bb98f3a94ca33b6d34c108d72d11c924961149a40246f7859094a8f365"
+    },
+    {
+      "name": "Enemies/enemy_knight_bors.png",
+      "size": "600x600",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-747ef25a-0c27-4d26-8ce3-83befc212f88.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__enemy_knight_bors.json",
+      "sha256": "1c1ecb8555d1d0df3a58c4b081a03d6d393564208e1b97f4de8109a468968524"
+    },
+    {
+      "name": "Enemies/enemy_knight_nadezhda.png",
+      "size": "600x600",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-0966eab1-ba97-4a9e-8ebf-6fa84fef6cfe.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__enemy_knight_nadezhda.json",
+      "sha256": "25ce8867d04901d907b00bc6b828518838fbc9f165cbee1e4c73285a48128a15"
+    },
+    {
+      "name": "Enemies/enemy_knight_lamorak.png",
+      "size": "600x600",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9ccd4cef-6e5f-4a69-a4fd-4d14914a61cf.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__enemy_knight_lamorak.json",
+      "sha256": "9b9663a3a03a46d3da49e0afd6fee59743ddfeb83243b9f2df7b870e5d73e52c"
+    },
+    {
+      "name": "Enemies/boss_glacies_body.png",
+      "size": "800x600",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-dcaa5e17-82f6-4303-95c0-5066e434572d.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__boss_glacies_body.json",
+      "sha256": "50689c2f7056f1a1168b72c30823452967302c60c06f6c25f43422e5a09963d1"
+    },
+    {
+      "name": "Enemies/boss_glacies_claw.png",
+      "size": "400x300",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4679299e-5bd4-495e-a9ce-aa96f9841b74.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__boss_glacies_claw.json",
+      "sha256": "4061d5cc60ba9a4ab9e69ef8a397d2bc79354bc62d236cad517e4a4c793e71c5"
+    },
+    {
+      "name": "Enemies/boss_glacies_wing.png",
+      "size": "400x300",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3fa17fd2-5b49-451c-9038-2782f8902b7e.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__boss_glacies_wing.json",
+      "sha256": "8ef404680742bb5f20a456bf81896579119f0bc5887fdb819b189fe64ce597c0"
+    },
+    {
+      "name": "Enemies/enemy_chiari_fairy.png",
+      "size": "300x300",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-67b262b3-057b-419f-b650-f711f091d181.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__enemy_chiari_fairy.json",
+      "sha256": "4112e61f282e9bdb820053b6e86aae1167a8c1539fee7162c32ac22706c493d2"
+    },
+    {
+      "name": "Enemies/enemy_gold_fairy.png",
+      "size": "300x300",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-92296026-018d-4763-8411-7b37ee8a0a1a.png",
+      "record": "Docs/Art/V2GenerationRecords/Enemies__enemy_gold_fairy.json",
+      "sha256": "3529fab2f339cc99dc4238cf45c49d839c43bdbb9dd2e87b10a3d97da6de3b02"
+    },
+    {
+      "name": "Backgrounds/bg_guild_desk.png",
+      "size": "1920x1080",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-dfa8876e-e04b-487e-94d9-ed022dcfb819.png",
+      "record": "Docs/Art/V2GenerationRecords/Backgrounds__bg_guild_desk.json",
+      "sha256": "cb0fdf89ffd5959c6275f153c67fdeda9451206d9617094d625e0099065ac9c4"
+    },
+    {
+      "name": "Backgrounds/bg_result.png",
+      "size": "1920x1080",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-87d80191-752a-4a35-a62c-f5a95324ea46.png",
+      "record": "Docs/Art/V2GenerationRecords/Backgrounds__bg_result.json",
+      "sha256": "ba309ac8d6e2bb35ea59581f20ebedc6c6b72bfc65f10b09031e91b7b86464d3"
+    },
+    {
+      "name": "Cards/card_frame_silver.png",
+      "size": "460x644",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3589e98c-7587-418d-95d4-9e16fa02b5a8.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_frame_silver.json",
+      "sha256": "145dd0817ec3b9d977576f0e41bbe4c4df1d4b07574480a5b1c5f4fb0170b6d3"
+    },
+    {
+      "name": "Cards/card_frame_gold.png",
+      "size": "460x644",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-aca3b37b-9cf9-4adf-9973-36d8071aabc3.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_frame_gold.json",
+      "sha256": "db4ca8b6ef4c775579ddc12b04cd5520d701dc23d1faee17dffb80dd9c77631e"
+    },
+    {
+      "name": "Cards/card_frame_prism.png",
+      "size": "460x644",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-bbf2f6e1-95fa-449d-85f3-ef3b602e68a0.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_frame_prism.json",
+      "sha256": "2163142858c4c8aba8386a712c65b199216012b2ac23d9d2d176670bfa693fe3"
+    },
+    {
+      "name": "Icons/icon_kind_physical.png",
+      "size": "128x128",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c30d9a95-82a1-42b8-8ef1-ddcfdf024247.png",
+      "record": "Docs/Art/V2GenerationRecords/Icons__icon_kind_physical.json",
+      "sha256": "6cf438868b70f28ba12ce38c69450d3d1d5f464482dec7d79a524fde9b0c871a"
+    },
+    {
+      "name": "Icons/icon_kind_magic.png",
+      "size": "128x128",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-47372e85-9cf1-40dc-9867-ede93054027d.png",
+      "record": "Docs/Art/V2GenerationRecords/Icons__icon_kind_magic.json",
+      "sha256": "5a4dfad7651c3a00112ff708123ddaff561dd3978e8a55929aa5115c61f90e6a"
+    },
+    {
+      "name": "Icons/icon_kind_heal.png",
+      "size": "128x128",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-d42325e4-9c72-4364-8f10-30be8f4fe257.png",
+      "record": "Docs/Art/V2GenerationRecords/Icons__icon_kind_heal.json",
+      "sha256": "80c9dec0b45d8abdec65659b1c036d9ba42cd2c65e61b959ee9108e8d4a40ca2"
+    },
+    {
+      "name": "Icons/icon_kind_support.png",
+      "size": "128x128",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9794f017-6f7f-4e49-a182-949a89b9f53f.png",
+      "record": "Docs/Art/V2GenerationRecords/Icons__icon_kind_support.json",
+      "sha256": "00cbc2bb1fa319b2392c1c913d468d100648485ec3478905d5cfe7b1d5bbec65"
+    },
+    {
+      "name": "Icons/icon_kind_hinder.png",
+      "size": "128x128",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-29b049b5-9386-4056-99cb-1a46cb5b72bd.png",
+      "record": "Docs/Art/V2GenerationRecords/Icons__icon_kind_hinder.json",
+      "sha256": "ca0401ca81510d4f156f3944332e772a5dbb157788ac3aaaabe2638394bc0d16"
+    },
+    {
+      "name": "Icons/icon_kind_defense.png",
+      "size": "128x128",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-f6886b27-aa80-4a15-b86e-5c0292a25898.png",
+      "record": "Docs/Art/V2GenerationRecords/Icons__icon_kind_defense.json",
+      "sha256": "c7501e89be1eafb9c2bd0730a4483cc5c3977b6354931ae8966280380989d150"
+    },
+    {
+      "name": "UI/ui_cost_gem.png",
+      "size": "64x64",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ee7df814-8a83-4800-b252-4b4b765b5110.png",
+      "record": "Docs/Art/V2GenerationRecords/UI__ui_cost_gem.json",
+      "sha256": "01a163dcbc4b186260d0cf68a7bdaea09f8e2e8c5d1fa03a50f920fd695ff13f"
+    },
+    {
+      "name": "UI/ui_cost_gem_empty.png",
+      "size": "64x64",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4757e3eb-c590-411a-92cd-979e01fbde02.png",
+      "record": "Docs/Art/V2GenerationRecords/UI__ui_cost_gem_empty.json",
+      "sha256": "9d942caba7ee170daa242dba000a4a5540b990c4a7b8091e0007e620badee163"
+    },
+    {
+      "name": "UI/ui_round_button_red.png",
+      "size": "256x256",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-09312d64-b4dd-4907-a8c2-7157dd9f668b.png",
+      "record": "Docs/Art/V2GenerationRecords/UI__ui_round_button_red.json",
+      "sha256": "fd85b25bb92841851e85416e5d45403631dcafb5d390f967a55b3ba22a1cb3c7"
+    },
+    {
+      "name": "UI/ui_round_button_blue.png",
+      "size": "256x256",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-59d7ea03-f62c-4a26-8d8b-6af62cc78b23.png",
+      "record": "Docs/Art/V2GenerationRecords/UI__ui_round_button_blue.json",
+      "sha256": "953b28afb5f1b045141acf7ba42369356555da38ab2346274c34cfeac844353f"
+    },
+    {
+      "name": "UI/ui_element_wheel.png",
+      "size": "160x160",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-682cbc9d-746f-46a1-8e3b-9ada078522f8.png",
+      "record": "Docs/Art/V2GenerationRecords/UI__ui_element_wheel.json",
+      "sha256": "ebf37414ae01a951a361b5dc9348f294c719ac0996b32b9a7f7c83ef1a344a6e"
+    },
+    {
+      "name": "UI/ui_medal.png",
+      "size": "128x128",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6aa330cd-ebce-43fb-b595-59c23b2687e6.png",
+      "record": "Docs/Art/V2GenerationRecords/UI__ui_medal.json",
+      "sha256": "35bf1b7b89eeb53d4d80115d9a058471dfd84ea3bfdd9288a51b058359bc0a66"
+    },
+    {
+      "name": "UI/ui_speech_bubble.png",
+      "size": "512x160",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ce6c62c3-c4c3-4ade-a5ef-10be61a2349f.png",
+      "record": "Docs/Art/V2GenerationRecords/UI__ui_speech_bubble.json",
+      "sha256": "8f32a4522c1042d7689c864b3af4cbe1f7c9ac00bcdf0908196b793f05407063"
+    },
+    {
+      "name": "Cards/card_1.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-25ccfdce-e8eb-44f0-87b3-349471a459aa.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_1.json",
+      "sha256": "980999bc5b195be46b501e9401b8e75d34c6866875ff08e689b2684d15871ad5"
+    },
+    {
+      "name": "Cards/card_3.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-fe2df83c-1e6c-4845-ad4b-6bfff57892e2.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_3.json",
+      "sha256": "3af48338a45ef3889c29b42da1182e4b601b60c00edfdae7ef9f7dce646e3f48"
+    },
+    {
+      "name": "Cards/card_7.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-5545245e-ba36-47c6-8ac9-5458611a96ac.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_7.json",
+      "sha256": "691277c6e96765caa0a67f45bb6e85cae8897efbbd89dd809513aca257253604"
+    },
+    {
+      "name": "Cards/card_11.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3ebe93b2-6003-4f28-b9bb-c11e9d164603.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_11.json",
+      "sha256": "9d6879f05351c6749685eb71c01e8096cdc94bd18b6d2d6c279061b2cf4f1100"
+    },
+    {
+      "name": "Cards/card_14.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-8ab361d7-365b-473c-84dc-d1aaa504b8cf.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_14.json",
+      "sha256": "807e79552fdcde66350a7ad3608f12e731a21835d3527115640b1130e75d94f3"
+    },
+    {
+      "name": "Cards/card_16.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4091ea03-b520-452f-9beb-841725e3593c.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_16.json",
+      "sha256": "3159a366ef6a7cc9ccca85ed697bba9ec727881e9c762f0ddcd559e82d589c9e"
+    },
+    {
+      "name": "Cards/card_19.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-185bdcc6-b464-4440-b5a1-1057a21d49da.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_19.json",
+      "sha256": "46d7afb508f168a2f03fcbc228f38047a4185b11574d3e55924837f5b12c998e"
+    },
+    {
+      "name": "Cards/card_21.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4f8999e5-bf07-4c10-9359-9d1f70e52d00.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_21.json",
+      "sha256": "f9f5e6c6a16778da04eb4aea2a20d9c1463849a30edb287ff5ddbd85be92fdbf"
+    },
+    {
+      "name": "Cards/card_25.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-169cf922-6f3f-49fe-8dc5-faebb193a812.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_25.json",
+      "sha256": "d285be85592a1d96592315030e02c356e6d1dab15f34684329b1f617cff24cb1"
+    },
+    {
+      "name": "Cards/card_28.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-2f1fa4a0-c5b8-4e77-b368-154c006ed610.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_28.json",
+      "sha256": "397d7e46f0b24c8534b983abef3986696d07c4e728d891ccce80cecd7677975f"
+    },
+    {
+      "name": "Cards/card_31.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-56174c88-242a-42b3-bef7-94ac023d0f9e.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_31.json",
+      "sha256": "a8388a99a7313f6a9ee03b64e48bb3a00331a1706bad1e6994e8d2be162b09c4"
+    },
+    {
+      "name": "Cards/card_33.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-27550d9b-17d5-45d5-9014-9b822e55692e.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_33.json",
+      "sha256": "edec6eb6c686e33d9491c1cdc74e972bbe08fe69fc61aae7b3a8f4aeef28499c"
+    },
+    {
+      "name": "Cards/card_35.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c3cb8589-1c9e-4963-9d8c-1ef329379fdb.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_35.json",
+      "sha256": "10dc9eac1cef36fbbbc1f01d1656453f20c1a807fc67fc2969eec441a9a8506f"
+    },
+    {
+      "name": "Cards/card_37.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-1614352b-474a-47ae-8e5c-36f0e6f2dc02.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_37.json",
+      "sha256": "76d9e5515d2d7204ad6db0e0e5fdab47124318acd66b6db7fa754d10bcc3b826"
+    },
+    {
+      "name": "Cards/card_39.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3d904ebe-7754-48ed-8717-12588e622f4d.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_39.json",
+      "sha256": "7e8e094d98ed239fb09707d297071849910ba814fe58733c610ce02e7d047aeb"
+    },
+    {
+      "name": "Cards/card_41.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ead2b045-b1b3-4ac2-bdb2-3725d7e518bd.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_41.json",
+      "sha256": "ece4000170bd19c64ec0e0845dc4485864bdf7a217de474c58a4a3a9de3a7f88"
+    },
+    {
+      "name": "Cards/card_45.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-7672b749-d9db-40b4-8299-25fbcf485fd9.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_45.json",
+      "sha256": "855f9154f525980201d3e04b2ee2c4ea9be647d409814c510f244eb18dfef430"
+    },
+    {
+      "name": "Cards/card_49.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-06febc21-de1f-4161-ac6a-9cd604bec668.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_49.json",
+      "sha256": "ab3297d6983407e945e6e62043b6895e655b577c996728b9d452bf3003853ba9"
+    },
+    {
+      "name": "Cards/card_51.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-2dce3524-0aba-44f6-b55c-9789e0ebfd89.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_51.json",
+      "sha256": "e3fdeae94dfc17b7103b69500a51206ecbcbe0805407f5323dea587c1b1d4898"
+    },
+    {
+      "name": "Cards/card_55.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-732900b0-47f6-44c2-839b-7472e042b9dc.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_55.json",
+      "sha256": "e58589f7593dcf714e0d2c6330823c287066be6488873abd457cafe7003b1d19"
+    },
+    {
+      "name": "Cards/card_58.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3c12001a-2ea3-4617-87c9-ec0a700f9fa4.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_58.json",
+      "sha256": "2df599a4f1c7c072cf81c177b88eff25b161d00fd30e8d342adac9b9882803f7"
+    },
+    {
+      "name": "Cards/card_61.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-566df47d-ecaa-460a-86a2-fbe2a98de1bd.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_61.json",
+      "sha256": "1bfe6b7b1a5fc25b634f1110b5cb79a1277f08e22cedff1e2c0ed523d95712a2"
+    },
+    {
+      "name": "Cards/card_64.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6c97cf4a-d601-45a6-810f-7dc492cfa83d.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_64.json",
+      "sha256": "c65d96d91cddb614e9bee7e6cd9ab492df83f8b100a995a84668d7a264205230"
+    },
+    {
+      "name": "Cards/card_67.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-b4fb55ba-858e-414d-b51e-016684f8f9a7.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_67.json",
+      "sha256": "0b6a27d43d8b1ec7d94ace5387393044bb0d3f26908056ec92ec4fef2f1a66ba"
+    },
+    {
+      "name": "Cards/card_69.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-5ee7366f-2d38-4ecb-9383-19662d7a8ba8.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_69.json",
+      "sha256": "1c78d140ce344992dd0330a1f46c10c5033d7ef5d11ef553fe2fd9ebd3f1568e"
+    },
+    {
+      "name": "Cards/card_71.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-b47736c9-6e2c-436d-b249-60bb6ac17ad6.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_71.json",
+      "sha256": "837925c00c56410323be2bc4917460809d632d17fb23541453ab364dd1d1dd7f"
+    },
+    {
+      "name": "Cards/card_73.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-a4b41580-197d-47d1-bca1-59ca532f134c.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_73.json",
+      "sha256": "cb28f5d629dae73342cf05240fb3570dc6ea64d8232d8735fe7882fe7674690e"
+    },
+    {
+      "name": "Cards/card_75.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9b4d9c51-6856-47d2-b938-8762a7c18192.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_75.json",
+      "sha256": "35e92bff7f619a06529ee6304b6174091fc021d977b27e49edb3328c9984ec40"
+    },
+    {
+      "name": "Cards/card_77.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-89bd7bca-20f1-49e1-84e4-a5c975bca945.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_77.json",
+      "sha256": "b9c7fc9ad6e53f2566e401519e0f27efa1950d2daaef9497495cdf269f18fe1c"
+    },
+    {
+      "name": "Cards/card_79.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-cf023d0b-e692-4359-84d3-c0a9280f494a.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_79.json",
+      "sha256": "43af33b79e9a82d6c91e1493bf55152a84eac5707c6e3f7daebf18352bc3fbe3"
+    },
+    {
+      "name": "Cards/card_81.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9b24ebe5-774f-4b1a-8c89-9944ebba0d5a.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_81.json",
+      "sha256": "4c0d8e7c8735f7927f613a2f52155fa3b342b8e0a6e0e85d4675b9be5931ddc9"
+    },
+    {
+      "name": "Cards/card_84.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4ce402fc-d863-4a6a-883c-44879a76a19c.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_84.json",
+      "sha256": "a9563449ee6d5f87ece807ddfea8bf260895aec515f7bf861759d996371faaf4"
+    },
+    {
+      "name": "Cards/card_87.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3147b236-8d3f-4545-8bcf-9acdcec88500.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_87.json",
+      "sha256": "4c0748bfedba41d507c728bd38700633662e524f8da190e28a1d12e3a0dfc6e1"
+    },
+    {
+      "name": "Cards/card_91.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-45a965b2-84f9-4cbb-9fa5-38f600c498b6.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_91.json",
+      "sha256": "78a47cac646a433cbc1b71176ab0d5e4cef525e4e25270e47b04efd561f04193"
+    },
+    {
+      "name": "Cards/card_95.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-833ac55c-a976-4e59-a062-0c957ad3fc15.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_95.json",
+      "sha256": "a5fe53d3b0832ce41ad8405666f318cff58e73542283f871019b9fedc7aa331f"
+    },
+    {
+      "name": "Cards/card_99.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-11fc0b78-4fd0-45be-93f3-62021b861918.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_99.json",
+      "sha256": "b402f56c90ba3ed13114eac7d34bb03df477a56735bf67600a29b49c0c9cc85e"
+    },
+    {
+      "name": "Cards/card_101.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-117dae0b-3c9d-4837-a063-eed7a69b3200.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_101.json",
+      "sha256": "60e9e7d091debb374809aedf267aad6cfc0a9d06ff2d7c3f5209cab2e17c434c"
+    },
+    {
+      "name": "Cards/card_103.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-498a5f22-411a-4bde-a04c-1c6eabb6caf7.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_103.json",
+      "sha256": "c96d422133542fb29e392c9db8a93ada6c412b55c4b507dd954a842becd841eb"
+    },
+    {
+      "name": "Cards/card_106.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-d7b30a2f-9b8a-4680-84fd-390c02f115e8.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_106.json",
+      "sha256": "731b78c863a9ac695dadad963192d8549b44acbf6e90f5bb6a32477a523e8e55"
+    },
+    {
+      "name": "Cards/card_109.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-77087492-35a4-4691-b7d3-ce5de1a8126a.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_109.json",
+      "sha256": "ed4c0fc73ea17e6d04815fb07c531b70449a77dd402da6383588a84e1f8ffcf4"
+    },
+    {
+      "name": "Cards/card_111.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-53482b86-fa79-45d6-b996-a472231c4ea4.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_111.json",
+      "sha256": "bf46ab69fd63a40e6a904a709d2db1df56050b0efab92bfe42be859d9f8e3fcb"
+    },
+    {
+      "name": "Cards/card_113.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3c5beb4d-7a76-48de-9ef3-628fb898f22a.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_113.json",
+      "sha256": "1ae4d5d6b813027075a207ea4efb4a026cde3c31dc3615885d2f3b088d506dbf"
+    },
+    {
+      "name": "Cards/card_115.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-cc844327-47af-414e-98de-169e4d2a4d2f.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_115.json",
+      "sha256": "34bcf8024e135ac53041148803c2f4c8507888a9d691973d445c3294cc15dca1"
+    },
+    {
+      "name": "Cards/card_118.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-906b0df5-8b45-4965-99c5-17658f713cff.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_118.json",
+      "sha256": "663687b78b804dd07118a028f397f39f2ecbe0f204b29b57c8bdf383702db164"
+    },
+    {
+      "name": "Cards/card_121.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-0a424db9-4ac3-4c01-96c1-689807a74c3b.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_121.json",
+      "sha256": "ca609999c0992fff0bdc45fba1f5a47316af70dbddaaacdb6772452939046e47"
+    },
+    {
+      "name": "Cards/card_125.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-3b799c0f-db0f-48a6-b3b6-0d80feefad87.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_125.json",
+      "sha256": "17cb502fde25c7c613a88451773b401f255ec412c4dae640ec5a9d44f87e0b3d"
+    },
+    {
+      "name": "Cards/card_129.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-21fffdd5-acf7-494b-8b11-6fe8cb5f8f70.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_129.json",
+      "sha256": "1c87100bb50c8f7629c8d0de71fb01426d861ed085bd5a220f8b672f35680b10"
+    },
+    {
+      "name": "Cards/card_131.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-208b7df3-cc05-4a93-986b-9c6eda8c4a5b.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_131.json",
+      "sha256": "04928ccc964d94a23aa49164bfe6c4572dcc572d9df8b93f1cba0ba2bbded37c"
+    },
+    {
+      "name": "Cards/card_134.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-84373feb-9677-4ad0-9960-1c9a0bd9fe91.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_134.json",
+      "sha256": "120130e6d5bc37a8fe7c69999248a4e8649fe8cde725f035f358892b65a21eb5"
+    },
+    {
+      "name": "Cards/card_137.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-cc748745-e793-4fdf-9f78-c8d0048ddd0b.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_137.json",
+      "sha256": "90b179ba19e90cca3f8b6148f83b96c460f27b8472031bc81421b89458acc436"
+    },
+    {
+      "name": "Cards/card_139.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-59648746-68e8-4d17-be5e-1b0e0d921f15.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_139.json",
+      "sha256": "f99f534724f25f40b1ae4fc628ce713e3ecd2a15830378d32103c3f525ce45b1"
+    },
+    {
+      "name": "Cards/card_141.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-06ab78ad-3a61-45e6-a3d8-e2fa0169fea4.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_141.json",
+      "sha256": "57d62f8eb2132fb4425b18580eb8a8727e45caedf115574aba0cbf56902341b0"
+    },
+    {
+      "name": "Cards/card_145.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-b9decee6-05db-4026-9709-7d9a4b13ad6f.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_145.json",
+      "sha256": "194834f8efb4f77a3777b202856ab948e40c888d98aae7349c1b25611b495f6b"
+    },
+    {
+      "name": "Cards/card_147.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-31a0aeb5-638e-4721-a22f-18585395a6db.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_147.json",
+      "sha256": "1ce44e16126bf6a067593c2c3300c4b8a43a4e915893fb0c707303869a374fc2"
+    },
+    {
+      "name": "Cards/card_149.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-b1e8dee7-b5c1-4b57-9859-1fc71c6a30ba.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_149.json",
+      "sha256": "a81d003ad8f19c41c32a102025b25c24f793a8837ea59b9cb93cad9d773a6263"
+    },
+    {
+      "name": "Cards/card_152.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-8d6af8a9-a542-499d-8447-3c9aa3e263c4.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_152.json",
+      "sha256": "6be7a1d07190b3bd015cc895ce4ba92a40d6b1d26345b659509bfe1dc159a623"
+    },
+    {
+      "name": "Cards/card_155.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-f9681e83-5824-47b0-b29a-ae6934eaae1b.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_155.json",
+      "sha256": "79ee09e95e7d07db2bc284d3e7586ff67e3314ae2808941e97822a790a4a165e"
+    },
+    {
+      "name": "Cards/card_158.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-cf3c2327-d8c3-4163-8ebe-e87c7603710b.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_158.json",
+      "sha256": "65d24d76dd3c37236ab0216421204d82a752323c05674ebb875c70bf3cdc336f"
+    },
+    {
+      "name": "Cards/card_161.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-804efc3a-c015-4b53-bd03-266bf0992c5e.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_161.json",
+      "sha256": "8697965f954fa2468d706ca992886ae98535c33a2ec9aae438f38d71c828e925"
+    },
+    {
+      "name": "Cards/card_165.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ba14d45f-abcb-44e6-b714-455c5ab38fd8.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_165.json",
+      "sha256": "a77f59fcc133fa4c0b866ec85f7be3340c06a5065398a074eb2ede9ac06b9fba"
+    },
+    {
+      "name": "Cards/card_168.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-eaa241e3-c455-4c31-8ea1-174ac47323a7.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_168.json",
+      "sha256": "ce632eb12b15a9b3987f2ab6b89f7824cdf7c66b2193ee7d004262f903a9b532"
+    },
+    {
+      "name": "Cards/card_171.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9da00418-0a19-4e55-92c9-6f14e0fcc60c.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_171.json",
+      "sha256": "4ec11e9df3ff9e959b5a045b65b2f91957d8dcc852ff18f0b989557460cb3f5e"
+    },
+    {
+      "name": "Cards/card_173.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-18b63043-e5b6-432d-b6dd-88af21892fc8.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_173.json",
+      "sha256": "cff9453ec622f15937eae5c6353b04551435965ea2bd3ede5c463992480eda25"
+    },
+    {
+      "name": "Cards/card_175.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ed576d77-5a72-438f-9df6-54978b337ff9.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_175.json",
+      "sha256": "a364b957b9c0066378ffc258539c3aeaef03064adde0569fba2112e4768d7c1d"
+    },
+    {
+      "name": "Cards/card_177.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-8da43a4d-86c7-444a-8f9c-6a3d204be46f.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_177.json",
+      "sha256": "652c1fbbcd9aa2620184fe9ae4dd82128bfb2a6ab4ffbf69c3683ff0ff0a66a6"
+    },
+    {
+      "name": "Cards/card_179.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-852f6585-3f39-471a-a741-4838bfd4192b.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_179.json",
+      "sha256": "ecbeef1959ec80dbaecfd828e9df0f5c5ffbe79f720b92c874a8155bb8a7645f"
+    },
+    {
+      "name": "Cards/card_181.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-abbb5f4f-6cc0-468a-b45e-b29662ff86f0.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_181.json",
+      "sha256": "1495c3939219e4399fb7183724f8069d977ee54592062bf188a2d8dbd1227857"
+    },
+    {
+      "name": "Cards/card_185.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-d913e994-18ca-48f9-bcf6-34bb61d8a48e.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_185.json",
+      "sha256": "cae40958c51f9d29cfeba6ff23ab19594d493e9b8a3112bdf4dbf05668682a97"
+    },
+    {
+      "name": "Cards/card_216.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-90fcce2c-d786-47b1-ba75-f57dfc2e413b.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_216.json",
+      "sha256": "c3dfa0551d041fb4d4666d124beb289e21d365f84452b350e3d8ad4b6c25aca4"
+    },
+    {
+      "name": "Cards/card_219.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-f9d443ee-df11-46d7-9011-5f06d7392893.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_219.json",
+      "sha256": "0fdf1a4a2f0e7b40bbbae55c3445a19332ee333d32883f2980a2a622aa42c1c1"
+    },
+    {
+      "name": "Cards/card_221.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-2756cf7f-6d86-46af-990c-5f7d94b9ca91.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_221.json",
+      "sha256": "fb7eaaa57b7cfbda9038b24cd0829070ee7ae58b1da2f432610a0950604d7828"
+    },
+    {
+      "name": "Cards/card_222.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6b97afe3-a36f-49fc-b337-f4d87a3e4d44.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_222.json",
+      "sha256": "adc81a7bb2f954c46d3715bb880c06f9719b790e9a5e4be69d41f70f91255c83"
+    },
+    {
+      "name": "Cards/card_223.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-08bf2db4-b6d3-42e9-9b64-cde6d6e7dfe8.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_223.json",
+      "sha256": "cf0dd3648ee454fcd9e29a1a42eb2e79ed77340d69770e56e23405692fb80a0a"
+    },
+    {
+      "name": "Cards/card_225.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-a8bbb714-4307-40de-ad94-078bab478716.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_225.json",
+      "sha256": "2c9ba319e8666200562b1223a392e329c64a80e5c23f8e61a04dea5bb8bc06c5"
+    },
+    {
+      "name": "Cards/card_227.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-188e17cd-efc0-4646-b877-0785e31e9e99.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_227.json",
+      "sha256": "ebed3d79a6c82e9d767e3ae0a19dd0d1d1f2463d4bfa562bcb54e7491ebf3a79"
+    },
+    {
+      "name": "Cards/card_229.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-315e6858-3cb7-40fa-a948-e2ed4d08f482.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_229.json",
+      "sha256": "3176aa011c212da7d3d367219823e88883207ad67b709b82ad8173128ff352da"
+    },
+    {
+      "name": "Cards/card_231.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e2bafee4-2fd0-4b7b-a59a-b413ec0d9649.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_231.json",
+      "sha256": "147832fc37da9855f63896947f519a8eb7f518d7dc393f0614b8c2aec30b4e31"
+    },
+    {
+      "name": "Cards/card_233.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6a2e6cbf-0e24-4ec3-af6a-3e887ead0892.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_233.json",
+      "sha256": "90dfb6cb0692ac070f9506ad9b1e8d9625ae6cc6f105b42c407aacaf45a9b855"
+    },
+    {
+      "name": "Cards/card_235.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-5ea4ccdb-378b-488c-963d-abd9d5730ede.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_235.json",
+      "sha256": "39139394d3fcdf5e750ce3be5f9f948c9d4524f3ca1fc8162190d5fa83c5a44f"
+    },
+    {
+      "name": "Cards/card_237.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-8d917355-418d-484b-a986-0519898e43fb.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_237.json",
+      "sha256": "35cf62df4f1811adbf0c59b948a935c3020318becfb9516a50768001d02041c0"
+    },
+    {
+      "name": "Cards/card_239.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e478c436-0f25-46aa-a799-431de531858c.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_239.json",
+      "sha256": "5733f4c6e0548c941fccbb050756b16b3e553cd1054cdf38ae54259f7e302597"
+    },
+    {
+      "name": "Cards/card_241.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-84e31d78-763f-4e4d-aa7e-019cb1368e8f.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_241.json",
+      "sha256": "df6a197d4d9fb8f85a734658048cda27c62f3d37a285da9a6f4db5a8c6e812a0"
+    },
+    {
+      "name": "Cards/card_243.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e1cc94da-e873-4fcf-a141-4b2fb4485a0a.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_243.json",
+      "sha256": "b7944e61ab55fc600fb0585cdcd571c37c7c0df4adbe55044fbb828a36f352b7"
+    },
+    {
+      "name": "Cards/card_245.png",
+      "size": "800x632",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-167a0724-93b4-4326-abae-24f2c88055cf.png",
+      "record": "Docs/Art/V2GenerationRecords/Cards__card_245.json",
+      "sha256": "adbe9d980747768842bbfdc6a27d4e034eeb0c9bd9fea172ea98ab7e5056c203"
+    }
+  ]
+}

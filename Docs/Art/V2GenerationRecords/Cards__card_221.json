@@ -1,0 +1,23 @@
+{
+  "name": "Cards/card_221.png",
+  "size": "800x632",
+  "card": 221,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a round rock creature with one big eye and oversized fists (the game's golem enemy), carrying a glowing rune on its belly. Costume accent color: stone grey with one glowing rune. Linework: round simple outlines. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-2756cf7f-6d86-46af-990c-5f7d94b9ca91.png",
+  "method": "built-in image_gen",
+  "references": [
+    "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-a48f5816-0631-4a2d-bc0e-b2602b20fe52.png"
+  ],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a round rock creature with one big eye and oversized fists (the game's golem enemy), carrying a glowing rune on its belly. Costume accent color: stone grey with one glowing rune. Linework: round simple outlines. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 1 stars: almost no effects, simple backdrop.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 구골 (화), NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text. Same round one-eyed golem as the reference, tinted by this card's attribute, no human figure.\nReference roles: for card variants or rival enemies, preserve the SAME person's face, hair color, silhouette and signature weapon while following the requested costume accents and attribute effects. For UI variants, preserve exact geometry and alter only requested colors. For background variants, preserve the same guild architecture and change lighting/composition as requested. For dragon parts, preserve the original silhouette and attached-part orientation, match the new body's icy crystal material.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "fb7eaaa57b7cfbda9038b24cd0829070ee7ae58b1da2f432610a0950604d7828"
+}

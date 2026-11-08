@@ -1,0 +1,212 @@
+{
+  "version": 2,
+  "method": "built-in image_gen",
+  "promptSet": "Docs/Art/v2_prompts.json",
+  "referencePolicy": "Each expression, bust and portrait references the generated neutral full-body of that character. Preserve identity and costume. Portrait backgrounds override the original prompt to transparent; portraits have no white border.",
+  "assets": [
+    {
+      "name": "Characters/arthur_full_warrior.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-10eeaea8-bab9-41a0-8a4e-354a4560b94c.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_guardian.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9541f801-6153-42f5-92fd-0c204cf0b72c.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_mage.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-fe4d7b91-e851-48ca-b040-c3c8ac2f64f5.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_priest.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4087f7e3-c85f-4a92-9731-3b280c80818d.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/npc_clerk_full.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-36190883-bd21-4e12-a45f-ca7d59a518c3.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_warrior_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-0eea4e70-776d-417c-b070-336b849239f5.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_warrior_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c6574e13-ffce-4183-81de-4b204810b521.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c35a4009-1c5e-4c9f-8063-ec336e09ccfb.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_guardian_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6950646f-4bfe-4dc6-af8d-8a4e07936506.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9a9f3fd4-fe67-4979-a5d0-9615b365c3a3.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ec9ba0d7-5e73-428a-81bc-2c78a9fa066f.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_warrior_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-31f1cef0-4b1e-44e4-a59a-33eb65d4004d.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-16ef96b2-3c0b-4e54-b5b2-c388d55204d6.png",
+      "status": "generated"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_guardian.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-9c27d937-55b4-430c-9f68-ba5e582f12ae.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_mage_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6a2474e3-c99e-42da-a6c0-d8eb00d7c695.png",
+      "status": "generated"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_warrior.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e9787344-c286-47be-af7a-d6a64ecdb74b.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_guardian_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e9c39392-6fbe-4365-b8af-c582c525f85e.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_mage_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-580913d8-8e56-47b4-8608-da04298199b0.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_mage_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-7df24d45-243f-4d1e-b286-712d6d117701.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_guardian_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-7678c4c0-1b40-43f2-8729-8fd38a77bcba.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_mage_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-35818434-a6a9-4ab1-ad5d-f16f3816df59.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_priest_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-c3f74f6a-de25-41b4-9495-1616d19f2fc9.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_mage.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-da9d5608-3327-44a5-9564-f2f418b6ab17.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_full_priest_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-fd8476f6-679b-4183-9c42-08943a58cf42.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_priest_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-4f4e5e75-862c-4181-a2d5-2629fda1f50f.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_priest.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ba96e108-6f06-47cf-abab-9dc73d9e74aa.png",
+      "status": "generated"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_mage.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-6fcc4dc1-535c-4a20-aec8-8665de6c0f22.png",
+      "status": "generated"
+    },
+    {
+      "name": "Arthurs/arthur_portrait_priest.png",
+      "size": "512x512",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-86fffbb5-8a18-41d0-8c48-cc3fca7e531d.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/arthur_bust_priest_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-a9e75798-643b-4a89-b7fc-9c850b922def.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/npc_clerk_bust.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-69e72b95-4be3-4217-8231-b620f391948b.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/npc_clerk_bust_smile.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-cf085efd-a1bf-42f4-8e83-e2d2552e41e3.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/npc_clerk_full_trouble.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-062c75b7-874c-45f1-bbea-1c2f77cce04b.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/npc_clerk_full_smile.png",
+      "size": "1200x2000",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e2ea10c1-aecf-45e9-8621-ec030507b1db.png",
+      "status": "generated"
+    },
+    {
+      "name": "Characters/npc_clerk_bust_trouble.png",
+      "size": "1200x1200",
+      "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e59dcfbe-aeac-4891-bdd9-f4c80b6dad0f.png",
+      "status": "generated"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "method": "Original arrangements and Foley; offline TinySoundFont rendering",
+  "sampleRate": 44100,
+  "soundFont": {
+    "name": "GeneralUser GS 2.0.3",
+    "author": "S. Christian Collins",
+    "source": "https://www.schristiancollins.com/generaluser",
+    "license": "Docs/Art/Licenses/GeneralUser-GS-LICENSE.txt",
+    "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
+  },
+  "assets": [
+    {
+      "name": "sfx_button.wav",
+      "seconds": 0.1,
+      "channels": 1,
+      "sha256": "e6907ffa345ee957bcbf7b9060e7e92fe02a0043619560730c3356c9a142bc05",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_card_play.wav",
+      "seconds": 0.3,
+      "channels": 1,
+      "sha256": "2459456049e6a9cb37f7d93bf248822717bf871e7ee1d2ee5c8b5e0b8e168e71",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_card_flip.wav",
+      "seconds": 0.25,
+      "channels": 1,
+      "sha256": "ebe8f5e4299312275c5539f0cc42d5f0292f76ec35e498609b2f55e80fb64627",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_stamp.wav",
+      "seconds": 0.4,
+      "channels": 1,
+      "sha256": "dd33e0fac1da0fe73d4a8caa424625540e9957a910d9f8e30b84c84215557144",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_memo.wav",
+      "seconds": 0.2,
+      "channels": 1,
+      "sha256": "d395dbbd33763ae5e9d81053175924b971f02682392fa5f779fa8ef51e99f3a7",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_hit.wav",
+      "seconds": 0.4,
+      "channels": 1,
+      "sha256": "dff56d2f9f5cecbcf53cb4e819081957744ff5d34129ed8a8b220195320c0f4f",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_magic.wav",
+      "seconds": 0.5,
+      "channels": 1,
+      "sha256": "e329812f96456e261f36f6370e75a98da11a514182751b1ec47ef2e539b08a79",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_heal.wav",
+      "seconds": 0.6,
+      "channels": 1,
+      "sha256": "6453447160a10b73f9604eac3dd4ed0ff1037b1496c7f740a2d6b300fea73f8c",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_buff.wav",
+      "seconds": 0.5,
+      "channels": 1,
+      "sha256": "2fa7eff123f568b81cdeec85ded5c5b084e3317a41038366a08aa0b8e779ee4f",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_chain.wav",
+      "seconds": 0.8,
+      "channels": 1,
+      "sha256": "bbb5f431f9d10a81dc981fe7663f1a1fef5151327a9c7611f425ac9fa67ac5a2",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_critical.wav",
+      "seconds": 0.5,
+      "channels": 1,
+      "sha256": "d85a8fdfac4473d5977da6d4e32399be8254ce38a5741987131eadb1c87063e4",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_part_break.wav",
+      "seconds": 0.8,
+      "channels": 1,
+      "sha256": "af6c21e3df8ca098819537497abc139513d34ab4149cd20c6cc1db06f0e396e7",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_victory.wav",
+      "seconds": 2.5,
+      "channels": 1,
+      "sha256": "f4d63cdcf69f520357d0a8350f6339af8b2b53a6b6967f97809e38a77f55f1eb",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_defeat.wav",
+      "seconds": 2.5,
+      "channels": 1,
+      "sha256": "5baab86430cff8464fdccd431733c9d9f93cf9842cb2b653b336e58883ad6bfa",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": false
+    },
+    {
+      "name": "sfx_wave.wav",
+      "seconds": 0.65,
+      "channels": 1,
+      "sha256": "18a1bb7fbd7ede77da0a9929a5c86b4bf969ede0a4ec9aec900a92ddd4454831",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": true
+    },
+    {
+      "name": "sfx_cutin.wav",
+      "seconds": 0.7,
+      "channels": 1,
+      "sha256": "e2676868c1b033f27df4027104c4ea511f7357640e7ae05ffec20390661440c2",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": true
+    },
+    {
+      "name": "sfx_reward.wav",
+      "seconds": 0.8,
+      "channels": 1,
+      "sha256": "8474bdfada013602e5e8a3516415d326c53fa4e8d78ef80052b0d35ec8a022fd",
+      "method": "Original layered Foley / sampled instrument cue",
+      "optional": true
+    },
+    {
+      "name": "bgm_lobby.ogg",
+      "seconds": 85.33333333333333,
+      "channels": 2,
+      "sha256": "36d609b38637d110914e8f74ab62f705a8a8d057ecceab57c054fc21e5db21ad",
+      "method": "Original MIDI composition / GeneralUser GS sampled instruments",
+      "bpm": 90,
+      "bars": 32,
+      "loop": true,
+      "score": "Docs/Art/AudioScores/bgm_lobby.mid",
+      "instruments": [
+        "piano",
+        "warm strings",
+        "cello",
+        "harp"
+      ]
+    },
+    {
+      "name": "bgm_battle.ogg",
+      "seconds": 85.71428571428571,
+      "channels": 2,
+      "sha256": "c6b7cf8a6c1a42315e074ecaf94cb1cbb767739aa1ce4c7068c28dc3bc673814",
+      "method": "Original MIDI composition / GeneralUser GS sampled instruments",
+      "bpm": 112,
+      "bars": 40,
+      "loop": true,
+      "score": "Docs/Art/AudioScores/bgm_battle.mid",
+      "instruments": [
+        "French horn",
+        "brass",
+        "strings",
+        "toms",
+        "drum kit"
+      ]
+    },
+    {
+      "name": "bgm_boss.ogg",
+      "seconds": 120.0,
+      "channels": 2,
+      "sha256": "246cc00608107afd3abe5cf3395717f5c4213d8ce9d371690514e6461ee4df56",
+      "method": "Original MIDI composition / GeneralUser GS sampled instruments",
+      "bpm": 128,
+      "bars": 64,
+      "loop": true,
+      "score": "Docs/Art/AudioScores/bgm_boss.mid",
+      "instruments": [
+        "French horn",
+        "brass",
+        "strings",
+        "toms",
+        "drum kit",
+        "choir"
+      ]
+    }
+  ]
+}

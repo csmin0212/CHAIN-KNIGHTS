@@ -120,3 +120,6 @@ InitTestScene*.unity*
 
 # Python
 __pycache__/
+
+# art pipeline scratch output (walk demos, previews)
+/output/

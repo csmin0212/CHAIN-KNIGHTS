@@ -1,0 +1,20 @@
+{
+  "name": "UI/ui_cost_gem.png",
+  "size": "64x64",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A small faceted blue crystal gem, flat cel style, transparent background.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-ee7df814-8a83-4800-b252-4b4b765b5110.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A small faceted blue crystal gem, flat cel style, transparent background.\nProduction asset, exactly one deliverable, intended canvas 64x64. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss. Flat clean UI sprite, transparent beyond its silhouette, visually centered, no decorative background, no text, no glossy glass reflection.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "01a163dcbc4b186260d0cf68a7bdaea09f8e2e8c5d1fa03a50f920fd695ff13f"
+}

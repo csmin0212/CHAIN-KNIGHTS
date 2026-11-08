@@ -1,0 +1,21 @@
+{
+  "name": "Cards/card_25.png",
+  "size": "800x632",
+  "card": 25,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a stern ranger with a long bow and a hawk. a court knight or noblewoman in light elegant gear. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-169cf922-6f3f-49fe-8dc5-faebb193a812.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a stern ranger with a long bow and a hawk. a court knight or noblewoman in light elegant gear. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: raising a banner, horn, or open palm upward, allies implied off-frame. Framing: upper body, face inside the top 45% of the frame. Element fire: flames and embers in #D9583B, backdrop a darker #D9583B gradient with a faint flame rune motif, subject brighter than backdrop. Rarity 3 stars: clear element effect around the weapon or hands.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 이테르, NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "d285be85592a1d96592315030e02c356e6d1dab15f34684329b1f617cff24cb1"
+}

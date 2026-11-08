@@ -1,0 +1,45 @@
+﻿{
+    "method":  "Original deterministic gold line vector primitives, rasterized at 4x",
+    "assets":  [
+                   {
+                       "sha256":  "c686f7966f59aad5b5935065c5310b45b00c7e54fb24065d3b0cfeea3609748f",
+                       "name":  "Icons/icon_cat_region.png",
+                       "size":  64
+                   },
+                   {
+                       "sha256":  "123f7bd2964ee4d5f1f82a9cbc4adab44eb247752ad8ea4e7c1d31f0201c84ad",
+                       "name":  "Icons/icon_cat_boss.png",
+                       "size":  64
+                   },
+                   {
+                       "sha256":  "85fbb0c02c098de6a3149c04fdb9e9fcca0d51c6a79e8466c66a4e4e101fd6bf",
+                       "name":  "Icons/icon_cat_dungeon.png",
+                       "size":  64
+                   },
+                   {
+                       "sha256":  "edc722015891094ecfcca60f91a091078af2e121554e32cbe5ba0246d96010ce",
+                       "name":  "Icons/icon_cat_raid.png",
+                       "size":  64
+                   },
+                   {
+                       "sha256":  "8624c665a8266f815f098cef8bdbd4d7740a6a652d9a42630c541d1d417d7bd7",
+                       "name":  "Icons/icon_poi_guild.png",
+                       "size":  48
+                   },
+                   {
+                       "sha256":  "9342a2df090e42911a325dd5d28f112ac01e22a7ff857d2ca5b8e950852a3bb5",
+                       "name":  "Icons/icon_poi_board.png",
+                       "size":  48
+                   },
+                   {
+                       "sha256":  "42f2cb6e14e977d0ca679cee018e0e04df97c7f1655439e30b08122959d942ca",
+                       "name":  "Icons/icon_poi_supply.png",
+                       "size":  48
+                   },
+                   {
+                       "sha256":  "ae5103852606444ed3293607ad1280c50595c1fed3590b0bebf6f6ff80aab5ac",
+                       "name":  "Icons/icon_poi_inn.png",
+                       "size":  48
+                   }
+               ]
+}

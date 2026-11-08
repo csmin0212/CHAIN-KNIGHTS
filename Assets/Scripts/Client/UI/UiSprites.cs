@@ -11,6 +11,51 @@ namespace ChainKnights.Client.UI
     {
         private static readonly Dictionary<int, Sprite> rounded = new Dictionary<int, Sprite>();
         private static Sprite circle;
+        private static Sprite gem;
+        private static Sprite speechTail;
+
+        public static Sprite SpeechTail
+        {
+            get
+            {
+                if (speechTail != null) return speechTail;
+                const int size = 32;
+                var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var pixels = new Color[size * size];
+                for (int y = 0; y < size; y++)
+                    for (int x = 0; x < size; x++)
+                        pixels[y * size + x] = new Color(1, 1, 1, Mathf.Clamp01(y - x + 0.5f));
+                texture.SetPixels(pixels);
+                texture.Apply();
+                speechTail = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100);
+                return speechTail;
+            }
+        }
+
+        public static Sprite Gem
+        {
+            get
+            {
+                if (gem != null) return gem;
+                const int size = 64;
+                var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var pixels = new Color[size * size];
+                for (int y = 0; y < size; y++)
+                    for (int x = 0; x < size; x++)
+                    {
+                        float dx = (x + 0.5f - 32) / 25f, dy = (y + 0.5f - 32) / 30f;
+                        float alpha = Mathf.Clamp01((1 - Mathf.Abs(dx) - Mathf.Abs(dy)) * 25);
+                        float light = dx < 0 ? (dy > 0 ? 1f : 0.72f) : (dy > 0 ? 0.82f : 0.5f);
+                        pixels[y * size + x] = new Color(light, light, light, alpha);
+                    }
+                texture.SetPixels(pixels);
+                texture.Apply();
+                gem = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100);
+                return gem;
+            }
+        }
 
         public static Sprite Rounded(int radius)
         {

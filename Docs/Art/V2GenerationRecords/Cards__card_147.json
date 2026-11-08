@@ -1,0 +1,21 @@
+{
+  "name": "Cards/card_147.png",
+  "size": "800x632",
+  "card": 147,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the maiden in white armor with a banner, short hair. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-31a0aeb5-638e-4721-a22f-18585395a6db.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the maiden in white armor with a banner, short hair. a legendary figure from outside Arthurian myth, reimagined as a guild adventurer. Costume accent color: navy blue #3E6FB5 accents with gold trim. Linework: heavy thick outlines, large simple shapes, broad single-mass shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: upper body, face inside the top 45% of the frame. Element light: golden light rays and feathers in #E3B53B, backdrop a darker #E3B53B gradient with a faint halo motif, subject brighter than backdrop. Rarity 5 stars: screen-filling element effect with gold sparkles, dramatic low angle.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 잔 다르크, NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "1ce44e16126bf6a067593c2c3300c4b8a43a4e915893fb0c707303869a374fc2"
+}

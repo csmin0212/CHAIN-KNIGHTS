@@ -1,0 +1,22 @@
+{
+  "name": "UI/ui_round_button_blue.png",
+  "size": "256x256",
+  "prompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round blue game button, same style.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-59d7ea03-f62c-4a26-8d8b-6af62cc78b23.png",
+  "method": "built-in image_gen",
+  "references": [
+    "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-09312d64-b4dd-4907-a8c2-7157dd9f668b.png"
+  ],
+  "productionPrompt": "UI sprite for CHAIN KNIGHTS, transparent background outside the asset. A round blue game button, same style.\nProduction asset, exactly one deliverable, intended canvas 256x256. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nReference roles: for card variants or rival enemies, preserve the SAME person's face, hair color, silhouette and signature weapon while following the requested costume accents and attribute effects. For UI variants, preserve exact geometry and alter only requested colors. For background variants, preserve the same guild architecture and change lighting/composition as requested. For dragon parts, preserve the original silhouette and attached-part orientation, match the new body's icy crystal material. Flat clean UI sprite, transparent beyond its silhouette, visually centered, no decorative background, no text, no glossy glass reflection.",
+  "transparent": true,
+  "mode": "stretch",
+  "border": [
+    96,
+    96,
+    96,
+    96
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "953b28afb5f1b045141acf7ba42369356555da38ab2346274c34cfeac844353f"
+}

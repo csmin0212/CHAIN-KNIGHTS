@@ -1,0 +1,21 @@
+{
+  "name": "Cards/card_239.png",
+  "size": "800x632",
+  "card": 239,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a tiny helper fairy with a wooden spoon. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-e478c436-0f25-46aa-a799-431de531858c.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: a tiny helper fairy with a wooden spoon. a small 3-head-tall fairy with translucent wings, cute and mischievous. Costume accent color: burnt orange #E0562F accents on steel. Linework: rough angular linework with sharp tapering strokes, hard-edged cel shadows. Pose: mid-swing melee strike toward the viewer's left, weapon blurred with motion. Framing: full body floating. Element wind: wind streaks and leaves in #4FA36B, backdrop a darker #4FA36B gradient with a faint spiral motif, subject brighter than backdrop. Rarity 4 stars: element effect plus an animated backdrop with motion lines.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 브라우니, NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text. This is a fairy: use 2.5–4-head chibi proportions, modest costume, full body floating; this overrides the general adult seven-head rule.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "5733f4c6e0548c941fccbb050756b16b3e553cd1054cdf38ae54259f7e302597"
+}

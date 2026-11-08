@@ -1,10 +1,12 @@
 # UI 스타일 가이드 (v2)
 
-> v2(2026-10-29): 아트 컨셉이 "길드 접수대의 서브컬처 카드 게임"으로 바뀌면서 규칙 몇 개가 달라졌다. **아래 v2 메모가 본문보다 우선한다.**
-> - 둥근 알약 **허용**. 칩·탭·작은 버튼은 알약(갈바테인·CVGwent·괴밀아 모두 알약). 큰 패널은 8~10px.
-> - 선(`Ui.Line`)은 황동이 아니라 **흰색 14%**. 패널 바탕은 `#202127`, 금은 `#D4B257` / `#EFD27C`, 봉랍은 `#C0362C`, 하이라이트 핑크 `Ui.Pink`.
+> v2(2026-10-29): 아트 컨셉은 "길드 접수대의 서브컬처 카드 게임"이다. **아래 v2 규칙이 남아 있는 v1 본문보다 우선한다.**
+> - 둥근 알약 **허용**. 칩·탭·작은 버튼은 알약. 큰 패널은 10~12px, 플랫 채움과 1px 선. 장식 패널 그림은 쓰지 않는다.
+> - 선(`Ui.Line`)은 **흰색 14%**. 패널 바탕은 `#202127` 92%, 금은 `#E0B64A` / `#F4D67B`, 봉랍은 `#C8352B`, 하이라이트 핑크 `Ui.Pink`.
 > - 양피지(`PaperBox`, `GuildPaper`)는 **문서(의뢰서·일지·정산서)에만**. 패널 바탕으로 쓰지 않는다.
-> - 글꼴: Pretendard Black/ExtraBold(제목) + Pretendard(본문) + Cinzel(영문 소제목)을 목표로 한다. TTF가 들어오기 전까지 Noto Sans KR / Noto Serif KR.
+> - 글꼴: `Ui.Strong` = Pretendard Black(제목·버튼·큰 숫자), `Ui.Sans` = Pretendard Medium(본문), `Ui.Banner` = Cinzel Bold(영문 소제목). TTF와 OFL 라이선스를 포함한다. `Ui.Serif`는 문서에만 사용한다.
+> - `SealButton`은 호환용 이름이며 `RoundButton`으로 연결된다. 봉랍 그림은 결과·연계·격파 도장에만 남긴다.
+> - 캐릭터 전신·반신·초상 34종은 `Docs/Art/v2_character_delivery.json`. 로비는 접수원, 출격 준비는 선택 아서, 전투 HUD는 HP 25% 이하 곤란 표정, 결과는 승패 표정 반신을 쓴다.
 > - 새 부품: `Ui.RoundButton`(둥근 패스·확정), `Ui.Bubble`(말풍선), `Ui.Figure`(캐릭터 창), `CardFace`(카드 v2). 메뉴는 `MenuButton` 글자 목록 대신 **타일**(HomeScreen.MenuTile 참고).
 > - 화면 구도와 카드·전투 규칙은 `Docs/아트_컨셉.md` v2가 기준.
 

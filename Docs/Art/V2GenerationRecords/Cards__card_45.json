@@ -1,0 +1,21 @@
+{
+  "name": "Cards/card_45.png",
+  "size": "800x632",
+  "card": 45,
+  "prompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the old king restored: white beard, dragon-crested crown. an ancient king restored to youth. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-7672b749-d9db-40b4-8299-25fbcf485fd9.png",
+  "method": "built-in image_gen",
+  "references": [],
+  "productionPrompt": "Card illustration for CHAIN KNIGHTS, 5:4 landscape, 800x632. Japanese anime cel-shaded illustration, clean bold outlines colored in the darker tone of each area, two-step cel shading plus rim light, large expressive eyes with two highlights, adult 7-head proportions, saturated one or two signature colors over neutrals, metal painted in three flat steps with one white highlight. No photoreal oil texture, no 3D gloss, no rainbow gradients, no excessive exposure, no text, no watermark. Subject: the old king restored: white beard, dragon-crested crown. an ancient king restored to youth. Costume accent color: violet #8A72C4 accents on black. Linework: thin flowing linework with strong width variation, one soft gradient layer over the cels for magic light. Pose: casting with one hand forward, a glowing magic circle filling the frame behind. Framing: upper body, face inside the top 45% of the frame. Element ice: frost and ice crystals in #4C9BD6, backdrop a darker #4C9BD6 gradient with a faint hexagonal ice crystal motif, subject brighter than backdrop. Rarity 2 stars: subtle element effect, simple backdrop.\nProduction asset, exactly one deliverable, intended canvas 800x632. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nThe card depicts 우서, NOT one of the four playable Arthurs. Match this card's own character brief. Fill the landscape canvas with a simple attribute-colored background; bright readable face in the top 45%, portrait and hands clearly readable at small scale. No white sticker outline, no card frame, no printed text.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "855f9154f525980201d3e04b2ee2c4ea9be647d409814c510f244eb18dfef430"
+}

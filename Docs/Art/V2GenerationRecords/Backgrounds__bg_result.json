@@ -1,0 +1,22 @@
+{
+  "name": "Backgrounds/bg_result.png",
+  "size": "1920x1080",
+  "prompt": "Anime background: the guild hall at night, long table with mugs, fireplace glow on the right, empty. No characters, no text.",
+  "source": "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-87d80191-752a-4a35-a62c-f5a95324ea46.png",
+  "method": "built-in image_gen",
+  "references": [
+    "C:\\Users\\joy64\\.codex\\generated_images\\01a183d4-9ad1-71e2-ab28-a959532070ae\\exec-dfa8876e-e04b-487e-94d9-ed022dcfb819.png"
+  ],
+  "productionPrompt": "Anime background: the guild hall at night, long table with mugs, fireplace glow on the right, empty. No characters, no text.\nProduction asset, exactly one deliverable, intended canvas 1920x1080. No lettering, captions, numbers, user interface, border or watermark unless this is a UI frame asset. Clean bold anime linework, two-step cel shading, no painterly rendering or 3D gloss.\nReference roles: for card variants or rival enemies, preserve the SAME person's face, hair color, silhouette and signature weapon while following the requested costume accents and attribute effects. For UI variants, preserve exact geometry and alter only requested colors. For background variants, preserve the same guild architecture and change lighting/composition as requested. For dragon parts, preserve the original silhouette and attached-part orientation, match the new body's icy crystal material. Wide 16:9, fully opaque image edge to edge, no characters, no text; leave useful space for game UI and character standees.",
+  "transparent": false,
+  "mode": "cover",
+  "border": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "generated",
+  "exported": true,
+  "exported_sha256": "ba309ac8d6e2bb35ea59581f20ebedc6c6b72bfc65f10b09031e91b7b86464d3"
+}
