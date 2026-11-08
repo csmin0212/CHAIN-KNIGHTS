@@ -50,6 +50,18 @@ namespace ChainKnights.Client.Battle
             int at = Array.IndexOf(args, "-server");
             if (at >= 0 && at + 1 < args.Length)
                 return args[at + 1];
+            // 실행 파일 옆 server.txt 한 줄(주소:포트)이 있으면 그것 — 노트북에 zip만 풀고 더블클릭해도 서버에 붙게
+            try
+            {
+                string beside = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Application.dataPath) ?? "", "server.txt");
+                if (System.IO.File.Exists(beside))
+                {
+                    string line = System.IO.File.ReadAllText(beside).Trim();
+                    if (line.Length > 0 && !line.StartsWith("#"))
+                        return line;
+                }
+            }
+            catch (Exception) { }
             return GameSettings.ServerAddress;
         }
 

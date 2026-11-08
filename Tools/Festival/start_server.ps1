@@ -67,9 +67,11 @@ if (Test-Path $smoke) {
     Write-Host "Check: $res"
 }
 
-# 5. laptop launcher next to the build
+# 5. laptop launcher next to the build (+ server.txt: the exe reads it when no -server argument is given,
+#    so a laptop that just unzips Builds\Windows and double-clicks ChainKnights.exe still lands on this server)
 $build = Join-Path $root "Builds\Windows"
 if (Test-Path (Join-Path $build "ChainKnights.exe")) {
+    [IO.File]::WriteAllText((Join-Path $build "server.txt"), "${LanIp}:$port", (New-Object Text.ASCIIEncoding))
     foreach ($who in @("A", "B")) {
         # A opens the co-op room after the first battle, B lands on the join screen (recent rooms remember A's address)
         $coop = if ($who -eq "A") { "-coophost" } else { "-coopjoin" }
