@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-09",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "name": "item_bookmark",
+      "kind": "item",
+      "output": "Assets/Resources/Art/UI/item_bookmark.png",
+      "size": [
+        256,
+        256
+      ],
+      "refs": [],
+      "prompt": "Use-case: one transparent inventory gift icon for a warm fantasy guild RPG. A HANDMADE WILD CHRYSANTHEMUM BOOKMARK made as a shy personal gift by a guild receptionist. One narrow warm ivory paper bookmark, softly rounded/tattered corners, a pressed small wild daisy/chrysanthemum flower with delicate white petals and muted yellow center and thin dried green stem laminated/stitched onto its face, one small plum-red ribbon loop through hole at top. No letters, no handwriting, no stamped words or typography, no hand, no books, no desk, no scene. Single coherent object shown full length with gentle diagonal tilt inside square canvas, centered with12percent transparent margins. Clean anime cel-shaded prop illustration matching fantasy dialogue art, warm simple materials, subtle papergrain, crisp dark tan localcolor edge, no bright metallic ornament or magical glow. Must read clearly at256x256. Genuine transparent alpha background, no drop shadow or white outside panel, no checkerboard. No white sticker border (inventory object only).",
+      "source": "Docs/Art/Prologue_raw/item_bookmark_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-14fbdc88-4b6b-4041-9140-85f8c98b028c.png",
+      "mode": "built-in image_gen",
+      "date": "2026-11-09",
+      "source_sha256": "b056ae409807b781a5bcc0a658cea017324aff6bf5e4db092822bf038332fd16",
+      "sha256": "f1c4ba4f9c0daa05696dba345d4ea1d4bd4fe13f2a756e5e9d3dc614efcf82e1",
+      "export_operation": "generated alpha preserved; cutout bounds scaled/centered within final canvas; sprite uses existing town_intake 3x4 to4x4 exporter and24color quantization"
+    },
+    {
+      "name": "lobby_sprite_granny",
+      "kind": "sheet",
+      "output": "Assets/Resources/Art/Lobby/lobby_sprite_granny.png",
+      "size": [
+        128,
+        192
+      ],
+      "refs": [
+        "Docs/Art/Prologue_raw/npc_granny_full_source.png",
+        "Assets/Resources/Art/Lobby/lobby_sprite_townsfolk.png"
+      ],
+      "prompt": "Create ONE properly aligned pixel-art walking SPRITE SHEET of the elderly REFUGEE GRANDMOTHER in reference1. Reference1 exact character identity/material/color; reference2 ONLY existing game's small sprite pixel scale/chibi proportions/grid character clarity, do NOT draw the young man. She must visibly be an ELDERLY small stooped woman: grey hair, moss-green patched hood and frayed shawl, rust sleeves, long grey-brown skirt, brown boots, slateblue tied bundle at her left side, bandaged small hand near chest. Crisp square pixels,2.5headtall chibi, broad connected pixelclusters, no gradients, no highrespainting, maximum24opaque colors, binaryalpha transparency. NO WHITE STICKER OUTLINE. Slightly darker samehue sprite outline, no cast shadows or ground or base. Real transparent background, no text/gridlines/borders/labels.\nEXACT GRID: THREE columns by FOUR rows, TWELVE fullbody frames only. Entire canvas portrait width:height1:2, e.g960x1920, each cell width320height480 (logical32x48). Row1 ALL face DOWN toward viewer; Row2 ALL face LEFT profile; Row3 ALL face RIGHT profile; Row4 ALL face UP with hood/back seen and face NOT visible. Maintain the SAME body height, hood size, bundle and colors in all12cells. Columns are 1)walking step A with left boot forward, 2)neutral standing feet together, 3)walking step B with right boot forward. Gentle tiny elderly steps, skirt hem sways, bundle stays supported, no running or dramatic arm swings. Do not change pose direction within row. Strict equal cells, character centered at50percentof EACH cell width and feet baseline at94percentof EACH cell height, character about86percent cellheight with transparent margins. No frame crosses any cell boundary. Keep rows and columns perfectly registered. COMPLETE top hood and both shoes in EVERY cell. Arrange exactly3x4 with no overall outside padding beyond uniform cellmargins.",
+      "source": "Docs/Art/Prologue_raw/lobby_sprite_granny_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0af21f78-fb9c-47aa-ab19-094e22a584fc.png",
+      "mode": "built-in image_gen",
+      "date": "2026-11-09",
+      "intake": {
+        "no": 0,
+        "name": "char_granny_walk",
+        "raw": "Docs/Art/Prologue_raw/lobby_sprite_granny_source.png",
+        "raw_stamp": [
+          1794166634,
+          1559149
+        ],
+        "size": [
+          128,
+          192
+        ],
+        "content": [
+          24,
+          46
+        ],
+        "background": "투명",
+        "src_px_per_dot": 8.28,
+        "colors": 23,
+        "cleaned": 0,
+        "seam": {},
+        "notes": [],
+        "file": "Assets/Resources/Art/Lobby/lobby_sprite_granny.png"
+      },
+      "row_order": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "column_order": [
+        "step_a",
+        "idle",
+        "step_b",
+        "idle"
+      ],
+      "source_sha256": "e944e9dfcd62103a91dc61c0eb10356fc8ade17505d0321e11ba6c811e70d9c1",
+      "sha256": "7709d8189c7d68534808d014a881472c509950e307dd05e540ca18c8a1bedd2b",
+      "export_operation": "generated alpha preserved; cutout bounds scaled/centered within final canvas; sprite uses existing town_intake 3x4 to4x4 exporter and24color quantization"
+    },
+    {
+      "name": "npc_granny_bust",
+      "kind": "bust",
+      "output": "Assets/Resources/Art/Characters/npc_granny_bust.png",
+      "size": [
+        1200,
+        1200
+      ],
+      "refs": [
+        "Docs/Art/Prologue_raw/npc_granny_full_source.png"
+      ],
+      "prompt": "Edit the attached NEW REFUGEE GRANDMOTHER to make her exact matching waist-up DIALOGUE BUST, square1200x1200canvas. Preserve exact same identity and age70-75, deeply wrinkled weathered face, tired worried brown eyes, uneven chinlength grey hair, moss-green patched hooded frayed wool shawl with wooden toggle, rust-brown sleeves, bandaged raised right palm/wrist with intact dark grey-purple cold-affected fingertips, slateblue knotted cloth bundle cradled by left arm. Same front3/4 pose and same expression, same clean anime linework, flat cel shadows, same local colors. Zoom/framing is the ONLY requested change: head through waist, include BOTH hands and most/all bundle, portrait fills square with small top/side transparent margin. Do not invent extra accessories, jewelry, cane, scenery or another person, no younger face.6pxwhite sticker outline follows silhouette including bottom cutoff. Real transparent alpha background. No words or labels.",
+      "source": "Docs/Art/Prologue_raw/npc_granny_bust_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-3eb45438-ff48-49d1-bc3f-965235634bd7.png",
+      "mode": "built-in image_gen",
+      "date": "2026-11-09",
+      "source_sha256": "2db7fffbccf9953b7f7e5e0d56063cf3380ed7e7b5921abd0be19ddaf0025075",
+      "sha256": "2f4bc46ae863d3c0e9dc91a44c14a423879b2d8579ca5542053c2a29ac9f6967",
+      "export_operation": "generated alpha preserved; cutout bounds scaled/centered within final canvas; sprite uses existing town_intake 3x4 to4x4 exporter and24color quantization"
+    },
+    {
+      "name": "npc_granny_full",
+      "kind": "full",
+      "output": "Assets/Resources/Art/Characters/npc_granny_full.png",
+      "size": [
+        1200,
+        2000
+      ],
+      "refs": [
+        "Assets/Resources/Art/Characters/npc_olga_full.png"
+      ],
+      "prompt": "Use-case: character illustration for CHAIN-KNIGHTS dialogue. Create ONE NEW elderly REFUGEE GRANDMOTHER who crossed a freezing mountain pass. Reference image is ONLY the game's anime linework/cel-shading/white-sticker-cutout treatment, not this new woman's costume or face. A small frail70-75yearold woman, visibly elderly weathered angular face, deep wrinkles, tired drooping brown eyes, silver-grey uneven chin-length hair peeking from a patched hood, slightly stooped shoulders, quiet worried but kind expression. Modest muted MOSS-GREEN frayed wool hooded shawl with visible square repairs and a simple WOODEN toggle at chest, faded rust-brown long-sleeved tunic, grey-brown ankle-length skirt with patched hem, scuffed brown lace-up boots. One faded slate-blue cloth bundle tied into a knot is cradled in her left elbow, contains her remaining belongings. Her left hand gently supports bundle; right hand held near chest visible, clean linen bandage wrapped around palm/wrist, exposed fingertips dark grey-purple from cold, intact skin, NO blood, NO open wounds, non-graphic. Human hands anatomically correct. She looks toward viewer, front3/4 pose, full standing body with both shoes visible. No walking cane or weapon, no jewelry or ornate guild medallion, no apron, no scenery or groundplane. Clean Japanese anime game linework with dark localcolor outlines, two-stepcel-shaded fabric/skin, restrained highlights, consistent adult proportions, not chibi. Fullbody portrait3:5canvas intended1200x2000, figure fills height with6percent transparent breathingroom top/bottom. Thin WHITE sticker outline6pxat1200px follows silhouette. Real transparent alpha background, no checkerboard, no text, no labels, no border, no extra people.",
+      "source": "Docs/Art/Prologue_raw/npc_granny_full_source.png",
+      "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-37b8aeed-7e77-4804-9c8f-834994f320a9.png",
+      "mode": "built-in image_gen",
+      "date": "2026-11-09",
+      "source_sha256": "ca52f6ecf0729396aab97e7c736ebac01081ff7831996a4757408f2a0540cd62",
+      "sha256": "31581732966200634dd8bb2c56fcd112d8f41cf36f3bbb3ed4177cc54a5801ca",
+      "export_operation": "generated alpha preserved; cutout bounds scaled/centered within final canvas; sprite uses existing town_intake 3x4 to4x4 exporter and24color quantization"
+    }
+  ]
+}

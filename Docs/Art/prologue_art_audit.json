@@ -1,0 +1,218 @@
+{
+  "date": "2026-11-09",
+  "expected": 4,
+  "completed": 4,
+  "assets": [
+    {
+      "name": "item_bookmark",
+      "size": [
+        256,
+        256
+      ],
+      "bounds": [
+        33,
+        36,
+        211,
+        226
+      ]
+    },
+    {
+      "name": "lobby_sprite_granny",
+      "size": [
+        128,
+        192
+      ],
+      "colors": 23,
+      "frames": [
+        {
+          "row": 0,
+          "col": 0,
+          "bounds": [
+            4,
+            1,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "bounds": [
+            5,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "bounds": [
+            4,
+            1,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "bounds": [
+            5,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "bounds": [
+            4,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "bounds": [
+            5,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "bounds": [
+            4,
+            2,
+            28,
+            47
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "bounds": [
+            5,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "bounds": [
+            4,
+            3,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "bounds": [
+            5,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "bounds": [
+            4,
+            3,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "bounds": [
+            5,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "bounds": [
+            5,
+            2,
+            27,
+            47
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "bounds": [
+            5,
+            3,
+            26,
+            47
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "bounds": [
+            5,
+            2,
+            26,
+            47
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "bounds": [
+            5,
+            3,
+            26,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "name": "npc_granny_bust",
+      "size": [
+        1200,
+        1200
+      ],
+      "bounds": [
+        118,
+        32,
+        1081,
+        1168
+      ]
+    },
+    {
+      "name": "npc_granny_full",
+      "size": [
+        1200,
+        2000
+      ],
+      "bounds": [
+        34,
+        32,
+        1166,
+        1968
+      ]
+    }
+  ],
+  "errors": [],
+  "visual_review": "All four generated sources and exported portraits, sprite direction/stride and gift reviewed; not a Unity Play Mode capture"
+}

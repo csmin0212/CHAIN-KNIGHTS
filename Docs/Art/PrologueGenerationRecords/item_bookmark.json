@@ -1,0 +1,15 @@
+{
+  "name": "item_bookmark",
+  "kind": "item",
+  "output": "Assets/Resources/Art/UI/item_bookmark.png",
+  "size": [
+    256,
+    256
+  ],
+  "refs": [],
+  "prompt": "Use-case: one transparent inventory gift icon for a warm fantasy guild RPG. A HANDMADE WILD CHRYSANTHEMUM BOOKMARK made as a shy personal gift by a guild receptionist. One narrow warm ivory paper bookmark, softly rounded/tattered corners, a pressed small wild daisy/chrysanthemum flower with delicate white petals and muted yellow center and thin dried green stem laminated/stitched onto its face, one small plum-red ribbon loop through hole at top. No letters, no handwriting, no stamped words or typography, no hand, no books, no desk, no scene. Single coherent object shown full length with gentle diagonal tilt inside square canvas, centered with12percent transparent margins. Clean anime cel-shaded prop illustration matching fantasy dialogue art, warm simple materials, subtle papergrain, crisp dark tan localcolor edge, no bright metallic ornament or magical glow. Must read clearly at256x256. Genuine transparent alpha background, no drop shadow or white outside panel, no checkerboard. No white sticker border (inventory object only).",
+  "source": "Docs/Art/Prologue_raw/item_bookmark_source.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-14fbdc88-4b6b-4041-9140-85f8c98b028c.png",
+  "mode": "built-in image_gen",
+  "date": "2026-11-09"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "lobby_sprite_granny",
+  "kind": "sheet",
+  "output": "Assets/Resources/Art/Lobby/lobby_sprite_granny.png",
+  "size": [
+    128,
+    192
+  ],
+  "refs": [
+    "Docs/Art/Prologue_raw/npc_granny_full_source.png",
+    "Assets/Resources/Art/Lobby/lobby_sprite_townsfolk.png"
+  ],
+  "prompt": "Create ONE properly aligned pixel-art walking SPRITE SHEET of the elderly REFUGEE GRANDMOTHER in reference1. Reference1 exact character identity/material/color; reference2 ONLY existing game's small sprite pixel scale/chibi proportions/grid character clarity, do NOT draw the young man. She must visibly be an ELDERLY small stooped woman: grey hair, moss-green patched hood and frayed shawl, rust sleeves, long grey-brown skirt, brown boots, slateblue tied bundle at her left side, bandaged small hand near chest. Crisp square pixels,2.5headtall chibi, broad connected pixelclusters, no gradients, no highrespainting, maximum24opaque colors, binaryalpha transparency. NO WHITE STICKER OUTLINE. Slightly darker samehue sprite outline, no cast shadows or ground or base. Real transparent background, no text/gridlines/borders/labels.\nEXACT GRID: THREE columns by FOUR rows, TWELVE fullbody frames only. Entire canvas portrait width:height1:2, e.g960x1920, each cell width320height480 (logical32x48). Row1 ALL face DOWN toward viewer; Row2 ALL face LEFT profile; Row3 ALL face RIGHT profile; Row4 ALL face UP with hood/back seen and face NOT visible. Maintain the SAME body height, hood size, bundle and colors in all12cells. Columns are 1)walking step A with left boot forward, 2)neutral standing feet together, 3)walking step B with right boot forward. Gentle tiny elderly steps, skirt hem sways, bundle stays supported, no running or dramatic arm swings. Do not change pose direction within row. Strict equal cells, character centered at50percentof EACH cell width and feet baseline at94percentof EACH cell height, character about86percent cellheight with transparent margins. No frame crosses any cell boundary. Keep rows and columns perfectly registered. COMPLETE top hood and both shoes in EVERY cell. Arrange exactly3x4 with no overall outside padding beyond uniform cellmargins.",
+  "source": "Docs/Art/Prologue_raw/lobby_sprite_granny_source.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-0af21f78-fb9c-47aa-ab19-094e22a584fc.png",
+  "mode": "built-in image_gen",
+  "date": "2026-11-09"
+}

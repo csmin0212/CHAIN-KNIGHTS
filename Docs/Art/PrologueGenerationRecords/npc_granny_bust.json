@@ -1,0 +1,17 @@
+{
+  "name": "npc_granny_bust",
+  "kind": "bust",
+  "output": "Assets/Resources/Art/Characters/npc_granny_bust.png",
+  "size": [
+    1200,
+    1200
+  ],
+  "refs": [
+    "Docs/Art/Prologue_raw/npc_granny_full_source.png"
+  ],
+  "prompt": "Edit the attached NEW REFUGEE GRANDMOTHER to make her exact matching waist-up DIALOGUE BUST, square1200x1200canvas. Preserve exact same identity and age70-75, deeply wrinkled weathered face, tired worried brown eyes, uneven chinlength grey hair, moss-green patched hooded frayed wool shawl with wooden toggle, rust-brown sleeves, bandaged raised right palm/wrist with intact dark grey-purple cold-affected fingertips, slateblue knotted cloth bundle cradled by left arm. Same front3/4 pose and same expression, same clean anime linework, flat cel shadows, same local colors. Zoom/framing is the ONLY requested change: head through waist, include BOTH hands and most/all bundle, portrait fills square with small top/side transparent margin. Do not invent extra accessories, jewelry, cane, scenery or another person, no younger face.6pxwhite sticker outline follows silhouette including bottom cutoff. Real transparent alpha background. No words or labels.",
+  "source": "Docs/Art/Prologue_raw/npc_granny_bust_source.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-3eb45438-ff48-49d1-bc3f-965235634bd7.png",
+  "mode": "built-in image_gen",
+  "date": "2026-11-09"
+}

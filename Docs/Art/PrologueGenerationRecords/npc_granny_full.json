@@ -1,0 +1,17 @@
+{
+  "name": "npc_granny_full",
+  "kind": "full",
+  "output": "Assets/Resources/Art/Characters/npc_granny_full.png",
+  "size": [
+    1200,
+    2000
+  ],
+  "refs": [
+    "Assets/Resources/Art/Characters/npc_olga_full.png"
+  ],
+  "prompt": "Use-case: character illustration for CHAIN-KNIGHTS dialogue. Create ONE NEW elderly REFUGEE GRANDMOTHER who crossed a freezing mountain pass. Reference image is ONLY the game's anime linework/cel-shading/white-sticker-cutout treatment, not this new woman's costume or face. A small frail70-75yearold woman, visibly elderly weathered angular face, deep wrinkles, tired drooping brown eyes, silver-grey uneven chin-length hair peeking from a patched hood, slightly stooped shoulders, quiet worried but kind expression. Modest muted MOSS-GREEN frayed wool hooded shawl with visible square repairs and a simple WOODEN toggle at chest, faded rust-brown long-sleeved tunic, grey-brown ankle-length skirt with patched hem, scuffed brown lace-up boots. One faded slate-blue cloth bundle tied into a knot is cradled in her left elbow, contains her remaining belongings. Her left hand gently supports bundle; right hand held near chest visible, clean linen bandage wrapped around palm/wrist, exposed fingertips dark grey-purple from cold, intact skin, NO blood, NO open wounds, non-graphic. Human hands anatomically correct. She looks toward viewer, front3/4 pose, full standing body with both shoes visible. No walking cane or weapon, no jewelry or ornate guild medallion, no apron, no scenery or groundplane. Clean Japanese anime game linework with dark localcolor outlines, two-stepcel-shaded fabric/skin, restrained highlights, consistent adult proportions, not chibi. Fullbody portrait3:5canvas intended1200x2000, figure fills height with6percent transparent breathingroom top/bottom. Thin WHITE sticker outline6pxat1200px follows silhouette. Real transparent alpha background, no checkerboard, no text, no labels, no border, no extra people.",
+  "source": "Docs/Art/Prologue_raw/npc_granny_full_source.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-37b8aeed-7e77-4804-9c8f-834994f320a9.png",
+  "mode": "built-in image_gen",
+  "date": "2026-11-09"
+}
