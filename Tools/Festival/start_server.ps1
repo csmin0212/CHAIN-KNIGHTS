@@ -28,7 +28,7 @@ $coopPort = 27888
 if ($LanIp -eq "") {
     $cands = Get-NetIPAddress -AddressFamily IPv4 | Where-Object {
         $_.InterfaceAlias -notmatch 'WSL|Loopback|vEthernet|Bluetooth|VirtualBox|VMware' -and $_.IPAddress -notlike '169.254.*' -and $_.IPAddress -ne '127.0.0.1'
-    } | Sort-Object { if ($_.InterfaceAlias -match 'Ethernet|이더넷') { 0 } else { 1 } }
+    } | Sort-Object { if ($_.IPAddress -like '192.168.137.*') { 0 } elseif ($_.InterfaceAlias -match 'Ethernet|이더넷') { 1 } else { 2 } }  # 내 PC 모바일 핫스팟(192.168.137.1)이 있으면 그것부터: 노트북이 늘 같은 주소로 붙는다
     if (-not $cands) { throw "No LAN IPv4 found. Connect to the router/switch first, or pass -LanIp 192.168.x.x" }
     $LanIp = $cands[0].IPAddress
     Write-Host ("LAN  : {0}  ({1})" -f $LanIp, $cands[0].InterfaceAlias)
