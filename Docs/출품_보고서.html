@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CHAIN KNIGHTS 출품 보고서</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  :root { --ink:#1b1f2a; --dim:#5b6472; --gold:#b8923a; --cyan:#2d7fa6; --line:#d9dde3; --night:#0c1424; }
+  * { box-sizing: border-box; }
+  body { font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1 { font-size: 26pt; margin: 0 0 4mm; letter-spacing: -0.5px; }
+  h2 { font-size: 15pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--gold); color: var(--night); }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; color: var(--cyan); }
+  p { margin: 0 0 2.5mm; }
+  ul { margin: 0 0 2.5mm 5mm; padding: 0; }
+  li { margin: 0 0 1mm; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .cover { height: 258mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+           background: var(--night); color: #f3ead6; margin: -16mm; padding: 16mm; }
+  .cover .logo { width: 170mm; border-radius: 3px; box-shadow: 0 8px 30px rgba(0,0,0,.6); margin-bottom: 10mm; }
+  .cover h1 { color: #f3ead6; font-size: 30pt; }
+  .cover .sub { font-size: 13pt; color: #cbb98a; margin-bottom: 14mm; }
+  .cover .meta { font-size: 10.5pt; color: #b7bcc8; line-height: 1.9; }
+  .cover .meta b { color: #f3ead6; }
+  .kv { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; }
+  .kv th, .kv td { text-align: left; padding: 1.6mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .kv th { width: 30mm; color: var(--dim); font-weight: 600; }
+  table.grid { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.6pt; }
+  table.grid th, table.grid td { border: 1px solid var(--line); padding: 1.5mm 2.2mm; vertical-align: top; }
+  table.grid th { background: #f2f4f7; text-align: left; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 2mm 0 3mm; }
+  .shots figure, figure.wide { margin: 0; }
+  .shots img, figure.wide img { width: 100%; border: 1px solid var(--line); border-radius: 2px; display: block; }
+  figcaption { font-size: 8.8pt; color: var(--dim); margin-top: 1mm; }
+  figure.wide { margin: 2mm 0 3mm; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .stat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+  .stat div { border: 1px solid var(--line); border-radius: 3px; padding: 2.5mm 3mm; }
+  .stat b { display: block; font-size: 17pt; color: var(--night); line-height: 1.1; }
+  .stat span { font-size: 9pt; color: var(--dim); }
+  code { font-family: Consolas, "D2Coding", monospace; font-size: 9.3pt; background: #f2f4f7; padding: 0 1mm; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <img class="logo" src="출품/01_title.jpg" alt="">
+  <h1>CHAIN KNIGHTS</h1>
+  <div class="sub">보이지 않는 협동 · 4인 체인 카드 배틀 · 공유 광장이 있는 MMORPG 구조</div>
+  <div class="meta">
+    출품 보고서 · 2026년 11월 8일<br>
+    <b>팀이름 / 출품자 이름 (제출 전에 적기)</b> · 제출부문 [번호]<br>
+    Unity 6000.3 · C# · C++20 전용 서버 · Windows
+  </div>
+</section>
+
+<section class="page">
+  <h2>1. 한눈에</h2>
+  <table class="kv">
+    <tr><th>장르</th><td>협력 턴제 카드 RPG. 4인이 같은 턴에 카드를 숨겨 내고, 한 번에 공개한다.</td></tr>
+    <tr><th>한 줄 소개</th><td>원작 <i>괴리성 밀리언아서</i>(2014)의 협력 카드 배틀을 재현하고, 원작에 없던 <b>공유 광장(마을) · 채팅 · 파티 모집 · 전용 서버</b>를 더한 팬 재현작. 원작의 이름 · 로고 · 일러스트 · 보이스는 쓰지 않고 그림 · 음악 · 효과음을 전부 새로 만들었다.</td></tr>
+    <tr><th>플랫폼</th><td>Windows (1920×1080 기준, 1366×768 노트북까지 확인). 마우스 · 키보드 · 게임패드.</td></tr>
+    <tr><th>엔진 · 언어</th><td>Unity 6000.3.17f1 (uGUI, 코드로 짠 UI) · 전투 · 마을 규칙은 Unity 의존 없는 순수 C# · 전용 서버는 C++20 epoll (Linux/WSL2)</td></tr>
+    <tr><th>기간</th><td>2026-10-26 ~ 11-08 (2주, 커밋 98회), 1인 개발</td></tr>
+    <tr><th>시연</th><td>PC 1대(서버 + 클라이언트) + 노트북 2대를 LAN으로 묶는다. 손님 한 사람에 10분짜리 체험 모드(<code>-festival</code>)가 있다.</td></tr>
+  </table>
+
+  <div class="stat">
+    <div><b>84</b><span>카드 (각 카드마다 통상 · 각성 스킬, 일러스트)</span></div>
+    <div><b>20</b><span>마을 · 들판 맵 (HD-2D 도트, 낮 · 저녁 · 밤)</span></div>
+    <div><b>15</b><span>의뢰 (본줄기 4 + 곁가지 11)</span></div>
+    <div><b>36</b><span>화면 (타이틀 · 마을 · 접수대 · 전투 · 정산 · 덱 · 보급 · 도감 · 설정 …)</span></div>
+    <div><b>25,000</b><span>줄 C# (Core + Client)</span></div>
+    <div><b>2,000</b><span>줄 C++ 서버 + 패킷 코드 생성기</span></div>
+    <div><b>94</b><span>Core 자동 테스트 (전투 · 마을 · 협동 · 문자열)</span></div>
+    <div><b>130+</b><span>자동 스크린샷 검증 장면 (<code>-autoshot</code>)</span></div>
+  </div>
+
+  <h3>핵심 재미 — 보이지 않는 협동</h3>
+  <ul>
+    <li>전투 중 <b>아군이 무엇을 냈는지 볼 수 없다.</b> 네 명이 동시에 고르고, 한 번에 공개 · 처리된다.</li>
+    <li>서로 다른 사람이 같은 속성을 내면 <b>체인</b>: 2명 ×1.2 · 3명 ×1.4 · 4명 ×1.6. 혼자 내면 아무 일도 없다.</li>
+    <li>자유 채팅 대신 <b>신호 6종</b>(공격 갈게 · 방어 부탁 · 회복 부탁 · 버프 줄게 · 부위 노리자 · ○ 체인 가자)만 보낼 수 있다. 의도는 전하되 카드는 숨긴다.</li>
+    <li>카드의 직업이 내 직업과 같으면 <b>각성 스킬</b>이 발동한다. 전체 공격 · 전원 회복 · 파티 버프는 각성에만 있어서, 네 직업이 모여야 완성된다.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="출품/04_battle_tip.jpg"><figcaption>첫 전투. 마르그리트의 안내 여덟 장, 동료가 1턴에 「화 체인 가자」 신호를 보낸다.</figcaption></figure>
+    <figure><img src="출품/05_battle_chain.jpg"><figcaption>공개 연출. 두 사람의 속성이 맞아 2 CHAIN.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>2. 플레이 흐름</h2>
+  <p>쯔꾸르식 "장소 → 화면 → 그 장소로" 구조다. 광장에서 여관 · 보급소 · 길드 홀에 들어가면 그 화면이 열리고, 닫으면 그 자리로 돌아온다.</p>
+  <table class="grid">
+    <tr><th style="width:22mm">단계</th><th>화면</th><th>하는 것</th></tr>
+    <tr><td>시작</td><td>타이틀 → 모험가 등록</td><td>이름 한 번 (2~8글자, 비우면 「모험가」)</td></tr>
+    <tr><td>마을</td><td>길드 앞 광장 · 들판 · 길드 홀 · 여관 · 보급소 · 대장간 · 숲 · 산길 … 20맵</td><td>WASD 이동, E로 사람 · 상자 · 간판과 상호작용, M 세계 지도, Enter 채팅</td></tr>
+    <tr><td>의뢰</td><td>접수대 → 의뢰 게시판 → 출격 준비</td><td>지역 3 × 의뢰 3, 재료 던전 2, 레이드 3, 대련. 직업을 고르면 나머지 셋은 AI 동료</td></tr>
+    <tr><td>전투</td><td>전투 (웨이브 1~3, 보스는 부위)</td><td>20초 안에 카드 · 대상 · 신호. 확정하면 공개 연출</td></tr>
+    <tr><td>정산</td><td>QUEST COMPLETE</td><td>평가 C~S+, 추가 목표 3개, 보수, MVP, 카드 드랍, 대표 한마디, 신기록</td></tr>
+    <tr><td>성장</td><td>덱 편성 · 길드 보급(뽑기) · 카드 도감(강화)</td><td>직업마다 덱 10장, 「체인 편성」 자동 추천, 강화 재료로 레벨 업</td></tr>
+    <tr><td>같이</td><td>게시판 → 파티방 → 협력 전투</td><td>호스트가 의뢰를 고르고, 자리마다 직업 · 덱 · 준비. 빈자리는 AI</td></tr>
+  </table>
+  <div class="shots">
+    <figure><img src="출품/02_name.jpg"><figcaption>모험가 등록. 접수원 마르그리트가 이름을 묻는다.</figcaption></figure>
+    <figure><img src="출품/03_setup.jpg"><figcaption>출격 준비. 가렌(전사) · 이사(수호자) · 뤼미에르(마법사) · 셀린(사제) 중 하나를 맡는다.</figcaption></figure>
+    <figure><img src="출품/06_result.jpg"><figcaption>정산. S+ 도장, 3 CHAIN 신기록, MVP, 보수.</figcaption></figure>
+    <figure><img src="출품/16_counter.jpg"><figcaption>접수대. 혼자 출격 · 파티 모집 · 덱 · 보급 · 도감 · 설정.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>3. 전투 규칙 (원작 기준으로 재현)</h2>
+  <div class="cols">
+    <div>
+      <h3>턴</h3>
+      <ul>
+        <li>코스트 3에서 시작해 턴마다 +1, 최대 10. 남은 코스트는 넘어가지 않는다.</li>
+        <li>덱 10장(같은 이름 1장), 시작 손패 5장, 턴마다 1장 드로우.</li>
+        <li>적이 이번 턴 행동을 <b>예고</b>한다(부위나 본체가 빛남). 네 명이 동시에 고른다. 시간이 끝나면 고른 대로 낸다.</li>
+        <li>처리 순서: 지원 → 방어 → 치유 → 방해 → 공격 → 적 행동 → 지속 피해.</li>
+      </ul>
+      <h3>속성 · 체인 · 각성</h3>
+      <ul>
+        <li>화 › 풍 › 빙 › 화, 광 ⇄ 암. 유리 200% · 불리 50%.</li>
+        <li>체인은 <b>서로 다른 사람</b>끼리만. ×1.2 / ×1.4 / ×1.6, 고정 버프 +20/+40/+60.</li>
+        <li>내 직업 카드는 각성 스킬. 13종 효과(단일 · 전체 공격, 회복, 피해 업, 방어 업/다운, 독, 행동 정지, 도발, 드로우 …).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>피해</h3>
+      <p><code>(카드 수치 + 데미지 업) × 체인 × 속성 × 크리티컬(15%, ×1.5) − 방어</code>, 최소 1. 독은 방어를 무시한다.</p>
+      <h3>적</h3>
+      <ul>
+        <li>일반 전투 최대 3마리 × 1~3웨이브. 구골 3속성, 요정(치아리 · 골드), 기사(보어스 · 라모락 · 나데즈다).</li>
+        <li>레이드 빙결룡 글라키에스: 날개 · 발톱 · 본체 부위. 부위를 부수면 패턴이 취소된다. 턴 번호 패턴 AI.</li>
+      </ul>
+      <h3>직업</h3>
+      <table class="grid">
+        <tr><th>직업</th><th>역할</th><th>대표</th></tr>
+        <tr><td>전사</td><td>물리 딜러</td><td>가렌</td></tr>
+        <tr><td>수호자</td><td>방어 · 도발 · 드로우</td><td>이사</td></tr>
+        <tr><td>마법사</td><td>마법 딜러 · 디버프</td><td>뤼미에르</td></tr>
+        <tr><td>사제</td><td>회복 · 버프</td><td>셀린</td></tr>
+      </table>
+      <p>아서 스탯 = 직업 기본치 + 덱 10장의 보너스 합. 카드 강화가 그대로 HP · 방어에 닿는다.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><img src="출품/12_deck.jpg"><figcaption>덱 편성. 코스트 곡선, 속성 분포, 「체인 편성」 자동 추천.</figcaption></figure>
+    <figure><img src="출품/13_gacha.jpg"><figcaption>길드 보급(10장). 새 카드와 중복은 강화 재료.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>4. 마을 — 세계 허브</h2>
+  <p>원작에 없던 부분이다. 네 영웅이 사는 브렌 마을과 그 바깥을 HD-2D 도트 조각으로 코드에서 조립했다. 카메라가 따라가는 맵 20개, 건물은 실내 맵으로 이어진다.</p>
+  <ul>
+    <li><b>대화</b>는 비주얼 노벨식: 대표 영웅과 상대가 좌우에 서고, 맵은 뒤에 흐리게 남는다. 영웅마다 말투가 다르고(가렌은 짧게, 셀린은 다정하게 …), 한 상자에 한 호흡.</li>
+    <li><b>상호작용 목록</b>(옥토패스 트래블러식): 사람마다 「말 걸기 · 의뢰 · 살펴보기 · 직업 고유 행동(대련 · 위로 · 질문 · 거래)」.</li>
+    <li>의뢰 15(본줄기: 보른 정찰 → 소탕 → 이네스 재료 던전 → 마르그리트의 기사 보어스; 곁가지 11), 상자 23, 이스터에그 12(8개를 찾으면 올가의 이야기), 마을 사람 8 + 주요 NPC 6.</li>
+    <li>낮 · 저녁 · 밤이 돈다(이긴 전투 + 여관에서 쉰 수). 밤엔 등불과 짙은 막. 여관에서 <b>대표 영웅</b>을 바꾼다.</li>
+    <li><b>M 세계 지도</b>: 현재 맵, 의뢰 있는 맵 「!」, 의뢰 일지(보고 · 진행 중 · 새 의뢰). 머리 위 표식은 「!」 의뢰 · 「?」 영웅 행동 · 금빛 말풍선 반응.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="출품/07_plaza.jpg"><figcaption>길드 앞 광장(저녁). 핍의 말풍선과 할 일 토스트.</figcaption></figure>
+    <figure><img src="출품/08_dialogue.jpg"><figcaption>보른과의 대화. 선택지는 커서 · 게임패드로도 고른다.</figcaption></figure>
+    <figure><img src="출품/09_world_map.jpg"><figcaption>세계 지도와 의뢰 일지.</figcaption></figure>
+    <figure><img src="출품/11_night.jpg"><figcaption>밤의 광장.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>5. 멀티플레이 — 전용 서버와 협력 전투</h2>
+  <div class="cols">
+    <div>
+      <h3>공유 광장 (C++ 전용 서버)</h3>
+      <ul>
+        <li>수업의 C++20 epoll 서버(Acceptor · Reactor · Session → Dispatcher → World)를 확장했다. <code>Server/</code>, WSL2에서 <code>make && ./bin/gameserver 8080</code>.</li>
+        <li>패킷은 <code>packet/packet.json</code> 한 곳에 적고, 생성기가 C++ 헤더와 Unity C#을 함께 만든다. 입장 · 퇴장 · 위치 · 이동 · 채팅 · 상태 6종.</li>
+        <li>같은 광장(최대 10명)에서 서로 걷는 모습 · 이름 · 직업 · 채팅이 보인다. 서버가 없으면 혼자 둘러보는 광장으로 조용히 바뀐다.</li>
+        <li>스모크 테스트 <code>tools/smoke_client.py</code>, 시연용 <code>Tools/Festival/start_server.ps1</code>(포트 전달 · 방화벽 · 노트북 실행 파일 생성).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>협력 전투 (호스트 판정 + 결정론적 락스텝)</h3>
+      <ul>
+        <li>전투 규칙이 순수 C#(<code>BattleSession</code>)이라 모든 참가자가 <b>같은 시드로 같은 전투</b>를 돌린다. 호스트(<code>CoopRoom</code>)가 제출을 모아 공개하고, 턴마다 <code>Fingerprint()</code>를 맞춰 어긋남을 잡는다.</li>
+        <li>시계는 호스트가 돈다. 모두 연출을 마치면 다음 턴. 시간이 끝나면 고르던 카드가 그대로 나간다. 나간 사람 자리는 AI가 잇는다.</li>
+        <li>방: 호스트가 의뢰를 고르고, 자리마다 직업 · 덱 · 준비. 전투 뒤에도 준비가 유지돼 바로 다시 출발.</li>
+        <li>같은 PC에서 호스트 + 참가를 자동으로 돌려(<code>-coophost</code> / <code>-coopjoin</code>) 로비 → 3턴 → 정산까지 둘 다 찍는 검증이 있다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><img src="출품/20_plaza_two.jpg"><figcaption>광장 서버에 두 클라이언트. 「온라인 · 2명 접속」, 서로의 채팅.</figcaption></figure>
+    <figure><img src="출품/17_coop_room.jpg"><figcaption>파티방. 호스트 자리와 참가자, 빈자리는 AI.</figcaption></figure>
+    <figure><img src="출품/18_coop_battle.jpg"><figcaption>참가자 화면의 협력 전투. 상대 카드는 보이지 않는다.</figcaption></figure>
+    <figure><img src="출품/19_coop_end.jpg"><figcaption>둘 다 같은 정산에 닿는다.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>6. 기술 구조</h2>
+  <table class="grid">
+    <tr><th style="width:34mm">층</th><th>내용</th></tr>
+    <tr><td><b>Core</b> (순수 C#)</td><td>카드 84장 데이터, <code>BattleSession</code>(턴 · 제출 · 처리 · 이벤트 목록), <code>IBattleRandom</code>(시드 고정), <code>IEnemyBrain</code> · <code>PatternBrain</code>, <code>BattleAI</code>(동료), 의뢰 · 적 구성, 마을 데이터 · 대본 · 진행(<code>TownScript</code>, <code>TownProgress</code>), 협동 <code>CoopRoom</code>, 프로필 · 저장, 문자열 테이블. Unity를 참조하지 않아 서버에서 그대로 돌릴 수 있고, dotnet 테스트 94개가 돈다.</td></tr>
+    <tr><td><b>Client</b> (Unity)</td><td>UI를 프리팹 없이 코드로 짠다(<code>Kit</code> · <code>Ui</code> · <code>KitArt</code>: 유리 판, 육각 알약, 그라데이션, 빛을 런타임에 굽는다). 화면은 <code>BattleScreen</code> partial 10파일. 마을은 <code>TownScene</code>이 도트 조각을 배치하고 정렬 · 우듬지 반투명 · 시간대 색을 처리.</td></tr>
+    <tr><td><b>Server</b> (C++20)</td><td>epoll Reactor, 세션, 패킷 디스패처, World(접속자 · 브로드캐스트). 패킷 정의 → 코드 생성.</td></tr>
+    <tr><td><b>검증</b></td><td><code>-autoshot</code>: 실행 파일이 스스로 메뉴 · 마을 40장 · 전투 · 체험 · 협동(호스트 + 참가) · 광장을 찍고 로그에 예외가 없는지 본다. 화면 목록 문서(<code>Docs/화면_구성</code> 36화면 · 점검 39항목)를 생성기로 관리.</td></tr>
+    <tr><td><b>문장 · 언어</b></td><td>모든 글은 문자열 테이블(ko 441키 + 카드 이름 84 / en JSON). 설정에서 한국어 · English. 문장 지침(설명체 금지, 게임 말투)과 대사 지침(영웅별 말투, 한 상자 한 호흡)을 문서로 두고 지킨다.</td></tr>
+    <tr><td><b>입력</b></td><td>마우스 · 키보드 · 게임패드(커서, A 고르기, X 패스, Y 상세, LB/RB 대상, B 닫기). 마을 목록 · 선택지도 ↑↓ · 십자키.</td></tr>
+  </table>
+  <div class="shots">
+    <figure><img src="출품/14_collection.jpg"><figcaption>카드 도감. 강화 미리보기, 각성 스킬 전문.</figcaption></figure>
+    <figure><img src="출품/15_stories.jpg"><figcaption>마을 이야기 수첩(이스터에그 12칸).</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>7. 시연 구성과 완성도 작업</h2>
+  <div class="cols">
+    <div>
+      <h3>체험 모드 (손님 한 사람 10분)</h3>
+      <table class="grid">
+        <tr><th>분</th><th>화면</th></tr>
+        <tr><td>0~1</td><td>타이틀 → 이름 → 직업 하나</td></tr>
+        <tr><td>1~6</td><td>첫 전투 「성문 밖 정찰」. 안내 여덟 장, 1턴 개막 체인(동료 신호와 내 손패 속성이 꼭 맞는다), 2웨이브에 요정</td></tr>
+        <tr><td>6~7</td><td>정산 S+ · 대표 한마디</td></tr>
+        <tr><td>7~10</td><td>광장. 핍의 한마디와 「성문 밖 보른에게 보고 · M 세계 지도」</td></tr>
+      </table>
+      <ul>
+        <li>저장을 쓰지 않아 손님마다 새로 시작. 5분 무입력이면 타이틀로(15초 전 「아무 키나 누르면 계속」 띠).</li>
+        <li>노트북 둘은 <code>-coophost</code>/<code>-coopjoin</code>으로 정산 뒤 바로 파티 모집. 협동 턴 시간 40초.</li>
+        <li>내 PC는 서버 + 설명용 클라이언트. 세 대가 같은 광장에 선다.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>마지막 주에 다듬은 것</h3>
+      <ul>
+        <li>승리 · 패배 연출(적이 쓰러짐 → 멈춤 → 띠 → 시트), 패배 원인 한 줄과 덱 편성 바로가기.</li>
+        <li>안내 열두 장 → 여덟 장, 신호 안내는 실제 속성 이름으로.</li>
+        <li>체험 모드: 유휴 5분 + 경고 띠, 서버 없을 때 조용히, 광장 진입 토스트, 반응 표식 분리.</li>
+        <li>카드 레벨 업 연출, 업적 · 신기록(승패 · 최대 체인 · 최단 턴), 평가 S+, 영어판(카드 이름 84 포함).</li>
+        <li>마을 시간대(낮 · 저녁 · 밤), 여관에서 쉬기 · 대표 바꾸기, 마을 이야기 수첩, 길드 홀 2층 안내.</li>
+        <li>노트북 해상도(1366×768) 확인, 전투 오른쪽 위(시간 · 상성 · 일지) 가독성.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><img src="출품/10_hall.jpg"><figcaption>길드 홀 안. 접수원에게 가면 접수대 화면.</figcaption></figure>
+    <figure><img src="출품/22_idle.jpg"><figcaption>체험 모드의 유휴 경고 띠.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page">
+  <h2>8. 한계와 다음 단계</h2>
+  <table class="grid">
+    <tr><th style="width:40mm">지금</th><th>다음</th></tr>
+    <tr><td>파티방은 직접 연결(P2P, TCP 27888), 같은 LAN</td><td>서버에 Room 패킷(목록 · 생성 · 참가 · 준비 · 출발)을 두고 게시판을 방 목록으로. 릴레이 또는 NAT 통과로 인터넷 너머 연결</td></tr>
+    <tr><td>전투 판정은 호스트</td><td><code>CoopRoom</code>을 C++로 이식. 같은 시드를 C# · C++에서 돌려 Fingerprint를 맞추는 테스트로 어긋남 방지</td></tr>
+    <tr><td>저장은 로컬 한 칸</td><td>이름 + 토큰 로그인, SQLite. 보상 · 뽑기 판정도 서버로</td></tr>
+    <tr><td>의뢰 15개가 전투 틀 6개의 재사용</td><td>틀마다 규칙 하나(제한 턴, 보호 대상, 지형)</td></tr>
+    <tr><td>최적 덱이 직업 카드 모으기로 수렴</td><td>공용 저코스트 · 특수 효과 카드에 쓸 이유 주기, AI 덱 승률 표로 난이도 곡선 보기</td></tr>
+    <tr><td>해안 지역(지역 2) 마을 없음, 마을 사람 얼굴 공용</td><td>모래 · 물가 타일과 어촌, 마을 사람 8명 얼굴</td></tr>
+    <tr><td>접근성 옵션 없음</td><td>글자 크기, 색약 모드(속성은 글자 F · I · W · L · D도 함께 표시 중)</td></tr>
+  </table>
+
+  <h3>참고와 고지</h3>
+  <ul>
+    <li>원작 규칙 참고: 나무위키 「괴리성 밀리언아서/시스템」, 電撃オンライン · 週刊アスキー 기사, Gamerch 데미지 계산식 · 드로우 구조.</li>
+    <li>팬 재현작. 원작의 이름 · 로고 · 일러스트 · 보이스를 쓰지 않았다. 카드 · 캐릭터 · 마을 · UI 그림과 효과음은 이 프로젝트에서 새로 만들었고, BGM은 자작 MIDI를 GeneralUser GS 2.0.3(S. Christian Collins, 라이선스 동봉) 사운드폰트로 렌더링했다.</li>
+    <li>전용 서버는 수업 C++ 서버(gameserver_tutorial)의 구조를 바탕으로 확장했다.</li>
+    <li>저장소: <code>Assets/</code>(클라이언트 · Core), <code>Server/</code>(C++), <code>Tools/</code>(테스트 · 페스티벌 스크립트 · 문서 생성기), <code>Docs/</code>(기획서 · 설계 · 지침 · 화면 구성 · 시연 점검).</li>
+  </ul>
+</section>
+
+</body>
+</html>

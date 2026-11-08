@@ -708,6 +708,12 @@ namespace ChainKnights.Client.Battle
             phaseLabel.rectTransform.Fill();
             SetPhase(L.T("battle.phase.plan"), false);
 
+            // 오른쪽 위 묶음(시간 · 상성 고리 · 일지 한 줄) 뒤에 옅은 그늘: 밝은 하늘 배경에서도 읽히게
+            var cornerShade = Kit.Fade(battleLayer, "CornerShade", Kit.Night, (0, 0f), (0.45f, 0.42f), (1, 0.55f));
+            cornerShade.rectTransform.TopRight(0, 0, 640, 236);
+            var cornerFoot = Kit.FadeUp(battleLayer, "CornerShadeFoot", Kit.Night, (0, 0f), (1, 0.4f));
+            cornerFoot.rectTransform.TopRight(0, 236, 640, 40);
+
             // 오른쪽 위: 남은 시간 고리 (하늘색, 5초 아래면 붉게) + 큰 숫자 + TIME
             var ring = Ui.Rect(battleLayer, "Timer");
             ring.TopRight(36, 17, 130, 130);
