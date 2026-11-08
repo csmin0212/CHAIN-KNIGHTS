@@ -38,7 +38,7 @@ namespace ChainKnights.Client.Battle
         {
             // 흐린 배경: 수주한 의뢰의 일러스트, 없으면 길드 접수대
             Kit.Blurred(layer, QuestArt.Get(quest) ?? Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.55f);
-            Kit.TitleBlock(layer, L.T("battle.quest.title"), L.T("battle.quest.subtitle"));
+            Kit.TitleBlock(layer, L.T("battle.quest.title"), null);
             string problem = DeckRules.ValidateAll(profile);
             GoBand(layer, L.T("battle.go"), problem, actions.Go);
             QuestLine(layer, quest, L.T("setup.accepted"));

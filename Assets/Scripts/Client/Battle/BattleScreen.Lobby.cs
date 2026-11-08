@@ -147,8 +147,6 @@ namespace ChainKnights.Client.Battle
             if (lobbyChat.Count == 0)
             {
                 lobbyChat.Add(L.T("lobby.sysWelcome"));
-                if (plaza == null)
-                    lobbyChat.Add(L.T("lobby.sysOffline"));
             }
             RefreshLobbyChat();
             UpdateLobby();
@@ -405,7 +403,8 @@ namespace ChainKnights.Client.Battle
             lobbyPois.Add(new LobbyPoi
             {
                 Key = "npc:" + npc.Key, Npc = npc, Trigger = actor.Pos + new Vector2(0, -20),
-                Prompt = $"{npc.Name} · {npc.Role}", Open = () => OpenInteractList(npc),
+                // 이름 · 역할은 머리 위 이름표가 이미 보여 준다. 안내는 E가 하는 일만
+                Prompt = L.T("lobby.prompt.talk"), Open = () => OpenInteractList(npc),
             });
         }
 
@@ -1256,7 +1255,7 @@ namespace ChainKnights.Client.Battle
             lobbyChatInput.caretColor = Ui.GoldHi;
             lobbyChatInput.selectionColor = Ui.Gold.WithAlpha(0.5f);
             lobbyChatInput.onSubmit.AddListener(SubmitLobbyChat);
-            lobbyChatNote = Ui.Label(inputBox.transform, PlazaOnline ? "" : L.T("lobby.chatCommands"), Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleRight);
+            lobbyChatNote = Ui.Label(inputBox.transform, "", Ui.Caption, Ui.Dim.WithAlpha(0.7f), TextAnchor.MiddleRight);
             lobbyChatNote.rectTransform.Inset(0, 0, 12, 0);
             lobbyChatNote.raycastTarget = false;
 
@@ -1333,13 +1332,12 @@ namespace ChainKnights.Client.Battle
         {
             if (lobbyStatus == null)
                 return;
-            if (lobbyChatNote != null)
-                lobbyChatNote.text = PlazaOnline ? "" : L.T("lobby.chatCommands");
             lobbyStatus.text = PlazaOnline
                 ? $"<color=#7CCF95>●</color> {L.F("lobby.online", plaza.Address, plazaPeers.Count + 1)}"
                 : plaza != null && plaza.State == PlazaLink.LinkState.Connecting
                     ? $"<color=#E0B64A>●</color> {L.F("lobby.connecting", plaza.Address)}"
-                    : $"<color=#9A9AA6>●</color> {(plazaLastError != null && !festival ? L.F("lobby.offlineWhy", plazaLastError) : L.T("lobby.offline"))}";
+                    // 한 번도 붙은 적 없으면 그냥 「오프라인」. 붙었다가 끊긴 뒤에만 「다시 연결하는 중」
+                    : $"<color=#9A9AA6>●</color> {(plazaLastError != null && plazaWasOnline && !festival ? L.F("lobby.offlineWhy", plazaLastError) : L.T("lobby.offline"))}";
         }
 
         private void SubmitLobbyChat(string text)

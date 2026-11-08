@@ -38,6 +38,7 @@ namespace ChainKnights.Client.Battle
         private bool plazaWasMoving, plazaWasRunning;
         private float plazaRetryAt;
         private bool plazaLostTold; // 끊김 알림을 이미 띄웠는지 (재시도마다 또 띄우지 않게)
+        private bool plazaWasOnline; // 이번 실행에서 서버에 붙은 적이 있는지. 없으면 끊김을 알리지 않는다 (서버 없이 혼자 노는 게 기본)
         private string plazaLastError;
         private readonly Dictionary<int, PlazaPeer> plazaPeers = new Dictionary<int, PlazaPeer>();
 
@@ -106,8 +107,8 @@ namespace ChainKnights.Client.Battle
                 plazaRetryAt = Time.unscaledTime + 10;
                 if (lobbyActive)
                 {
-                    // 끊김은 한 번만 알린다. 10초마다 조용히 다시 붙고, 붙으면 그때 알린다
-                    if (!plazaLostTold && !festival)
+                    // 붙었다가 끊긴 때만, 한 번만 알린다. 처음부터 서버가 없으면 조용히 오프라인. 10초마다 조용히 다시 붙고, 붙으면 그때 알린다
+                    if (!plazaLostTold && plazaWasOnline && !festival)
                         AddLobbyChat(L.F("lobby.sysLost", ChatSafe(reason)));
                     plazaLostTold = true;
                     RefreshLobbyPlayers();
@@ -139,6 +140,7 @@ namespace ChainKnights.Client.Battle
                     {
                         plazaMyId = p.userid;
                         plazaLastError = null;
+                        plazaWasOnline = true;
                         RefreshLobbyStatus();
                         if (lobbyActive)
                         {

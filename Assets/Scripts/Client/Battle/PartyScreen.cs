@@ -62,7 +62,7 @@ namespace ChainKnights.Client.Battle
                 hero.rectTransform.BottomLeft(880 - w / 2, -150, w, h);
                 hero.AddShadow(0.45f, 8);
             }
-            Kit.TitleBlock(layer, L.T("plaza.title"), L.T("plaza.entrySub"));
+            Kit.TitleBlock(layer, L.T("plaza.title"), null);
 
             var panel = Ui.Rect(layer, "Panel");
             panel.TopLeft(PanelX, PanelY, PanelW, PanelH);
@@ -120,8 +120,7 @@ namespace ChainKnights.Client.Battle
             glass.rectTransform.Fill();
             var t = glass.transform;
             float x = 41, w = PanelW - 82;
-            Kicker(t, "ROOM ADDRESS", x, 36);
-            Kit.Label(t, L.T("plaza.addressHint"), 19, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(x, 64, w, 30);
+            Kicker(t, $"ROOM ADDRESS  ·  TCP {Coop.DefaultPort}", x, 36);
 
             var addresses = PreferredAddresses();
             float y = 102;
@@ -138,12 +137,7 @@ namespace ChainKnights.Client.Battle
             }
             y = Mathf.Max(y + 8, 268);
             Kit.Hairline(t, x, y, w, 0.5f);
-            var lan = Kit.Label(t, L.T("plaza.lanShort") + $"  <color=#9FE1F7>TCP {Coop.DefaultPort}</color>", 18, Kit.Dim, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
-            lan.textWrappingMode = TextWrappingModes.Normal;
-            lan.lineSpacing = 10;
-            lan.rectTransform.TopLeft(x, y + 14, w, 60);
-            Kit.Hairline(t, x, y + 90, w, 0.5f);
-            MeRow(t, view, x, y + 106, w);
+            MeRow(t, view, x, y + 24, w);
             DecideBand(t, L.T("plaza.open"), actions.Host);
             return null;
         }
@@ -156,7 +150,6 @@ namespace ChainKnights.Client.Battle
             var t = glass.transform;
             float x = 41, w = PanelW - 82;
             Kicker(t, "JOIN A ROOM", x, 36);
-            Kit.Label(t, L.T("plaza.joinHint"), 19, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(x, 64, w, 30);
 
             // 주소 칸: 어두운 칸 + 아래 하늘색 실선
             var field = Ui.Rect(t, "Field").gameObject.AddComponent<Image>();
@@ -229,15 +222,14 @@ namespace ChainKnights.Client.Battle
             Kit.Label(parent, text, size, Kit.Gold, face: Kit.Face.Title, look: Kit.Look.Plain, spacing: 30).rectTransform.TopLeft(x, y, 400, 24);
         }
 
-        /// <summary>나: 마름모 얼굴 + 이름 · 영웅 · 직업 + 「직업은 방 안에서」.</summary>
+        /// <summary>나: 마름모 얼굴 + 이름 · 영웅 · 직업.</summary>
         private static void MeRow(Transform parent, EntryView view, float x, float y, float w)
         {
             string key = Ui.JobKey(view.Job);
             var face = Kit.DiamondPortrait(parent, Art.Get($"Characters/arthur_bust_{key}"), 66, true);
             face.TopLeft(x + 14, y + 14, 66, 66);
             Kit.Label(parent, $"{view.Profile.Name}  <size=68%><color=#B8C0CD>· {L.T("hero." + key)} · {CardText.JobName(view.Job)}</color></size>", 26, Kit.Text)
-                .rectTransform.TopLeft(x + 116, y + 10, w - 116, 38);
-            Kit.Label(parent, L.T("plaza.jobLater"), 17, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(x + 116, y + 50, w - 116, 26);
+                .rectTransform.TopLeft(x + 116, y + 28, w - 116, 38);
         }
 
         /// <summary>판 아래 붉은 결정 띠 (규칙 VIII). 키 표시 Enter.</summary>
@@ -310,7 +302,7 @@ namespace ChainKnights.Client.Battle
             else
                 WaitBand(layer, L.F("plaza.waitBand", hostName), host);
             SetupScreen.QuestLine(layer, view.Quest, L.T(view.IsHost ? "plaza.quest" : "plaza.hostQuest"), 1000);
-            Ticket(layer, view.IsHost ? view.Address : null, view.IsHost ? L.T("plaza.tell") : L.F("plaza.roomOf", hostName));
+            Ticket(layer, view.IsHost ? view.Address : null, view.IsHost ? null : L.F("plaza.roomOf", hostName));
 
             // 빈자리에 앉을 AI 영웅: 사람이 안 고른 직업부터 (CoopRoom.Start와 같은 규칙)
             var aiJobs = new Job[BattleRules.MaxArthurs];
@@ -616,9 +608,9 @@ namespace ChainKnights.Client.Battle
             var row = Ui.Rect(layer, "Ticket");
             var roomLabel = Kit.Label(row, "ROOM", 13, Kit.Gold, face: Kit.Face.Title, look: Kit.Look.Plain, spacing: 30);
             var addr = address != null ? Kit.Label(row, address, 24, Color.white, face: Kit.Face.Title, look: Kit.Look.Plain, spacing: 4) : null;
-            var hint = Kit.Label(row, note, 17, address != null ? Kit.Dim : Color.white, look: Kit.Look.Plain);
+            var hint = note != null ? Kit.Label(row, note, 17, address != null ? Kit.Dim : Color.white, look: Kit.Look.Plain) : null;
             float pad = 36, gap = 17;
-            float width = pad + Kit.Width(roomLabel) + gap + (addr != null ? Kit.Width(addr) + gap : 0) + Kit.Width(hint) + 26;
+            float width = pad + Kit.Width(roomLabel) + gap + (addr != null ? Kit.Width(addr) + gap : 0) + (hint != null ? Kit.Width(hint) : 0) + 26;
             const float h = 48;
             var plate = row.gameObject.AddComponent<Image>();
             plate.sprite = KitArt.Chevron(Mathf.RoundToInt(width), (int)h, 17, (0, 0.95f), (1, 0.7f));
@@ -634,7 +626,8 @@ namespace ChainKnights.Client.Battle
                 addr.rectTransform.TopLeft(x, 0, Kit.Width(addr) + 4, h);
                 x += Kit.Width(addr) + gap;
             }
-            hint.rectTransform.TopLeft(x, 0, Kit.Width(hint) + 4, h);
+            if (hint != null)
+                hint.rectTransform.TopLeft(x, 0, Kit.Width(hint) + 4, h);
         }
 
         private static IEnumerator Appear(RectTransform rect, float delay)

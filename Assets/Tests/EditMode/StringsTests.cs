@@ -33,8 +33,8 @@ namespace ChainKnights.Tests
         {
             var card = CardCatalog.Get(3);
             Assert.AreEqual(card.NameKo, card.Name);
-            L.Use("en", new Dictionary<string, string> { ["card.name.3"] = "Type-II Gaheris" });
-            Assert.AreEqual("Type-II Gaheris", card.Name);
+            L.Use("en", new Dictionary<string, string> { ["card.name.3"] = "Ashfire Longsword" });
+            Assert.AreEqual("Ashfire Longsword", card.Name);
             Assert.AreEqual(CardCatalog.Get(7).NameKo, CardCatalog.Get(7).Name, "a card the table lacks keeps its Korean name");
             // 영어 표 파일에 84장이 다 있는지 (파일은 저장소 기준 경로)
             string path = System.IO.Path.Combine(System.AppContext.BaseDirectory, "../../../../../Assets/Resources/Text/strings.en.json");

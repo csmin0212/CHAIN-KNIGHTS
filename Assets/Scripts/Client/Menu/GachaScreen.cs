@@ -56,13 +56,13 @@ namespace ChainKnights.Client.Menu
             Kit.Blurred(layer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.5f);
             // 상자와 카드가 놓이는 바닥: 아래쪽을 어둡게
             Kit.FadeUp(layer, "Stage", Kit.Night, (0, 0.85f), (0.6f, 0f), (1, 0)).rectTransform.Fill();
-            Kit.TitleBlock(layer, L.T("supply.title"), L.T("supply.subtitle"));
+            Kit.TitleBlock(layer, L.T("supply.title"), null);
 
             // 왼쪽: 수량 띠 + 접수원 한마디
             tabs = Ui.Rect(layer, "SupplyTabs");
             tabs.TopLeft(LeftX, 176, LeftWidth, 170);
             RefreshTabs();
-            Clerk(layer);
+            // 접수원 쪽지(「10장 보급 · ★4 이상 1장 확정」)는 탭과 아래 줄이 이미 말하는 것이라 뺐다 (2026-11-08)
 
             // 가운데: 보급 상자와 뒤의 빛
             glow = Ui.Rect(layer, "Glow");
@@ -90,7 +90,7 @@ namespace ChainKnights.Client.Menu
 
             table = Ui.Rect(layer, "Table");
             table.TopLeft(400, 200, 1040, 640);
-            hint = Kit.Label(table, L.T("supply.hint"), 24, Kit.Dim, TextAlignmentOptions.Center);
+            hint = Kit.Label(table, "", 24, Kit.Dim, TextAlignmentOptions.Center);
             hint.rectTransform.Fill(0, 0, 1, 0);
             hint.rectTransform.offsetMin = new Vector2(0, -72);
             hint.rectTransform.offsetMax = new Vector2(0, -32);

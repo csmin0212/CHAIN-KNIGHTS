@@ -74,7 +74,7 @@ namespace ChainKnights.Client.Battle
                     if (!WorldMapSpots.TryGetValue(map.Id, out var a) || !WorldMapSpots.TryGetValue(exit.ToMap, out var b)) continue;
                     string key = string.CompareOrdinal(map.Id, exit.ToMap) < 0 ? map.Id + "|" + exit.ToMap : exit.ToMap + "|" + map.Id;
                     if (!drawn.Add(key)) continue;
-                    var line = Ui.Box(panel.transform, "Line", Kit.Cyan.WithAlpha(0.35f), 2);
+                    var line = Ui.Box(panel.transform, "Line", Kit.Cyan.WithAlpha(mapArt != null ? 0.2f : 0.35f), 2);
                     var delta = b - a;
                     line.rectTransform.anchorMin = line.rectTransform.anchorMax = new Vector2(0, 1);
                     line.rectTransform.pivot = new Vector2(0, 0.5f);
@@ -90,14 +90,15 @@ namespace ChainKnights.Client.Battle
                 if (!WorldMapSpots.TryGetValue(map.Id, out var at)) continue;
                 bool here = map.Id == townMapId;
                 bool interior = map.Width < 3000;
-                float bw = interior ? 124 : 190, bh = interior ? 46 : 64;
-                var node = Ui.Plate(panel.transform, "Map_" + map.Id, 0.96f, 8, here ? Ui.Hex("#1F3A55") : Kit.Night, here ? Kit.Gold : Kit.Cyan.WithAlpha(0.35f));
+                // 그림 지도가 있으면 상자는 이름표 크기로 줄여 그림이 보이게 한다
+                float bw = mapArt != null ? (interior ? 104 : 150) : interior ? 124 : 190, bh = mapArt != null ? (interior ? 32 : 40) : interior ? 46 : 64;
+                var node = Ui.Plate(panel.transform, "Map_" + map.Id, mapArt != null ? 0.8f : 0.96f, 8, here ? Ui.Hex("#1F3A55") : Kit.Night, here ? Kit.Gold : Kit.Cyan.WithAlpha(0.35f));
                 node.rectTransform.anchorMin = node.rectTransform.anchorMax = new Vector2(0, 1);
                 node.rectTransform.pivot = new Vector2(0.5f, 0.5f);
                 node.rectTransform.anchoredPosition = new Vector2(at.x, -at.y);
                 node.rectTransform.sizeDelta = new Vector2(bw, bh);
                 node.raycastTarget = false;
-                var name = Kit.Label(node.transform, L.T(map.NameKey), interior ? 17 : 21, here ? Kit.Gold : Kit.Text, TextAlignmentOptions.Center, here ? Kit.Face.Bold : Kit.Face.Regular, Kit.Look.Plain);
+                var name = Kit.Label(node.transform, L.T(map.NameKey), mapArt != null ? (interior ? 15 : 18) : interior ? 17 : 21, here ? Kit.Gold : Kit.Text, TextAlignmentOptions.Center, here ? Kit.Face.Bold : Kit.Face.Regular, Kit.Look.Plain);
                 name.rectTransform.Fill();
                 name.raycastTarget = false;
                 // 의뢰가 있는 사람이 있는 맵: 「!」

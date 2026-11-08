@@ -61,7 +61,7 @@ namespace ChainKnights.Client.Menu
         {
             this.layer = layer;
             Kit.Blurred(layer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.42f);
-            Kit.TitleBlock(layer, L.T("archive.title"), L.T("archive.subtitle"));
+            Kit.TitleBlock(layer, L.T("archive.title"), null);
 
             BuildColumn(layer);
             BuildGrid(layer);
@@ -281,7 +281,6 @@ namespace ChainKnights.Client.Menu
             panel.raycastTarget = true; // 판 안을 눌러도 닫히지 않게
             Kit.Emblem(panel.transform, 56).rectTransform.TopLeft(34, 22, 56, 56);
             Kit.Label(panel.transform, L.T("archive.storiesTitle"), 34, Kit.Text).rectTransform.TopLeft(104, 22, 600, 56);
-            Kit.Label(panel.transform, L.T("archive.storiesSub"), 16, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(104, 66, 700, 22);
             int found = TownProgress.EggsFound(profile);
             Kit.Label(panel.transform, L.F("archive.storiesCount", found, TownProgress.EggsAll), 26, Kit.Cyan, TextAlignmentOptions.MidlineRight, Kit.Face.Title).rectTransform.TopLeft(w - 520, 30, 220, 40);
             var close = Kit.PillTab(panel.transform, L.T("archive.storiesClose"), false, CloseStories);
@@ -542,7 +541,6 @@ namespace ChainKnights.Client.Menu
             const float top = 652, w = DetailWidth - 40;
             var t = detail;
             Kit.Label(t, L.T("archive.needs"), 20, Kit.Cyan).rectTransform.TopLeft(20, top, 200, 30);
-            Kit.Label(t, L.T("archive.dungeonShort"), 16, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain).rectTransform.TopLeft(140, top, w - 120, 30);
             Kit.Hairline(t, 20, top + 34, w, 0.45f);
 
             bool canLevel = owned != null && owned.Level < def.MaxLevel;

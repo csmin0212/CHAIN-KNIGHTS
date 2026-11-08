@@ -63,16 +63,13 @@ namespace ChainKnights.Client.Menu
         public void Build(Transform layer)
         {
             Kit.Blurred(layer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.42f);
-            Kit.TitleBlock(layer, L.T("deck.title"), L.T("deck.subtitle"));
+            Kit.TitleBlock(layer, L.T("deck.title"), null);
 
             // 왼쪽: 직업 띠 + 미리보기 (아래 키 안내줄 위)
             jobsColumn = Ui.Rect(layer, "Jobs").Fill();
             preview = Ui.Rect(layer, "Preview");
             preview.At(0, 0, LeftX + LeftWidth / 2, 84 + CardWidget.Height * PreviewScale / 2, CardWidget.Width, CardWidget.Height);
             preview.localScale = Vector3.one * PreviewScale;
-            var hint = Kit.Label(preview, L.T("deck.previewHint"), 21, Kit.Dim, TextAlignmentOptions.Center, look: Kit.Look.Plain);
-            hint.textWrappingMode = TextWrappingModes.Normal;
-            hint.rectTransform.Fill();
 
             // 가운데: 덱 10칸 + 분석
             sectionRow = Ui.Rect(layer, "Section").Fill();
@@ -108,8 +105,6 @@ namespace ChainKnights.Client.Menu
             var panel = Kit.Glass(layer, "Owned", PanelWidth, PanelHeight);
             panel.rectTransform.TopLeft(PanelX, ColumnTop - 8, PanelWidth, PanelHeight);
             Kit.Label(panel.transform, L.T("deck.owned"), 28, Kit.Text).rectTransform.TopLeft(20, 8, 300, 44);
-            Kit.Label(panel.transform, L.T("deck.ownedHint"), 17, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Plain)
-                .rectTransform.TopRight(20, 8, 340, 44);
 
             filterRow = Ui.Rect(panel.transform, "Filters");
             filterRow.TopLeft(16, 58, PanelWidth - 32, 34);

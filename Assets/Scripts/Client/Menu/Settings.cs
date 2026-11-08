@@ -178,9 +178,8 @@ namespace ChainKnights.Client.Menu
             resetRow.TopRight(30, y, 320, 50);
             BuildResetButton();
 
-            // 아래: 안내 한 줄 + 게임 종료
+            // 아래: 게임 종료
             Kit.Hairline(t, 30, H - 74, W - 60, 0.3f);
-            Kit.Label(t, L.T("settings.hint"), 16, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(LabelX, H - 62, 520, 44);
             Band(t, L.T("ui.quit"), Kit.Navy, Ui.Hex("#F3A79C"), () => { GameSettings.Save(); Application.Quit(); }).TopRight(30, H - 64, 200, 46);
 
             root.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;

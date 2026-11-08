@@ -1,6 +1,6 @@
 ﻿# CHAIN KNIGHTS submission: zip source + Windows build to Builds\[N]CHAIN KNIGHTS_출품결과.zip
-# Usage: powershell -ExecutionPolicy Bypass -File Tools\Festival\pack_submission.ps1 [-Section 2] [-Team "팀이름"]
-param([string]$Section = "N", [string]$Team = "CHAIN KNIGHTS")
+# Usage: powershell -ExecutionPolicy Bypass -File Tools\Festival\pack_submission.ps1 [-Section 4] [-Team "팀이름"]
+param([string]$Section = "4", [string]$Team = "CHAIN KNIGHTS")
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $build = Join-Path $root "Builds\Windows"

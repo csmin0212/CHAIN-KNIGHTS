@@ -6,6 +6,7 @@ using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
 using ChainKnights.Core.Text;
+using ChainKnights.Core.Town;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +15,8 @@ namespace ChainKnights.Client.Menu
 {
     /// <summary>
     /// 접수대 (메인 메뉴) 리링크풍. Docs/UI_목업_리링크.html ①을 1.2배로 옮겼다.
-    /// 왼쪽 메뉴 띠, 가운데 마르그리트, 오른쪽 위 재화 띠, 오른쪽 다음 의뢰 한 줄과 파티 네 사람, 아래 장 표시와 키 안내.
+    /// 왼쪽 메뉴 띠, 가운데 마르그리트, 오른쪽 위 재화 띠, 오른쪽 의뢰 일지(받은 의뢰만)와 파티 네 사람, 아래 장 표시와 키 안내.
+    /// 메뉴 띠 옆 꼬리표는 덱에 빈 칸이 있을 때만 (보이는 것을 다시 적지 않는다).
     /// </summary>
     public static class DeskScreen
     {
@@ -44,7 +46,7 @@ namespace ChainKnights.Client.Menu
                 (Kit.Coin.Token, profile.Tokens.ToString("N0"), false),
                 (Kit.Coin.Gold, profile.Gold.ToString("N0"), true));
             Menu(layer, profile, host, actions);
-            NextQuest(layer, profile);
+            Journal(layer, profile);
             Party(layer, profile, host);
             Chapter(layer, profile);
 
@@ -89,14 +91,13 @@ namespace ChainKnights.Client.Menu
             menu.Back = actions.Back;
 
             string deckProblem = DeckRules.ValidateAll(profile);
-            var next = QuestCatalog.NextNormal(profile.ClearedQuests);
             var entries = new (string icon, string title, string note, Color? tint, Action onClick)[]
             {
-                ("solo", L.T("home.solo"), next != null ? L.F("desk.soloNote", ShortName(next)) : null, null, actions.Solo),
-                ("party", L.T("home.plaza"), L.T("desk.partyNote"), null, actions.Party),
+                ("solo", L.T("home.solo"), null, null, actions.Solo),
+                ("party", L.T("home.plaza"), null, null, actions.Party),
                 ("deck", L.T("home.deck"), deckProblem != null ? L.T("desk.deckProblem") : null, deckProblem != null ? Kit.Wax : (Color?)null, actions.Deck),
-                ("supply", L.T("home.supply"), L.F("desk.supplyNote", profile.Tokens), null, actions.Supply),
-                ("archive", L.T("home.archive"), L.F("desk.archiveNote", profile.Cards.Count, CardCatalog.All.Count), null, actions.Archive),
+                ("supply", L.T("home.supply"), null, null, actions.Supply),
+                ("archive", L.T("home.archive"), null, null, actions.Archive),
                 ("settings", L.T("home.settings"), null, null, actions.Settings),
                 ("back", L.T("desk.back2"), null, null, actions.Back),
             };
@@ -115,22 +116,56 @@ namespace ChainKnights.Client.Menu
             }
         }
 
-        /// <summary>오른쪽 위 다음 의뢰 한 줄 (목업 .quest-line): 오른쪽 정렬, 아래에 왼쪽으로 사라지는 실선.</summary>
-        private static void NextQuest(Transform layer, PlayerProfile profile)
+        /// <summary>
+        /// 오른쪽 위 의뢰 일지 (세계 지도의 것과 같은 줄): 보고할 것 → 진행 중 → 받을 수 있는 것, 최대 세 줄.
+        /// 받은 의뢰가 하나도 없으면 아무것도 그리지 않는다. 「다음 의뢰」 같은 안내 줄은 두지 않는다.
+        /// </summary>
+        private static void Journal(Transform layer, PlayerProfile profile)
         {
-            var next = QuestCatalog.NextNormal(profile.ClearedQuests);
-            string text = next != null
-                ? L.F("desk.next", next.Name)
-                : L.T("desk.allDone");
-            var line = Kit.Label(layer, $"<color=#E9C97F>◆</color>  {text}", 26, Kit.Text, TextAlignmentOptions.MidlineRight);
-            line.rectTransform.TopRight(72, 158, 672, 36);
-            var rule = Kit.Fade(layer, "QuestRule", Color.white, (0, 0), (1, 0.6f));
-            rule.rectTransform.TopRight(72, 206, 672, 1);
+            var rows = new System.Collections.Generic.List<(TownQuest q, string status, Color color)>();
+            foreach (var q in TownData.Quests)
+                if (TownProgress.Accepted(profile, q) && !TownProgress.Reported(profile, q) && TownProgress.Cleared(profile, q))
+                    rows.Add((q, L.T("lobby.map.log.report"), Kit.Gold));
+            foreach (var q in TownData.Quests)
+                if (TownProgress.Accepted(profile, q) && !TownProgress.Reported(profile, q) && !TownProgress.Cleared(profile, q))
+                    rows.Add((q, L.T("lobby.map.log.going"), Kit.Cyan));
+            foreach (var npc in TownData.Npcs)
+            {
+                var q = TownProgress.CurrentQuest(profile, npc.Key);
+                if (q != null && !TownProgress.Accepted(profile, q) && !rows.Exists(r => r.q == q))
+                    rows.Add((q, L.T("lobby.map.log.offer"), Kit.Dim));
+            }
+            if (rows.Count == 0)
+                return;
+
+            const float right = 72, width = 600;
+            var head = Kit.Label(layer, L.T("lobby.map.log"), 22, Kit.Gold, TextAlignmentOptions.MidlineRight, Kit.Face.Bold);
+            head.rectTransform.TopRight(right, 150, width, 30);
+            var rule = Kit.Fade(layer, "JournalRule", Color.white, (0, 0), (1, 0.6f));
+            rule.rectTransform.TopRight(right, 184, width, 1);
+            float y = 194;
+            foreach (var (q, status, color) in rows.GetRange(0, Math.Min(3, rows.Count)))
+            {
+                var npc = TownData.Npc(q.Npc);
+                string who = (npc != null ? L.T(npc.NameKey) : q.Npc) + " · " + ShortName(QuestCatalog.Get(q.QuestId));
+                string where = npc != null ? L.T(TownData.Map(npc.Map)?.NameKey ?? "") : "";
+                var line = Kit.Label(layer, $"{who}  <size=16><color=#B8C0CD>{where}</color></size>", 22, Kit.Text, TextAlignmentOptions.MidlineRight);
+                line.rectTransform.TopRight(right + 78, y, width - 78, 32);
+                var chip = Ui.Box(layer, "JournalChip", color.WithAlpha(0.18f), 4);
+                chip.rectTransform.TopRight(right, y + 5, 64, 22);
+                chip.raycastTarget = false;
+                var chipText = Kit.Label(chip.transform, status, 13, color, TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
+                chipText.rectTransform.Fill();
+                chipText.raycastTarget = false;
+                y += 40;
+            }
         }
 
-        /// <summary>의뢰 이름에서 앞의 "지역 · "을 뗀다 (메뉴 띠 옆 짧은 줄).</summary>
+        /// <summary>의뢰 이름에서 앞의 "지역 · "을 뗀다. 던전·레이드 이름은 그대로.</summary>
         private static string ShortName(QuestDef quest)
         {
+            if (quest == null)
+                return "";
             string prefix = (QuestCatalog.RegionOf(quest)?.Name ?? "") + " · ";
             return prefix.Length > 3 && quest.Name.StartsWith(prefix) ? quest.Name.Substring(prefix.Length) : quest.Name;
         }

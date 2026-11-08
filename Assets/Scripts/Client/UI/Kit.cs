@@ -274,7 +274,9 @@ namespace ChainKnights.Client.UI
         {
             Emblem(layer, 110).rectTransform.TopLeft(41, 22, 110, 110);
             Label(layer, title, 55, Text).rectTransform.TopLeft(173, 30, 700, 66);
-            Label(layer, subtitle, 19, Dim).rectTransform.TopLeft(178, 96, 700, 26);
+            // 부제는 상태(이름 · Lv · 인원)일 때만. 보이는 것을 다시 설명하는 글은 넣지 않는다 (Docs/문장_지침.md)
+            if (!string.IsNullOrEmpty(subtitle))
+                Label(layer, subtitle, 19, Dim).rectTransform.TopLeft(178, 96, 700, 26);
             var rule = Fade(layer, "TitleRule", Color.white, (0, 0.75f), (0.7f, 0.15f), (1, 0));
             rule.rectTransform.TopLeft(180, 142, 1740, 1);
         }
