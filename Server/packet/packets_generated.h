@@ -606,6 +606,74 @@ struct S2C_Error
 };
 using ErrorServerPacket = S2C_Error;
 
+struct C2S_CoopRelay
+{
+    static constexpr uint32_t ID = 8;
+
+    int32_t target = 0;
+    std::string payload = "";
+
+    static C2S_CoopRelay deserialize(std::span<const std::byte> payload)
+    {
+        Reader reader(payload);
+        C2S_CoopRelay packet;
+        packet.target = reader.read<int32_t>();
+        packet.payload = reader.read_string();
+        return packet;
+    }
+
+    std::vector<std::byte> serialize() const
+    {
+        Writer body;
+        body.write<int32_t>(target);
+        body.write_string(payload);
+
+        PacketHeader header;
+        header.packet_id = ID;
+        header.packet_size = static_cast<uint32_t>(sizeof(PacketHeader) + body.buffer().size());
+
+        Writer writer;
+        writer.write(header);
+        writer.write_raw(body.buffer());
+        return writer.buffer();
+    }
+};
+using CoopRelayClientPacket = C2S_CoopRelay;
+
+struct S2C_CoopRelay
+{
+    static constexpr uint32_t ID = 8;
+
+    int32_t from = 0;
+    std::string payload = "";
+
+    static S2C_CoopRelay deserialize(std::span<const std::byte> payload)
+    {
+        Reader reader(payload);
+        S2C_CoopRelay packet;
+        packet.from = reader.read<int32_t>();
+        packet.payload = reader.read_string();
+        return packet;
+    }
+
+    std::vector<std::byte> serialize() const
+    {
+        Writer body;
+        body.write<int32_t>(from);
+        body.write_string(payload);
+
+        PacketHeader header;
+        header.packet_id = ID;
+        header.packet_size = static_cast<uint32_t>(sizeof(PacketHeader) + body.buffer().size());
+
+        Writer writer;
+        writer.write(header);
+        writer.write_raw(body.buffer());
+        return writer.buffer();
+    }
+};
+using CoopRelayServerPacket = S2C_CoopRelay;
+
 } // namespace Packet
 
 #endif // __PACKETS_GENERATED_H__

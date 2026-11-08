@@ -14,6 +14,8 @@ namespace ChainKnights.Client.Net
     public sealed class CoopClient
     {
         private readonly Dictionary<int, ICoopLink> peers = new Dictionary<int, ICoopLink>();
+        /// <summary>광장 서버를 거쳐 들어온 참가자: 광장 userid → 연결 (호스트만).</summary>
+        private readonly Dictionary<int, RelayLink> relayPeers = new Dictionary<int, RelayLink>();
         private readonly List<int> dropped = new List<int>();
         private int nextPeer = 1;
 
@@ -45,6 +47,50 @@ namespace ChainKnights.Client.Net
             client.peers[0] = rooms;
             client.HostAddress = string.Join(" · ", TcpHost.LocalAddresses().Select(a => port == Coop.DefaultPort ? a : a + ":" + port));
             return client;
+        }
+
+        /// <summary>광장 서버를 거쳐 호스트의 방에 들어간다. 주소 대신 호스트의 광장 userid.</summary>
+        public static CoopClient JoinRelay(RelayLink link, string hostName)
+        {
+            return new CoopClient { Link = link, HostAddress = hostName };
+        }
+
+        /// <summary>
+        /// 광장 서버가 넘겨 준 협력 메시지. 호스트면 보낸 사람의 연결에 넣고(처음 보는 사람이면 새 참가 연결),
+        /// 참가자면 호스트에게서 온 것일 때만 받는다.
+        /// </summary>
+        public void RouteRelay(int fromUserId, string payload, Action<int, string> send)
+        {
+            if (Room != null)
+            {
+                if (!relayPeers.TryGetValue(fromUserId, out var link))
+                {
+                    link = new RelayLink(fromUserId, send);
+                    relayPeers[fromUserId] = link;
+                    peers[nextPeer++] = link;
+                }
+                link.Push(payload);
+            }
+            else if (Link is RelayLink mine && mine.PeerId == fromUserId)
+                mine.Push(payload);
+        }
+
+        /// <summary>광장에서 누가 나갔다: 그 사람과 이어진 중계 연결을 끊긴 것으로 친다.</summary>
+        public void RelayPeerLeft(int userId)
+        {
+            if (relayPeers.TryGetValue(userId, out var link))
+                link.Drop();
+            if (Link is RelayLink mine && mine.PeerId == userId)
+                mine.Drop("plaza");
+        }
+
+        /// <summary>광장 서버 연결이 끊겼다: 중계로 이어진 사람은 모두 끊긴다 (직접 연결은 그대로).</summary>
+        public void RelayAllDropped()
+        {
+            foreach (var link in relayPeers.Values)
+                link.Drop();
+            if (Link is RelayLink mine)
+                mine.Drop("plaza");
         }
 
         public static CoopClient Join(string address, out string error)
@@ -105,7 +151,10 @@ namespace ChainKnights.Client.Net
             foreach (int peer in dropped)
             {
                 Room.Leave(peer);
+                var gone = peers[peer];
                 peers.Remove(peer);
+                if (gone is RelayLink relay)
+                    relayPeers.Remove(relay.PeerId);
             }
 
             Room.Tick(dt);

@@ -105,6 +105,7 @@ namespace ChainKnights.Client.Battle
                     RemovePlazaPeer(peer.Id);
                 plazaPeers.Clear();
                 plazaRetryAt = Time.unscaledTime + 10;
+                coop?.RelayAllDropped();
                 if (lobbyActive)
                 {
                     // 붙었다가 끊긴 때만, 한 번만 알린다. 처음부터 서버가 없으면 조용히 오프라인. 10초마다 조용히 다시 붙고, 붙으면 그때 알린다
@@ -173,9 +174,16 @@ namespace ChainKnights.Client.Battle
                     }
                     break;
                 }
+                case PacketId.CoopRelay:
+                {
+                    var p = S2C_CoopRelay.Deserialize(payload);
+                    coop?.RouteRelay(p.from, p.payload, SendRelay);
+                    break;
+                }
                 case PacketId.Disconnect:
                 {
                     var p = S2C_Disconnect.Deserialize(payload);
+                    coop?.RelayPeerLeft(p.userid);
                     if (plazaPeers.TryGetValue(p.userid, out var peer) && lobbyActive)
                         AddLobbyChat(L.F("lobby.sysLeave", ChatSafe(peer.Name)));
                     RemovePlazaPeer(p.userid);
@@ -329,6 +337,19 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>내 상태 (0 광장, 1 파티, 2 전투)를 서버에 알린다.</summary>
+        /// <summary>협력 메시지를 광장 서버를 거쳐 상대(광장 userid)에게.</summary>
+        private void SendRelay(int targetUserId, string payload)
+        {
+            if (PlazaOnline)
+                plaza.Send(new C2S_CoopRelay { target = targetUserId, payload = payload }.Serialize());
+        }
+
+        /// <summary>광장에 방을 연 사람들 (상태 1). 게시판 참가 탭에 나온다.</summary>
+        private List<(int id, string name)> OpenRooms()
+        {
+            return plazaPeers.Values.Where(p => p.State == 1 && p.Id != plazaMyId).OrderBy(p => p.Name).Select(p => (p.Id, p.Name)).ToList();
+        }
+
         private void SendPlazaStatus(int state)
         {
             if (PlazaOnline)

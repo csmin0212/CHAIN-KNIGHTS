@@ -968,6 +968,26 @@ namespace ChainKnights.Client.Battle
                 }
                 if (host)
                     screen.HostRoom();
+                else if (address == "relay")
+                {
+                    // 광장 서버 중계: 광장에 방을 연 사람이 보일 때까지 기다렸다가 그 방에 들어간다
+                    float roomDeadline = Time.realtimeSinceStartup + 40;
+                    while (Time.realtimeSinceStartup < roomDeadline && screen.OpenRooms().Count == 0)
+                    {
+                        screen.RefreshPlaza();
+                        yield return new WaitForSeconds(1f);
+                    }
+                    var rooms = screen.OpenRooms();
+                    if (rooms.Count == 0)
+                    {
+                        Debug.LogError("AutoShot coop: no open room on the plaza");
+                        Application.Quit(1);
+                        yield break;
+                    }
+                    Shot($"50c_plaza_rooms_{tag}");
+                    yield return null;
+                    screen.JoinRoomOf(rooms[0].id, rooms[0].name);
+                }
                 else
                 {
                     // 호스트가 방을 열 시간을 준다

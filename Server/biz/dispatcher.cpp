@@ -87,6 +87,7 @@ void Dispatcher::init_handlers()
     register_handler<Packet::C2S_SetPosition>([this](auto user, const auto& packet) { return handle_set_position(user, packet); });
     register_handler<Packet::C2S_Move>([this](auto user, const auto& packet) { return handle_move(user, packet); });
     register_handler<Packet::C2S_Chat>([this](auto user, const auto& packet) { return handle_chat(user, packet); });
+    register_handler<Packet::C2S_CoopRelay>([this](auto user, const auto& packet) { return handle_coop_relay(user, packet); });
     register_handler<Packet::C2S_Status>([this](auto user, const auto& packet) { return handle_status(user, packet); });
 }
 
@@ -223,6 +224,22 @@ Error Dispatcher::handle_chat(std::shared_ptr<User> user, const Packet::C2S_Chat
     world_->broadcast(chat);
 
     std::cout << "[CHAT] user=" << chat.userid << " " << chat.username << ": " << chat.message << std::endl;
+    return Error::None;
+}
+
+/// 협력 전투 중계: 보낸 사람의 userid를 붙여 상대(target)에게만 그대로 넘긴다. 내용은 서버가 보지 않는다.
+/// 상대가 없으면 조용히 버린다 (호스트가 나간 경우는 Disconnect로 따로 알려진다).
+Error Dispatcher::handle_coop_relay(std::shared_ptr<User> user, const Packet::C2S_CoopRelay& packet)
+{
+    if (!user->is_login())
+        return Error::NotLoggedIn;
+    auto target = world_->get_user(static_cast<User::userid_t>(packet.target));
+    if (!target || !target->is_login())
+        return Error::None;
+    Packet::S2C_CoopRelay relay;
+    relay.from = static_cast<std::int32_t>(user->get_user_id());
+    relay.payload = packet.payload;
+    target->send(relay);
     return Error::None;
 }
 

@@ -15,6 +15,7 @@ namespace ChainKnights.Core.Net.Packets
         Chat = 5,
         Status = 6,
         Error = 7,
+        CoopRelay = 8,
     }
 
     public static class PacketHelper
@@ -658,6 +659,90 @@ namespace ChainKnights.Core.Net.Packets
         }
 
         public static S2C_Error Deserialize(byte[] payload, int offset = 0, int length = -1)
+        {
+            if (length < 0) length = payload.Length - offset;
+            using var ms = new MemoryStream(payload, offset, length);
+            using var reader = new BinaryReader(ms);
+            return Deserialize(reader);
+        }
+    }
+
+    public class C2S_CoopRelay
+    {
+        public const uint ID = 8;
+
+        public int target = 0;
+        public string payload = string.Empty;
+
+        public byte[] Serialize()
+        {
+            using var bodyMs = new MemoryStream();
+            using var bodyWriter = new BinaryWriter(bodyMs);
+            bodyWriter.Write(target);
+            PacketHelper.WritePacketString(bodyWriter, payload);
+
+            byte[] bodyBytes = bodyMs.ToArray();
+            uint packetSize = (uint)(8 + bodyBytes.Length);
+
+            using var packetMs = new MemoryStream();
+            using var packetWriter = new BinaryWriter(packetMs);
+            packetWriter.Write(ID);
+            packetWriter.Write(packetSize);
+            packetWriter.Write(bodyBytes);
+            return packetMs.ToArray();
+        }
+
+        public static C2S_CoopRelay Deserialize(BinaryReader reader)
+        {
+            var packet = new C2S_CoopRelay();
+            packet.target = reader.ReadInt32();
+            packet.payload = PacketHelper.ReadPacketString(reader);
+            return packet;
+        }
+
+        public static C2S_CoopRelay Deserialize(byte[] payload, int offset = 0, int length = -1)
+        {
+            if (length < 0) length = payload.Length - offset;
+            using var ms = new MemoryStream(payload, offset, length);
+            using var reader = new BinaryReader(ms);
+            return Deserialize(reader);
+        }
+    }
+
+    public class S2C_CoopRelay
+    {
+        public const uint ID = 8;
+
+        public int from = 0;
+        public string payload = string.Empty;
+
+        public byte[] Serialize()
+        {
+            using var bodyMs = new MemoryStream();
+            using var bodyWriter = new BinaryWriter(bodyMs);
+            bodyWriter.Write(from);
+            PacketHelper.WritePacketString(bodyWriter, payload);
+
+            byte[] bodyBytes = bodyMs.ToArray();
+            uint packetSize = (uint)(8 + bodyBytes.Length);
+
+            using var packetMs = new MemoryStream();
+            using var packetWriter = new BinaryWriter(packetMs);
+            packetWriter.Write(ID);
+            packetWriter.Write(packetSize);
+            packetWriter.Write(bodyBytes);
+            return packetMs.ToArray();
+        }
+
+        public static S2C_CoopRelay Deserialize(BinaryReader reader)
+        {
+            var packet = new S2C_CoopRelay();
+            packet.from = reader.ReadInt32();
+            packet.payload = PacketHelper.ReadPacketString(reader);
+            return packet;
+        }
+
+        public static S2C_CoopRelay Deserialize(byte[] payload, int offset = 0, int length = -1)
         {
             if (length < 0) length = payload.Length - offset;
             using var ms = new MemoryStream(payload, offset, length);

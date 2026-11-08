@@ -34,6 +34,8 @@ namespace ChainKnights.Client.Battle
             public string Address;
             public string Status;
             public IReadOnlyList<(string address, string name)> Recent;
+            /// <summary>광장에 방을 연 사람들 (광장 userid, 이름). 광장 서버가 없으면 null.</summary>
+            public IReadOnlyList<(int id, string name)> Rooms;
         }
 
         public sealed class EntryActions
@@ -41,6 +43,8 @@ namespace ChainKnights.Client.Battle
             public Action Host, Join, Back;
             public Action<bool> TabChanged;
             public Action<string> AddressChanged;
+            /// <summary>광장에서 고른 방(호스트 userid, 이름)에 들어간다.</summary>
+            public Action<int, string> JoinRoomOf;
             public Func<bool> Blocked;
         }
 
@@ -189,6 +193,27 @@ namespace ChainKnights.Client.Battle
             }
             y = 250;
             Kit.Hairline(t, x, y, w, 0.5f);
+            // 광장에 열린 방: 이름 알약을 누르면 바로 들어간다 (주소 없이 서버 중계)
+            if (view.Rooms != null && view.Rooms.Count > 0)
+            {
+                Kicker(t, L.T("plaza.rooms"), x, y + 14, 13);
+                float rx = x;
+                foreach (var (id, name) in view.Rooms)
+                {
+                    int captured = id;
+                    string who = name;
+                    var chip = Kit.PillTab(t, L.F("plaza.roomOf", name), false, () => actions.JoinRoomOf?.Invoke(captured, who), height: 38);
+                    if (rx + chip.sizeDelta.x > x + w && rx > x)
+                    {
+                        UnityEngine.Object.Destroy(chip.gameObject);
+                        break;
+                    }
+                    chip.TopLeft(rx, y + 44, chip.sizeDelta.x, 38);
+                    rx += chip.sizeDelta.x + 12;
+                }
+                y += 98;
+                Kit.Hairline(t, x, y, w, 0.5f);
+            }
             if (view.Recent != null && view.Recent.Count > 0)
             {
                 Kicker(t, "RECENT", x, y + 14, 13);

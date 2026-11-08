@@ -180,6 +180,59 @@ namespace ChainKnights.Client.Net
     }
 
     /// <summary>방을 여는 쪽의 귀. 새로 들어온 연결을 TcpLink로 넘겨준다.</summary>
+    /// <summary>
+    /// 광장 서버를 거치는 협력 연결. 보내기는 C2S_CoopRelay(상대의 광장 userid), 받기는 S2C_CoopRelay가 Push로 넣어 준다.
+    /// 호스트는 참가자마다 하나, 참가자는 호스트 하나. 상대가 광장에서 나가면 Drop으로 끊긴 것으로 친다.
+    /// </summary>
+    public sealed class RelayLink : ICoopLink
+    {
+        private readonly Queue<NetMessage> inbox = new Queue<NetMessage>();
+        private readonly Action<int, string> send;
+
+        /// <summary>상대의 광장 userid.</summary>
+        public int PeerId { get; }
+        public bool Alive { get; private set; } = true;
+        public string Error { get; private set; }
+
+        public RelayLink(int peerId, Action<int, string> send)
+        {
+            PeerId = peerId;
+            this.send = send;
+        }
+
+        public void Send(NetMessage message)
+        {
+            if (Alive)
+                send(PeerId, message.Encode());
+        }
+
+        public bool TryReceive(out NetMessage message)
+        {
+            if (inbox.Count > 0)
+            {
+                message = inbox.Dequeue();
+                return true;
+            }
+            message = null;
+            return false;
+        }
+
+        public void Push(string payload)
+        {
+            var message = NetMessage.Decode(payload);
+            if (message != null)
+                inbox.Enqueue(message);
+        }
+
+        public void Drop(string why = null)
+        {
+            Alive = false;
+            Error = why;
+        }
+
+        public void Close() => Alive = false;
+    }
+
     public sealed class TcpHost
     {
         private readonly TcpListener listener;

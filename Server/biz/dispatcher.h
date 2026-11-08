@@ -62,6 +62,7 @@ private:
     Error handle_set_position(std::shared_ptr<User> user, const Packet::C2S_SetPosition& packet);
     Error handle_move(std::shared_ptr<User> user, const Packet::C2S_Move& packet);
     Error handle_chat(std::shared_ptr<User> user, const Packet::C2S_Chat& packet);
+    Error handle_coop_relay(std::shared_ptr<User> user, const Packet::C2S_CoopRelay& packet);
     Error handle_status(std::shared_ptr<User> user, const Packet::C2S_Status& packet);
 
     void send_error(std::shared_ptr<User> user, std::int16_t code, const std::string& message);

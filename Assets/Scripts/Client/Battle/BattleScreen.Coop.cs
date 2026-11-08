@@ -52,7 +52,8 @@ namespace ChainKnights.Client.Battle
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
             plazaOpen = true;
-            SendPlazaStatus(1);
+            // 광장에는 방을 연 사람만 「파티 모집 중」으로 보인다 (게시판에서 그 사람의 방에 들어간다)
+            SendPlazaStatus(coop != null && coop.IsHost ? 1 : 0);
             BuildPlaza(animate: true);
         }
 
@@ -77,10 +78,12 @@ namespace ChainKnights.Client.Battle
                     Address = joinAddress,
                     Status = plazaStatus,
                     Recent = RecentRooms(),
+                    Rooms = PlazaOnline ? OpenRooms() : null,
                 }, new PartyScreen.EntryActions
                 {
                     Host = HostRoom,
                     Join = JoinRoom,
+                    JoinRoomOf = JoinRoomOf,
                     Back = () => { LeaveCoop(); (plazaBack ?? ShowDesk)(); },
                     TabChanged = join => plazaJoinTab = join,
                     AddressChanged = value => joinAddress = value,
@@ -201,6 +204,25 @@ namespace ChainKnights.Client.Battle
             coop = client;
             coop.Me = MyInfo();
             coop.QuestId = CurrentQuest.Id;
+            coop.SendHello();
+            Sound.Play("sfx_stamp", "sfx_button");
+            ShowPlaza();
+        }
+
+        /// <summary>광장 게시판에서 고른 방에 들어간다. 주소 없이 광장 서버가 중계한다.</summary>
+        private void JoinRoomOf(int hostUserId, string hostName)
+        {
+            if (coop != null)
+                return;
+            if (!PlazaOnline)
+            {
+                plazaStatus = L.T("plaza.needPlaza");
+                RefreshPlaza();
+                return;
+            }
+            plazaStatus = null;
+            coop = CoopClient.JoinRelay(new RelayLink(hostUserId, SendRelay), hostName);
+            coop.Me = MyInfo();
             coop.SendHello();
             Sound.Play("sfx_stamp", "sfx_button");
             ShowPlaza();

@@ -242,6 +242,28 @@
                     "type": "string"
                 }
             }
+        },
+        {
+            "id": 8,
+            "name": "CoopRelay",
+            "client": {
+                "target": {
+                    "type": "int",
+                    "size": 4
+                },
+                "payload": {
+                    "type": "string"
+                }
+            },
+            "server": {
+                "from": {
+                    "type": "int",
+                    "size": 4
+                },
+                "payload": {
+                    "type": "string"
+                }
+            }
         }
     ]
 }
