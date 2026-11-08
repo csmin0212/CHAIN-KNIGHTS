@@ -1334,8 +1334,8 @@ namespace ChainKnights.Client.Battle
                 return;
             lobbyStatus.text = PlazaOnline
                 ? $"<color=#7CCF95>●</color> {L.F("lobby.online", plaza.Address, plazaPeers.Count + 1)}"
-                : plaza != null && plaza.State == PlazaLink.LinkState.Connecting
-                    ? $"<color=#E0B64A>●</color> {L.F("lobby.connecting", plaza.Address)}"
+                : (plaza != null && plaza.State == PlazaLink.LinkState.Connecting) || plazaDiscovery != null
+                    ? $"<color=#E0B64A>●</color> {L.F("lobby.connecting", plaza != null ? plaza.Address : "LAN")}"
                     // 한 번도 붙은 적 없으면 그냥 「오프라인」. 붙었다가 끊긴 뒤에만 「다시 연결하는 중」
                     : $"<color=#9A9AA6>●</color> {(plazaLastError != null && plazaWasOnline && !festival ? L.F("lobby.offlineWhy", plazaLastError) : L.T("lobby.offline"))}";
         }

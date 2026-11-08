@@ -49,6 +49,14 @@ foreach ($rule in @(@{ Name = "ChainKnightsPlaza8080"; Port = $port; Disp = "CHA
         New-NetFirewallRule -Name $rule.Name -DisplayName $rule.Disp -Direction Inbound -Action Allow -Protocol TCP -LocalPort $rule.Port -Profile Any | Out-Null
     }
 }
+if (-not (Get-NetFirewallRule -Name "ChainKnightsBeacon8089" -ErrorAction SilentlyContinue)) {
+    New-NetFirewallRule -Name "ChainKnightsBeacon8089" -DisplayName "CHAIN KNIGHTS LAN beacon UDP 8089" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 8089 -Profile Any | Out-Null
+}
+# LAN beacon: clients with no address ask "CHAINKNIGHTS?" on UDP 8089 and get this PC's address back (Tools/Festival/beacon.py)
+Get-CimInstance Win32_Process -Filter "Name = 'python.exe' OR Name = 'pythonw.exe'" | Where-Object { $_.CommandLine -like '*beacon.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+$beacon = Join-Path $root "Tools\Festival\beacon.py"
+Start-Process -WindowStyle Hidden -FilePath python -ArgumentList "`"$beacon`"", $LanIp, $port
+Write-Host "Beacon: UDP 8089 answers with ${LanIp}:$port (laptops find this PC without any address)"
 Write-Host "Port : 0.0.0.0:$port -> ${wslIp}:$port, firewall open for $port and $coopPort"
 
 # 3. build + start the server in WSL
@@ -67,11 +75,10 @@ if (Test-Path $smoke) {
     Write-Host "Check: $res"
 }
 
-# 5. laptop launcher next to the build (+ server.txt: the exe reads it when no -server argument is given,
-#    so a laptop that just unzips Builds\Windows and double-clicks ChainKnights.exe still lands on this server)
+# 5. laptop launcher next to the build. No address inside: the exe finds this PC through the beacon.
+#    (If a network blocks broadcast, put "<ip>:8080" in a server.txt next to the exe or pass -server.)
 $build = Join-Path $root "Builds\Windows"
 if (Test-Path (Join-Path $build "ChainKnights.exe")) {
-    [IO.File]::WriteAllText((Join-Path $build "server.txt"), "${LanIp}:$port", (New-Object Text.ASCIIEncoding))
     foreach ($who in @("A", "B")) {
         # A opens the co-op room after the first battle, B lands on the join screen (recent rooms remember A's address)
         $coop = if ($who -eq "A") { "-coophost" } else { "-coopjoin" }
@@ -81,7 +88,7 @@ rem CHAIN KNIGHTS - laptop $who client (festival demo). Copy the whole Builds\Wi
 rem -festival: title -> name -> first battle with the guide -> result -> party board. Nothing is saved; every visitor starts fresh.
 rem The name after -name is what others see in the plaza; edit it if you like.
 cd /d "%~dp0"
-start "" ChainKnights.exe -festival $coop -server ${LanIp}:$port -name Laptop$who
+start "" ChainKnights.exe -festival $coop -name Laptop$who
 "@
         [IO.File]::WriteAllText((Join-Path $build "run_on_laptop_$who.cmd"), $launcher, (New-Object Text.ASCIIEncoding))
     }

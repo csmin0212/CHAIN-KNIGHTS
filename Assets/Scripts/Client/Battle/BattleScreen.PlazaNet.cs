@@ -44,8 +44,13 @@ namespace ChainKnights.Client.Battle
 
         private bool PlazaOnline => plaza != null && plaza.Connected && plazaMyId >= 0;
 
-        private static string PlazaAddress()
+        /// <summary>LAN에서 서버를 찾는 중이면 그 작업. 끝나면 PumpPlaza가 결과로 붙는다.</summary>
+        private System.Threading.Tasks.Task<string> plazaDiscovery;
+
+        /// <summary>주소가 어디서 왔는지: -server 인자나 server.txt면 explicit (그대로 붙는다), 아니면 LAN에서 먼저 찾아본다.</summary>
+        private static string PlazaAddress(out bool explicitAddress)
         {
+            explicitAddress = true;
             var args = Environment.GetCommandLineArgs();
             int at = Array.IndexOf(args, "-server");
             if (at >= 0 && at + 1 < args.Length)
@@ -62,6 +67,7 @@ namespace ChainKnights.Client.Battle
                 }
             }
             catch (Exception) { }
+            explicitAddress = false;
             return GameSettings.ServerAddress;
         }
 
@@ -70,9 +76,23 @@ namespace ChainKnights.Client.Battle
         {
             if (plaza != null && (plaza.State == PlazaLink.LinkState.Connecting || plaza.Connected))
                 return;
-            string address = PlazaAddress();
+            if (plazaDiscovery != null && !plazaDiscovery.IsCompleted)
+                return;
+            string address = PlazaAddress(out bool explicitAddress);
             if (string.IsNullOrWhiteSpace(address) || address == "-")
                 return;
+            if (!explicitAddress)
+            {
+                // 주소를 정해 주지 않았다: 같은 LAN에서 서버 PC를 찾아본다 (2.5초). 못 찾으면 설정의 주소로.
+                plazaDiscovery = PlazaDiscovery.FindAsync();
+                RefreshLobbyStatus();
+                return;
+            }
+            StartPlazaLink(address);
+        }
+
+        private void StartPlazaLink(string address)
+        {
             plaza = PlazaLink.Connect(address);
             plazaHelloSent = false;
             plazaMyId = -1;
@@ -96,6 +116,14 @@ namespace ChainKnights.Client.Battle
         /// <summary>매 프레임: 연결 완료 처리, 들어온 패킷 적용, 끊김 감지.</summary>
         private void PumpPlaza()
         {
+            if (plazaDiscovery != null && plazaDiscovery.IsCompleted)
+            {
+                string found = plazaDiscovery.Status == System.Threading.Tasks.TaskStatus.RanToCompletion ? plazaDiscovery.Result : null;
+                plazaDiscovery = null;
+                if (found != null)
+                    Debug.Log("[plaza] found on LAN: " + found);
+                StartPlazaLink(found ?? GameSettings.ServerAddress);
+            }
             if (plaza == null)
             {
                 // 끊긴 뒤 광장에 있으면 10초마다 다시 시도
