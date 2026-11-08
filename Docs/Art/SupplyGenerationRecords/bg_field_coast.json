@@ -1,0 +1,18 @@
+{
+  "name": "bg_field_coast",
+  "label": "bg_field_coast",
+  "kind": "extra",
+  "size": [
+    1920,
+    1080
+  ],
+  "transparent": false,
+  "prompt": "One finished16:9anime cel-shaded fantasy RPG BATTLE BACKGROUND, opaque1920x1080. Reference is existing coast QUEST illustration: preserve its exact LOCATION, colors, blue-white fog, sandy intertidal beach and dramatic distant limestone sea stacks. REDRAW the environment with NO GOLEMS and NO CHARACTERS or creatures. No weapons, no UI, no words. Camera at normal battle eye height looking across a broad gently sloping wet sand beach, distant cliffs on left/back, pale blue sea across horizon. Sandy open battle stage covers bottom half, sparse rocks near outer edges only. RIGHT half must have calm low-detail sand/mist behind enemies added by game. Bottom quarter low detail for hand-of-cards overlay. Horizon around upper35percent; airy white morning haze, soft blue tones, clean anime linework, restrained two-stepcel shadows, no oil paint, no photo or3Drender, no pixelart. Do not leave a monster-shaped empty halo; paint coherent continuous beach.",
+  "refs": [
+    "Assets/Resources/Art/Quests/quest_coast_1.png"
+  ],
+  "source": "Docs/Art/Supply_raw/bg_field_coast_source.png",
+  "output": "Assets/Resources/Art/Backgrounds/bg_field_coast.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-50560eff-43a2-444f-8f16-1f82c0662f05.png",
+  "mode": "built-in image_gen"
+}

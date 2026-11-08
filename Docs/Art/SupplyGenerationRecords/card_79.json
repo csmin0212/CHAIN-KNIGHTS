@@ -1,0 +1,18 @@
+{
+  "name": "card_79",
+  "no": 79,
+  "label": "질풍 군기",
+  "kind": "card",
+  "size": [
+    800,
+    632
+  ],
+  "transparent": false,
+  "prompt": "Edit this exact fantasy banner equipment card illustration. Preserve its precise design, colors, materials, compass-star crest, painterly shading and dark atmospheric background. CRITICAL FRAMING CORRECTION: zoom OUT substantially so the entire banner pole, spearhead, bottom spike, tassels and cloth are fully visible. The tallest solid tip must start at least 12 percent below the TOP edge, the lowest tip end at least12percent above bottom. Similarly keep all solid artwork inside12percent margins left/right. The whole item should occupy only76percent image height, centered. Fill the expanded surrounding space with matching dark misty backdrop, no frame, no letters, no characters, landscape100:79. Do NOT add objects or change the banner emblem. Finish the missing sharp tip at top instead of clipping it.",
+  "source": "Docs/Art/Supply_raw/card_79_source.png",
+  "output": "Assets/Resources/Art/Cards/card_79.png",
+  "mode": "built-in image_gen",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-b0d272b3-2d64-40a8-bba1-dfbbe0394710.png",
+  "reference": "Docs/Art/Supply_raw/card_79_draft.png",
+  "initial_prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGale Banner: a green war banner streaming hard in the wind, wind element, master-crafted, engraved, gold trim, a few gems, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo"
+}

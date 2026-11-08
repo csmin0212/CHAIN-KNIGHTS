@@ -1,0 +1,18 @@
+{
+  "name": "npc_olga_full_smile",
+  "label": "npc_olga_full_smile",
+  "kind": "extra",
+  "size": [
+    1200,
+    2000
+  ],
+  "transparent": true,
+  "prompt": "Edit this exact Olga character cutout to create her SMILE expression variant. Same elderly village grandmother, mature wrinkled face, grey braided bun with loose curl, brown eyes, small earring, plum shawl, bronze compass-star brooch, ivory blouse, dark slate-blue skirt, hands resting on the SAME carved walking cane. PRESERVE the original exact head position/size, face identity/age, costume, body pose, framing, scale, hands, cane and composition. Change ONLY facial expression: a distinctly warmer happy smile, mouth slightly open showing a small upper tooth line, cheeks gently raised, eyes softly smiling (brown eyes still visible), affectionate relief, NOT childish or laughing wildly. Do not make her younger. Clean anime cel-shaded lines matching source, thin white sticker outline6pxat1200px, real transparent alpha background, no scenery, no text. Full body with shoes and cane end fully visible; keep original transparent top margin and placement. Portrait3:5aspect.",
+  "refs": [
+    "Assets/Resources/Art/Characters/npc_olga_full.png"
+  ],
+  "source": "Docs/Art/Supply_raw/npc_olga_full_smile_source.png",
+  "output": "Assets/Resources/Art/Characters/npc_olga_full_smile.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-12509580-77d1-458a-947c-2f7c9c1e43c4.png",
+  "mode": "built-in image_gen"
+}

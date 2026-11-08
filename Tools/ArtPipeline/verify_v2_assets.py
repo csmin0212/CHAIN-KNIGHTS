@@ -8,12 +8,18 @@ ROOT = Path(__file__).resolve().parents[2]
 prompts = json.loads((ROOT / 'Docs/Art/v2_prompts.json').read_text(encoding='utf-8'))
 expected = [a for a in prompts['assets'] if not a['name'].startswith(('Characters/', 'Arthurs/'))]
 report = {'expected': len(expected), 'completed': 0, 'assets': [], 'errors': []}
+# Later deliveries supersede outputs while the original generation records remain historical.
+replacement_path = ROOT / 'Docs/Art/supply_art_delivery.json'
+replacements = {a['output'].removeprefix('Assets/Resources/Art/'): a for a in json.loads(replacement_path.read_text(encoding='utf-8'))['assets']} if replacement_path.exists() else {}
 for asset in expected:
     name = asset['name']
     path = ROOT / 'Assets/Resources/Art' / name
     record_path = ROOT / 'Docs/Art/V2GenerationRecords' / (name.replace('/', '__').replace('.png', '.json'))
     errors = []
     record = json.loads(record_path.read_text(encoding='utf-8-sig')) if record_path.exists() else {}
+    if name in replacements:
+        current = replacements[name]
+        record = {**record, **current, 'exported': True, 'exported_sha256': current['sha256']}
     if not record.get('exported'):
         errors.append('missing generation/export record')
     row = {'name': name, 'generated': bool(record.get('source'))}

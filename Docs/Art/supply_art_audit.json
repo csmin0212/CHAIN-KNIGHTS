@@ -1,0 +1,1499 @@
+{
+  "date": "2026-11-08",
+  "expected": 93,
+  "completed": 93,
+  "cards": 84,
+  "extras": 9,
+  "assets": [
+    {
+      "name": "bg_field_coast",
+      "size": [
+        1920,
+        1080
+      ],
+      "source_size": [
+        1672,
+        941
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9c1f08900f55ae5d6ff87bb9742a27e802f14609709c616cf67ba411fa5c26dc"
+    },
+    {
+      "name": "card_1",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ffa6b3577725150387edb677ded1ec1eca0ae3b1d25d0497985a0761d9c513b0"
+    },
+    {
+      "name": "card_101",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "e44bd7e4dc71182d012b37331043cf92852bcabaccc40b412d93e44af2b9e24f"
+    },
+    {
+      "name": "card_103",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1410,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "79cf70e8b17ff7663fb77373cef34ee58c8e06a5a8d570a2954c4ea66ec32e7a"
+    },
+    {
+      "name": "card_106",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "943248cde88168531caa964c4ba4e473f3d260cd38924e13873034cfcc277daa"
+    },
+    {
+      "name": "card_109",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "7a6afc100e6314b778fd6ad5715ced64b796ca7f6cb7d6c2ee75ad6e7dbeb9f9"
+    },
+    {
+      "name": "card_11",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "5a800f5b7316bc345ccca95261ff985e6a327ce1fb15badab464ab1d0132ed0f"
+    },
+    {
+      "name": "card_111",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ada791a46aedec037e5ee154b4fd6834973cfdc55ceabd64012f38bda0218327"
+    },
+    {
+      "name": "card_113",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "82fc6450980fac805776b3f24d57600a37b64b45352f4034d102fb0821837780"
+    },
+    {
+      "name": "card_115",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1410,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ca6f6024adb1ecbf8d4921614655e5d530ccdaab8b585b1bc0254325a6073d4c"
+    },
+    {
+      "name": "card_118",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "5e87abc718ff990410074d296d84b7bbca72d4b54478754db51027e51a558898"
+    },
+    {
+      "name": "card_121",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "85583dd1b5106558d1e8b53f52398f4f3e0c1fa7abb2ab27dba4c63cdf298b0b"
+    },
+    {
+      "name": "card_125",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "0143054621955f88b7530bda3160e0900f488717c0b70d07538492326d6d018a"
+    },
+    {
+      "name": "card_129",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "e47318f10fd4e918749321ff470218dd26378f8e66a23503329dcdc3e804aa5b"
+    },
+    {
+      "name": "card_131",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "b0b2f423842c0124f45d28de7d8d87b7081d73a28416373024a4a1f2a53fbad8"
+    },
+    {
+      "name": "card_134",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "017fd9f4da97557aef600beb52b562bfa952db1a354fb4ddb6615bdeacd6fe9b"
+    },
+    {
+      "name": "card_137",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "2a93c3d55f2194f7ba9d35b77983acb9afd82568a6dd519c2208c09b43097053"
+    },
+    {
+      "name": "card_139",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "a7359676afafc2f7710de439ce5061d9f56c9bf7113a4ade885ab0856dfc9898"
+    },
+    {
+      "name": "card_14",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1412,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "94169eb6b94e67944377799e3486f4fbc8839c17b3968011b92e9d917639a8e5"
+    },
+    {
+      "name": "card_141",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "dbe57b76327daa8312e2fea5be5f70acdff077ad20af4254be0e2f4d9bd08bfb"
+    },
+    {
+      "name": "card_145",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "598bf00c2ecae3b8102684e746d342d5a0e69311f1f1982ecc80c9bd7fb79a19"
+    },
+    {
+      "name": "card_147",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "656880e0ee347108370c826655ad67810f0d817ce73ee1d3c638b8bbf1d3fed3"
+    },
+    {
+      "name": "card_149",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "7b53ad93648c1d6cbb8be04bcfdbb38f94a7dd24ae07d0afed9f3ae3cb5e484b"
+    },
+    {
+      "name": "card_152",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "f6a3ff449f6ff8389428bd4215e542efaf6a270c15ec97dc08f09b9adba4d840"
+    },
+    {
+      "name": "card_155",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "168acced33723a396c9d30b77ded3a4ff452c188f7b92f2ef4b9f44d3144df6b"
+    },
+    {
+      "name": "card_158",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "157ffe2789d95b88e2b2e85aa09304e5113242fa9de6b1bdac4d6c1a676de336"
+    },
+    {
+      "name": "card_16",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "310b8ea3d03758cd7bc31cb285ec91d59b935dc70841551806cb484b25d92e3a"
+    },
+    {
+      "name": "card_161",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "598f804ebab7394b30631f74b081f563d1075f06ab358421efd4a3e70e93f7c5"
+    },
+    {
+      "name": "card_165",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "31269e452543456a282d6ca452bca11a4cb1cb705a0551d82a29c354171d6d47"
+    },
+    {
+      "name": "card_168",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "0a4320dc17fc0ad2b2ef75795dae66520ccb9933b40b189f82bd1c3a4a4798d7"
+    },
+    {
+      "name": "card_171",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "236ab61120fd815c7fad21bab42d2c83c76f83739b37729bcac96452be70fe98"
+    },
+    {
+      "name": "card_173",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "50fd3c0ec484de26fe27a69ccc195fe5de40cb46cf2dfbb91794df9957e3ab3e"
+    },
+    {
+      "name": "card_175",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "24ecc989d944fd546721f21b54f03a8e3232c622724a829f107cbf615eb35b8c"
+    },
+    {
+      "name": "card_177",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "eaa8254e10fbef30d297ed656d406f0437b23c041b0822c932bfeef955117918"
+    },
+    {
+      "name": "card_179",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9fcf18473eb760f9c519c7378d7d0df081208fc8d437e44b7079a7566f32c4d0"
+    },
+    {
+      "name": "card_181",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "a8823fd82b9e6d1f63acc9659c1138bdeb4ba6afd3d3945cbb89e6eb95359f3b"
+    },
+    {
+      "name": "card_185",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "bbfee1a04701c662c4e944f2e3f2ef5d8904cd44fb9f6e28846d8036a85a793f"
+    },
+    {
+      "name": "card_19",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "f858cd15874513102597770ce28406fe3eb629222d42137aaecfede91aed85b4"
+    },
+    {
+      "name": "card_21",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "6e3528a83afd11a129ac52db65abad278f8bd9b88326126bbed8f82bf228eea6"
+    },
+    {
+      "name": "card_216",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "46ae862cc9c5615c962342b307fe7d9f7828bf9b0ec171812c14648c22dd54f4"
+    },
+    {
+      "name": "card_219",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "85c9123d15b90b91834fd75e2d18fe438419a38e9352c16d03c781a27dd81415"
+    },
+    {
+      "name": "card_221",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "1a47b171615ac0d58fbedc9b43a181604a197b5412855f18226e5edeb75f935f"
+    },
+    {
+      "name": "card_222",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9edad08a48b0a63907c26ed8fdf03a1049e1ba059edb4f7155f814ddb995d2da"
+    },
+    {
+      "name": "card_223",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "3de3b802da58bb581268741fcf3574c8cbfa8667714db05b718e4176bf66d5db"
+    },
+    {
+      "name": "card_225",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "0232c0abb8d0f02efe569110bb13e666a8509b31fa5f46f2e0a1600fd7be5b24"
+    },
+    {
+      "name": "card_227",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "645558df340b50695a77b82c12ea0308ac2d0dc9128f7de5851aaa7ee0e75d6e"
+    },
+    {
+      "name": "card_229",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "501671e6071465ad85b4890870243ad664dca90cff87a68217c9fad5afef2fc7"
+    },
+    {
+      "name": "card_231",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ed87938443ed078d3f7ba311ce524c53fcf90b57d0cd41933c9071bc261642f1"
+    },
+    {
+      "name": "card_233",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "d7944ad1444791f89c49ba6e0e150a868f91b9537eb49d90e2cd21360fb0e922"
+    },
+    {
+      "name": "card_235",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "0ea4f5c00343e0db1438dcf2b34721d56c625796204423adb5b00d63ede769b1"
+    },
+    {
+      "name": "card_237",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "15b610267ef454798c8be7c6aa0b817b0c8454d4e0d2aed5c3fc79ed0754e80e"
+    },
+    {
+      "name": "card_239",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "a065a46b3d6cfd2d057fb6d53493eeb4b694fbc1d6b95b5bd1ed0a8b9a3bd7af"
+    },
+    {
+      "name": "card_241",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "3e660fe0906aac808f19dd70f45c127786069f26a36c573b2dad29f80786be6e"
+    },
+    {
+      "name": "card_243",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "db904dac74781881009e937ec8042086b3887ff6755bea556a7139a414ea2a76"
+    },
+    {
+      "name": "card_245",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ac41a5ea999033b13c3ed113bac2df054d5840d2c73291b9507d9b7151643940"
+    },
+    {
+      "name": "card_25",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "6c2b6f0464f682113b1d6d95b4f0ffd5da9e2027a89776b110cd8faaf13d484f"
+    },
+    {
+      "name": "card_28",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "0c96533961c6124d97b3c21f17a9ecaccb8016ddd321dd7e8da95959f408f68e"
+    },
+    {
+      "name": "card_3",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "30a04ea083a92454d6a0b5cf82ceb1fb5654d7ef2340418bbcf1eebcc16a83c0"
+    },
+    {
+      "name": "card_31",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "e85530c094314453e3aa47aebe762c0980e44a40705eb8da62a4622fc1be52b7"
+    },
+    {
+      "name": "card_33",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "de3d47b7b44e64b79a55769502512e1e96951bd4778985c43176578f86cab77b"
+    },
+    {
+      "name": "card_35",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "87fcf48d93183a9692adc81a8190c255881ef64235ccef6fbf31feba57172db9"
+    },
+    {
+      "name": "card_37",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "223f7c612572d70545ca17ac5a5d61c1799b26caf579bf82f634af470113e278"
+    },
+    {
+      "name": "card_39",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "1de003678922c3890b7337aa323681c3d4c590d5448777fd2b74000c3f32cf1f"
+    },
+    {
+      "name": "card_41",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "e49ac6a09c83f38c9d40dd25965c39a9546405ccae2ae218633aa1bd3e6c640d"
+    },
+    {
+      "name": "card_45",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "2be1e2846967808516ff03f754c9f2da9d66dda99858a797e2ad0f405922bb9a"
+    },
+    {
+      "name": "card_49",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "f2fa1201c74c58a66cf614c9ad1219b1cbdeb30721bbe1c288bc60246f5686df"
+    },
+    {
+      "name": "card_51",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1412,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "65fc378830a1f787317bde8ec00489ec005ad4ebe97100b8e6b119bbaa474e81"
+    },
+    {
+      "name": "card_55",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "3ed929e88414f964fdd2eea466fefad4efb2b480ad0e2ab8dadb0479d8f6eed9"
+    },
+    {
+      "name": "card_58",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "b8bb61c19542c33393a7ef9268924b9dc0be2efcc7a6eaf6b2e7ea06b990c2df"
+    },
+    {
+      "name": "card_61",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "3b39882ceca773209f057c6ab6f3465aa7dc8c5236fc525f678677973ca83e1e"
+    },
+    {
+      "name": "card_64",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "0152649875d395b7f06efa101df912976b5adb169f0b91813dfca1ef628d7e59"
+    },
+    {
+      "name": "card_67",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "f364e8ea4436bfc4c390ff8ab63a7a1853f2796a3a139414ab96f732ee78e2ac"
+    },
+    {
+      "name": "card_69",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "3f6b45e9f7124bcae1e92ff4ade9b1bc6c92a2819a16ee78db0dde083ffd0436"
+    },
+    {
+      "name": "card_7",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9c46b3bb34acfbdbd06636f4ab8abcca2ddedd3823fa227191b5f87aa106cf36"
+    },
+    {
+      "name": "card_71",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ab95129dba0f949ffc84793dd72999c4282fb14d6796f9204aa3fc42d240b4e1"
+    },
+    {
+      "name": "card_73",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "92db8986c8ff83a5e2cc2e016072f5dd274459ee9f3b55021a152a8bce6f8292"
+    },
+    {
+      "name": "card_75",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "6c20a0edba6eca649f8a0eca16dc035300e056bcb6df619bddabd1aaa545bd3b"
+    },
+    {
+      "name": "card_77",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "dc5578af8a6bbc65de507e19be1a6a3f66ae22d2718746cf18240f22d8aab5fb"
+    },
+    {
+      "name": "card_79",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1412,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "600c1d77676f4ec132a5393b836e7e4a00c3f84a5a6ab0ed4a6324966f5c713b"
+    },
+    {
+      "name": "card_81",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "f9111757f14e6b1b029b90913ddbb8d0ba496d893265d730579333df139d803f"
+    },
+    {
+      "name": "card_84",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "1ce4335d1d3f1fe9d0dccf1a7b075b1d56d0cd36e105e31132e07673af9840db"
+    },
+    {
+      "name": "card_87",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "bde358d7bc4c728be9ded87c97600a8c47d4f744b1b56d437ea7bc175c4f4c7b"
+    },
+    {
+      "name": "card_91",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "4f46abc84da6cea33e483a735a3dd5306e51837404d3d48352b6d3bf78e14af7"
+    },
+    {
+      "name": "card_95",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1115
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9c3e0bdc861af9c5bc82621344743ae5e0858d6c3780ee9612142aa0f7f5c452"
+    },
+    {
+      "name": "card_99",
+      "size": [
+        800,
+        632
+      ],
+      "source_size": [
+        1411,
+        1114
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ad60cea1a4fdf42d408aa28588ad7a75b94d3026304e413a9f5071d73498383b"
+    },
+    {
+      "name": "ground_plank",
+      "size": [
+        64,
+        64
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "89843406024c4c72483e59b3ae34ccbe56e30a5ce0cdc349edfdd398a63d348b"
+    },
+    {
+      "name": "ground_sand",
+      "size": [
+        64,
+        64
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "b7862fa2b4c0124420b857df86b6a5364eb7193bb87a75a0e708815830aafa5b"
+    },
+    {
+      "name": "ground_shore",
+      "size": [
+        64,
+        64
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "54103a0028785075e1e5605e585cc8331db136fa3892674283567d91737879fb"
+    },
+    {
+      "name": "icon_map_here",
+      "size": [
+        48,
+        48
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2e95221dd591ebd4d279171b97e1bf01d40ff8de2efec4eb02f4fb0f15eedb53"
+    },
+    {
+      "name": "icon_map_quest",
+      "size": [
+        48,
+        48
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "390d6d2b9695166885fbd608412a28569ebbbb07dcf5305fa31582260d02a58c"
+    },
+    {
+      "name": "npc_olga_bust_smile",
+      "size": [
+        1200,
+        1200
+      ],
+      "source_size": [
+        1254,
+        1254
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "0c0fbd3bdfc83460ae0558267e62ee1f5680bce91d45060f1bfc82a60ae145d1"
+    },
+    {
+      "name": "npc_olga_full_smile",
+      "size": [
+        1200,
+        2000
+      ],
+      "source_size": [
+        972,
+        1619
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "db57e04786a30004478b466d90f559ee9ce2639b9d6fac626e12bd9a458906ac"
+    },
+    {
+      "name": "world_map",
+      "size": [
+        1200,
+        580
+      ],
+      "source_size": [
+        1804,
+        872
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "d49dae1b02e57ef1e8a1fba102ffa330623534ae066bc0dc11294c7d5f820831"
+    }
+  ],
+  "errors": [],
+  "visual_review": "All generation results and export contact sheets reviewed; automated checks do not replace Unity Play Mode review"
+}

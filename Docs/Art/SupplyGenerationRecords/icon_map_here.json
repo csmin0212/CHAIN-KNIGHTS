@@ -1,0 +1,16 @@
+{
+  "name": "icon_map_here",
+  "label": "icon_map_here",
+  "kind": "extra",
+  "size": [
+    48,
+    48
+  ],
+  "transparent": true,
+  "prompt": "One isolated fantasy game UI icon, square, transparent real alpha, no backdrop or checkerboard. Simple readable silhouette for48x48display, warm gold #E9C97F, subtle shaded metal matching guild compass-star UI, restrained darkbrown outline, no tiny decorations, object centered inside12%padding, no glow beyond silhouette, no words, no card frame. ONE upright teardrop map location PIN, circular open center, downward point. A physical golden pin symbol only.",
+  "refs": [],
+  "source": "Docs/Art/Supply_raw/icon_map_here_source.png",
+  "output": "Assets/Resources/Art/Icons/icon_map_here.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-540494b2-edfc-4f8e-888a-85b909ff2262.png",
+  "mode": "built-in image_gen"
+}

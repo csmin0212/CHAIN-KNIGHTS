@@ -1,0 +1,16 @@
+{
+  "name": "world_map",
+  "label": "world_map",
+  "kind": "extra",
+  "size": [
+    1200,
+    580
+  ],
+  "transparent": false,
+  "prompt": "Use-case: fantasy world-map background for an existing game. Create ONE finished hand-drawn parchment map illustration, very wide panorama ratio60:29. Intended large source2400x1160, final1200x580. NO TEXT, NO LABELS, NO LETTERS, NO PINS, NO EXCLAMATION MARKS, NO NUMBERS, NO UI PANELS, NO rectangles, no people. Top-down ink linework with restrained soft watercolor wash, warm aged paper #E8D9B5 to #D9C49A, dark brown ink #4A3B2A, muted forest green #7E9A5E, pond blue #7FB3C8, stone mountain grey #9A8E7E, roads pale ochre #C9A86B. Bright parchment readable over dark glass. Fine paper grain, subtly aged edges, clean warm fantasy novel endpaper, no photo, no pixel art, no high saturation, no neon. No ocean/sea/coastline, no sky horizon. Outer5% is mostly paper, do not place focal emblems there.\nCRITICAL GEOGRAPHY: use the following normalized positions of the FULL image. Low-relief pictorial buildings and trees drawn onto a flat map, not a perspective scenic painting. At(33%,47%) a walled medieval guild town plaza with northern gate; town occupies west-central lower half. At(12%,47%) a back alley INSIDE west wall. At(33%,26%) open grassy fields outside north gate. At(12%,26%) west farm road with tiny fields and windmill, at(12%,6%) a northwest hill trail. At(54%,26%) a forest trail, at(75%,26%) fairy forest, at(92%,26%) deep dark forest, and at(92%,6%) a small glowing spring pond (low-key blue-green, not neon). At(54%,47%) east ruined stone archway outside town leading to(75%,47%) a mountain pass, then(92%,47%) old castle ruins. At(92%,67%) southeast icy altar plateau with pale frost-blue platform. Two separate southwest cottages at(7.5%,67%) and(19%,67%). Along the southern strip, tiny guild hall at(27.5%,86%), inn at(39%,86%), supply building at(51%,86%), smithy at(62.5%,86%), cottage at(74%,86%) as part of town's lower settlement. These are unlabelled buildings; interface labels are added later. Keep room around points for labels. Thin pale dirt roads loosely connect adjacent points. Fill remaining space with low-detail hills, trees, meadows and paper. Subtle small compass rose near(8%,86%) with NO letters. One coherent geographical map, no collage, no panel borders.",
+  "refs": [],
+  "source": "Docs/Art/Supply_raw/world_map_source.png",
+  "output": "Assets/Resources/Art/UI/world_map.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-39f1410b-a360-4630-a91c-9f0e1cc0831c.png",
+  "mode": "built-in image_gen"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "card_225",
+  "no": 225,
+  "label": "요정 불꽃 등롱",
+  "kind": "card",
+  "size": [
+    800,
+    632
+  ],
+  "transparent": false,
+  "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Flame Lantern: a delicate fairy lantern with a living flame inside, fire element, ancient relic, jeweled, faint magical particles, ornate, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+  "source": "Docs/Art/Supply_raw/card_225_source.png",
+  "output": "Assets/Resources/Art/Cards/card_225.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-d046bc5a-fa6f-443b-87f6-ecb9b84fdc33.png",
+  "mode": "built-in image_gen"
+}

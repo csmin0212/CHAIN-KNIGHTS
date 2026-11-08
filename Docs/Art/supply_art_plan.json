@@ -1,0 +1,1183 @@
+{
+  "date": "2026-11-08",
+  "mode": "built-in image_gen",
+  "expected_cards": 84,
+  "assets": [
+    {
+      "name": "card_1",
+      "no": 1,
+      "label": "불씨 호각",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nEmber Whistle: a small brass signal whistle with a glowing ember inside, fire element, plain worn guild-issue gear, simple iron and wood, no ornament, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_1_source.png",
+      "output": "Assets/Resources/Art/Cards/card_1.png"
+    },
+    {
+      "name": "card_3",
+      "no": 3,
+      "label": "잿불 장검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nAshfire Longsword: a steel longsword, blade edge smoldering with ash and embers, fire element, clean polished steel, small guild compass-star crest, modest trim, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_3_source.png",
+      "output": "Assets/Resources/Art/Cards/card_3.png"
+    },
+    {
+      "name": "card_7",
+      "no": 7,
+      "label": "화롯불 철퇴",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nHearth Mace: an iron flanged mace with a warm hearth glow in its head, fire element, clean polished steel, small guild compass-star crest, modest trim, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_7_source.png",
+      "output": "Assets/Resources/Art/Cards/card_7.png"
+    },
+    {
+      "name": "card_11",
+      "no": 11,
+      "label": "불꽃 손도끼",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFlame Hatchet: a one-handed war hatchet wreathed in flame, fire element, clean polished steel, small guild compass-star crest, modest trim, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_11_source.png",
+      "output": "Assets/Resources/Art/Cards/card_11.png"
+    },
+    {
+      "name": "card_14",
+      "no": 14,
+      "label": "홍염 군기",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nCrimson Banner: a crimson war banner on a spear pole, flame motif, guild compass-star crest, fire element, master-crafted, engraved, gold trim, a few gems, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_14_source.png",
+      "output": "Assets/Resources/Art/Cards/card_14.png"
+    },
+    {
+      "name": "card_16",
+      "no": 16,
+      "label": "불티 주문서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nSpark Scroll: a rolled parchment scroll leaking sparks and tiny flames, fire element, clean polished steel, small guild compass-star crest, modest trim, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_16_source.png",
+      "output": "Assets/Resources/Art/Cards/card_16.png"
+    },
+    {
+      "name": "card_19",
+      "no": 19,
+      "label": "작열 보주",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nSearing Orb: a crystal orb filled with roiling molten fire, fire element, master-crafted, engraved, gold trim, a few gems, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_19_source.png",
+      "output": "Assets/Resources/Art/Cards/card_19.png"
+    },
+    {
+      "name": "card_21",
+      "no": 21,
+      "label": "용암 대검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nLava Greatsword: a massive two-handed greatsword with lava veins cracking through dark steel, fire element, clean polished steel, small guild compass-star crest, modest trim, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_21_source.png",
+      "output": "Assets/Resources/Art/Cards/card_21.png"
+    },
+    {
+      "name": "card_25",
+      "no": 25,
+      "label": "홍염 나팔",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nCrimson Horn: a brass war horn with red cloth tassels, fire glow at the bell, fire element, master-crafted, engraved, gold trim, a few gems, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_25_source.png",
+      "output": "Assets/Resources/Art/Cards/card_25.png"
+    },
+    {
+      "name": "card_28",
+      "no": 28,
+      "label": "재의 족쇄",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nAsh Shackles: heavy iron shackles trailing ash and dying embers, fire element, master-crafted, engraved, gold trim, a few gems, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_28_source.png",
+      "output": "Assets/Resources/Art/Cards/card_28.png"
+    },
+    {
+      "name": "card_31",
+      "no": 31,
+      "label": "화산의 전곤",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nVolcano Maul: a huge volcanic-rock maul with glowing magma cracks, fire element, ancient relic, jeweled, faint magical particles, ornate, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_31_source.png",
+      "output": "Assets/Resources/Art/Cards/card_31.png"
+    },
+    {
+      "name": "card_33",
+      "no": 33,
+      "label": "태양 군기",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nSun Banner: a golden-red banner with a blazing sun emblem, radiant, fire element, ancient relic, jeweled, faint magical particles, ornate, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_33_source.png",
+      "output": "Assets/Resources/Art/Cards/card_33.png"
+    },
+    {
+      "name": "card_35",
+      "no": 35,
+      "label": "불사조의 깃발",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nPhoenix Standard: a tall standard topped with a golden phoenix, feathers of living flame, fire element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_35_source.png",
+      "output": "Assets/Resources/Art/Cards/card_35.png"
+    },
+    {
+      "name": "card_37",
+      "no": 37,
+      "label": "영원의 불꽃",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nEternal Flame: a legendary sword whose blade is pure white-gold fire, floating embers, fire element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_37_source.png",
+      "output": "Assets/Resources/Art/Cards/card_37.png"
+    },
+    {
+      "name": "card_39",
+      "no": 39,
+      "label": "성에 방패",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nRime Shield: a round wooden shield rimmed with frost crystals, ice element, plain worn guild-issue gear, simple iron and wood, no ornament, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_39_source.png",
+      "output": "Assets/Resources/Art/Cards/card_39.png"
+    },
+    {
+      "name": "card_41",
+      "no": 41,
+      "label": "얼음 철퇴",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nIce Mace: an iron mace with a head of clear blue ice, ice element, clean polished steel, small guild compass-star crest, modest trim, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_41_source.png",
+      "output": "Assets/Resources/Art/Cards/card_41.png"
+    },
+    {
+      "name": "card_45",
+      "no": 45,
+      "label": "눈보라 주문서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nBlizzard Scroll: an open scroll with a swirling snowstorm rising from the page, ice element, clean polished steel, small guild compass-star crest, modest trim, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_45_source.png",
+      "output": "Assets/Resources/Art/Cards/card_45.png"
+    },
+    {
+      "name": "card_49",
+      "no": 49,
+      "label": "백설 망토",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nSnow Cloak: a white fur-lined cloak dusted with snow, silver clasp, ice element, master-crafted, engraved, gold trim, a few gems, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_49_source.png",
+      "output": "Assets/Resources/Art/Cards/card_49.png"
+    },
+    {
+      "name": "card_51",
+      "no": 51,
+      "label": "서리 성종",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFrost Bell: a small silver handbell coated in frost, cold mist, ice element, clean polished steel, small guild compass-star crest, modest trim, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_51_source.png",
+      "output": "Assets/Resources/Art/Cards/card_51.png"
+    },
+    {
+      "name": "card_55",
+      "no": 55,
+      "label": "고드름 단검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nIcicle Dagger: a dagger with a blade shaped from a single icicle, ice element, clean polished steel, small guild compass-star crest, modest trim, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_55_source.png",
+      "output": "Assets/Resources/Art/Cards/card_55.png"
+    },
+    {
+      "name": "card_58",
+      "no": 58,
+      "label": "성에 주문서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nRime Scroll: a frost-covered parchment scroll bound with blue ribbon, ice element, clean polished steel, small guild compass-star crest, modest trim, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_58_source.png",
+      "output": "Assets/Resources/Art/Cards/card_58.png"
+    },
+    {
+      "name": "card_61",
+      "no": 61,
+      "label": "빙하 방패",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGlacier Shield: a kite shield carved from glacier ice, steel rim, ice element, master-crafted, engraved, gold trim, a few gems, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_61_source.png",
+      "output": "Assets/Resources/Art/Cards/card_61.png"
+    },
+    {
+      "name": "card_64",
+      "no": 64,
+      "label": "겨울 수호석",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nWinter Wardstone: a rune-carved stone talisman glowing pale blue, ice element, master-crafted, engraved, gold trim, a few gems, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_64_source.png",
+      "output": "Assets/Resources/Art/Cards/card_64.png"
+    },
+    {
+      "name": "card_67",
+      "no": 67,
+      "label": "한파 보주",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nColdsnap Orb: a crystal orb with frozen wind spiraling inside, ice element, master-crafted, engraved, gold trim, a few gems, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_67_source.png",
+      "output": "Assets/Resources/Art/Cards/card_67.png"
+    },
+    {
+      "name": "card_69",
+      "no": 69,
+      "label": "빙룡의 발톱 창",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nIce Dragon Claw Spear: a spear whose head is a translucent ice-dragon claw, ice element, ancient relic, jeweled, faint magical particles, ornate, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_69_source.png",
+      "output": "Assets/Resources/Art/Cards/card_69.png"
+    },
+    {
+      "name": "card_71",
+      "no": 71,
+      "label": "빙하 군기",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGlacier Banner: a pale blue banner with a glacier emblem, frost at the edges, ice element, ancient relic, jeweled, faint magical particles, ornate, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_71_source.png",
+      "output": "Assets/Resources/Art/Cards/card_71.png"
+    },
+    {
+      "name": "card_73",
+      "no": 73,
+      "label": "만년설의 부적",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nEternal Snow Talisman: an ornate silver talisman holding a never-melting snowflake, ice element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_73_source.png",
+      "output": "Assets/Resources/Art/Cards/card_73.png"
+    },
+    {
+      "name": "card_75",
+      "no": 75,
+      "label": "빙룡의 송곳니",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nIce Dragon Fang: a huge curved ice-dragon fang mounted as a weapon, legendary, ice element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_75_source.png",
+      "output": "Assets/Resources/Art/Cards/card_75.png"
+    },
+    {
+      "name": "card_77",
+      "no": 77,
+      "label": "바람결 호각",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nBreeze Whistle: a carved wooden whistle with swirling air lines, wind element, plain worn guild-issue gear, simple iron and wood, no ornament, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_77_source.png",
+      "output": "Assets/Resources/Art/Cards/card_77.png"
+    },
+    {
+      "name": "card_79",
+      "no": 79,
+      "label": "질풍 군기",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGale Banner: a green war banner streaming hard in the wind, wind element, master-crafted, engraved, gold trim, a few gems, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_79_source.png",
+      "output": "Assets/Resources/Art/Cards/card_79.png"
+    },
+    {
+      "name": "card_81",
+      "no": 81,
+      "label": "바람 쌍검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nWind Twin Blades: a pair of slim curved blades with wind streaks, wind element, clean polished steel, small guild compass-star crest, modest trim, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_81_source.png",
+      "output": "Assets/Resources/Art/Cards/card_81.png"
+    },
+    {
+      "name": "card_84",
+      "no": 84,
+      "label": "회오리 주문서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nWhirlwind Scroll: a scroll with a small tornado spinning above it, wind element, clean polished steel, small guild compass-star crest, modest trim, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_84_source.png",
+      "output": "Assets/Resources/Art/Cards/card_84.png"
+    },
+    {
+      "name": "card_87",
+      "no": 87,
+      "label": "하늘빛 철퇴",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nSkyblue Mace: a steel mace with sky-blue enamel and feather trim, wind element, clean polished steel, small guild compass-star crest, modest trim, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_87_source.png",
+      "output": "Assets/Resources/Art/Cards/card_87.png"
+    },
+    {
+      "name": "card_91",
+      "no": 91,
+      "label": "폭풍 대검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nStorm Greatsword: a greatsword crackling with storm wind and faint lightning, wind element, clean polished steel, small guild compass-star crest, modest trim, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_91_source.png",
+      "output": "Assets/Resources/Art/Cards/card_91.png"
+    },
+    {
+      "name": "card_95",
+      "no": 95,
+      "label": "질풍 보주",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGale Orb: a glass orb with a rushing gale captured inside, wind element, clean polished steel, small guild compass-star crest, modest trim, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_95_source.png",
+      "output": "Assets/Resources/Art/Cards/card_95.png"
+    },
+    {
+      "name": "card_99",
+      "no": 99,
+      "label": "폭풍 전곤",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nStorm Maul: a heavy maul with storm-cloud etched head, wind trails, wind element, master-crafted, engraved, gold trim, a few gems, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_99_source.png",
+      "output": "Assets/Resources/Art/Cards/card_99.png"
+    },
+    {
+      "name": "card_101",
+      "no": 101,
+      "label": "창공 군기",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nAzure Sky Banner: an azure banner with a white cloud-and-star emblem, wind element, ancient relic, jeweled, faint magical particles, ornate, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_101_source.png",
+      "output": "Assets/Resources/Art/Cards/card_101.png"
+    },
+    {
+      "name": "card_103",
+      "no": 103,
+      "label": "깃털 나팔",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFeather Horn: a slender horn decorated with white feathers, wind element, master-crafted, engraved, gold trim, a few gems, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_103_source.png",
+      "output": "Assets/Resources/Art/Cards/card_103.png"
+    },
+    {
+      "name": "card_106",
+      "no": 106,
+      "label": "돌풍 족쇄",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGust Shackles: light chains of wind-bound silver, spinning gusts, wind element, master-crafted, engraved, gold trim, a few gems, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_106_source.png",
+      "output": "Assets/Resources/Art/Cards/card_106.png"
+    },
+    {
+      "name": "card_109",
+      "no": 109,
+      "label": "뇌운 성종",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nThundercloud Bell: a dark bronze bell with lightning arcing around it, wind element, ancient relic, jeweled, faint magical particles, ornate, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_109_source.png",
+      "output": "Assets/Resources/Art/Cards/card_109.png"
+    },
+    {
+      "name": "card_111",
+      "no": 111,
+      "label": "폭풍왕의 대검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nStorm King's Greatsword: a legendary greatsword with a storm raging along the blade, wind element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_111_source.png",
+      "output": "Assets/Resources/Art/Cards/card_111.png"
+    },
+    {
+      "name": "card_113",
+      "no": 113,
+      "label": "천공의 마도서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGrimoire of the Heavens: a floating grimoire with sky-blue pages and cloud wisps, wind element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_113_source.png",
+      "output": "Assets/Resources/Art/Cards/card_113.png"
+    },
+    {
+      "name": "card_115",
+      "no": 115,
+      "label": "새벽 장검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nDawn Longsword: a longsword with a pale gold dawn light on the blade, light element, clean polished steel, small guild compass-star crest, modest trim, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_115_source.png",
+      "output": "Assets/Resources/Art/Cards/card_115.png"
+    },
+    {
+      "name": "card_118",
+      "no": 118,
+      "label": "서광 기도서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nDaybreak Prayer Book: a small white prayer book with gold leaf edges, soft light, light element, clean polished steel, small guild compass-star crest, modest trim, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_118_source.png",
+      "output": "Assets/Resources/Art/Cards/card_118.png"
+    },
+    {
+      "name": "card_121",
+      "no": 121,
+      "label": "황금 철퇴",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGolden Mace: a gilded ceremonial mace, warm golden shine, light element, clean polished steel, small guild compass-star crest, modest trim, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_121_source.png",
+      "output": "Assets/Resources/Art/Cards/card_121.png"
+    },
+    {
+      "name": "card_125",
+      "no": 125,
+      "label": "축복의 성수",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nBlessed Holy Water: a glass vial of glowing holy water with a gold stopper, light element, clean polished steel, small guild compass-star crest, modest trim, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_125_source.png",
+      "output": "Assets/Resources/Art/Cards/card_125.png"
+    },
+    {
+      "name": "card_129",
+      "no": 129,
+      "label": "아침놀 향유",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nMorning Glow Balm: a small ceramic jar of fragrant balm glowing softly, light element, master-crafted, engraved, gold trim, a few gems, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_129_source.png",
+      "output": "Assets/Resources/Art/Cards/card_129.png"
+    },
+    {
+      "name": "card_131",
+      "no": 131,
+      "label": "햇살 약초",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nSunlit Herbs: a bundle of healing herbs tied with ribbon, sunlight on the leaves, light element, master-crafted, engraved, gold trim, a few gems, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_131_source.png",
+      "output": "Assets/Resources/Art/Cards/card_131.png"
+    },
+    {
+      "name": "card_134",
+      "no": 134,
+      "label": "별빛 성배",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nStarlight Chalice: a silver chalice filled with liquid starlight, light element, master-crafted, engraved, gold trim, a few gems, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_134_source.png",
+      "output": "Assets/Resources/Art/Cards/card_134.png"
+    },
+    {
+      "name": "card_137",
+      "no": 137,
+      "label": "요정 샘 성수",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Spring Water: a crystal flask of spring water with fairy dust, tiny wings on the stopper, light element, ancient relic, jeweled, faint magical particles, ornate, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_137_source.png",
+      "output": "Assets/Resources/Art/Cards/card_137.png"
+    },
+    {
+      "name": "card_139",
+      "no": 139,
+      "label": "백광 기사검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nWhite Light Knight Sword: a knightly arming sword glowing with white light, light element, master-crafted, engraved, gold trim, a few gems, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_139_source.png",
+      "output": "Assets/Resources/Art/Cards/card_139.png"
+    },
+    {
+      "name": "card_141",
+      "no": 141,
+      "label": "서광의 마도서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGrimoire of Daybreak: a golden grimoire radiating dawn light, light element, ancient relic, jeweled, faint magical particles, ornate, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_141_source.png",
+      "output": "Assets/Resources/Art/Cards/card_141.png"
+    },
+    {
+      "name": "card_145",
+      "no": 145,
+      "label": "새벽별의 성배",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nChalice of the Morning Star: a legendary chalice with a bright star hovering over it, light element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_145_source.png",
+      "output": "Assets/Resources/Art/Cards/card_145.png"
+    },
+    {
+      "name": "card_147",
+      "no": 147,
+      "label": "성녀의 창",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nSaint's Lance: a white-and-gold lance with a holy banner, divine light, light element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_147_source.png",
+      "output": "Assets/Resources/Art/Cards/card_147.png"
+    },
+    {
+      "name": "card_149",
+      "no": 149,
+      "label": "그믐달 기도서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nDark Moon Prayer Book: a black prayer book with a crescent moon clasp, dark element, master-crafted, engraved, gold trim, a few gems, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_149_source.png",
+      "output": "Assets/Resources/Art/Cards/card_149.png"
+    },
+    {
+      "name": "card_152",
+      "no": 152,
+      "label": "칠흑 철퇴",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nPitch-black Mace: a mace of pitch-black iron with purple smoke, dark element, master-crafted, engraved, gold trim, a few gems, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_152_source.png",
+      "output": "Assets/Resources/Art/Cards/card_152.png"
+    },
+    {
+      "name": "card_155",
+      "no": 155,
+      "label": "그림자 단검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nShadow Dagger: a dagger whose blade dissolves into shadow, dark element, clean polished steel, small guild compass-star crest, modest trim, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_155_source.png",
+      "output": "Assets/Resources/Art/Cards/card_155.png"
+    },
+    {
+      "name": "card_158",
+      "no": 158,
+      "label": "밤안개 기도서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nNight Mist Prayer Book: a dark prayer book wreathed in night mist, dark element, clean polished steel, small guild compass-star crest, modest trim, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_158_source.png",
+      "output": "Assets/Resources/Art/Cards/card_158.png"
+    },
+    {
+      "name": "card_161",
+      "no": 161,
+      "label": "흑야 향로",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nBlack Night Censer: a hanging censer breathing dark violet smoke, dark element, clean polished steel, small guild compass-star crest, modest trim, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_161_source.png",
+      "output": "Assets/Resources/Art/Cards/card_161.png"
+    },
+    {
+      "name": "card_165",
+      "no": 165,
+      "label": "망령 사슬",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nWraith Chains: ghostly chains with pale wraith light, dark element, master-crafted, engraved, gold trim, a few gems, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_165_source.png",
+      "output": "Assets/Resources/Art/Cards/card_165.png"
+    },
+    {
+      "name": "card_168",
+      "no": 168,
+      "label": "칠흑 저주 인형",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nPitch-black Curse Doll: a small black cloth doll with purple pins, dark element, master-crafted, engraved, gold trim, a few gems, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_168_source.png",
+      "output": "Assets/Resources/Art/Cards/card_168.png"
+    },
+    {
+      "name": "card_171",
+      "no": 171,
+      "label": "심연 대검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nAbyss Greatsword: a greatsword of dark steel with an abyssal purple glow, dark element, master-crafted, engraved, gold trim, a few gems, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_171_source.png",
+      "output": "Assets/Resources/Art/Cards/card_171.png"
+    },
+    {
+      "name": "card_173",
+      "no": 173,
+      "label": "요정 어둠 덫",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Dark Snare: a thorny fairy snare of black briars with faint fairy lights, dark element, ancient relic, jeweled, faint magical particles, ornate, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_173_source.png",
+      "output": "Assets/Resources/Art/Cards/card_173.png"
+    },
+    {
+      "name": "card_175",
+      "no": 175,
+      "label": "흑요석 대검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nObsidian Greatsword: a greatsword with a glossy obsidian blade, dark element, ancient relic, jeweled, faint magical particles, ornate, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_175_source.png",
+      "output": "Assets/Resources/Art/Cards/card_175.png"
+    },
+    {
+      "name": "card_177",
+      "no": 177,
+      "label": "밤안개 독침",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nNight Mist Poison Needle: a long poisoned needle dripping dark mist, dark element, ancient relic, jeweled, faint magical particles, ornate, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_177_source.png",
+      "output": "Assets/Resources/Art/Cards/card_177.png"
+    },
+    {
+      "name": "card_179",
+      "no": 179,
+      "label": "심연의 전곤",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nMaul of the Abyss: a legendary maul with a void-dark head swallowing light, dark element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_179_source.png",
+      "output": "Assets/Resources/Art/Cards/card_179.png"
+    },
+    {
+      "name": "card_181",
+      "no": 181,
+      "label": "월식의 마도서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGrimoire of the Eclipse: a grimoire with an eclipse on the cover, dark corona, dark element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_181_source.png",
+      "output": "Assets/Resources/Art/Cards/card_181.png"
+    },
+    {
+      "name": "card_185",
+      "no": 185,
+      "label": "겨울왕의 마도서",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nWinter King's Grimoire: a legendary frost-covered grimoire with a crown emblem, ice element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_185_source.png",
+      "output": "Assets/Resources/Art/Cards/card_185.png"
+    },
+    {
+      "name": "card_216",
+      "no": 216,
+      "label": "회오리 기사창",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nWhirlwind Knight Lance: a jousting lance with spiraling wind along the shaft, wind element, ancient relic, jeweled, faint magical particles, ornate, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_216_source.png",
+      "output": "Assets/Resources/Art/Cards/card_216.png"
+    },
+    {
+      "name": "card_219",
+      "no": 219,
+      "label": "요정 눈꽃 성수",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Snowflake Water: a small flask of water with floating snowflakes and fairy dust, ice element, ancient relic, jeweled, faint magical particles, ornate, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_219_source.png",
+      "output": "Assets/Resources/Art/Cards/card_219.png"
+    },
+    {
+      "name": "card_221",
+      "no": 221,
+      "label": "구골 핵 (화)",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGolem Core (Fire): a cracked stone golem core glowing orange-red, fire element, plain worn guild-issue gear, simple iron and wood, no ornament, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_221_source.png",
+      "output": "Assets/Resources/Art/Cards/card_221.png"
+    },
+    {
+      "name": "card_222",
+      "no": 222,
+      "label": "구골 핵 (빙)",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGolem Core (Ice): a cracked stone golem core glowing ice blue, ice element, plain worn guild-issue gear, simple iron and wood, no ornament, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_222_source.png",
+      "output": "Assets/Resources/Art/Cards/card_222.png"
+    },
+    {
+      "name": "card_223",
+      "no": 223,
+      "label": "구골 핵 (풍)",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nGolem Core (Wind): a cracked stone golem core glowing green, wind element, plain worn guild-issue gear, simple iron and wood, no ornament, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_223_source.png",
+      "output": "Assets/Resources/Art/Cards/card_223.png"
+    },
+    {
+      "name": "card_225",
+      "no": 225,
+      "label": "요정 불꽃 등롱",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Flame Lantern: a delicate fairy lantern with a living flame inside, fire element, ancient relic, jeweled, faint magical particles, ornate, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_225_source.png",
+      "output": "Assets/Resources/Art/Cards/card_225.png"
+    },
+    {
+      "name": "card_227",
+      "no": 227,
+      "label": "요정 서리 전곤",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Frost Maul: a maul of frosted fairy wood and ice, fairy lights, ice element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_227_source.png",
+      "output": "Assets/Resources/Art/Cards/card_227.png"
+    },
+    {
+      "name": "card_229",
+      "no": 229,
+      "label": "요정 바람 피리",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Wind Flute: a slender fairy flute with swirling wind notes, wind element, ancient relic, jeweled, faint magical particles, ornate, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_229_source.png",
+      "output": "Assets/Resources/Art/Cards/card_229.png"
+    },
+    {
+      "name": "card_231",
+      "no": 231,
+      "label": "요정 금빛 검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Gilt Sword: a gilded fairy sword with leaf motifs, golden fairy dust, light element, ancient relic, jeweled, faint magical particles, ornate, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_231_source.png",
+      "output": "Assets/Resources/Art/Cards/card_231.png"
+    },
+    {
+      "name": "card_233",
+      "no": 233,
+      "label": "요정 칠흑 보주",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Pitch-black Orb: a black fairy orb with violet fairy lights orbiting, dark element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_233_source.png",
+      "output": "Assets/Resources/Art/Cards/card_233.png"
+    },
+    {
+      "name": "card_235",
+      "no": 235,
+      "label": "요정왕의 홍염검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy King's Crimson Blade: a legendary crimson fairy blade with a flaming crown guard, fire element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_235_source.png",
+      "output": "Assets/Resources/Art/Cards/card_235.png"
+    },
+    {
+      "name": "card_237",
+      "no": 237,
+      "label": "요정 서리 안개",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Frost Mist: a fairy vial releasing frost mist, pale blue glow, ice element, ancient relic, jeweled, faint magical particles, ornate, palette ice blue, white frost, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_237_source.png",
+      "output": "Assets/Resources/Art/Cards/card_237.png"
+    },
+    {
+      "name": "card_239",
+      "no": 239,
+      "label": "요정 바람 쌍검",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Wind Twin Blades: twin fairy blades of green-tinted steel with wind trails, wind element, ancient relic, jeweled, faint magical particles, ornate, palette jade green, pale sky, silver\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_239_source.png",
+      "output": "Assets/Resources/Art/Cards/card_239.png"
+    },
+    {
+      "name": "card_241",
+      "no": 241,
+      "label": "요정 여왕의 성수",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Queen's Holy Water: a legendary crystal ewer of holy water crowned with fairy wings, light element, legendary artifact, glowing runes, dramatic light, intricate ornament, palette warm gold, ivory white, soft radiance\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_241_source.png",
+      "output": "Assets/Resources/Art/Cards/card_241.png"
+    },
+    {
+      "name": "card_243",
+      "no": 243,
+      "label": "요정 그림자 망토",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Shadow Cloak: a dark fairy cloak woven from shadow and moth wings, dark element, ancient relic, jeweled, faint magical particles, ornate, palette violet-black, dark purple, dim moonlight\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_243_source.png",
+      "output": "Assets/Resources/Art/Cards/card_243.png"
+    },
+    {
+      "name": "card_245",
+      "no": 245,
+      "label": "요정 불꽃 향로",
+      "kind": "card",
+      "size": [
+        800,
+        632
+      ],
+      "transparent": false,
+      "prompt": "painterly fantasy item illustration, single object centered, three-quarter view, dramatic rim light, soft volumetric glow in the element color, dark desaturated background vignette, subtle guild compass-star crest somewhere on the item, high detail, clean edges, no text, no characters, no hands, 800x632 landscape\n\nFairy Flame Censer: a fairy censer with flame-colored smoke and sparks, fire element, ancient relic, jeweled, faint magical particles, ornate, palette ember orange, deep red, black iron\n\nComposition: ONE complete item, centered, all tips visible with at least 7 percent breathing room, diagonal where appropriate. Exactly 100:79 landscape aspect ratio, intended final 800x632. The listed pair of twin blades, shackles, or chain counts as ONE coherent equipment set. No human body or detached hands, no character portrait. Pure illustration with no card layout or text. Guild crest is a small abstract compass-star, not words. Decorative nonlinguistic glyphs only on legendary artifacts. Dark atmospheric backdrop covers the ENTIRE image, opaque full bleed; no white margins. Preserve a clear readable silhouette when reduced to a small card thumbnail.\nAvoid: text, letters, watermark, character, person, hands, face, multiple objects, frame, border, card template, flat vector, pixel art, photo",
+      "source": "Docs/Art/Supply_raw/card_245_source.png",
+      "output": "Assets/Resources/Art/Cards/card_245.png"
+    }
+  ]
+}

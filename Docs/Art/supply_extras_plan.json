@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-08",
+  "assets": [
+    {
+      "name": "world_map",
+      "label": "world_map",
+      "kind": "extra",
+      "size": [
+        1200,
+        580
+      ],
+      "transparent": false,
+      "prompt": "Use-case: fantasy world-map background for an existing game. Create ONE finished hand-drawn parchment map illustration, very wide panorama ratio60:29. Intended large source2400x1160, final1200x580. NO TEXT, NO LABELS, NO LETTERS, NO PINS, NO EXCLAMATION MARKS, NO NUMBERS, NO UI PANELS, NO rectangles, no people. Top-down ink linework with restrained soft watercolor wash, warm aged paper #E8D9B5 to #D9C49A, dark brown ink #4A3B2A, muted forest green #7E9A5E, pond blue #7FB3C8, stone mountain grey #9A8E7E, roads pale ochre #C9A86B. Bright parchment readable over dark glass. Fine paper grain, subtly aged edges, clean warm fantasy novel endpaper, no photo, no pixel art, no high saturation, no neon. No ocean/sea/coastline, no sky horizon. Outer5% is mostly paper, do not place focal emblems there.\nCRITICAL GEOGRAPHY: use the following normalized positions of the FULL image. Low-relief pictorial buildings and trees drawn onto a flat map, not a perspective scenic painting. At(33%,47%) a walled medieval guild town plaza with northern gate; town occupies west-central lower half. At(12%,47%) a back alley INSIDE west wall. At(33%,26%) open grassy fields outside north gate. At(12%,26%) west farm road with tiny fields and windmill, at(12%,6%) a northwest hill trail. At(54%,26%) a forest trail, at(75%,26%) fairy forest, at(92%,26%) deep dark forest, and at(92%,6%) a small glowing spring pond (low-key blue-green, not neon). At(54%,47%) east ruined stone archway outside town leading to(75%,47%) a mountain pass, then(92%,47%) old castle ruins. At(92%,67%) southeast icy altar plateau with pale frost-blue platform. Two separate southwest cottages at(7.5%,67%) and(19%,67%). Along the southern strip, tiny guild hall at(27.5%,86%), inn at(39%,86%), supply building at(51%,86%), smithy at(62.5%,86%), cottage at(74%,86%) as part of town's lower settlement. These are unlabelled buildings; interface labels are added later. Keep room around points for labels. Thin pale dirt roads loosely connect adjacent points. Fill remaining space with low-detail hills, trees, meadows and paper. Subtle small compass rose near(8%,86%) with NO letters. One coherent geographical map, no collage, no panel borders.",
+      "refs": [],
+      "source": "Docs/Art/Supply_raw/world_map_source.png",
+      "output": "Assets/Resources/Art/UI/world_map.png"
+    },
+    {
+      "name": "icon_map_here",
+      "label": "icon_map_here",
+      "kind": "extra",
+      "size": [
+        48,
+        48
+      ],
+      "transparent": true,
+      "prompt": "One isolated fantasy game UI icon, square, transparent real alpha, no backdrop or checkerboard. Simple readable silhouette for48x48display, warm gold #E9C97F, subtle shaded metal matching guild compass-star UI, restrained darkbrown outline, no tiny decorations, object centered inside12%padding, no glow beyond silhouette, no words, no card frame. ONE upright teardrop map location PIN, circular open center, downward point. A physical golden pin symbol only.",
+      "refs": [],
+      "source": "Docs/Art/Supply_raw/icon_map_here_source.png",
+      "output": "Assets/Resources/Art/Icons/icon_map_here.png"
+    },
+    {
+      "name": "icon_map_quest",
+      "label": "icon_map_quest",
+      "kind": "extra",
+      "size": [
+        48,
+        48
+      ],
+      "transparent": true,
+      "prompt": "One isolated fantasy game UI icon, square, transparent real alpha, no backdrop or checkerboard. Simple readable silhouette for48x48display, warm gold #E9C97F, subtle shaded metal matching guild compass-star UI, restrained darkbrown outline, no tiny decorations, object centered inside12%padding, no glow beyond silhouette, no words, no card frame. ONE round gold medallion with a bold dark brown EXCLAMATION MARK ! precisely centered, one thick vertical stroke and one separated round dot. No other text. Gold circular silhouette, high contrast.",
+      "refs": [],
+      "source": "Docs/Art/Supply_raw/icon_map_quest_source.png",
+      "output": "Assets/Resources/Art/Icons/icon_map_quest.png"
+    },
+    {
+      "name": "ground_sand",
+      "label": "ground_sand",
+      "kind": "tile",
+      "size": [
+        64,
+        64
+      ],
+      "transparent": false,
+      "prompt": "16-bit JRPG seamless repeating terrain TEXTURE TILE, top-down orthographic flat ground, native64x64logical pixels enlarged with crisp square clusters; max32colors, no anti-aliasing, no smooth blur, neutral even daylight. Match warm low-saturation medieval village pixel materials of attached guild hall (STYLE reference only, DO NOT depict a building). Opaque full bleed square, no alpha, no object, no frame, no border, no margins, no directional long shadows, no people or text. All4edges repeat perfectly with no seam. Edge color/texture density IDENTICAL to interior, NO faded perimeter or solidcolor strips. No large central recognizable motif, no vignette, no perspective. ONE warm pale beach SAND texture: tan/cream large compact clusters, subtle ripple patches, very sparse small pebbles. No water, no shells bigger than2pixels, no grass, no footprints. Flat sand only.",
+      "refs": [
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "source": "Docs/Art/Supply_raw/ground_sand_source.png",
+      "output": "Assets/Resources/Art/Town/ground_sand.png"
+    },
+    {
+      "name": "ground_shore",
+      "label": "ground_shore",
+      "kind": "tile",
+      "size": [
+        64,
+        64
+      ],
+      "transparent": false,
+      "prompt": "16-bit JRPG seamless repeating terrain TEXTURE TILE, top-down orthographic flat ground, native64x64logical pixels enlarged with crisp square clusters; max32colors, no anti-aliasing, no smooth blur, neutral even daylight. Match warm low-saturation medieval village pixel materials of attached guild hall (STYLE reference only, DO NOT depict a building). Opaque full bleed square, no alpha, no object, no frame, no border, no margins, no directional long shadows, no people or text. All4edges repeat perfectly with no seam. Edge color/texture density IDENTICAL to interior, NO faded perimeter or solidcolor strips. No large central recognizable motif, no vignette, no perspective. ONE shallow coastal WATER texture, subdued blue-teal clear shallows over pale sandy bottom, broken pixel clusters of light ripples with a few creamy foam flecks. Water fills whole tile, no straight coastline, no half-land half-water split (transition is handled by game). No deep saturated ocean blue, no large waves, no reflected sun orb.",
+      "refs": [
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "source": "Docs/Art/Supply_raw/ground_shore_source.png",
+      "output": "Assets/Resources/Art/Town/ground_shore.png"
+    },
+    {
+      "name": "ground_plank",
+      "label": "ground_plank",
+      "kind": "tile",
+      "size": [
+        64,
+        64
+      ],
+      "transparent": false,
+      "prompt": "16-bit JRPG seamless repeating terrain TEXTURE TILE, top-down orthographic flat ground, native64x64logical pixels enlarged with crisp square clusters; max32colors, no anti-aliasing, no smooth blur, neutral even daylight. Match warm low-saturation medieval village pixel materials of attached guild hall (STYLE reference only, DO NOT depict a building). Opaque full bleed square, no alpha, no object, no frame, no border, no margins, no directional long shadows, no people or text. All4edges repeat perfectly with no seam. Edge color/texture density IDENTICAL to interior, NO faded perimeter or solidcolor strips. No large central recognizable motif, no vignette, no perspective. ONE weathered seaside wooden BOARDWALK floor texture. Parallel horizontal warm grey-brown planks, subtle irregular joints, modest grain and very sparse dark nail dots. Planks go fully through left/right edges, top/bottom plank spacing continues. NO thick frame or boardwalk silhouette, no gaps showing another background, no diagonal perspective, no railing or rope.",
+      "refs": [
+        "Docs/Art/Town_raw/bld_guild_hall_source.png"
+      ],
+      "source": "Docs/Art/Supply_raw/ground_plank_source.png",
+      "output": "Assets/Resources/Art/Town/ground_plank.png"
+    },
+    {
+      "name": "bg_field_coast",
+      "label": "bg_field_coast",
+      "kind": "extra",
+      "size": [
+        1920,
+        1080
+      ],
+      "transparent": false,
+      "prompt": "One finished16:9anime cel-shaded fantasy RPG BATTLE BACKGROUND, opaque1920x1080. Reference is existing coast QUEST illustration: preserve its exact LOCATION, colors, blue-white fog, sandy intertidal beach and dramatic distant limestone sea stacks. REDRAW the environment with NO GOLEMS and NO CHARACTERS or creatures. No weapons, no UI, no words. Camera at normal battle eye height looking across a broad gently sloping wet sand beach, distant cliffs on left/back, pale blue sea across horizon. Sandy open battle stage covers bottom half, sparse rocks near outer edges only. RIGHT half must have calm low-detail sand/mist behind enemies added by game. Bottom quarter low detail for hand-of-cards overlay. Horizon around upper35percent; airy white morning haze, soft blue tones, clean anime linework, restrained two-stepcel shadows, no oil paint, no photo or3Drender, no pixelart. Do not leave a monster-shaped empty halo; paint coherent continuous beach.",
+      "refs": [
+        "Assets/Resources/Art/Quests/quest_coast_1.png"
+      ],
+      "source": "Docs/Art/Supply_raw/bg_field_coast_source.png",
+      "output": "Assets/Resources/Art/Backgrounds/bg_field_coast.png"
+    },
+    {
+      "name": "npc_olga_full_smile",
+      "label": "npc_olga_full_smile",
+      "kind": "extra",
+      "size": [
+        1200,
+        2000
+      ],
+      "transparent": true,
+      "prompt": "Edit this exact Olga character cutout to create her SMILE expression variant. Same elderly village grandmother, mature wrinkled face, grey braided bun with loose curl, brown eyes, small earring, plum shawl, bronze compass-star brooch, ivory blouse, dark slate-blue skirt, hands resting on the SAME carved walking cane. PRESERVE the original exact head position/size, face identity/age, costume, body pose, framing, scale, hands, cane and composition. Change ONLY facial expression: a distinctly warmer happy smile, mouth slightly open showing a small upper tooth line, cheeks gently raised, eyes softly smiling (brown eyes still visible), affectionate relief, NOT childish or laughing wildly. Do not make her younger. Clean anime cel-shaded lines matching source, thin white sticker outline6pxat1200px, real transparent alpha background, no scenery, no text. Full body with shoes and cane end fully visible; keep original transparent top margin and placement. Portrait3:5aspect.",
+      "refs": [
+        "Assets/Resources/Art/Characters/npc_olga_full.png"
+      ],
+      "source": "Docs/Art/Supply_raw/npc_olga_full_smile_source.png",
+      "output": "Assets/Resources/Art/Characters/npc_olga_full_smile.png"
+    },
+    {
+      "name": "npc_olga_bust_smile",
+      "label": "npc_olga_bust_smile",
+      "kind": "extra",
+      "size": [
+        1200,
+        1200
+      ],
+      "transparent": true,
+      "prompt": "Edit this exact Olga character cutout to create her SMILE expression variant. Same elderly village grandmother, mature wrinkled face, grey braided bun with loose curl, brown eyes, small earring, plum shawl, bronze compass-star brooch, ivory blouse, dark slate-blue skirt, hands resting on the SAME carved walking cane. PRESERVE the original exact head position/size, face identity/age, costume, body pose, framing, scale, hands, cane and composition. Change ONLY facial expression: a distinctly warmer happy smile, mouth slightly open showing a small upper tooth line, cheeks gently raised, eyes softly smiling (brown eyes still visible), affectionate relief, NOT childish or laughing wildly. Do not make her younger. Clean anime cel-shaded lines matching source, thin white sticker outline6pxat1200px, real transparent alpha background, no scenery, no text. Square waist-up bust with the exact original bottom crop. Keep both hands on cane visible.",
+      "refs": [
+        "Assets/Resources/Art/Characters/npc_olga_bust.png"
+      ],
+      "source": "Docs/Art/Supply_raw/npc_olga_bust_smile_source.png",
+      "output": "Assets/Resources/Art/Characters/npc_olga_bust_smile.png"
+    }
+  ]
+}

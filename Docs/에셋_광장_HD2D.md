@@ -263,3 +263,12 @@ solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the
 - 기록: `Docs/Art/town_patch_delivery.json`, `town_patch_audit.json`. 이전 흙길 원본·출력과 납품 기록도 보존했다.
 - 확인: `Docs/Art/QuestRankPreviews/dirt_before_after.png`, `wall_before_after.png`. 검증: `python -X utf8 Tools/ArtPipeline/verify_town_patch.py`.
 - 클라이언트 빌드 오류 0개, 마을 테스트 8개 통과. Unity 플레이 모드에서의 최종 육안 확인은 별도다.
+
+
+## 9. 해안 타일 추가 (2026-11-08)
+
+- 받기 도구 32번: `ground_sand` 모래 · `ground_shore` 얕은 물가 · `ground_plank` 판자 바닥, 각 64×64 네이티브 도트. 3배 표시 시 192×192px이다.
+- 마을 기본 50종 + 무창 성벽 1종 + 해안 타일 3종 = 총 54종. 새 해안 지도·출구·충돌 배치는 별도 작업이다.
+- 원본: `Docs/Art/Supply_raw/ground_*_source.png`. 실제 생성 프롬프트·팔레트 정리·이음매 검사: `Docs/Art/supply_art_delivery.json`, `supply_art_audit.json`.
+- 모래는 이음매 경고와 단색 변환 문제를 재생성으로 해결했다. 최종 도트는 공통 팔레트의 3~32색을 유지하고 이음매 경고가 없다.
+- 3×3 반복 확인 화면: `Docs/Art/SupplyPreviews/coast_tiles_repeat.png`. 내보내기: `python -X utf8 Tools/ArtPipeline/export_supply_art.py`.

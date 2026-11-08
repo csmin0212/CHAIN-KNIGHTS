@@ -98,6 +98,9 @@ ASSETS = [
     (30, "char_priest_walk", 128, 192, "sheet", "", "사제걷기"),
     (30, "char_priest_run", 128, 192, "sheet", "", "사제달리기"),
     (31, "prop_wall_plain", 64, 88, "strip", "x", "무창성벽"),
+    (32, "ground_sand", 64, 64, "tile", "xy", "해안모래"),
+    (32, "ground_shore", 64, 64, "tile", "xy", "해안물가"),
+    (32, "ground_plank", 64, 64, "tile", "xy", "해안판자"),
 ]
 SHEET_DIR = os.path.join(ROOT, "Assets", "Resources", "Art", "Lobby")
 

@@ -1,0 +1,17 @@
+{
+  "name": "ground_sand",
+  "label": "ground_sand",
+  "kind": "tile",
+  "size": [
+    64,
+    64
+  ],
+  "transparent": false,
+  "prompt": "One finished seamless square pixel-art SAND terrain tile for a16bitJRPG. Native64x64pixel texture, enlarged integer pixels. Full image opaque, flat topdown ground only. CRITICAL exact restricted color palette: midtan #C9A877 covers55percent, light sand #E3C79A covers25percent, shadow sand #A88458 covers18percent, tiny brown pebbles #B07A48 covers2percent. Use ALL FOUR specified colors in clearly separated crisp pixel clusters; no intermediate colors or antialiasing, no gradients. Broad uneven patches of compact beach sand with small curved ripple clusters, some scattered2pixel pebbles; NOT blank singlecolor. Moderate visible value contrast between3sand shades but no black outlines or deep cracks. ALL4edges have equal texture density and identical palette ratios as center, texture wraps seamlessly left-right and top-bottom. No border, no seam line, no faded edge, no empty edge strips, no large centered motif, no checkered pattern or vignette. No water, grass, buildings, footprints, shells, UI or words. Warm muted medieval village game palette. One tile, not preview of tiles, no multiple panels.",
+  "refs": [],
+  "source": "Docs/Art/Supply_raw/ground_sand_source.png",
+  "output": "Assets/Resources/Art/Town/ground_sand.png",
+  "initial_prompt": "16-bit JRPG seamless repeating terrain TEXTURE TILE, top-down orthographic flat ground, native64x64logical pixels enlarged with crisp square clusters; max32colors, no anti-aliasing, no smooth blur, neutral even daylight. Match warm low-saturation medieval village pixel materials of attached guild hall (STYLE reference only, DO NOT depict a building). Opaque full bleed square, no alpha, no object, no frame, no border, no margins, no directional long shadows, no people or text. All4edges repeat perfectly with no seam. Edge color/texture density IDENTICAL to interior, NO faded perimeter or solidcolor strips. No large central recognizable motif, no vignette, no perspective. ONE warm pale beach SAND texture: tan/cream large compact clusters, subtle ripple patches, very sparse small pebbles. No water, no shells bigger than2pixels, no grass, no footprints. Flat sand only.",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-71991e6a-cd6b-4f84-8178-daf4cd947e10.png",
+  "mode": "built-in image_gen"
+}

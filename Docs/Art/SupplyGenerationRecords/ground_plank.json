@@ -1,0 +1,18 @@
+{
+  "name": "ground_plank",
+  "label": "ground_plank",
+  "kind": "tile",
+  "size": [
+    64,
+    64
+  ],
+  "transparent": false,
+  "prompt": "16-bit JRPG seamless repeating terrain TEXTURE TILE, top-down orthographic flat ground, native64x64logical pixels enlarged with crisp square clusters; max32colors, no anti-aliasing, no smooth blur, neutral even daylight. Match warm low-saturation medieval village pixel materials of attached guild hall (STYLE reference only, DO NOT depict a building). Opaque full bleed square, no alpha, no object, no frame, no border, no margins, no directional long shadows, no people or text. All4edges repeat perfectly with no seam. Edge color/texture density IDENTICAL to interior, NO faded perimeter or solidcolor strips. No large central recognizable motif, no vignette, no perspective. ONE weathered seaside wooden BOARDWALK floor texture. Parallel horizontal warm grey-brown planks, subtle irregular joints, modest grain and very sparse dark nail dots. Planks go fully through left/right edges, top/bottom plank spacing continues. NO thick frame or boardwalk silhouette, no gaps showing another background, no diagonal perspective, no railing or rope.",
+  "refs": [
+    "Docs/Art/Town_raw/bld_guild_hall_source.png"
+  ],
+  "source": "Docs/Art/Supply_raw/ground_plank_source.png",
+  "output": "Assets/Resources/Art/Town/ground_plank.png",
+  "generation_source": "C:\\Users\\joy64\\.codex\\generated_images\\01a197ef-bb2e-7860-96e4-4b47503ad03e\\exec-480dbb8a-02ab-4e52-97db-f1362c6b3ce2.png",
+  "mode": "built-in image_gen"
+}

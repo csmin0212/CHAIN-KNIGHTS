@@ -13,7 +13,7 @@ namespace ChainKnights.Client.Battle
 {
     /// <summary>
     /// 세계 지도 (M · Esc 메뉴 「지도」). 맵 열두 곳을 상자로, 출구를 선으로, 지금 있는 곳은 금테, 의뢰가 있는 곳은 「!」.
-    /// 그림 지도가 아니라 쯔꾸르식 안내판: 어디로 가야 하는지만 보여 준다.
+    /// 양피지 지형 그림 위에 장소 이름과 이동 경로·현재 위치·의뢰 표식을 얹는다.
     /// </summary>
     public sealed partial class BattleScreen
     {
@@ -105,18 +105,42 @@ namespace ChainKnights.Client.Battle
                 bool quest = TownData.Npcs.Any(n => n.Map == map.Id && TownProgress.Marker(profile, n, myJob) == "!");
                 if (quest)
                 {
-                    var bang = Ui.Circle(node.transform, "Bang", Kit.Gold);
-                    bang.rectTransform.At(1, 1, -2, 2, 26, 26);
-                    bang.raycastTarget = false;
-                    var mark = Kit.Label(bang.transform, "!", 18, Kit.Night, TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
-                    mark.rectTransform.Fill();
-                    mark.raycastTarget = false;
+                    var questIcon = Art.Get("Icons/icon_map_quest");
+                    if (questIcon != null)
+                    {
+                        var marker = Ui.Rect(node.transform, "QuestMarker").gameObject.AddComponent<Image>();
+                        marker.sprite = questIcon;
+                        marker.preserveAspect = true;
+                        marker.rectTransform.At(1, 1, -2, 2, 26, 26);
+                        marker.raycastTarget = false;
+                    }
+                    else
+                    {
+                        var bang = Ui.Circle(node.transform, "Bang", Kit.Gold);
+                        bang.rectTransform.At(1, 1, -2, 2, 26, 26);
+                        bang.raycastTarget = false;
+                        var mark = Kit.Label(bang.transform, "!", 18, Kit.Night, TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
+                        mark.rectTransform.Fill();
+                        mark.raycastTarget = false;
+                    }
                 }
                 if (here)
                 {
-                    var me = Kit.Label(node.transform, L.T("lobby.me"), 14, Kit.Gold, TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
-                    me.rectTransform.At(0.5f, 0, 0, -14, bw, 20);
-                    me.raycastTarget = false;
+                    var hereIcon = Art.Get("Icons/icon_map_here");
+                    if (hereIcon != null)
+                    {
+                        var marker = Ui.Rect(node.transform, "HereMarker").gameObject.AddComponent<Image>();
+                        marker.sprite = hereIcon;
+                        marker.preserveAspect = true;
+                        marker.rectTransform.At(0.5f, 0, 0, -14, 24, 24);
+                        marker.raycastTarget = false;
+                    }
+                    else
+                    {
+                        var me = Kit.Label(node.transform, L.T("lobby.me"), 14, Kit.Gold, TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
+                        me.rectTransform.At(0.5f, 0, 0, -14, bw, 20);
+                        me.raycastTarget = false;
+                    }
                 }
             }
             // 의뢰 일지 (오른쪽 기둥): 보고할 것 → 진행 중 → 받을 수 있는 것
