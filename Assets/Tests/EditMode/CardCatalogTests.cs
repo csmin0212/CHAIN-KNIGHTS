@@ -64,7 +64,7 @@ namespace ChainKnights.Core.Tests
         [Test]
         public void ValueAt_InterpolatesBetweenLevelOneAndMaxLevel()
         {
-            var card = CardCatalog.Get(3); // 제2형 가헤리스: ★2, 507 → 830
+            var card = CardCatalog.Get(3); // 열화 대검: ★2, 507 → 830
             var damage = card.Normal.Effects[0];
 
             Assert.AreEqual(507, damage.ValueAt(1, card.MaxLevel));
@@ -76,7 +76,7 @@ namespace ChainKnights.Core.Tests
         [Test]
         public void SkillFor_UsesAwakenedSkill_OnlyForMatchingJob()
         {
-            var card = CardCatalog.Get(37); // 허무형 이터널 플레임: 전사
+            var card = CardCatalog.Get(37); // 영겁의 염검: 전사
 
             Assert.AreSame(card.Awakened, card.SkillFor(Job.Warrior));
             Assert.AreSame(card.Normal, card.SkillFor(Job.Priest));

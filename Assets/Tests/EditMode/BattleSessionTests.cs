@@ -182,7 +182,7 @@ namespace ChainKnights.Core.Tests
         [Test]
         public void DrawEffect_AddsCardsNextTurn()
         {
-            // 전사가 마로스를 쓰면 각성해서 다음 턴 드로우 +1.
+            // 전사가 불꽃 숫돌을 쓰면 각성해서 다음 턴 드로우 +1.
             var battle = Battle(NoLuck, Dummy(), Arthur("A", Job.Warrior, Deck(Marose, Bagdemagus)));
             battle.StartTurn();
             SubmitOk(battle, 0, Play(battle, 0, Marose, TargetRef.None), Play(battle, 0, Bagdemagus, TargetRef.Enemy(0)));
@@ -344,7 +344,7 @@ namespace ChainKnights.Core.Tests
         [Test]
         public void SupportCards_ResolveBeforeAttacks_EvenIfChosenLater()
         {
-            // 수호자가 쓰면 마로스는 각성하지 않아 자신 물리 피해 +190.
+            // 수호자가 쓰면 불꽃 숫돌은 각성하지 않아 자신 물리 피해 +190.
             var battle = Battle(NoLuck, Dummy(), Arthur("A", Job.Guardian, Deck(Bagdemagus, Marose)));
             battle.StartTurn();
             SubmitOk(battle, 0, Play(battle, 0, Bagdemagus, TargetRef.Enemy(0)), Play(battle, 0, Marose, TargetRef.None));
@@ -366,7 +366,7 @@ namespace ChainKnights.Core.Tests
         [Test]
         public void AllEnemiesAwakening_HitsEveryEnemy()
         {
-            // 이터널 플레임(코스트 5)은 전사가 쓰면 적 전체 4885.
+            // 영겁의 염검(코스트 5)은 전사가 쓰면 적 전체 4885.
             var battle = new BattleSession(new BattleSetup
             {
                 Arthurs = new[] { Arthur("A", Job.Warrior, Deck(37)) },
@@ -404,7 +404,7 @@ namespace ChainKnights.Core.Tests
         [Test]
         public void DamageDown_ReducesEnemyAttack()
         {
-            // 수호자가 쓰면 디트리히가 각성: 적 3턴 물리 피해 −278.
+            // 수호자가 쓰면 매캐한 연막탄이 각성: 적 3턴 물리 피해 −278.
             var brain = EveryTurn(EnemyAction.Attack("물기", StatType.Physical, 500));
             var battle = Battle(NoLuck, Dummy(brain: brain), Arthur("A", Job.Guardian, Deck(Dietrich)));
             battle.StartTurn();
@@ -472,7 +472,7 @@ namespace ChainKnights.Core.Tests
         [Test]
         public void Poison_TicksAtTurnEnd_IgnoringDefense()
         {
-            // 마법사가 쓰면 금발의 이졸데가 각성: 8턴 매 턴 독 307.
+            // 마법사가 쓰면 맹독 병이 각성: 8턴 매 턴 독 307.
             var battle = Battle(NoLuck, Dummy(maxHp: 10000, physicalDefense: 1000), Arthur("A", Job.Mage, Deck(BlondIseult)));
             battle.StartTurn();
             SubmitOk(battle, 0, Play(battle, 0, BlondIseult, TargetRef.Enemy(0)));

@@ -327,10 +327,10 @@ namespace ChainKnights.Client.UI
             elementLetter.AddOutline(0.8f, 1);
 
             string nameText = awakened ? def.Name + " <color=#E6C98A>◆</color>" : def.Name;
-            // 한국어 10자, 영어 「Type-II Bagdemagus」 18자쯤이 한 줄에 들어가게 (더 길면 한 단계 더)
+            // 한국어 10자, 영어 「Frost Wyrm Fang」 16자쯤이 한 줄에 들어가게 (더 길면 한 단계 더)
             int nameSize = def.Name.Length > 20 ? Px(11) : def.Name.Length > 13 ? Px(12) : def.Name.Length > 9 ? Px(13) : Px(15);
             var name = Ui.Label(body.transform, nameText, nameSize, Color.white, TextAnchor.LowerLeft, bold: true);
-            // 그래도 칸을 넘는 긴 이름(영어 「Type-II Gromer Somer Joure」)은 글자를 줄여 한 줄에 넣는다
+            // 그래도 칸을 넘는 긴 이름(영어 「Windward Knightblade」 · 「Grimoire of Radiance」)은 글자를 줄여 한 줄에 넣는다
             name.resizeTextForBestFit = true;
             name.resizeTextMaxSize = nameSize;
             name.resizeTextMinSize = Px(8);
