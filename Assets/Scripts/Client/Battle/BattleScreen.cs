@@ -2495,6 +2495,7 @@ namespace ChainKnights.Client.Battle
                 Quest = q.Name,
                 Kind = L.T("result.kind." + q.Kind.ToString().ToLowerInvariant()),
                 Turns = session.Turn,
+                TurnGoal = q.TurnGoal,
                 Damage = damageDealt,
                 BestChain = bestChainThisBattle,
                 AllAlive = session.Arthurs.All(a => a.IsAlive),

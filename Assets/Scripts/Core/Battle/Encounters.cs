@@ -42,8 +42,8 @@ namespace ChainKnights.Core.Battle
             return new[] { Golem(Element.Fire), Golem(Element.Wind), Golem(Element.Fire) };
         }
 
-        /// <summary>지역 기사 보스. 매 턴 단일 강공, 3턴마다 전체 공격. HP 1만~1.5만, 공격 600~900.</summary>
-        public static EnemySetup Knight(string name, Element element, int maxHp, int power, string singleName, string allName)
+        /// <summary>지역 기사 보스. 매 턴 단일 강공, 3턴마다 전체 공격(단일의 2/3). HP 3.6만~6만, 공격 1,300~1,900, 방어 80~120.</summary>
+        public static EnemySetup Knight(string name, Element element, int maxHp, int power, string singleName, string allName, int defense = 50)
         {
             var single = EnemyAction.Attack(singleName, StatType.Physical, power);
             var all = EnemyAction.Attack(allName, StatType.Physical, power * 2 / 3, targetsAll: true);
@@ -52,8 +52,8 @@ namespace ChainKnights.Core.Battle
                 Name = L.F("enemy.knight", name),
                 Element = element,
                 MaxHp = maxHp,
-                PhysicalDefense = 50,
-                MagicDefense = 50,
+                PhysicalDefense = defense,
+                MagicDefense = defense,
                 Brain = new PatternBrain(turn => turn % 3 == 0 ? new[] { all } : new[] { single }),
             };
         }
@@ -90,13 +90,13 @@ namespace ChainKnights.Core.Battle
             switch (difficulty)
             {
                 case RaidDifficulty.Hard:
-                    bodyHp = 100000; clawHp = 30000; wingHp = 30000; frostBolt = 2000; breath = 3000; claw = 1750;
+                    bodyHp = 130000; clawHp = 40000; wingHp = 40000; frostBolt = 2600; breath = 3600; claw = 2200;
                     break;
                 case RaidDifficulty.Extreme:
-                    bodyHp = 250000; clawHp = 80000; wingHp = 80000; frostBolt = 4000; breath = 6000; claw = 3500;
+                    bodyHp = 220000; clawHp = 70000; wingHp = 70000; frostBolt = 2600; breath = 3600; claw = 2800;
                     break;
                 default:
-                    bodyHp = 40000; clawHp = 12000; wingHp = 0; frostBolt = 800; breath = 1200; claw = 700;
+                    bodyHp = 48000; clawHp = 15000; wingHp = 0; frostBolt = 1100; breath = 1700; claw = 1000;
                     break;
             }
 

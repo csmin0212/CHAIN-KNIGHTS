@@ -44,7 +44,7 @@ namespace ChainKnights.Core.Tests
         {
             Assert.AreEqual(1, Encounters.Glacies(RaidDifficulty.Medium).Parts.Count);
             Assert.AreEqual(2, Encounters.Glacies(RaidDifficulty.Hard).Parts.Count);
-            Assert.AreEqual(40000, Encounters.Glacies(RaidDifficulty.Medium).MaxHp);
+            Assert.AreEqual(48000, Encounters.Glacies(RaidDifficulty.Medium).MaxHp);
         }
 
         [Test]

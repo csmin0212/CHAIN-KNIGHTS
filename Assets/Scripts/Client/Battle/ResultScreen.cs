@@ -41,6 +41,8 @@ namespace ChainKnights.Client.Battle
             public string Kind;
             public int Turns, Damage, BestChain;
             public bool AllAlive;
+            /// <summary>「n턴 안에 끝내기」의 n. 의뢰마다 다르다 (QuestDef.TurnGoal).</summary>
+            public int TurnGoal = ResultGrade.TurnGoal;
             public List<(string name, string amount)> Rewards = new List<(string, string)>();
             public List<Hero> Heroes = new List<Hero>();
             /// <summary>졌을 때 한두 줄 조언.</summary>
@@ -60,7 +62,7 @@ namespace ChainKnights.Client.Battle
             dark.rectTransform.Fill();
             Kit.Blurred(layer, data.Backdrop ?? Art.Get("Backgrounds/bg_result") ?? Art.Get("Backgrounds/bg_title"), 0.45f);
 
-            int grade = ResultGrade.Grade(data.Victory, data.Turns, data.AllAlive, data.BestChain);
+            int grade = ResultGrade.Grade(data.Victory, data.Turns, data.AllAlive, data.BestChain, data.TurnGoal);
             Title(layer, data, host);
             if (grade >= 0)
                 Rank(layer, grade, host);
@@ -237,12 +239,12 @@ namespace ChainKnights.Client.Battle
         {
             const float x = 1332, w = 516;
             Header(layer, L.T("result.missions"), x, 180, w);
-            var met = ResultGrade.Missions(data.Turns, data.AllAlive, data.BestChain);
+            var met = ResultGrade.Missions(data.Turns, data.AllAlive, data.BestChain, data.TurnGoal);
             var names = new[]
             {
                 L.F("result.mission.chain", ResultGrade.ChainGoal),
                 L.T("result.mission.alive"),
-                L.F("result.mission.turns", ResultGrade.TurnGoal),
+                L.F("result.mission.turns", data.TurnGoal),
             };
             for (int i = 0; i < names.Length; i++)
             {

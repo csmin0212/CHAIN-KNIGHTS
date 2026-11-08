@@ -65,11 +65,15 @@ namespace ChainKnights.Core.Battle
         public string Requires;
         /// <summary>보스 퀘스트인지 (지역 셋째).</summary>
         public bool IsBoss;
+        /// <summary>결과 평가의 「n턴 안에 끝내기」. 정찰·소탕 6, 기사 보스 9, 상급 던전 9, 레이드 12. S+는 그 절반.</summary>
+        public int TurnGoal = ResultGrade.TurnGoal;
     }
 
     /// <summary>
     /// 퀘스트 목록. 기획서 7장: 지역 3개 × 퀘스트 3개(셋째는 기사 보스), 재료 던전 2개 × 난이도 3, 레이드 × 난이도 3.
-    /// 잡몹 HP 2,000~4,000 · 공격 300~500, 기사 보스 HP 10,000~15,000 · 공격 600~900 · 3턴마다 전체 공격.
+    /// 수치는 DifficultyCurveTests(스타터 덱 AI 넷, 의뢰마다 40판)로 맞췄다:
+    /// 첫 전투 「구골 정찰」은 안내용이라 3턴 전후·거의 무피해, 그 뒤 정찰·소탕 4~7턴·최저 HP 82~94%, 기사 보스 6~8턴·최저 HP 47~69%.
+    /// 잡몹 HP 2,000~5,600 · 공격 300~1,100, 기사 보스 HP 3.2만~4.4만 · 공격 1,700~2,100 · 방어 80~100 · 3턴마다 전체 공격. 표는 Docs/기획서.md 7장.
     /// </summary>
     public static class QuestCatalog
     {
@@ -84,12 +88,13 @@ namespace ChainKnights.Core.Battle
         {
             var regions = new List<Region>
             {
+                // scout: 정찰(1번째) 잡몹, sweep: 소탕(2번째)과 보스전 1웨이브 잡몹. 시작의 대지 정찰은 첫 전투 안내용이라 그대로 둔다.
                 MakeRegion("start", "Backgrounds/bg_field_start", null, Element.Fire, Element.Wind,
-                    hpBase: 2000, powerBase: 300, boss: ("bors", 25, Element.Fire, 10000, 600)),
+                    scout: (2000, 300), sweep: (3000, 700), boss: ("bors", 25, Element.Fire, 32000, 1700, 80)),
                 MakeRegion("coast", "Backgrounds/bg_field_coast", "Backgrounds/bg_field_forest", Element.Ice, Element.Light,
-                    hpBase: 3000, powerBase: 400, boss: ("nadezhda", 67, Element.Ice, 12500, 750)),
+                    scout: (4200, 750), sweep: (4200, 950), boss: ("nadezhda", 67, Element.Ice, 40000, 1900, 100)),
                 MakeRegion("peak", "Backgrounds/bg_field_ruins", null, Element.Wind, Element.Dark,
-                    hpBase: 4000, powerBase: 500, boss: ("lamorak", 101, Element.Wind, 15000, 900)),
+                    scout: (5600, 900), sweep: (5200, 1100), boss: ("lamorak", 101, Element.Wind, 44000, 2100, 100)),
             };
             // 지역은 앞 지역의 보스를 깨야 열린다.
             for (int i = 1; i < regions.Count; i++)
@@ -149,10 +154,11 @@ namespace ChainKnights.Core.Battle
             return Regions.SelectMany(r => r.Quests).FirstOrDefault(q => IsUnlocked(q, cleared) && !cleared.Contains(q.Id));
         }
 
-        private static Region MakeRegion(string id, string background, string fallback, Element a, Element b, int hpBase, int powerBase,
-            (string key, int cardId, Element element, int hp, int power) boss)
+        private static Region MakeRegion(string id, string background, string fallback, Element a, Element b,
+            (int hp, int power) scout, (int hp, int power) sweep, (string key, int cardId, Element element, int hp, int power, int defense) boss)
         {
             var quests = new List<QuestDef>();
+            int hpBase = scout.hp, powerBase = scout.power;
             string Id(int n) => $"{id}-{n}";
             string Name() => L.T("region." + id);
             string BossName() => L.T("boss." + boss.key);
@@ -180,9 +186,10 @@ namespace ChainKnights.Core.Battle
                 Background = background, BackgroundFallback = fallback, Music = "bgm_battle", Requires = Id(1),
                 Waves = () => new[]
                 {
-                    (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(b, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase) },
-                    new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase), Encounters.Golem(a, hpBase, powerBase) },
-                    new[] { Encounters.Golem(a, hpBase + 1000, powerBase + 100), Encounters.Golem(b, hpBase + 1000, powerBase + 100) },
+                    (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(b, sweep.hp, sweep.power), Encounters.Golem(b, sweep.hp, sweep.power) },
+                    new[] { Encounters.Golem(a, sweep.hp, sweep.power), Encounters.Golem(b, sweep.hp, sweep.power), Encounters.Golem(a, sweep.hp, sweep.power) },
+                    // 마지막 무리는 단단하다 (HP 1.5배, 공격 +30%)
+                    new[] { Encounters.Golem(a, sweep.hp * 3 / 2, sweep.power * 13 / 10), Encounters.Golem(b, sweep.hp * 3 / 2, sweep.power * 13 / 10) },
                 },
                 Reward = new QuestReward { Gold = 500 + hpBase / 10, Materials = 3, Tokens = 1, Renown = 40 },
             });
@@ -190,11 +197,11 @@ namespace ChainKnights.Core.Battle
             {
                 Id = Id(3), Kind = QuestKind.Normal, RegionId = id, NameFn = () => L.F("quest.boss", Name(), BossName()), RankKey = "rank.silver", IsBoss = true,
                 DescriptionFn = () => L.F("quest.bossDesc", BossName(), L.T(bossAll)),
-                Background = background, BackgroundFallback = fallback, Music = "bgm_boss", Requires = Id(2),
+                Background = background, BackgroundFallback = fallback, Music = "bgm_boss", Requires = Id(2), TurnGoal = 9,
                 Waves = () => new[]
                 {
-                    (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(a, hpBase, powerBase), Encounters.Golem(b, hpBase, powerBase) },
-                    new[] { Encounters.Knight(BossName(), boss.element, boss.hp, boss.power, L.T(bossSingle), L.T(bossAll)) },
+                    (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(a, sweep.hp, sweep.power), Encounters.Golem(b, sweep.hp, sweep.power) },
+                    new[] { Encounters.Knight(BossName(), boss.element, boss.hp, boss.power, L.T(bossSingle), L.T(bossAll), boss.defense) },
                 },
                 Reward = new QuestReward { Gold = 1500, Materials = 5, Tokens = 3, Renown = 100, DropCardId = boss.cardId },
             });
@@ -207,11 +214,12 @@ namespace ChainKnights.Core.Battle
             string enemyKey = materials ? "enemy.chiari" : "enemy.goldFairy";
             string tierKey = "quest.tier" + tier;
             // 재료 던전: HP가 높고 공격이 약하다. 빨리 잡는 것이 목표. 난이도가 오르면 HP와 보상이 함께 오른다.
-            int hp = 5000 * scale, power = 120 + 60 * tier;
+            int hp = 5000 * scale, power = 150 + 100 * tier;
             int count = tier >= 3 ? 3 : 2;
             return new QuestDef
             {
                 Id = $"dungeon-{id}-{tier}", Kind = QuestKind.Dungeon, NameFn = () => L.F("quest.dungeonName", L.T(nameKey), L.T(tierKey)), RankKey = tier >= 3 ? "rank.silver" : "rank.bronze", Requires = requires,
+                TurnGoal = tier >= 3 ? 9 : ResultGrade.TurnGoal,
                 DescriptionFn = () => L.T(materials ? "quest.expDesc" : "quest.goldDesc") + L.F("quest.dungeonTail", hp),
                 Background = materials ? "Backgrounds/bg_dungeon_fairy_wood" : "Backgrounds/bg_dungeon_gold_hollow", BackgroundFallback = "Backgrounds/bg_field_forest", Music = "bgm_battle",
                 Waves = () => new[] { (IReadOnlyList<EnemySetup>)Enumerable.Range(0, count).Select(_ => Encounters.Fairy(L.T(enemyKey), element, hp, power, materials ? "Enemies/enemy_chiari_fairy" : "Enemies/enemy_gold_fairy")).ToList() },
@@ -225,7 +233,7 @@ namespace ChainKnights.Core.Battle
             {
                 Id = $"raid-{difficulty.ToString().ToLowerInvariant()}", Kind = QuestKind.Raid, NameFn = () => L.F("quest.raid", L.T(tierKey)), RankKey = "rank.gold",
                 DescriptionFn = () => L.T(difficulty == RaidDifficulty.Medium ? "quest.raidMediumDesc" : "quest.raidHardDesc"),
-                Background = "Backgrounds/bg_raid_ice_cave", Music = "bgm_boss",
+                Background = "Backgrounds/bg_raid_ice_cave", Music = "bgm_boss", TurnGoal = 12,
                 Requires = difficulty == RaidDifficulty.Medium ? "start-3" : difficulty == RaidDifficulty.Hard ? "raid-medium" : "raid-hard",
                 Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Glacies(difficulty) } },
                 Reward = new QuestReward { Tokens = tokens, Materials = 4, Renown = renown, DropCardId = difficulty == RaidDifficulty.Medium ? 69 : 75 },
