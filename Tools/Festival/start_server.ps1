@@ -85,7 +85,7 @@ if (Test-Path (Join-Path $build "ChainKnights.exe")) {
         $launcher = @"
 @echo off
 rem CHAIN KNIGHTS - laptop $who client (festival demo). Copy the whole Builds\Windows folder, then double-click this.
-rem -festival: title -> name -> first battle with the guide -> result -> party board. Nothing is saved; every visitor starts fresh.
+rem -festival: title -> prologue (a hero's morning, guild registration, first battle) -> result -> party board. Nothing is saved; every visitor starts fresh.
 rem The name after -name is what others see in the plaza; edit it if you like.
 cd /d "%~dp0"
 start "" ChainKnights.exe -festival $coop -name Laptop$who

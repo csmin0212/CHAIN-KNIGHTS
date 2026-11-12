@@ -5,8 +5,10 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Town;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace ChainKnights.Client.Battle
@@ -24,6 +26,8 @@ namespace ChainKnights.Client.Battle
             public float AnchorX, AnchorY, X, Y;
             /// <summary>강조할 화면 요소 이름 (battleLayer 아래). null이면 없음.</summary>
             public string Highlight;
+            /// <summary>말하는 동료 (꿈 속 안내). null이면 접수원 마르그리트.</summary>
+            public Job? Speaker;
         }
 
         private bool tutorialActive;
@@ -35,8 +39,12 @@ namespace ChainKnights.Client.Battle
         {
             // 확인용 실행(-autoshot)은 늘 안내를 보여주고, 끝났다고 저장하지 않는다.
             bool preview = Array.IndexOf(Environment.GetCommandLineArgs(), "-autoshot") >= 0;
-            tutorialActive = (preview || festival || !GameSettings.TutorialDone) && CurrentQuest.Id == "start-1";
+            tutorialActive = DreamActive || ((preview || festival || !GameSettings.TutorialDone || ProSortieActive) && CurrentQuest.Id == "start-1");
+            // 접수대에서 「해 봤어요. 짧게요.」를 골랐거나 꿈에서 이미 배웠으면 신호 · 체인 · 적의 예고만
+            tutorialShort = TownProgress.Has(profile, "pro:short") || TownProgress.Has(profile, "pro:dream");
         }
+
+        private bool tutorialShort;
 
         /// <summary>턴이 시작될 때 그 턴의 안내를 큐에 넣고 첫 말풍선을 띄운다.</summary>
         private void TutorialOnTurn(int turn)
@@ -44,22 +52,32 @@ namespace ChainKnights.Client.Battle
             if (!tutorialActive)
                 return;
             tutorialQueue.Clear();
+            if (DreamActive)
+            {
+                DreamTips(turn);
+                if (tutorialQueue.Count > 0)
+                    ShowNextTip();
+                return;
+            }
             switch (turn)
             {
                 // 말풍선 하나에 한 호흡 (Docs/대사_지침.md 4-1). 길면 쪼갠다.
                 case 1:
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
-                    // 11/07 여덟 장으로: 대상 바꾸기(1c)와 보스 부위(3b)는 첫 전투에 없는 것이라 뺐고, 체인 두 장은 하나로
-                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
-                    // 신호 보내기(1e)는 사람 동료가 있을 때만. 혼자서도 AI 동료의 신호는 오므로 읽는 법(1f)은 남긴다
-                    if (coop != null)
-                        tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1e"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
+                    // 11/09: 마르그리트가 따라 나와 뒤에서 말한다 (설계_프롤로그.md 4-8). 「짧게」면 신호부터
+                    if (!tutorialShort)
+                    {
+                        tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
+                        tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
+                        // 대상 바꾸기(1c)와 보스 부위(3b)는 첫 전투에 없는 것이라 뺐다
+                        tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1d"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560, Highlight = "Enemies" });
+                    }
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1e"), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
                     tutorialQueue.Enqueue(new Tip { Text = OpeningChainTip(), AnchorX = 1, AnchorY = 0, X = -560, Y = 400, Highlight = "Controls/Actions/SignalArea" });
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.1g"), AnchorX = 1, AnchorY = 0, X = -520, Y = 330, Highlight = "Controls/Actions/Confirm" });
                     break;
                 case 2:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2a"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
+                    tutorialQueue.Enqueue(new Tip { Text = L.T("tut.2b"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
                     break;
                 case 3:
                     tutorialQueue.Enqueue(new Tip { Text = L.T("tut.3a"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -560 });
@@ -78,8 +96,41 @@ namespace ChainKnights.Client.Battle
             return element.HasValue ? L.F("tut.1fChain", CardText.ElementName(element.Value)) : L.T("tut.1f");
         }
 
+        private float tipShownAt;
+
+        /// <summary>안내 말풍선의 키. 막 뜬 말풍선은 0.2초 쉬어 앞 화면의 키가 그대로 넘기지 않게. 키를 썼으면 true.</summary>
+        private bool TutorialKeys()
+        {
+            var keyboard = Keyboard.current;
+            var pad = Gamepad.current;
+            if (Time.unscaledTime - tipShownAt < 0.2f)
+                return false;
+            if ((keyboard != null && keyboard.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame))
+            {
+                SkipTutorial();
+                return true;
+            }
+            bool next = (keyboard != null && (keyboard.eKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
+                || (pad != null && pad.buttonSouth.wasPressedThisFrame);
+            if (!next)
+                return false;
+            Sound.Play("sfx_button");
+            ShowNextTip();
+            return true;
+        }
+
+        private void SkipTutorial()
+        {
+            tutorialQueue.Clear();
+            tutorialActive = false;
+            if (!DreamActive)
+                MarkTutorialDone();
+            ShowNextTip();
+        }
+
         private void ShowNextTip()
         {
+            tipShownAt = Time.unscaledTime;
             if (tutorialBox != null)
                 Destroy(tutorialBox.gameObject);
             tutorialBox = null;
@@ -90,7 +141,8 @@ namespace ChainKnights.Client.Battle
                 if (session != null && session.Turn >= 3)
                 {
                     tutorialActive = false;
-                    MarkTutorialDone();
+                    if (!DreamActive)
+                        MarkTutorialDone();
                 }
                 return;
             }
@@ -102,16 +154,21 @@ namespace ChainKnights.Client.Battle
             // 리링크풍 안내: 어두운 유리 판 + 위 하늘빛 실선, 왼쪽에 접수원 마름모 얼굴, 아래 「안내 건너뛰기」와 하늘색 「다음」 띠
             tutorialBox = Ui.Rect(overlayLayer, "Tutorial");
             bool wide = L.Language != "ko";
-            float w = wide ? 820 : 760, h = wide ? 236 : 210;
+            float w = wide ? 820 : 800, h = wide ? 236 : 236;
             tutorialBox.At(tip.AnchorX, tip.AnchorY, tip.X, tip.Y, w, h);
             var panel = Kit.Glass(tutorialBox, "Panel", w, h);
             panel.color = Ui.Hex("#0C1424").WithAlpha(0.94f);
             panel.raycastTarget = true;
             panel.rectTransform.Fill();
             Kit.Fade(panel.transform, "Top", Kit.Cyan, (0, 0.9f), (0.7f, 0.2f), (1, 0)).rectTransform.TopLeft(0, 0, w, 2);
-            var face = Kit.DiamondPortrait(panel.transform, Art.Get("Characters/npc_clerk_bust_smile") ?? Art.Get("Characters/npc_clerk_bust"), 62, true);
+            // 말하는 사람: 꿈 속에선 동료 넷, 그 밖엔 마르그리트
+            var faceArt = tip.Speaker.HasValue
+                ? Art.Get($"Characters/arthur_bust_{Ui.JobKey(tip.Speaker.Value)}")
+                : Art.Get("Characters/npc_clerk_bust_smile") ?? Art.Get("Characters/npc_clerk_bust");
+            var face = Kit.DiamondPortrait(panel.transform, faceArt, 62, true);
             face.TopLeft(30, 30, 62, 62);
-            Kit.Label(panel.transform, L.T("tut.clerk"), 17, Kit.Gold).rectTransform.TopLeft(122, 12, w - 140, 26);
+            string speakerName = tip.Speaker.HasValue ? $"{Ui.CharacterName(tip.Speaker.Value)} · {CardText.JobName(tip.Speaker.Value)}" : L.T("tut.clerk");
+            Kit.Label(panel.transform, speakerName, 17, Kit.Gold).rectTransform.TopLeft(122, 12, w - 140, 26);
             var text = Kit.Label(panel.transform, tip.Text, 19, Kit.Text, TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
             text.textWrappingMode = TextWrappingModes.Normal;
             text.lineSpacing = 12;
@@ -137,13 +194,7 @@ namespace ChainKnights.Client.Battle
             var skipPress = skip.gameObject.AddComponent<KitPress>();
             skipPress.Label = skipLabel;
             skipPress.Rest = Kit.Dim;
-            skipPress.Run = () =>
-            {
-                tutorialQueue.Clear();
-                tutorialActive = false;
-                MarkTutorialDone();
-                ShowNextTip();
-            };
+            skipPress.Run = SkipTutorial;
             StartCoroutine(Pop(tutorialBox));
         }
 

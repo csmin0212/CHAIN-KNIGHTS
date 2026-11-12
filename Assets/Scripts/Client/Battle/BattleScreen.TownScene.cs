@@ -112,7 +112,7 @@ namespace ChainKnights.Client.Battle
             }
 
             // 시간대 막(낮·저녁·밤)을 깔고, 창문·가로등 자리에 따뜻한 빛무리
-            townTime = TownProgress.TimeOfDay(profile);
+            townTime = CurrentTimeOfDay();
             var look = TownLook(scene, townTime);
             townGlowAlpha = look.glow;
             var overlay = Ui.Rect(lobbyWorld, "Evening").gameObject.AddComponent<Image>();

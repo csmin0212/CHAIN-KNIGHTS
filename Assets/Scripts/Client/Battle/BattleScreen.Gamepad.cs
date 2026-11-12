@@ -92,17 +92,28 @@ namespace ChainKnights.Client.Battle
             float mid = (handCount - 1) / 2f;
             padMark = Ui.Rect(handArea, "PadMark");
             padMark.anchorMin = padMark.anchorMax = new Vector2(0.5f, 0.5f);
-            padMark.anchoredPosition = new Vector2((padCursor - mid) * 172, -CardFace.BaseHeight / 2 - 30);
+            padMark.anchoredPosition = new Vector2((padCursor - mid) * handSpacing, -CardFace.BaseHeight / 2 - 30);
             padMark.sizeDelta = new Vector2(60, 28);
             var label = Ui.Label(padMark, "▲", Ui.H3, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
             label.AddOutline(0.8f, 1.5f);
             padMark.gameObject.AddComponent<Bob>();
+            // 키보드 · 패드로 고르는 카드도 손패 위에 효과 설명
+            var hand = session.Arthurs[Me].Hand;
+            if (handHint != null && padCursor < hand.Count)
+            {
+                handHint.text = CardHint(hand[padCursor]);
+                handHintGroup.alpha = 1;
+            }
         }
 
         private void ClearPadMark()
         {
             if (padMark != null)
+            {
                 Destroy(padMark.gameObject);
+                if (handHintGroup != null)
+                    handHintGroup.alpha = 0;
+            }
             padMark = null;
         }
     }

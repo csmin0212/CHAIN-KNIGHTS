@@ -64,6 +64,9 @@ namespace ChainKnights.Core.Battle
         /// <summary>false면 덱 순서 그대로 뽑는다 (테스트용).</summary>
         public bool ShuffleDecks { get; set; } = true;
 
+        /// <summary>아서의 HP가 이 아래로 깎이지 않는다 (꿈 전투는 1: 지는 일이 없다). 보통 0.</summary>
+        public int ArthurHpFloor { get; set; }
+
         /// <summary>
         /// 첫 전투 안내용: 1턴에 체인이 반드시 한 번 보이게, 0번 아서(나)의 손패에 있는 속성 하나를 다른 아서도 손에 쥐게 맞춘다
         /// (없으면 덱에서 끌어온다). 그 속성은 <see cref="BattleSession.OpeningChainElement"/>에 남고, AI는 1턴에 그 속성을 먼저 낸다.

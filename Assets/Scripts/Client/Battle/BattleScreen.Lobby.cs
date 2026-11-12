@@ -99,11 +99,43 @@ namespace ChainKnights.Client.Battle
         private readonly List<ThingView> lobbyThings = new List<ThingView>();
         private readonly List<string> lobbyChat = new List<string>();
         private LobbyPoi lobbyNear;
+        private bool lobbyChatWasEmpty = true;
         private Vector2 lobbyAutoMove; // 확인용 실행이 넣는 입력
         private static readonly Dictionary<string, Sprite[]> lobbySheets = new Dictionary<string, Sprite[]>();
         private static readonly Dictionary<string, float> lobbySheetHeights = new Dictionary<string, float>();
 
-        private float LobbyScale => townMap != null ? townMap.Scale : 1f;
+        private float LobbyScale => (townMap != null ? townMap.Scale : 1f) * lobbyZoom;
+
+        // 월드 확대 · 축소: 마우스 휠, - / = (또는 키패드 - / +). 0.75 ~ 1.5배, 이 PC에 남는다
+        private const float ZoomMin = 0.75f, ZoomMax = 1.5f, ZoomStep = 0.125f;
+        private float lobbyZoom = Mathf.Clamp(PlayerPrefs.GetFloat("town.zoom", 1f), ZoomMin, ZoomMax);
+
+        private void UpdateZoom(Keyboard keyboard)
+        {
+            float step = 0;
+            var mouse = Mouse.current;
+            if (mouse != null)
+            {
+                float wheel = mouse.scroll.ReadValue().y;
+                if (wheel > 0.1f) step = ZoomStep;
+                else if (wheel < -0.1f) step = -ZoomStep;
+            }
+            if (keyboard != null)
+            {
+                if (keyboard.equalsKey.wasPressedThisFrame || keyboard.numpadPlusKey.wasPressedThisFrame) step = ZoomStep;
+                if (keyboard.minusKey.wasPressedThisFrame || keyboard.numpadMinusKey.wasPressedThisFrame) step = -ZoomStep;
+            }
+            if (step == 0)
+                return;
+            float next = Mathf.Clamp(lobbyZoom + step, ZoomMin, ZoomMax);
+            if (Mathf.Approximately(next, lobbyZoom))
+                return;
+            lobbyZoom = next;
+            PlayerPrefs.SetFloat("town.zoom", lobbyZoom);
+            if (lobbyWorld != null)
+                lobbyWorld.localScale = Vector3.one * LobbyScale;
+            UpdateCamera(0, true);
+        }
         /// <summary>서버에 보내는 맵 번호 (TownData.Maps 순서).</summary>
         private int TownMapIndex
         {
@@ -131,6 +163,9 @@ namespace ChainKnights.Client.Battle
             lobbyPois.Clear();
             lobbyThings.Clear();
             lobbyNear = null;
+            proseOpen = false;
+            objectiveChip = objectiveArrow = walkHint = null;
+            MigrateTownQuests();
 
             BuildLobbyHud();
             BuildTownWorld(townMapId, lobbyPos, lobbyFacing);
@@ -203,21 +238,66 @@ namespace ChainKnights.Client.Battle
             BuildTownThings();
             foreach (var npc in TownData.Npcs.Where(n => n.Map == townMapId))
                 AddTownNpc(npc);
+            StagePrologueActors();
 
             BuildExitSigns();
+            BuildExitPois();
             lobbyPos = at;
             lobbyFacing = facing;
-            lobbyMe = AddLobbyActor(profile.Name, L.F("lobby.tag", CardText.JobName(myJob), profile.AdventurerLevel) + " · " + L.T("lobby.me"), myJob, lobbyPos, isMe: true);
+            // 등록 전(프롤로그)엔 파티 이름이 없으니 머리 위엔 대표 이름
+            string myName = MyPlazaName();
+            lobbyMe = AddLobbyActor(myName, L.F("lobby.tag", CardText.JobName(myJob), profile.AdventurerLevel) + " · " + L.T("lobby.me"), myJob, lobbyPos, isMe: true);
             lobbyMe.Facing = facing;
             RebuildPlazaActors();
             RefreshLobbyPlayers();
             UpdateCamera(0, true);
             RefreshTownMarkers();
             RefreshTownThings();
+            RefreshObjective();
         }
 
         /// <summary>왼쪽 위 장소 이름 + 시간대 (「길드 앞 광장 · 저녁」).</summary>
-        private string TownTitle() => L.T(townMap.NameKey) + " · " + L.T("town.time." + TownProgress.TimeOfDay(profile).ToString().ToLowerInvariant());
+        private string TownTitle() => L.T(townMap.NameKey) + " · " + L.T("town.time." + CurrentTimeOfDay().ToString().ToLowerInvariant());
+
+        /// <summary>머리 위 이름: 등록 전(프롤로그)엔 대표 이름, 그 뒤엔 파티 이름. 서버에도 이 이름으로 알린다.</summary>
+        private string MyPlazaName() =>
+            TownProgress.Has(profile, "pro:start") && !TownProgress.Has(profile, "pro:registered") ? Ui.CharacterName(myJob) : profile.Name;
+
+        /// <summary>
+        /// 시간대. 광장 서버에 붙어 있으면 서버 시계로 정한다 (모든 PC가 같은 낮·저녁·밤, 5분마다 한 칸).
+        /// 혼자일 때는 지금처럼 이긴 전투 · 여관에서 쉰 수로 돈다.
+        /// </summary>
+        private TimeOfDay CurrentTimeOfDay()
+        {
+            if (PlazaOnline && plazaClockKnown)
+            {
+                double now = plazaClockAtConnect + (Time.realtimeSinceStartupAsDouble - plazaClockLocalAt);
+                return (TimeOfDay)(int)(System.Math.Floor(now / TownPhaseSeconds) % 3);
+            }
+            return TownProgress.TimeOfDay(profile);
+        }
+
+        private const double TownPhaseSeconds = 300;
+
+        /// <summary>출구마다 「E → 가는 곳」. 출구 한가운데(맵 안쪽으로 조금 당긴 자리)에 다가가면 뜬다.</summary>
+        private void BuildExitPois()
+        {
+            foreach (var exit in townMap.Exits)
+            {
+                var to = TownData.Map(exit.ToMap);
+                if (to == null) continue;
+                var target = exit;
+                var center = new Vector2(exit.X + exit.W / 2, exit.Y + exit.H / 2);
+                center.x = Mathf.Clamp(center.x, 60, townMap.Width - 60);
+                center.y = Mathf.Clamp(center.y, 50, townMap.Height - 60);
+                lobbyPois.Add(new LobbyPoi
+                {
+                    Key = "exit:" + exit.ToMap, Trigger = center, Phase = lobbyPois.Count * 0.9f,
+                    Prompt = L.F("town.exitPrompt", L.T(to.NameKey)),
+                    Open = () => { if (!lobbyTraveling) StartCoroutine(Travel(target)); },
+                });
+            }
+        }
 
         /// <summary>출구마다 가는 곳 이름을 작게 (쯔꾸르 표지판처럼). 저녁 막 위에 둔다.</summary>
         private void BuildExitSigns()
@@ -315,8 +395,16 @@ namespace ChainKnights.Client.Battle
             else if (townMapId == "hall")
             {
                 // 실내에는 핀을 띄우지 않는다 (들어온 사람 눈에 접수대·게시판이 보인다). 다가가면 안내만
-                Add("guild", "Lobby/lobby_quest_board", Vector2.zero, new Vector2(1152, 600), ShowDesk);
-                Add("board", "Icons/icon_signal_chain", Vector2.zero, new Vector2(1800, 780), () => ShowPlazaFrom(ShowHome));
+                // 프롤로그: 게시판(과 접수대)은 쪽지 장면으로, 등록 뒤 정찰 중이면 접수대는 마르그리트에게 말 걸기
+                var stage = Stage();
+                var clerk = TownData.Npc("clerk");
+                Action desk = stage == ProStage.Walk ? () => StartDialogue("pro.board", clerk)
+                    : stage == ProStage.Sortie ? () => StartDialogue(TownScript.StartFor(clerk, profile, myJob), clerk)
+                    : (Action)ShowDesk;
+                Add("guild", "Lobby/lobby_quest_board", Vector2.zero, new Vector2(1152, 600), desk);
+                Add("board", "Icons/icon_signal_chain", Vector2.zero, new Vector2(1800, 780), stage == ProStage.Walk ? desk : () => ShowPlazaFrom(ShowHome));
+                if (stage == ProStage.Walk)
+                    lobbyPois[lobbyPois.Count - 1].Prompt = L.T("pro.prompt.board");
                 // 2층 계단은 그림뿐: 올라가 보려는 손님에게 한 줄
                 Add("stairs", null, Vector2.zero, new Vector2(144, 800), () => Toast(L.T("town.toast.stairs")));
             }
@@ -793,9 +881,25 @@ namespace ChainKnights.Client.Battle
             bool typing = lobbyChatInput != null && lobbyChatInput.isFocused;
             var keyboard = Keyboard.current;
             var pad = Gamepad.current;
+            // 빈 채팅 칸에서 걷기 키 · E를 누르면 채팅을 닫고 그대로 걷는다.
+            // Enter를 「확인」으로 누른 손님이 채팅 칸에 갇혀 못 움직이는 일이 있었다 (몽키 테스트에서 찾음)
+            if (typing && keyboard != null && lobbyChatWasEmpty
+                && (keyboard.wKey.wasPressedThisFrame || keyboard.aKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame
+                    || keyboard.eKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame
+                    || keyboard.leftArrowKey.wasPressedThisFrame || keyboard.rightArrowKey.wasPressedThisFrame))
+            {
+                lobbyChatInput.text = "";
+                lobbyChatInput.DeactivateInputField();
+                if (UnityEngine.EventSystems.EventSystem.current != null)
+                    UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+                typing = false;
+            }
+            lobbyChatWasEmpty = lobbyChatInput == null || string.IsNullOrEmpty(lobbyChatInput.text);
             if (UpdateWorldMap(keyboard, pad))
                 return;
-            bool busy = typing || settingsOpen || lobbyMenu != null || townList != null || dialogue != null || lobbyTraveling;
+            if (!(lobbyChatInput != null && lobbyChatInput.isFocused) && dialogue == null && lobbyMenu == null && !settingsOpen)
+                UpdateZoom(keyboard);
+            bool busy = typing || settingsOpen || lobbyMenu != null || townList != null || dialogue != null || lobbyTraveling || proseOpen;
 
             // 걷기
             var move = Vector2.zero;
@@ -844,14 +948,7 @@ namespace ChainKnights.Client.Battle
                 lobbyMe.Anim += (lobbyMe.Pos - before).magnitude / StrideLength;
                 lobbyPos = lobbyMe.Pos;
                 lobbyFacing = lobbyMe.Facing;
-
-                // 출구
-                var exit = townMap.Exits.FirstOrDefault(e => e.Contains(lobbyMe.Pos.x, lobbyMe.Pos.y));
-                if (exit != null)
-                {
-                    StartCoroutine(Travel(exit));
-                    return;
-                }
+                // 출구는 밟아도 넘어가지 않는다 (실수로 들어가는 일이 잦았다): 가까이 가면 E로 (BuildExitPois)
             }
             SendPlazaMove();
             InterpolatePeers(dt);
@@ -963,6 +1060,7 @@ namespace ChainKnights.Client.Battle
             }
             if (lobbyPrompt.gameObject.activeSelf)
                 lobbyPrompt.anchoredPosition = LobbyScreen(lobbyMe.Pos + new Vector2(0, AvatarH)) + new Vector2(0, 70);
+            UpdateObjectiveArrow();
         }
 
         /// <summary>마을 사람 서성임: 제자리 둘레를 몇 걸음 오간다. 플레이어 가까이로는 가지 않고, 대화 중엔 멈춘다.</summary>
@@ -1105,7 +1203,8 @@ namespace ChainKnights.Client.Battle
             for (int i = 0; i < n; i++)
             {
                 bool locked = townListActions[i] == null;
-                townListRows[i].color = locked ? Ui.Panel2.WithAlpha(0.45f) : i == at ? Color.Lerp(Ui.Panel2, Ui.GoldDark, 0.55f) : Ui.Panel2;
+                townListRows[i].color = locked ? Ui.Panel2.WithAlpha(0.45f) : i == at ? Ui.GoldDark : Ui.Panel2;
+                townListRows[i].rectTransform.localScale = Vector3.one * (i == at ? 1.03f : 1f);
             }
             if (!silent)
                 Sound.Play("sfx_card_flip", "sfx_button", 0.25f);
@@ -1200,7 +1299,14 @@ namespace ChainKnights.Client.Battle
             lobbyTraveling = false;
             var keeper = lobbyActors.FirstOrDefault(a => a.Npc == npc);
             if (keeper != null)
-                LobbySay(keeper, changed ? "잘 잤어? …얼굴이 좀 달라 보이네." : "금방 나왔네. 잘 쉬었어?", 4.5f);
+                LobbySay(keeper, changed ? "푹 잘 잤어요? …어라, 자고 일어났더니 앞장서는 얼굴이 좀 달라 보이네요." : "벌써 단잠 다 자고 나왔네요. 피로는 좀 풀렸어요?", 4.5f);
+            // 프롤로그에서 고르지 않았던 사람을 처음 대표로 고르면 그 사람의 아침을 한 번 (옥토패스의 다른 주인공 1장처럼)
+            if (changed && !festival && TownProgress.Has(profile, "pro:start") && !TownProgress.Has(profile, "morning:" + Ui.JobKey(job)))
+            {
+                TownProgress.Set(profile, "morning:" + Ui.JobKey(job));
+                ProfileStore.Save(profile);
+                ShowProse(MorningLines(job), null);
+            }
         }
 
         // ───────────────────────── HUD ─────────────────────────
@@ -1261,7 +1367,7 @@ namespace ChainKnights.Client.Battle
 
             // 오른쪽 아래: 조작
             float x = 0;
-            var keys = new[] { ("WASD", L.T("lobby.key.move")), ("Shift", L.T("lobby.key.run")), ("E", L.T("lobby.key.interact")), ("Enter", L.T("lobby.key.chat")), ("Tab", L.T("lobby.key.players")), ("M", L.T("lobby.key.map")), ("Esc", L.T("lobby.key.menu")) };
+            var keys = new[] { ("WASD", L.T("lobby.key.move")), ("Shift", L.T("lobby.key.run")), ("E", L.T("lobby.key.interact")), ("Enter", L.T("lobby.key.chat")), ("Tab", L.T("lobby.key.players")), ("M", L.T("lobby.key.map")), ("Wheel", L.T("lobby.key.zoom")), ("Esc", L.T("lobby.key.menu")) };
             var hints = Ui.Rect(lobbyHud, "Keys");
             hints.BottomRight(24, 24, 700, 30);
             for (int i = keys.Length - 1; i >= 0; i--)

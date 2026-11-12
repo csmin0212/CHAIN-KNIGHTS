@@ -6,6 +6,7 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Profile;
 using ChainKnights.Core.Text;
 using ChainKnights.Core.Town;
 using UnityEngine;
@@ -41,10 +42,19 @@ namespace ChainKnights.Client.Battle
             public readonly List<(DialogueChoice choice, Action pick)> ChoiceActions = new List<(DialogueChoice, Action)>();
             /// <summary>선택지 줄 그림 (커서 색을 바꾼다)과 커서. -1이면 아직 아무 데도 (Enter 연타로 잘못 고르지 않게).</summary>
             public readonly List<Image> ChoiceRows = new List<Image>();
+            public readonly List<Text> ChoiceTexts = new List<Text>();
+            public readonly List<RectTransform> ChoiceMarks = new List<RectTransform>();
             public int ChoiceCursor = -1;
             public float ChoicesAt;
             public Action AfterClose;
             public Coroutine Typewriter;
+            /// <summary>지금 노드에서 이 대표에게 보이는 줄 (DialogueLine.Only로 거른 것).</summary>
+            public List<DialogueLine> Lines = new List<DialogueLine>();
+            /// <summary>오른쪽 입상에 선 사람 (NPC 키 또는 다른 영웅의 직업 키). 말하는 사람이 바뀌면 바꿔 세운다.</summary>
+            public string RightKey;
+            public TownNpc RightNpc;
+            /// <summary>파티 이름 칸이 떠 있는 동안은 대사를 넘기지 않는다.</summary>
+            public bool WaitingName;
         }
 
         private DialogueView dialogue;
@@ -55,8 +65,11 @@ namespace ChainKnights.Client.Battle
         /// <summary>대화 시작. npc가 없으면(이스터에그) 대표 입상만 왼쪽에 선다.</summary>
         private void StartDialogue(string nodeId, TownNpc npc, Vector2? anchor = null)
         {
-            var node = TownScript.Get(nodeId);
-            if (node == null || dialogue != null || lobbyHud == null)
+            if (dialogue != null || lobbyHud == null)
+                return;
+            nodeId = LandDialogueNode(nodeId);
+            var node = nodeId != null ? TownScript.Get(nodeId) : null;
+            if (node == null)
                 return;
             CloseInteractList();
             var actor = npc != null ? lobbyActors.FirstOrDefault(a => a.Npc == npc) : null;
@@ -85,16 +98,151 @@ namespace ChainKnights.Client.Battle
             view.HeroStand = BuildHeroStand(view.Root, out view.HeroArt, out view.HeroBase);
             view.HeroStand.anchoredPosition = new Vector2(npc != null ? HeroStandX : HeroStandX + 120, StandBottom);
             if (npc != null)
-            {
-                view.NpcStand = BuildNpcStand(view.Root, npc, out view.NpcArt, out view.NpcBase, out view.NpcBaseColor);
-                view.NpcStand.anchoredPosition = new Vector2(NpcStandX, view.NpcStand.anchoredPosition.y != 0 ? view.NpcStand.anchoredPosition.y : StandBottom);
-            }
+                SetRightStand(view, npc.Key, slide: false);
 
             BuildDialogueBox(view);
             SetTownHudQuiet(true);
             StartCoroutine(OpenDialogue(view));
+            view.Lines = VisibleLines(node);
             ApplyDialogueEffect(node.Effect);
             ShowDialogueLine();
+        }
+
+        // ───────────────────────── 줄 고르기 · 다음 노드 (프롤로그가 쓴다) ─────────────────────────
+
+        private List<DialogueLine> VisibleLines(DialogueNode node) => node.Lines.Where(l => l.Only == null || l.Only == myJob).ToList();
+
+        /// <summary>대사 글: "@키"면 문자열 테이블에서, {party}는 파티 이름, {hero}는 대표 이름.</summary>
+        private string DialogueText(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return "";
+            if (text[0] == '@')
+                text = L.T(text.Substring(1));
+            return text.Replace("{party}", profile.Name).Replace("{hero}", Ui.CharacterName(myJob));
+        }
+
+        private string LineText(DialogueLine line) => DialogueText(line.For(myJob));
+
+        /// <summary>선택지에서 쌓이는 마음 (warmth:1, warmth:2 …).</summary>
+        private int Warmth() => profile.TownFlags.Count(f => f.StartsWith("warmth:"));
+
+        /// <summary>"?조건|참|거짓" → 노드 키. 조건은 &로 잇고 앞에 !면 아님: job:warrior · won · warmth>=2 · flag:표식.</summary>
+        private string ResolveDialogueRoute(string spec)
+        {
+            var parts = spec.Substring(1).Split('|');
+            if (parts.Length < 3)
+                return parts.Length > 1 ? parts[1] : null;
+            bool ok = true;
+            foreach (var raw in parts[0].Split('&'))
+            {
+                bool not = raw.StartsWith("!");
+                string atom = not ? raw.Substring(1) : raw;
+                bool value;
+                if (atom.StartsWith("job:")) value = Ui.JobKey(myJob) == atom.Substring(4);
+                else if (atom == "won") value = profile.HasCleared("start-1");
+                else if (atom.StartsWith("warmth>=")) value = Warmth() >= int.Parse(atom.Substring(8));
+                else if (atom.StartsWith("flag:")) value = TownProgress.Has(profile, atom.Substring(5));
+                else value = false;
+                ok &= not ? !value : value;
+            }
+            return ok ? parts[1] : parts[2];
+        }
+
+        /// <summary>갈림길("?…")과 줄이 없는 노드를 따라가 실제로 말할 노드 키를 찾는다 (가는 길의 효과는 적용). "!askname"은 그대로 돌려준다.</summary>
+        private string LandDialogueNode(string id)
+        {
+            for (int guard = 0; guard < 24 && id != null; guard++)
+            {
+                if (id.StartsWith("?"))
+                {
+                    id = ResolveDialogueRoute(id);
+                    continue;
+                }
+                if (id == "!askname")
+                    return id;
+                var node = TownScript.Get(id);
+                if (node == null)
+                    return null;
+                if (VisibleLines(node).Count > 0 || node.Choices.Count > 0)
+                    return id;
+                ApplyDialogueEffect(node.Effect);
+                id = node.Next;
+            }
+            return null;
+        }
+
+        private static bool HeroKey(string key, out Job job)
+        {
+            foreach (var j in PlayerProfile.Jobs)
+                if (Ui.JobKey(j) == key)
+                {
+                    job = j;
+                    return true;
+                }
+            job = Job.None;
+            return false;
+        }
+
+        /// <summary>
+        /// 오른쪽 입상: NPC면 그 사람의 전신(없으면 도트), 다른 영웅이면 그 영웅의 전신을 좌우로 뒤집어 세운다.
+        /// 같은 사람이면 그대로 두고, 바뀌면 옆에서 다시 미끄러져 들어온다. 대표 입상은 오른쪽이 생기면 제자리로.
+        /// </summary>
+        private void SetRightStand(DialogueView view, string key, bool slide = true)
+        {
+            if (view.RightKey == key && view.NpcStand != null)
+                return;
+            if (view.NpcStand != null)
+                Destroy(view.NpcStand.gameObject);
+            view.NpcStand = null;
+            view.NpcArt = null;
+            view.RightKey = key;
+            view.RightNpc = null;
+            if (HeroKey(key, out var job))
+            {
+                var stand = Ui.Figure(view.Root, job, 540, 900, out var art);
+                stand.name = "NpcStand";
+                stand.anchorMin = stand.anchorMax = new Vector2(0.5f, 0);
+                stand.pivot = new Vector2(0.5f, 0);
+                art.rectTransform.localScale = new Vector3(-1, 1, 1);
+                if (art.sprite != null)
+                    art.AddShadow(0.55f, 10);
+                stand.anchoredPosition = new Vector2(NpcStandX, StandBottom);
+                view.NpcStand = stand;
+                view.NpcArt = art;
+                view.NpcBase = art.sprite;
+                view.NpcBaseColor = art.color;
+            }
+            else
+            {
+                var npc = TownData.Npc(key);
+                if (npc == null)
+                    return;
+                view.RightNpc = npc;
+                // 자기 그림이 아직 없는 사람(공용 마을 사람 도트를 빌려 쓰는 할머니 등)은 입상 없이 이름만
+                if (npc.ArtKey != npc.SpriteKey && Art.Get("Characters/npc_" + npc.ArtKey + "_full") == null)
+                    return;
+                view.NpcStand = BuildNpcStand(view.Root, npc, out view.NpcArt, out view.NpcBase, out view.NpcBaseColor);
+                view.NpcStand.anchoredPosition = new Vector2(NpcStandX, view.NpcStand.anchoredPosition.y != 0 ? view.NpcStand.anchoredPosition.y : StandBottom);
+            }
+            view.NpcArt.color = view.NpcBaseColor * QuietTint;
+            if (view.HeroStand != null)
+                view.HeroStand.anchoredPosition = new Vector2(HeroStandX, StandBottom);
+            if (slide)
+                StartCoroutine(SlideStandIn(view.NpcStand));
+        }
+
+        private IEnumerator SlideStandIn(RectTransform stand)
+        {
+            var end = stand.anchoredPosition;
+            var group = stand.gameObject.AddComponent<CanvasGroup>();
+            yield return Tween(0.2f, t =>
+            {
+                if (stand == null) return;
+                float e = 1 - Mathf.Pow(1 - t, 3);
+                stand.anchoredPosition = end + new Vector2(50 * (1 - e), 0);
+                group.alpha = e;
+            });
         }
 
         /// <summary>대표 전신 입상 (Characters/arthur_full_{job}; 표정 _smile/_trouble).</summary>
@@ -289,27 +437,39 @@ namespace ChainKnights.Client.Battle
         private void ShowDialogueLine()
         {
             var view = dialogue;
-            if (view == null || view.Node.Lines.Count == 0)
+            if (view == null || view.Lines.Count == 0)
                 return;
-            var line = view.Node.Lines[Mathf.Clamp(view.Line, 0, view.Node.Lines.Count - 1)];
-            bool hero = line.Speaker == "hero";
-            bool npcSpeaks = !hero && view.Npc != null && line.Speaker == view.Npc.Key;
-            string speaker = hero ? Ui.CharacterName(myJob) : npcSpeaks ? view.Npc.Name : L.T("town.npc." + line.Speaker);
-            string role = hero ? CardText.JobName(myJob) : npcSpeaks ? view.Npc.Role : "";
-            string text = line.For(myJob);
+            var line = view.Lines[Mathf.Clamp(view.Line, 0, view.Lines.Count - 1)];
+            bool narr = line.Speaker == "narr";
+            bool hero = line.Speaker == "hero" || line.Speaker == Ui.JobKey(myJob);
+            bool right = !narr && !hero;
+            if (right)
+                SetRightStand(view, line.Speaker);
+            var rightJob = Job.None;
+            bool rightHero = right && HeroKey(line.Speaker, out rightJob);
+            var rightNpc = right && !rightHero ? view.RightNpc : null;
+            string speaker = narr ? "" : hero ? Ui.CharacterName(myJob) : rightHero ? Ui.CharacterName(rightJob) : rightNpc != null ? rightNpc.Name : L.T("town.npc." + line.Speaker);
+            string role = narr ? "" : hero ? CardText.JobName(myJob) : rightHero ? CardText.JobName(rightJob) : rightNpc != null ? rightNpc.Role : "";
+            string text = LineText(line);
             string expr = string.IsNullOrEmpty(line.Expression) ? "" : "_" + line.Expression;
 
             // 표정 (입상·얼굴 창)
             if (hero && view.HeroBase != null)
                 view.HeroArt.sprite = Art.Get($"Characters/arthur_full_{Ui.JobKey(myJob)}{expr}") ?? view.HeroBase;
-            if (npcSpeaks && view.NpcBase != null && Art.Get("Characters/npc_" + view.Npc.ArtKey + "_full") != null)
-                view.NpcArt.sprite = Art.Get("Characters/npc_" + view.Npc.ArtKey + "_full" + expr) ?? view.NpcBase;
-            SetDialogueFace(view, hero, npcSpeaks ? view.Npc : null, expr);
+            if (rightHero && view.NpcArt != null && view.NpcBase != null)
+                view.NpcArt.sprite = Art.Get($"Characters/arthur_full_{line.Speaker}{expr}") ?? view.NpcBase;
+            if (rightNpc != null && view.NpcBase != null && Art.Get("Characters/npc_" + rightNpc.ArtKey + "_full") != null)
+                view.NpcArt.sprite = Art.Get("Characters/npc_" + rightNpc.ArtKey + "_full" + expr) ?? view.NpcBase;
+            if (narr)
+                view.Face.gameObject.SetActive(false);
+            else if (rightHero)
+                SetDialogueFace(view, false, null, expr, rightJob);
+            else
+                SetDialogueFace(view, hero, rightNpc, expr);
 
-            // 말하는 쪽을 밝게, 앞에
-            bool heroLit = hero || view.Npc == null;
-            view.HeroTarget = heroLit ? Color.white : QuietTint;
-            view.NpcTarget = !hero ? Color.white : QuietTint;
+            // 말하는 쪽을 밝게, 앞에. 내레이션이면 둘 다 물러선다
+            view.HeroTarget = hero || (!narr && view.NpcStand == null) ? Color.white : QuietTint;
+            view.NpcTarget = right ? Color.white : QuietTint;
             if (view.NpcStand != null)
                 view.NpcStand.SetSiblingIndex(hero ? 1 : 2);
             view.HeroStand.SetSiblingIndex(hero ? 2 : 1);
@@ -320,6 +480,7 @@ namespace ChainKnights.Client.Battle
 
             view.Name.text = speaker;
             view.Role.text = string.IsNullOrEmpty(role) ? "" : $"<color=#00000000><b><size={Ui.H2 - 4}>{speaker}</size></b></color>   {role}";
+            view.Body.color = narr ? Ui.Hex("#E6D9BC") : Ui.Text;
             view.Hint.text = L.T("town.dialog.hint");
             view.History.Add((speaker, text));
             if (view.Typewriter != null)
@@ -334,11 +495,13 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>얼굴 창: 대표/NPC 반신 그림 위쪽을 크게. 반신이 없으면 입상 그림을 그대로 쓴다.</summary>
-        private void SetDialogueFace(DialogueView view, bool hero, TownNpc npc, string expr)
+        private void SetDialogueFace(DialogueView view, bool hero, TownNpc npc, string expr, Job other = Job.None)
         {
             Sprite face = null;
             bool bust = true;
-            if (hero || npc == null && view.Npc == null)
+            if (other != Job.None)
+                face = Art.Get($"Characters/arthur_bust_{Ui.JobKey(other)}{expr}") ?? Art.Get($"Characters/arthur_bust_{Ui.JobKey(other)}");
+            else if (hero || npc == null && view.Npc == null)
                 face = Art.Get($"Characters/arthur_bust_{Ui.JobKey(myJob)}{expr}") ?? Art.Get($"Characters/arthur_bust_{Ui.JobKey(myJob)}");
             else if (npc != null)
             {
@@ -392,7 +555,7 @@ namespace ChainKnights.Client.Battle
             view.Body.text = text;
             view.Typing = false;
             view.Typewriter = null;
-            bool last = view.Line >= view.Node.Lines.Count - 1;
+            bool last = view.Line >= view.Lines.Count - 1;
             if (last && view.Node.Choices.Count > 0)
                 ShowDialogueChoices();
             else
@@ -418,6 +581,8 @@ namespace ChainKnights.Client.Battle
             view.Next.gameObject.SetActive(false);
             view.ChoiceActions.Clear();
             view.ChoiceRows.Clear();
+            view.ChoiceTexts.Clear();
+            view.ChoiceMarks.Clear();
             view.ChoiceCursor = -1;
             view.ChoicesAt = Time.unscaledTime;
             var choices = VisibleChoices(view.Node).ToList();
@@ -441,13 +606,21 @@ namespace ChainKnights.Client.Battle
                 key.rectTransform.At(0, 0.5f, 28, 0, 26, 26);
                 key.raycastTarget = false;
                 Ui.Label(key.transform, (i + 1).ToString(), Ui.Small, Color.white, TextAnchor.MiddleCenter, bold: true).rectTransform.Fill();
-                string label = choice.For(myJob);
+                string label = DialogueText(choice.For(myJob));
                 if (locked && why != null)
                     label += $"  <color=#9A9AA6>{why}</color>";
                 var text = Ui.Label(row.transform, label, Ui.Body + 1, locked ? Ui.Dim : Ui.Text, TextAnchor.MiddleLeft, bold: !locked);
                 text.rectTransform.Inset(56, 0, 14, 0);
                 text.raycastTarget = false;
+                // 커서 표시: 줄 왼쪽 바깥의 ▶ (고른 줄에만)
+                var mark = Ui.Label(row.transform, "▶", Ui.H3, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
+                mark.rectTransform.At(0, 0.5f, -22, 0, 26, 30);
+                mark.raycastTarget = false;
+                mark.AddOutline(0.9f, 1.5f);
+                mark.gameObject.SetActive(false);
                 view.ChoiceRows.Add(row);
+                view.ChoiceTexts.Add(text);
+                view.ChoiceMarks.Add(mark.rectTransform);
                 if (locked)
                 {
                     row.raycastTarget = false;
@@ -457,11 +630,20 @@ namespace ChainKnights.Client.Battle
                 {
                     var pick = choice;
                     Action act = () => PickDialogueChoice(pick);
-                    Ui.MakeButton(row, act, hoverScale: 1.02f);
+                    Ui.MakeButton(row, act, hoverScale: 1f);
                     view.ChoiceActions.Add((choice, act));
+                    int index = i;
+                    row.gameObject.AddComponent<HoverNotify>().Enter = () => SetChoiceCursor(index, sound: true);
                 }
             }
             view.Hint.text = L.T("town.dialog.choose");
+            // 뜨자마자 첫 줄에 커서 (Enter 연타로 바로 고르지 않게 0.25초 쉬는 것은 그대로)
+            for (int i = 0; i < view.ChoiceActions.Count; i++)
+                if (view.ChoiceActions[i].pick != null)
+                {
+                    SetChoiceCursor(i, sound: false);
+                    break;
+                }
             StartCoroutine(Pop(view.Choices));
         }
 
@@ -471,7 +653,7 @@ namespace ChainKnights.Client.Battle
             if (view == null || view.Closing)
                 return;
             Sound.Play("sfx_button");
-            view.History.Add((Ui.CharacterName(myJob), "▶ " + choice.For(myJob)));
+            view.History.Add((Ui.CharacterName(myJob), "▶ " + DialogueText(choice.For(myJob))));
             ApplyDialogueEffect(choice.Effect);
             GoToDialogueNode(choice.Next);
         }
@@ -492,14 +674,29 @@ namespace ChainKnights.Client.Battle
             }
             if (view.ChoiceActions[at].pick == null)
                 return;
+            SetChoiceCursor(at, sound: true);
+        }
+
+        /// <summary>고른 줄: 금빛 판 · 밝은 금빛 글씨 · 왼쪽 ▶ · 살짝 크게. 나머지는 어둡게.</summary>
+        private void SetChoiceCursor(int at, bool sound)
+        {
+            var view = dialogue;
+            if (view == null || at < 0 || at >= view.ChoiceRows.Count || view.ChoiceActions[at].pick == null)
+                return;
+            bool moved = view.ChoiceCursor != at;
             view.ChoiceCursor = at;
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < view.ChoiceRows.Count; i++)
             {
                 bool on = i == at, locked = view.ChoiceActions[i].pick == null;
-                view.ChoiceRows[i].color = locked ? Ui.Panel2 : on ? Color.Lerp(Ui.Ink, Ui.GoldDark, 0.45f) : Ui.Ink;
-                view.ChoiceRows[i].rectTransform.localScale = Vector3.one * (on ? 1.02f : 1f);
+                view.ChoiceRows[i].color = locked ? Ui.Panel2 : on ? Ui.GoldDark : Ui.Ink.WithAlpha(0.88f);
+                view.ChoiceRows[i].rectTransform.localScale = Vector3.one * (on ? 1.04f : 1f);
+                if (i < view.ChoiceTexts.Count && !locked)
+                    view.ChoiceTexts[i].color = on ? Ui.GoldHi : Ui.Text.WithAlpha(0.75f);
+                if (i < view.ChoiceMarks.Count)
+                    view.ChoiceMarks[i].gameObject.SetActive(on);
             }
-            Sound.Play("sfx_card_flip", "sfx_button", 0.25f);
+            if (sound && moved)
+                Sound.Play("sfx_card_flip", "sfx_button", 0.25f);
         }
 
         /// <summary>확인용 실행이 쓴다: n번째 보이는 선택지.</summary>
@@ -514,13 +711,22 @@ namespace ChainKnights.Client.Battle
         private void GoToDialogueNode(string nodeId)
         {
             var view = dialogue;
-            var node = TownScript.Get(nodeId);
-            if (view == null || node == null)
+            if (view == null)
+                return;
+            nodeId = LandDialogueNode(nodeId);
+            if (nodeId == "!askname")
+            {
+                AskPartyName();
+                return;
+            }
+            var node = nodeId != null ? TownScript.Get(nodeId) : null;
+            if (node == null)
             {
                 CloseDialogue();
                 return;
             }
             view.Node = node;
+            view.Lines = VisibleLines(node);
             view.Line = 0;
             ApplyDialogueEffect(node.Effect);
             ShowDialogueLine();
@@ -530,7 +736,7 @@ namespace ChainKnights.Client.Battle
         private void AdvanceDialogue()
         {
             var view = dialogue;
-            if (view == null || view.Closing)
+            if (view == null || view.Closing || view.WaitingName)
                 return;
             if (view.LogOpen)
             {
@@ -541,13 +747,13 @@ namespace ChainKnights.Client.Battle
             {
                 if (view.Typewriter != null)
                     StopCoroutine(view.Typewriter);
-                var line = view.Node.Lines[Mathf.Clamp(view.Line, 0, view.Node.Lines.Count - 1)];
-                FinishDialogueLine(view, line.For(myJob));
+                var line = view.Lines[Mathf.Clamp(view.Line, 0, view.Lines.Count - 1)];
+                FinishDialogueLine(view, LineText(line));
                 return;
             }
             if (view.ChoicesShown)
                 return;
-            if (view.Line + 1 < view.Node.Lines.Count)
+            if (view.Line + 1 < view.Lines.Count)
             {
                 view.Line++;
                 ShowDialogueLine();
@@ -659,13 +865,14 @@ namespace ChainKnights.Client.Battle
             SetTownHudQuiet(false);
             if (view.StartNode == "clerk.talk" && lobbyClerk != null)
                 TalkToClerk();
+            RefreshObjective();
             view.AfterClose?.Invoke();
         }
 
         private void UpdateDialogue(Keyboard keyboard, Gamepad pad)
         {
             var view = dialogue;
-            if (view == null)
+            if (view == null || view.WaitingName)
                 return;
             float dt = Time.unscaledDeltaTime;
             // 밝기: 말하는 쪽은 제 색, 듣는 쪽은 어둡게
@@ -704,8 +911,9 @@ namespace ChainKnights.Client.Battle
                 return;
             if (keyboard.escapeKey.wasPressedThisFrame)
             {
+                // 프롤로그 장면은 Esc로 끊지 않는다 (끊으면 이야기가 빠진다). 넘기려면 ▶▶
                 if (view.LogOpen) ToggleDialogueLog();
-                else CloseDialogue();
+                else if (!view.Node.Id.StartsWith("pro.")) CloseDialogue();
                 return;
             }
             if (keyboard.tabKey.wasPressedThisFrame || (pad != null && pad.buttonNorth.wasPressedThisFrame))
@@ -855,6 +1063,31 @@ namespace ChainKnights.Client.Battle
                     case "shake":
                         StartCoroutine(ShakeTown());
                         break;
+                    case "warmth":
+                        TownProgress.Set(profile, "warmth:" + (Warmth() + 1));
+                        changed = true;
+                        break;
+                    case "stamp":
+                        StartCoroutine(SealFx(L.T("pro.seal." + rest)));
+                        break;
+                    case "item":
+                        TownProgress.Set(profile, "item:" + rest);
+                        StartCoroutine(ItemFx(L.T("item." + rest), "UI/item_" + rest));
+                        changed = true;
+                        break;
+                    case "sortie":
+                    {
+                        // 대화가 닫히면 바로 출격 (첫 의뢰는 출격 준비 화면을 건너뛴다)
+                        var sortie = QuestCatalog.Get(rest);
+                        if (sortie != null && dialogue != null)
+                            dialogue.AfterClose = () =>
+                            {
+                                quest = sortie;
+                                setupRegion = null;
+                                StartBattle();
+                            };
+                        break;
+                    }
                 }
             }
             if (changed)

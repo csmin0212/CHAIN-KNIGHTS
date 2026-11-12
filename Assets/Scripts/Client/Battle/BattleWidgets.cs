@@ -419,11 +419,11 @@ namespace ChainKnights.Client.Battle
             piece.nameLabel.rectTransform.At(0.5f, 0, x, top, plateWidth + 60, 30);
             if (element.HasValue)
             {
-                var mark = Ui.Icon(piece.nameLabel.transform, $"Icons/icon_element_{Ui.ElementKey(element.Value)}", 24);
+                var mark = Ui.Icon(piece.nameLabel.transform, $"Icons/icon_element_{Ui.ElementKey(element.Value)}", 36);
                 if (mark != null)
                 {
                     float width = Kit.Width(piece.nameLabel);
-                    mark.rectTransform.At(0.5f, 0.5f, -width / 2 - 16, 0, 24, 24);
+                    mark.rectTransform.At(0.5f, 0.5f, -width / 2 - 24, 0, 36, 36);
                 }
             }
             piece.bar = Ui.Rect(piece.Root, "Bar");
@@ -542,8 +542,58 @@ namespace ChainKnights.Client.Battle
     }
 
     /// <summary>손패 카드에 마우스를 올리면 살짝 들려서 똑바로 선다 (슬레이 더 스파이어 손패처럼).</summary>
-    public sealed class HoverLift : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+    public sealed class HoverLift : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
+        /// <summary>끌어다 놓았을 때 (놓은 화면 좌표). null이면 끌 수 없다.</summary>
+        public Action<Vector2> Dropped;
+        private bool dragging;
+        /// <summary>지금 손패 카드를 끄는 중인지 (끄는 사이에 손패를 다시 그리면 잡은 카드가 사라진다).</summary>
+        public static bool AnyDragging;
+        private Vector2 dragOffset;
+
+        public void OnBeginDrag(PointerEventData eventData)
+        {
+            if (Dropped == null || eventData.button != PointerEventData.InputButton.Left)
+                return;
+            dragging = true;
+            AnyDragging = true;
+            // 끌다 놓은 것이 클릭으로도 잡혀 카드가 두 번 토글되지 않게
+            eventData.eligibleForClick = false;
+            transform.SetAsLastSibling();
+            var parent = (RectTransform)transform.parent;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, eventData.position, eventData.pressEventCamera, out var local);
+            dragOffset = ((RectTransform)transform).anchoredPosition - local;
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            if (!dragging)
+                return;
+            var parent = (RectTransform)transform.parent;
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, eventData.position, eventData.pressEventCamera, out var local))
+                ((RectTransform)transform).anchoredPosition = local + dragOffset;
+        }
+
+        public void OnEndDrag(PointerEventData eventData)
+        {
+            if (!dragging)
+                return;
+            dragging = false;
+            AnyDragging = false;
+            Reorder(transform.parent);
+            Dropped?.Invoke(eventData.position);
+        }
+
+        /// <summary>손패 순서를 다시 맞춘다: 고르지 않은 카드는 원래 순서대로, 고른 카드는 그 위에.</summary>
+        public static void Reorder(Transform hand)
+        {
+            if (hand == null)
+                return;
+            var lifts = hand.GetComponentsInChildren<HoverLift>().Where(l => l.transform.parent == hand)
+                .OrderBy(l => l.onTop ? 1 : 0).ThenBy(l => l.baseSibling).ToList();
+            foreach (var lift in lifts)
+                lift.transform.SetAsLastSibling();
+        }
         /// <summary>오른쪽 버튼으로 눌렀을 때 (카드 상세 보기).</summary>
         public Action RightClicked;
 
@@ -583,19 +633,24 @@ namespace ChainKnights.Client.Battle
             Hovered?.Invoke(true);
         }
 
+        private void OnDestroy()
+        {
+            if (dragging)
+                AnyDragging = false;
+        }
+
         public void OnPointerExit(PointerEventData eventData)
         {
             hover = false;
             Hovered?.Invoke(false);
-            if (onTop)
-                transform.SetAsLastSibling();
-            else
-                transform.SetSiblingIndex(baseSibling);
+            // 다른 것(고른 카드 등)이 맨 위로 옮겨진 뒤라 원래 번호로 돌리면 엉뚱한 자리에 끼어 가려질 수 있었다: 손패 전체를 다시 맞춘다
+            if (!dragging)
+                Reorder(transform.parent);
         }
 
         private void Update()
         {
-            if (rect == null)
+            if (rect == null || dragging)
                 return;
             float k = 1 - Mathf.Exp(-18 * Time.unscaledDeltaTime);
             var position = hover ? basePosition + new Vector2(0, 34) : basePosition;

@@ -2,6 +2,7 @@
 #include "world.h"
 #include "packet.h"
 #include "packets_generated.h"
+#include <chrono>
 #include <memory>
 #include <span>
 #include <iostream>
@@ -9,6 +10,8 @@
 namespace
 {
     constexpr std::size_t MaxNameBytes = 32;
+    // 클라이언트(Core/Net/NetVersion.cs)와 같은 약속 번호. 패킷 모양을 바꾸면 둘 다 올린다.
+    constexpr std::int16_t ProtocolVersion = 3;
     constexpr std::size_t MaxChatBytes = 256;
     constexpr float WorldWidth = 4096.0f; // 가장 큰 맵(들판 2880×1620)까지 넉넉히
     constexpr float WorldHeight = 4096.0f;
@@ -106,6 +109,14 @@ Error Dispatcher::handle_connect(std::shared_ptr<User> user, const Packet::C2S_C
 {
     if (user->is_login())
         return Error::AlreadyLoggedIn;
+    // 빌드가 다른 클라이언트: 광장에 들이지 않고 까닭만 알린다 (연결은 클라이언트가 끊는다. 바로 끊으면 이 알림이 못 갈 수 있다)
+    if (packet.version != ProtocolVersion)
+    {
+        std::cout << "[PLAZA] version mismatch user=" << user->get_user_id() << " client=" << packet.version
+                  << " server=" << ProtocolVersion << std::endl;
+        send_error(user, 2, "version:" + std::to_string(ProtocolVersion));
+        return Error::None;
+    }
     if (packet.username.empty() || packet.username.size() > MaxNameBytes)
     {
         send_error(user, 1, "bad name");
@@ -136,6 +147,9 @@ Error Dispatcher::handle_connect(std::shared_ptr<User> user, const Packet::C2S_C
         info.facing = pos.facing;
         info.map = pos.map;
         info.state = static_cast<std::int8_t>(who->get_state());
+        info.version = ProtocolVersion;
+        // 광장의 시간대를 모두 같게: 서버 시계(유닉스 초)를 알려 주면 클라이언트가 같은 낮·저녁·밤을 계산한다
+        info.clock = static_cast<std::int32_t>(std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count());
         return info;
     };
 
@@ -250,10 +264,17 @@ Error Dispatcher::handle_status(std::shared_ptr<User> user, const Packet::C2S_St
     if (packet.state < 0 || packet.state > 2)
         return Error::None;
     user->set_state(static_cast<User::State>(packet.state));
+    // 대표(직업)와 머리 위 이름이 바뀌었으면 함께 (여관에서 대표를 바꾸거나, 등록에서 파티 이름을 적었을 때)
+    if (packet.job >= 1 && packet.job <= 4)
+        user->set_job(packet.job);
+    if (!packet.username.empty() && packet.username.size() <= MaxNameBytes)
+        user->set_username(packet.username);
 
     Packet::S2C_Status status;
     status.userid = static_cast<std::int32_t>(user->get_user_id());
     status.state = packet.state;
+    status.job = user->get_job();
+    status.username = user->get_username();
     world_->broadcast_except_user(status, user);
     return Error::None;
 }

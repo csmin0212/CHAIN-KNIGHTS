@@ -21,7 +21,7 @@ namespace ChainKnights.Core.Text
 
         public static string T(string key)
         {
-            if (current.TryGetValue(key, out var text) || Korean.Table.TryGetValue(key, out text))
+            if (current.TryGetValue(key, out var text) || Korean.Table.TryGetValue(key, out text) || StoryKorean.Table.TryGetValue(key, out text))
                 return text;
             return key;
         }
@@ -38,7 +38,7 @@ namespace ChainKnights.Core.Text
             }
         }
 
-        public static bool Has(string key) => current.ContainsKey(key) || Korean.Table.ContainsKey(key);
+        public static bool Has(string key) => current.ContainsKey(key) || Korean.Table.ContainsKey(key) || StoryKorean.Table.ContainsKey(key);
     }
 
     /// <summary>한국어 기본 테이블. 영어 등은 Assets/Resources/Text/strings.{lang}.json 에 같은 키로 둔다.</summary>
@@ -65,7 +65,7 @@ namespace ChainKnights.Core.Text
             ["title.continue"] = "이어서 · {0} ({1}) · 깬 의뢰 {2} / {3} · 명성 {4:N0}",
             // 이름 입력
             ["festival.start"] = "체험 시작", ["festival.title"] = "체험판 · 첫 의뢰 한 판 · 10분", ["festival.restart"] = "처음부터", ["festival.onlyFirst"] = "체험은 첫 의뢰부터예요",
-            ["festival.idleWarn"] = "아무 키나 누르면 계속 · {0}초", ["festival.townHint"] = "성문 밖 보른에게 보고 · M 세계 지도", ["festival.pipHint"] = "보른 아저씨가 성문 밖에서 기다려!",
+            ["festival.idleWarn"] = "아무 키나 누르면 계속 · {0}초", ["festival.townHint"] = "성문 밖 보른에게 보고 · M 세계 지도", ["festival.pipHint"] = "어이! 문지기 보른 아저씨가 성문 밖에서 할 말 있다고 기다려!",
             ["name.default"] = "모험가", ["name.clerk"] = "마르그리트 · 길드 접수원", ["name.ask"] = "길드에 처음 오셨네요. 등록증에 적을 이름을 알려 주세요.",
             ["name.card"] = "모험가 등록증", ["name.label"] = "이름", ["name.rule"] = "2~8글자 · 비우면 「모험가」", ["name.tooShort"] = "이름은 2글자 이상이어야 해요.",
             // 설정
@@ -112,9 +112,9 @@ namespace ChainKnights.Core.Text
             ["home.deck"] = "덱 편성", ["home.deckStatus"] = "직업마다 10장 · {0} 조작", ["home.supply"] = "길드 보급", ["home.supplyStatus"] = "카드 뽑기 · 길드 증표 {0}",
             ["home.archive"] = "카드 도감", ["home.archiveStatus"] = "수집 {0} / {1} · 강화", ["home.settings"] = "설정", ["home.settingsStatus"] = "소리 · 화면 · 전투 · 저장",
             ["home.deckProblem"] = "{0} · 덱 편성에서 채우기", ["home.nextQuest"] = "다음 의뢰 · {0}  ·  깬 의뢰 {1} / {2}", ["home.allDone"] = "모든 지역 완료 · 레이드와 재료 던전  ·  깬 의뢰 {0} / {1}",
-            ["home.memoProblem"] = "{0}. 덱 편성에서 채워 주세요.", ["home.memoAllDone"] = "지역 의뢰는 다 끝냈어요. 다음은 레이드와 재료 던전이에요.",
-            ["home.memoFirst"] = "어서 오세요. 첫 의뢰 「{0}」가 게시판에 붙어 있어요. 혼자 출격으로 시작해 보세요.",
-            ["home.memoBoss"] = "「{0}」 의뢰예요. 기사를 처음 쓰러뜨리면 전리품 카드를 받아요.", ["home.memoNext"] = "다음 의뢰는 「{0}」예요. 보수로 강화 재료를 받아요.",
+            ["home.memoProblem"] = "잠깐만요, {0}. 여관의 덱 편성 화면에서 부족한 카드를 먼저 채워 주세요.", ["home.memoAllDone"] = "이 지역의 모든 의뢰를 끝내셨네요! 다음 도전은 강력한 레이드와 재료 던전이에요.",
+            ["home.memoFirst"] = "어서 오세요! 첫 임무인 「{0}」 의뢰가 게시판에 붙어 있어요. 가볍게 혼자 출격으로 시작해 보세요.",
+            ["home.memoBoss"] = "강적이 나타나는 「{0}」 의뢰예요. 적 기사를 처음으로 쓰러뜨리면 특별한 전리품 카드를 얻을 수 있어요.", ["home.memoNext"] = "다음 추천 의뢰는 「{0}」예요. 완수하시면 보수로 카드를 단련할 강화 재료를 받아요.",
             ["home.gold"] = "골드", ["home.tokens"] = "길드 증표", ["home.materials"] = "강화 재료", ["home.card"] = "모험가 등록증",
             ["desk.title"] = "접수대", ["desk.sub"] = "{0} · Lv {1} · 명성 {2:N0}", ["desk.back2"] = "광장으로 돌아가기",
             ["desk.soloNote"] = "다음 · {0}", ["desk.partyNote"] = "광장 · 최대 4명", ["desk.deckProblem"] = "빈 칸이 있어요", ["desk.supplyNote"] = "증표 {0}", ["desk.archiveNote"] = "{0} / {1}",
@@ -131,7 +131,7 @@ namespace ChainKnights.Core.Text
             ["archive.dungeonShort"] = "재료 · 골드는 재료 던전에서",
             ["settings.close"] = "닫기", ["settings.languageChanged"] = "언어를 바꿨습니다",
             ["battle.phase.plan"] = "카드 고르기", ["battle.phase.reveal"] = "공개", ["battle.phase.enemy"] = "적 행동", ["battle.warn.all"] = "전체 공격", ["battle.signalsLeft"] = "남은 {0}",
-            ["battle.key.cards"] = "카드", ["battle.key.target"] = "대상", ["battle.key.journal"] = "일지", ["battle.key.menu"] = "메뉴", ["battle.wheelCaption"] = "화 › 풍 › 빙 › 화  ·  광 › 암 › 광", ["widget.ready"] = "준비 ✓",
+            ["battle.key.cards"] = "카드", ["battle.key.target"] = "대상", ["battle.key.journal"] = "일지", ["battle.key.menu"] = "메뉴", ["battle.key.rules"] = "규칙", ["battle.hint.meta"] = "코스트 {0} · {1} · {2}", ["rules.title"] = "전투 규칙", ["rules.close"] = "H · Esc  닫기", ["rules.turn.head"] = "한 턴", ["rules.turn.body"] = "카드를 고르고 확정\n넷이 함께 공개한 뒤 적 행동\n시간이 다 되면 고른 카드로 확정", ["rules.cost.head"] = "코스트", ["rules.cost.body"] = "첫 턴 3, 턴마다 +1 · 최대 10\n남은 코스트는 다음 턴에 없음", ["rules.element.head"] = "속성", ["rules.element.body"] = "화는 풍에, 풍은 빙에, 빙은 화에 ×2\n거꾸로 치면 ×½ · 광과 암은 서로 ×2", ["rules.chain.head"] = "체인", ["rules.chain.body"] = "다른 동료끼리 같은 속성을 내면 체인\n2체인 ×1.2 · 3체인 ×1.4 · 4체인 ×1.6\n혼자 낸 카드끼리는 체인 없음", ["rules.order.head"] = "처리 순서", ["rules.order.body"] = "지원 · 방어 · 치유 · 방해 · 공격 순\n같은 턴의 버프도 그 턴 공격에 적용", ["rules.signal.head"] = "신호", ["rules.signal.body"] = "공개 전까지 동료 카드는 비공개\n신호는 턴마다 3번", ["rules.intent.head"] = "적 예고", ["rules.intent.body"] = "적 머리 위 표식이 다음 행동\n「→ 이름」은 그 동료를 노림 · 붉은 띠는 전체 공격", ["rules.part.head"] = "부위", ["rules.part.body"] = "큰 적은 부위를 부수면 그 부위의 공격이 끊김", ["rules.crit.head"] = "치명타", ["rules.crit.body"] = "15% 확률로 ×1.5", ["rules.keys.head"] = "조작", ["rules.keys.body"] = "1~5 카드 · ← → 커서 · Space 고르기\n카드를 적에게 끌어 놓기 · Q / E 대상\nTab 일지 · Enter 확정 · H 규칙", ["battle.wheelCaption"] = "화 → 풍 → 빙 → 화  ·  광 · 암 서로", ["battle.weak.none"] = "적을 고르세요", ["battle.weak.target"] = "{0} · {1} 속성", ["battle.weak.strong"] = "약점 {0} ×2", ["battle.weak.resist"] = "{0} ×½", ["battle.weak.cardStrong"] = "약점 ×2", ["battle.weak.cardResist"] = "×½", ["widget.ready"] = "준비 ✓",
             ["deck.keyJob"] = "직업",
             ["transition.kicker"] = "{0} QUEST",
             ["setup.keyPick"] = "고르기", ["setup.keyDeck"] = "덱 고치기", ["setup.keyBack"] = "돌아가기", ["setup.waves"] = "{0}무리", ["setup.deck"] = "덱", ["setup.cost"] = "코스트", ["setup.element"] = "주속성",
@@ -173,7 +173,7 @@ namespace ChainKnights.Core.Text
             ["battle.journal"] = "일지", ["battle.journalFull"] = "모험 일지", ["battle.deckCount"] = "덱 {0} · 버림 {1}", ["battle.keys"] = "1~5 카드 · ◀▶ 커서 · Space 고르기 · Enter 확정 · 패드 A 고르기 · Start 확정",
             ["battle.signals"] = "신호 · 남은 {0}", ["battle.confirm"] = "확정", ["battle.pass"] = "패스", ["battle.wait"] = "대기", ["battle.down"] = "쓰러짐", ["battle.noHand"] = "손패 없음",
             ["signal.attack"] = "공격 갈게", ["signal.defense"] = "방어 부탁", ["signal.heal"] = "회복 부탁", ["signal.buff"] = "버프 걸게", ["signal.part"] = "부위 노리자", ["signal.chain"] = "체인 가자",
-            ["signal.partAt"] = "{0} 노리자", ["signal.chainAt"] = "{0} 체인 가자", ["signal.partWord"] = "부위",
+            ["signal.partAt"] = "{0} 노리자", ["signal.chainAt"] = "{0} 체인 가자", ["signal.reply.yes.warrior"] = "좋아, 간다", ["signal.reply.no.warrior"] = "난 내 쪽부터", ["signal.reply.cant.warrior"] = "그건 손에 없어", ["signal.reply.yes.guardian"] = "좋아, 맞추지", ["signal.reply.no.guardian"] = "이번엔 내 판단대로 하지", ["signal.reply.cant.guardian"] = "맞출 패가 없어", ["signal.reply.yes.mage"] = "뭐, 맞춰 드리죠", ["signal.reply.no.mage"] = "제 방식이 낫습니다", ["signal.reply.cant.mage"] = "지금은 없네요. 흥", ["signal.reply.yes.priest"] = "네, 맞출게요", ["signal.reply.no.priest"] = "죄송해요, 이번엔 다른 걸로요", ["signal.reply.cant.priest"] = "그건 지금 없어요", ["battle.fullChain"] = "{0}체인", ["battle.fullChainSub"] = "넷이 한 속성으로 · 피해 ×{0}", ["signal.partWord"] = "부위",
             ["battle.toast.pick"] = "낼 카드를 고르세요 · 넘기려면 패스", ["battle.toast.cost"] = "코스트 부족 · {0} / {1}", ["battle.toast.dead"] = "이미 쓰러진 적입니다",
             ["battle.toast.partGone"] = "이미 파괴된 부위입니다", ["battle.toast.allyDown"] = "쓰러진 아군은 고를 수 없습니다", ["battle.toast.chainFirst"] = "체인할 속성의 카드를 먼저 고르세요", ["battle.toast.noPart"] = "노릴 부위가 없습니다",
             ["battle.intent.powerUp"] = "▲ {0} +{1}", ["battle.intent.attack"] = "{0} {1:N0} → {2}", ["battle.intent.all"] = "전체", ["battle.intent.me"] = "나", ["battle.stun"] = "행동 정지", ["battle.stunned"] = "행동 정지!", ["battle.canceled"] = "행동 취소!",
@@ -200,19 +200,19 @@ namespace ChainKnights.Core.Text
             ["detail.hint"] = "Esc · 닫기",
             // 결과 캐릭터
             ["result.rewardTitle"] = "의뢰 보상", ["result.noRewardLine"] = "보수 없음", ["result.sayWin"] = "끝났다. 다 같이 돌아왔어.", ["result.sayLose"] = "…한 번 더 준비하자.",
-            ["result.sayWin.warrior"] = "끝. 다 멀쩡하지? 가자.", ["result.sayLose.warrior"] = "…다음엔 바로 끝낸다.",
-            ["result.sayWin.guardian"] = "다들 무사해서 됐습니다.", ["result.sayLose.guardian"] = "제가 더 막아야 했습니다. 다시 가죠.",
-            ["result.sayWin.mage"] = "역시 제 짐작대로. 뭐, 나니까.", ["result.sayLose.mage"] = "…제 탓은 아니에요. 다음엔 제가 끝내죠.",
-            ["result.sayWin.priest"] = "다친 데 없죠? 다행이에요.", ["result.sayLose.priest"] = "…괜찮으세요? 한 번 더 준비해요.",
+            ["result.sayWin.warrior"] = "좋아, 상황 끝. 다들 팔다리 멀쩡하지? 어서 돌아가자.", ["result.sayLose.warrior"] = "…젠장, 방심했어. 다음에 다시 붙으면 그땐 단숨에 끝낸다.",
+            ["result.sayWin.guardian"] = "동행한 모두가 무사히 생환했으니, 그것으로 충분합니다.", ["result.sayLose.guardian"] = "앞장선 제가 한 발 더 막아냈어야 했습니다. 전열을 가다듬고 다시 가죠.",
+            ["result.sayWin.mage"] = "역시 제 완벽한 계산대로군요. 뭐, 이 몸이 함께였으니 당연한 결과지만요.", ["result.sayLose.mage"] = "…흥, 이건 절대 제 마법 탓이 아니에요. 다음번엔 제가 직접 끝내주죠.",
+            ["result.sayWin.priest"] = "다들 크게 다친 데는 없으시죠? 무사히 끝나서 정말 다행이에요.", ["result.sayLose.priest"] = "…몸은 괜찮으세요? 너무 상심 말고 마을로 돌아가서 한 번 더 준비해요.",
             // 튜토리얼
-            ["tut.clerk"] = "마르그리트 · 길드 접수원", ["tut.next"] = "다음", ["tut.ok"] = "알겠어요", ["tut.skip"] = "안내 건너뛰기",
-            ["tut.1a"] = "첫 의뢰네요. 아래가 <b>손패</b>예요.\n카드를 누르면 고르고, 다시 누르면 빼요.",
-            ["tut.1b"] = "카드 왼쪽 위 숫자가 <b>코스트</b>예요.\n이번 턴 코스트 안에서 여러 장 낼 수 있어요.",
-            ["tut.1c"] = "적을 누르면 <b>대상</b>이 바뀌어요.\n카드 아래 큰 숫자가 위력이고요.",
-            ["tut.1d"] = "오른쪽 위 <b>상성 고리</b>를 보세요.\n밝게 커진 속성이 두 배로 들어가요.",
-            ["tut.1e"] = "동료 카드는 공개 전까지 안 보여요.\n대신 <b>신호</b>로 뜻을 전해요. 한 턴에 세 번.", ["tut.1f"] = "동료 이름 아래 작은 띠가 신호예요.\n「화 체인 가자」면 화 속성을 맞춰 보세요.", ["tut.1fChain"] = "동료 이름 아래 작은 띠가 신호예요.\n「{0} 체인 가자」래요. 손패의 {0} 카드를 내 보세요.", ["tut.1g"] = "다 골랐으면 빨간 <b>확정</b>.\n모두 확정하면 한 번에 공개돼요.",
-            ["tut.2a"] = "<b>체인</b>이에요. 동료가 같은 턴에 같은 속성을 내면\n피해가 ×1.2, ×1.4로 커져요. 내 카드끼리는 안 돼요.", ["tut.2b"] = "×1.2, ×1.4, ×1.6.\n내 카드끼리는 안 돼요. 동료 신호를 믿어 보세요.",
-            ["tut.3a"] = "적 위의 <b>어두운 띠</b>가 다음 행동이에요.\n「→ 나」면 내가 맞아요.", ["tut.3b"] = "붉은 띠는 전체 공격.\n보스는 <b>부위</b>를 부수면 그 패턴이 끊겨요.", ["tut.3c"] = "이제 혼자서도 괜찮겠죠?\n다녀오세요. 접수대에서 기다릴게요.",
+            ["tut.clerk"] = "마르그리트 · 길드 접수원", ["tut.next"] = "다음  E", ["tut.ok"] = "알겠어요  E", ["tut.skip"] = "안내 건너뛰기  Esc",
+            ["tut.1a"] = "화면 아래에 있는 게 당신의 손패예요.\n카드를 누르면 선택되고, 다시 누르면 취소돼요.",
+            ["tut.1b"] = "왼쪽 위에 적힌 숫자가 행동 코스트예요.\n이번 턴에는 코스트가 3이니 그 안에서 카드를 내야 해요.",
+            ["tut.1c"] = "적을 누르면 그쪽을 노려요.\n카드 아래 큰 숫자가 위력이고요.",
+            ["tut.1d"] = "오른쪽 위에 빛나는 속성 고리가 보이시나요?\n저기서 밝게 커진 속성의 카드를 쓰면 위력이 두 배가 돼요.",
+            ["tut.1e"] = "동료들이 낸 카드는 다 같이 공개하기 전까진 알 수 없어요.\n그래서 미리 신호를 주고받는 게 중요해요.", ["tut.1f"] = "동료 이름 아래 띠가 신호예요.\n「화 체인 가자」면 화를 맞춰 봐요.", ["tut.1fChain"] = "동료 이름 아래에 뜨는 띠가 바로 신호예요.\n「{0} 속성 체인을 잇자」는 뜻이죠. 마침 손패에 {0} 카드가 있네요!", ["tut.1g"] = "낼 카드를 다 골랐다면 빨간색 확정 버튼을 누르세요.\n네 분 모두 확정을 누르면 카드가 동시에 펼쳐져요.",
+            ["tut.2a"] = "방금 보셨죠? 저게 바로 호흡을 맞춘 체인 공격이에요.\n서로 다른 동료가 같은 속성의 카드를 내면 사슬처럼 이어지죠.", ["tut.2b"] = "두 명이면 1.2배, 세 명이면 1.4배, 네 명 모두 맞추면 무려 1.6배나 강해져요.\n단, 혼자서 낸 카드끼리는 이어지지 않으니 주의하세요.",
+            ["tut.3a"] = "적의 머리 위에 뜬 표식은 다음 턴의 행동 예고예요.\n화살표가 「→ 나」로 되어 있다면 당신을 노리고 있다는 뜻이에요.", ["tut.3b"] = "붉은 띠는 전체 공격.\n큰 녀석은 <b>부위</b>를 부수면 그 수가 끊겨요.", ["tut.3c"] = "…후후, 기본적인 건 다 익히셨으니 이제 더 조언할 게 없네요.\n뒤에서 끝까지 지켜보고 있을게요. 힘내세요!",
             // 길드 보급
             ["supply.title"] = "길드 보급", ["supply.subtitle"] = "길드 증표로 보급 · 10장은 ★4 이상 1장 확정",
             ["supply.tokens"] = "길드 증표", ["supply.renown"] = "명성", ["supply.request"] = "보급 신청", ["supply.count"] = "{0}장 보급",
@@ -231,7 +231,7 @@ namespace ChainKnights.Core.Text
             ["plaza.seatEmpty"] = "비어 있음", ["plaza.seatAi"] = "AI 동료가 대신 출격", ["plaza.host"] = "호스트", ["plaza.you"] = "나", ["plaza.readyMark"] = "준비 완료", ["plaza.notReady"] = "준비 중",
             ["plaza.ready"] = "준비 완료", ["plaza.unready"] = "준비 취소", ["plaza.go"] = "출발", ["plaza.leave"] = "나가기", ["plaza.myJob"] = "내 직업 · {0}",
             ["plaza.address"] = "방 주소  {0}  ·  친구에게 알려 주세요", ["plaza.connected"] = "{0} 의 방에 들어왔습니다", ["plaza.waitHost"] = "호스트의 출발을 기다리는 중",
-            ["plaza.needReady"] = "전원 준비 완료가 필요합니다", ["plaza.joinFailed"] = "연결하지 못했습니다 · {0}", ["plaza.hostFailed"] = "방을 열지 못했습니다 · {0}",
+            ["plaza.needReady"] = "전원 준비 완료가 필요합니다", ["safety.recovered"] = "문제가 생겨 처음 화면으로 돌아왔습니다", ["plaza.versionMismatch"] = "서버와 버전이 다릅니다 · 서버 v{0} · 이 PC v{1}", ["plaza.noRoomYet"] = "아직 열린 방이 없어요. 방을 연 사람이 생기면 위에 이름이 떠요", ["plaza.pickRoom"] = "위 「열린 방」에서 들어갈 방을 고르세요", ["plaza.joinFailed"] = "연결하지 못했습니다 · {0}", ["plaza.hostFailed"] = "방을 열지 못했습니다 · {0}",
             ["plaza.rejected"] = "입장할 수 없습니다 · {0}", ["plaza.hostLeft"] = "호스트가 방을 닫았습니다", ["plaza.left"] = "{0} 님이 나갔습니다 · AI 동료가 이어서 싸웁니다", ["plaza.joined"] = "{0} 님이 들어왔습니다",
             ["plaza.deckProblem"] = "{0} · 덱 편성에서 채우기", ["plaza.humans"] = "모험가 {0}명 · AI {1}명",
             ["coop.jobTaken"] = "다른 모험가가 고른 직업입니다", ["plaza.entrySub"] = "최대 4명 · 빈자리는 AI 동료", ["plaza.hostNote"] = "호스트", ["plaza.joinNote"] = "주소 입력", ["plaza.toDesk"] = "접수대로", ["plaza.addressHint"] = "친구에게 알려 주세요", ["plaza.otherNet"] = "다른 네트워크", ["plaza.lanShort"] = "같은 네트워크에서 바로 연결됩니다", ["plaza.jobLater"] = "직업은 방에서 변경", ["plaza.joinHint"] = "호스트의 주소를 입력하세요", ["plaza.recentRoom"] = "{0}의 방", ["plaza.keyPick"] = "고르기", ["plaza.keyRecent"] = "최근 주소", ["plaza.keyDesk"] = "접수대", ["plaza.roomSub"] = "모험가 {0}명 · AI {1}명", ["plaza.roomSubAll"] = "모험가 {0}명 · 모두 준비 완료", ["plaza.quest"] = "의뢰", ["plaza.hostQuest"] = "호스트가 고른 의뢰", ["plaza.tell"] = "친구에게 알려 주세요", ["plaza.roomOf"] = "{0} 님의 방", ["plaza.rooms"] = "열린 방", ["plaza.needPlaza"] = "광장 서버에 연결되어 있지 않습니다", ["plaza.waitBand"] = "{0} 님의 출발을 기다리는 중", ["plaza.notReadyWho"] = "{0} 님이 아직 준비 중", ["plaza.aiWill"] = "AI 동료 · {0}", ["plaza.invite"] = "친구를 기다리는 중", ["plaza.aiSeat"] = "빈자리 · AI 동료", ["plaza.readyHint"] = "Space · 준비 완료", ["plaza.waiting"] = "준비 중…", ["plaza.keyJob"] = "직업", ["plaza.closeRoom"] = "방 닫기", ["plaza.questTitle"] = "파티 의뢰", ["plaza.pickThis"] = "이 의뢰로",
@@ -264,7 +264,7 @@ namespace ChainKnights.Core.Text
             ["lobby.sysWelcome"] = "<color=#E0B64A>· 브렌 마을에 왔습니다</color>", ["lobby.sysOffline"] = "<color=#E0B64A>· 오프라인 · 혼자 둘러보는 중</color>",
             ["lobby.poi.guild"] = "길드 홀", ["lobby.poi.board"] = "게시판", ["lobby.poi.supply"] = "보급소", ["lobby.poi.inn"] = "여관",
             ["lobby.prompt.guild"] = "접수대", ["lobby.prompt.board"] = "파티 모집", ["lobby.prompt.supply"] = "길드 보급", ["lobby.prompt.inn"] = "덱 편성", ["lobby.prompt.clerk"] = "말 걸기", ["lobby.prompt.talk"] = "말 걸기", ["lobby.offlineWhy"] = "오프라인 · 다시 연결하는 중",
-            ["lobby.key.move"] = "이동", ["lobby.key.run"] = "달리기", ["lobby.key.interact"] = "상호작용", ["lobby.key.chat"] = "채팅", ["lobby.key.players"] = "접속자", ["lobby.key.menu"] = "메뉴", ["lobby.key.map"] = "지도",
+            ["lobby.key.move"] = "이동", ["lobby.key.zoom"] = "확대", ["town.exitPrompt"] = "→ {0}", ["town.navDistance"] = "{0}m", ["lobby.key.run"] = "달리기", ["lobby.key.interact"] = "상호작용", ["lobby.key.chat"] = "채팅", ["lobby.key.players"] = "접속자", ["lobby.key.menu"] = "메뉴", ["lobby.key.map"] = "지도",
             ["lobby.map.title"] = "세계 지도", ["lobby.map.hint"] = "M · 닫기", ["lobby.menu.map"] = "세계 지도",
             ["lobby.map.log"] = "의뢰 일지", ["lobby.map.log.none"] = "받은 의뢰 없음", ["lobby.map.log.report"] = "보고", ["lobby.map.log.going"] = "진행 중", ["lobby.map.log.offer"] = "새 의뢰", ["lobby.map.eggs"] = "마을 이야기 {0} / {1}", ["lobby.map.chests"] = "상자 {0} / {1}",
             ["lobby.menu.title"] = "메뉴", ["lobby.menu.resume"] = "계속", ["lobby.menu.desk"] = "접수대", ["lobby.menu.settings"] = "설정", ["lobby.menu.toTitle"] = "타이틀로",

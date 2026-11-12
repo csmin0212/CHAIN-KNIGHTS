@@ -340,7 +340,11 @@ namespace ChainKnights.Core.Net
                 }
                 if (planElapsed >= aiSubmitAt[i])
                 {
-                    Session.Submit(i, BattleAI.ChoosePlays(Session, i));
+                    // 사람 동료의 마지막 부탁 신호를 따른다 (호스트가 정하니 모두 같은 결과)
+                    int self = i;
+                    var heed = Session.Signals.LastOrDefault(s => s.ArthurIndex != self && BattleAI.IsRequest(s.Kind)
+                        && s.ArthurIndex < seats.Length && seats[s.ArthurIndex] != null && !seats[s.ArthurIndex].IsAi);
+                    Session.Submit(i, BattleAI.ChoosePlays(Session, i, heed));
                     Send(Broadcast, new NetMessage(Coop.Submitted, Session.Turn.ToString(), i.ToString()));
                 }
             }

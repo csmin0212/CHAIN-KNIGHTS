@@ -195,7 +195,9 @@ namespace ChainKnights.Client.Battle
             // 체험 모드 협동은 처음 하는 둘이라 턴 시간을 넉넉히 (설정이 더 길면 그것)
             var client = CoopClient.Host(Coop.DefaultPort, CurrentQuest.Id, festival ? Math.Max(40, GameSettings.PlanSeconds) : GameSettings.PlanSeconds,
                 job => DeckRules.Validate(profile, profile.DeckFor(job)) == null ? profile.BattleDeck(job) : StarterDecks.For(job),
-                job => CardText.JobName(job), out string error);
+                job => CardText.JobName(job), out string error,
+                // 광장 서버에 붙어 있으면 참가는 서버 중계로 온다: 포트를 열지 않아 방화벽 허용 창이 뜨지 않는다
+                listen: !PlazaOnline);
             if (client == null)
             {
                 Toast(L.F("plaza.hostFailed", error));
@@ -232,6 +234,20 @@ namespace ChainKnights.Client.Battle
         {
             if (coop != null)
                 return;
+            // 광장 서버에 붙어 있으면 방은 서버가 중계한다: 주소를 적을 필요가 없다.
+            // 광장 서버 주소(…:8080)를 적고 누르면 협력 연결이 아니라 서버에 붙어 버리니, 열린 방으로 안내한다
+            if (PlazaOnline && IsPlazaServerAddress(joinAddress))
+            {
+                var rooms = OpenRooms();
+                if (rooms.Count == 1)
+                {
+                    JoinRoomOf(rooms[0].id, rooms[0].name);
+                    return;
+                }
+                plazaStatus = L.T(rooms.Count == 0 ? "plaza.noRoomYet" : "plaza.pickRoom");
+                RefreshPlaza();
+                return;
+            }
             var client = CoopClient.Join(joinAddress, out string error);
             if (client == null)
             {
@@ -245,6 +261,18 @@ namespace ChainKnights.Client.Battle
             coop.Me = MyInfo();
             coop.SendHello();
             ShowPlaza();
+        }
+
+        /// <summary>적은 주소가 광장 서버(지금 붙은 주소이거나 포트 8080)인지.</summary>
+        private bool IsPlazaServerAddress(string address)
+        {
+            if (string.IsNullOrWhiteSpace(address))
+                return false;
+            string a = address.Trim();
+            string host = a.Contains(":") ? a.Substring(0, a.LastIndexOf(':')) : a;
+            string port = a.Contains(":") ? a.Substring(a.LastIndexOf(':') + 1) : "";
+            string plazaHost = plaza != null && plaza.Address != null && plaza.Address.Contains(":") ? plaza.Address.Substring(0, plaza.Address.LastIndexOf(':')) : plaza?.Address;
+            return port == "8080" || (plazaHost != null && host == plazaHost);
         }
 
         private void ToggleReady()

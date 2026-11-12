@@ -5,6 +5,7 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.Net;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Net;
 using ChainKnights.Core.Net.Packets;
 using ChainKnights.Core.Text;
 using UnityEngine;
@@ -32,11 +33,21 @@ namespace ChainKnights.Client.Battle
         }
 
         private PlazaLink plaza;
+        // 서버 시계 (시간대를 모두 같게): 붙을 때 받은 유닉스 초와 그때의 내 시계
+        private bool plazaClockKnown;
+        private double plazaClockAtConnect, plazaClockLocalAt;
+        // 서버에 마지막으로 알린 상태 · 대표 · 이름 (바뀌면 다시 알린다)
+        private int plazaSentState = -1;
+        private Job plazaSentJob = Job.None;
+        private string plazaSentName;
+        private float plazaTimeCheckAt;
         private bool plazaHelloSent;
         private int plazaMyId = -1;
         private float plazaMoveSentAt;
         private bool plazaWasMoving, plazaWasRunning;
         private float plazaRetryAt;
+        // 서버와 빌드가 달라 거절됐다 (다시 시도하지 않는다). 서버 쪽 번호
+        private int plazaVersionMismatch;
         private bool plazaLostTold; // 끊김 알림을 이미 띄웠는지 (재시도마다 또 띄우지 않게)
         private bool plazaWasOnline; // 이번 실행에서 서버에 붙은 적이 있는지. 없으면 끊김을 알리지 않는다 (서버 없이 혼자 노는 게 기본)
         private string plazaLastError;
@@ -163,11 +174,37 @@ namespace ChainKnights.Client.Battle
             if (!plazaHelloSent)
             {
                 plazaHelloSent = true;
-                plaza.Send(new C2S_Connect { username = profile.Name, job = (sbyte)myJob, level = (short)profile.AdventurerLevel, map = (sbyte)TownMapIndex }.Serialize());
+                plazaSentJob = myJob;
+                plazaSentName = MyPlazaName();
+                plaza.Send(new C2S_Connect { username = plazaSentName, job = (sbyte)myJob, level = (short)profile.AdventurerLevel, map = (sbyte)TownMapIndex, version = (short)NetVersion.Protocol }.Serialize());
             }
             int guard = 0;
             while (plaza != null && guard++ < 128 && plaza.TryReceive(out uint id, out byte[] payload))
                 HandlePlazaPacket(id, payload);
+        }
+
+        /// <summary>
+        /// 서버와 빌드가 다르다: 연결을 끊고 다시 붙지 않는다. 광장 대화창과 알림에 서버 · 이 PC 번호를 남긴다.
+        /// (축제 당일 옛 빌드 노트북이 섞였을 때 조용히 안 보이는 대신 바로 알 수 있게)
+        /// </summary>
+        private void PlazaVersionMismatch(int server)
+        {
+            plazaVersionMismatch = server <= 0 ? -1 : server;
+            Debug.LogWarning($"[plaza] version mismatch: server {server} client {NetVersion.Protocol}");
+            try { plaza?.Close(); } catch (System.Exception) { }
+            plaza = null;
+            plazaMyId = -1;
+            foreach (var peer in plazaPeers.Values.ToList())
+                RemovePlazaPeer(peer.Id);
+            plazaPeers.Clear();
+            plazaRetryAt = 0;
+            string text = L.F("plaza.versionMismatch", server <= 0 ? "?" : server.ToString(), NetVersion.Protocol);
+            if (lobbyActive)
+            {
+                AddLobbyChat(text);
+                RefreshLobbyPlayers();
+            }
+            Toast(text);
         }
 
         private void HandlePlazaPacket(uint id, byte[] payload)
@@ -177,9 +214,20 @@ namespace ChainKnights.Client.Battle
                 case PacketId.Connect:
                 {
                     var p = S2C_Connect.Deserialize(payload);
+                    if (!p.is_other_user && p.version != NetVersion.Protocol)
+                    {
+                        PlazaVersionMismatch(p.version);
+                        break;
+                    }
                     if (!p.is_other_user)
                     {
                         plazaMyId = p.userid;
+                        if (p.clock > 0)
+                        {
+                            plazaClockKnown = true;
+                            plazaClockAtConnect = p.clock;
+                            plazaClockLocalAt = Time.realtimeSinceStartupAsDouble;
+                        }
                         plazaLastError = null;
                         plazaWasOnline = true;
                         RefreshLobbyStatus();
@@ -189,8 +237,11 @@ namespace ChainKnights.Client.Battle
                             plazaLostTold = false;
                             // 내 자리를 서버에 알린다 (돌아온 위치·맵)
                             SendPlazaPosition();
-                            SendPlazaStatus(0);
                         }
+                        // 지금 상태를 알린다: 파티 모집 화면에서 방을 연 채로 붙었으면 「방 있음」 (안 그러면 남의 「열린 방」에 안 뜬다)
+                        SendPlazaStatus(coop != null && coop.IsHost ? 1 : session != null ? 2 : 0);
+                        if (plazaOpen && coop == null)
+                            RefreshPlaza();
                         break;
                     }
                     if (!plazaPeers.TryGetValue(p.userid, out var peer))
@@ -224,11 +275,14 @@ namespace ChainKnights.Client.Battle
                 {
                     var p = S2C_Disconnect.Deserialize(payload);
                     coop?.RelayPeerLeft(p.userid);
-                    if (plazaPeers.TryGetValue(p.userid, out var peer) && lobbyActive)
+                    bool hadRoom = plazaPeers.TryGetValue(p.userid, out var peer) && peer.State == 1;
+                    if (peer != null && lobbyActive)
                         AddLobbyChat(L.F("lobby.sysLeave", ChatSafe(peer.Name)));
                     RemovePlazaPeer(p.userid);
                     if (lobbyActive)
                         RefreshLobbyPlayers();
+                    if (hadRoom && plazaOpen && coop == null)
+                        RefreshPlaza();
                     break;
                 }
                 case PacketId.SetPosition:
@@ -303,15 +357,41 @@ namespace ChainKnights.Client.Battle
                     var p = S2C_Status.Deserialize(payload);
                     if (plazaPeers.TryGetValue(p.userid, out var peer))
                     {
+                        bool roomChanged = (peer.State == 1) != (p.state == 1);
                         peer.State = p.state;
+                        // 대표나 이름이 바뀌었으면 그 사람의 도트와 이름표를 다시 세운다
+                        var job = p.job >= 1 ? (Job)p.job : peer.Job;
+                        string name = string.IsNullOrEmpty(p.username) ? peer.Name : p.username;
+                        if (job != peer.Job || name != peer.Name)
+                        {
+                            peer.Job = job;
+                            peer.Name = name;
+                            if (peer.Actor != null)
+                            {
+                                peer.Pos = peer.Actor.Pos;
+                                DestroyLobbyActor(peer.Actor);
+                                peer.Actor = null;
+                            }
+                            if (lobbyActive)
+                                SyncPeerActor(peer);
+                        }
                         if (lobbyActive)
                             RefreshLobbyPlayers();
+                        // 파티 모집 화면을 보고 있으면 「열린 방」을 바로 다시 그린다 (상대가 나중에 방을 열어도 뜨게)
+                        if (roomChanged && plazaOpen && coop == null)
+                            RefreshPlaza();
                     }
                     break;
                 }
                 case PacketId.Error:
                 {
                     var p = S2C_Error.Deserialize(payload);
+                    if (p.code == 2 && p.message.StartsWith("version:"))
+                    {
+                        int.TryParse(p.message.Substring(8), out int server);
+                        PlazaVersionMismatch(server);
+                        break;
+                    }
                     Toast($"{L.T("lobby.serverError")} · {p.message}");
                     break;
                 }
@@ -392,8 +472,34 @@ namespace ChainKnights.Client.Battle
 
         private void SendPlazaStatus(int state)
         {
-            if (PlazaOnline)
-                plaza.Send(new C2S_Status { state = (sbyte)state }.Serialize());
+            if (!PlazaOnline)
+                return;
+            plazaSentState = state;
+            plazaSentJob = myJob;
+            plazaSentName = MyPlazaName();
+            plaza.Send(new C2S_Status { state = (sbyte)state, job = (sbyte)myJob, username = plazaSentName }.Serialize());
+        }
+
+        /// <summary>
+        /// 매 프레임 (가볍게): 대표나 이름이 바뀌었으면 서버에 다시 알린다 (여관에서 대표 바꾸기, 파티 자리 직업, 등록 이름 등 어디서 바뀌든).
+        /// 그리고 서버 시계로 정한 시간대가 바뀌었으면 지금 맵을 다시 그린다 (대화 · 이동 중이 아닐 때).
+        /// </summary>
+        private void SyncPlazaIdentity()
+        {
+            if (!PlazaOnline)
+                return;
+            if (myJob != plazaSentJob || MyPlazaName() != plazaSentName)
+                SendPlazaStatus(plazaSentState < 0 ? 0 : plazaSentState);
+            if (lobbyActive && Time.unscaledTime > plazaTimeCheckAt)
+            {
+                plazaTimeCheckAt = Time.unscaledTime + 2f;
+                if (townMap?.Scene != null && CurrentTimeOfDay() != townTime && dialogue == null && !lobbyTraveling && !proseOpen && lobbyMenu == null && townList == null)
+                {
+                    BuildTownWorld(townMapId, lobbyPos, lobbyFacing);
+                    if (lobbyTitle != null)
+                        lobbyTitle.text = TownTitle();
+                }
+            }
         }
 
         /// <summary>걷는 동안 초당 10번, 멈출 때 한 번.</summary>

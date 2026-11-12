@@ -108,6 +108,75 @@ namespace ChainKnights.Core.Tests
             }
         }
 
+        private static BattleSession FourParty(int seed, int hpFloor = 0)
+        {
+            var jobs = new[] { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
+            return new BattleSession(new BattleSetup
+            {
+                Arthurs = jobs.Select(job => new ArthurSetup { Name = job.ToString(), Job = job, MaxHp = 6000, PhysicalDefense = 100, MagicDefense = 100, Deck = StarterDecks.For(job) }).ToList(),
+                Enemies = new[] { Encounters.Glacies(RaidDifficulty.Hard) },
+                Random = new SeededBattleRandom(seed),
+                ArthurHpFloor = hpFloor,
+            });
+        }
+
+        [Test]
+        public void Heed_ChainSignal_AllyThatCanHeedLeadsWithThatElement()
+        {
+            int checkedCases = 0;
+            for (int seed = 1; seed <= 30; seed++)
+            {
+                var battle = FourParty(seed);
+                battle.StartTurn();
+                foreach (var element in battle.Arthurs[0].Hand.Select(c => c.Card.Element).Distinct())
+                {
+                    var signal = new BattleSignal(0, SignalKind.Chain, element);
+                    for (int ally = 1; ally < 4; ally++)
+                    {
+                        if (!BattleAI.CanHeed(battle, ally, signal))
+                            continue;
+                        checkedCases++;
+                        var plays = BattleAI.ChoosePlays(battle, ally, signal);
+                        Assert.IsTrue(plays.Any(p => battle.Arthurs[ally].FindInHand(p.InstanceId).Card.Element == element), $"seed {seed} ally {ally} {element}");
+                        Assert.IsTrue(battle.Submit(ally, plays).Success);
+                    }
+                }
+            }
+            Assert.Greater(checkedCases, 0);
+        }
+
+        [Test]
+        public void Heed_FocusPart_TargetsThatPart_AndOwnSignalIsIgnored()
+        {
+            var battle = FourParty(3);
+            battle.StartTurn();
+            var focus = new BattleSignal(0, SignalKind.FocusPart, partIndex: 1);
+            for (int ally = 1; ally < 4; ally++)
+                foreach (var play in BattleAI.ChoosePlays(battle, ally, focus).Where(p => p.Target.Side == BattleSide.Enemy && p.Target.Index >= 0))
+                    Assert.AreEqual(1, play.Target.Part);
+            // 제 신호는 부탁으로 듣지 않는다 (없을 때와 같다)
+            var own = new BattleSignal(1, SignalKind.FocusPart, partIndex: 1);
+            CollectionAssert.AreEqual(
+                BattleAI.ChoosePlays(battle, 1).Select(p => p.InstanceId).ToList(),
+                BattleAI.ChoosePlays(battle, 1, own).Select(p => p.InstanceId).ToList());
+        }
+
+        [Test]
+        public void HpFloor_KeepsArthursStanding_AndArrangeChainGivesEveryoneTheElement()
+        {
+            var battle = FourParty(5, hpFloor: 1);
+            for (int turn = 0; turn < 6 && battle.Outcome == BattleOutcome.Ongoing; turn++)
+            {
+                battle.StartTurn();
+                Assert.IsTrue(battle.ArrangeChain(Element.Wind) || battle.Arthurs.Any(a => !a.Hand.Any()), "turn " + battle.Turn);
+                foreach (var arthur in battle.Arthurs)
+                    Assert.IsTrue(arthur.Hand.Any(c => c.Card.Element == Element.Wind && c.Card.Cost <= battle.Cost), $"turn {battle.Turn} {arthur.Name}");
+                Assert.AreEqual(BattleRules.HandSize, battle.Arthurs[0].Hand.Count);
+                battle.ResolveTurn();
+                Assert.IsTrue(battle.Arthurs.All(a => a.Hp >= 1), "everyone stands, turn " + battle.Turn);
+            }
+        }
+
         private static int InHand(BattleSession battle, int arthurIndex, int cardId)
         {
             return battle.Arthurs[arthurIndex].Hand.First(c => c.Card.Id == cardId).InstanceId;

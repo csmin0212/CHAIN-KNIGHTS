@@ -60,13 +60,9 @@ namespace ChainKnights.Client.Battle
             lobbyFacing = 0;
             lobbyChat.Clear();
             lastInputAt = Time.unscaledTime;
-            ClearScreens();
-            ApplyBackground("Backgrounds/bg_title");
-            NameEntry.Build(overlayLayer, profile.Name, name =>
-            {
-                profile.Name = name;
-                ShowFestivalSetup();
-            });
+            // 이름은 접수대에서 파티 이름으로 묻는다 (-name이 있으면 그 이름이 칸에 미리 들어 있다)
+            PlayTimeGuestStart();
+            BeginPrologue();
         }
 
         /// <summary>출격 준비: 직업만 고른다. 의뢰는 첫 의뢰로 고정, Esc는 타이틀.</summary>
@@ -141,8 +137,11 @@ namespace ChainKnights.Client.Battle
         private bool FestivalCoopLaptop => festival && (HasArg("-coophost") || CoopJoinArg() != null);
 
         /// <summary>「처음부터」: 방·광장 연결을 끊고 타이틀로. 다음 아무 키가 새 사람이다.</summary>
-        private void FestivalRestart()
+        private void FestivalRestart() => FestivalRestart("menu");
+
+        private void FestivalRestart(string reason)
         {
+            PlayTimeGuestEnd(reason);
             LeaveCoop();
             LeavePlaza();
             ShowTitle();
@@ -166,7 +165,7 @@ namespace ChainKnights.Client.Battle
             if (left <= 0)
             {
                 HideIdleWarn();
-                FestivalRestart();
+                FestivalRestart("idle");
                 return;
             }
             if (left <= FestivalWarnSeconds)

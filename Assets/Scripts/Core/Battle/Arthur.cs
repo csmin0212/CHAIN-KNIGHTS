@@ -65,6 +65,25 @@ namespace ChainKnights.Core.Battle
             return true;
         }
 
+        /// <summary>SwapIn과 같되 뽑을 더미에 없으면 버린 더미에서도 찾는다 (이미 낸 카드를 다시 쥐어 준다).</summary>
+        internal bool SwapInAnywhere(Func<CardInstance, bool> match)
+        {
+            if (SwapIn(match))
+                return true;
+            int at = discard.FindIndex(c => match(c));
+            if (at < 0 || hand.Count == 0)
+                return false;
+            int give = hand.FindLastIndex(c => !match(c));
+            if (give < 0)
+                return false;
+            var card = discard[at];
+            discard.RemoveAt(at);
+            drawPile.Add(hand[give]);
+            hand.RemoveAt(give);
+            hand.Add(card);
+            return true;
+        }
+
         internal void Draw(int count, IBattleRandom random)
         {
             for (int i = 0; i < count && hand.Count < BattleRules.HandSize; i++)

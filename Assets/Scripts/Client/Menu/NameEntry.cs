@@ -19,7 +19,7 @@ namespace ChainKnights.Client.Menu
         private const float W = 760, H = 440;
         private static readonly Color Ink = Ui.Hex("#3A2F22"), Faint = Ui.Hex("#8A6A3A");
 
-        public static void Build(Transform layer, string currentName, Action<string> onDone)
+        public static void Build(Transform layer, string currentName, Action<string> onDone, string ask = null, string fieldLabel = null)
         {
             var root = Ui.Rect(layer, "NameEntry").Fill();
             var dim = Ui.Rect(root, "Dim").gameObject.AddComponent<Image>();
@@ -35,7 +35,7 @@ namespace ChainKnights.Client.Menu
             var face = Kit.DiamondPortrait(t, Art.Get("Characters/npc_clerk_bust_smile") ?? Art.Get("Characters/npc_clerk_bust"), 64, true);
             face.TopLeft(34, 26, 64, 64);
             Kit.Label(t, L.T("name.clerk"), 19, Kit.Gold).rectTransform.TopLeft(122, 20, W - 150, 30);
-            var line = Kit.Label(t, L.T("name.ask"), 24, Kit.Text, TextAlignmentOptions.TopLeft);
+            var line = Kit.Label(t, ask ?? L.T("name.ask"), 24, Kit.Text, TextAlignmentOptions.TopLeft);
             line.textWrappingMode = TextWrappingModes.Normal;
             line.rectTransform.TopLeft(122, 52, W - 150, 64);
 
@@ -58,7 +58,7 @@ namespace ChainKnights.Client.Menu
             Kit.Label(p, L.T("name.card"), 18, Faint, face: Kit.Face.Bold, look: Kit.Look.Plain).rectTransform.TopLeft(22, 12, 300, 26);
             Kit.Label(p, "ADVENTURER REGISTRATION", 13, Faint.WithAlpha(0.8f), TextAlignmentOptions.MidlineRight, Kit.Face.Title, Kit.Look.Plain, spacing: 20)
                 .rectTransform.TopRight(22, 12, 360, 26);
-            Kit.Label(p, L.T("name.label"), 18, Faint, look: Kit.Look.Plain).rectTransform.TopLeft(22, 58, 80, 52);
+            Kit.Label(p, fieldLabel ?? L.T("name.label"), 18, Faint, look: Kit.Look.Plain).rectTransform.TopLeft(22, 58, 80, 52);
 
             // 입력 칸: 밝은 종이 위 밑줄
             var field = Ui.Rect(p, "Field").gameObject.AddComponent<Image>();

@@ -6,6 +6,7 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Town;
 using ChainKnights.Core.Net;
 using ChainKnights.Core.Text;
 using ChainKnights.Core.Profile;
@@ -63,6 +64,13 @@ namespace ChainKnights.Client.Battle
         private readonly List<(int part, GhostBar bar, TextMeshProUGUI label)> bossParts = new List<(int, GhostBar, TextMeshProUGUI)>();
         private Image myHpFill;
         private RectTransform elementWheel;
+        // 고른 적의 속성 · 약점 두 줄 (상성 고리 왼쪽)
+        private TMP_Text weakTitle, weakLine;
+        // 손패를 그릴 때의 대상 속성 (바뀌면 손패의 ×2 · ×½ 표시를 다시 그린다)
+        private Element? handTargetElement;
+        private bool handTargetDrawn;
+        // 손패 카드 사이 간격 (카드가 많으면 좁아진다). 패드 커서 표시도 같은 간격을 쓴다
+        private float handSpacing = 172f;
         private readonly Dictionary<Element, RectTransform> wheelGlyphs = new Dictionary<Element, RectTransform>();
         private RectTransform journalFull, journalCompact;
         private TextMeshProUGUI journalLast;
@@ -107,6 +115,7 @@ namespace ChainKnights.Client.Battle
         private void Start()
         {
             Application.targetFrameRate = 60;
+            InstallSafetyNet();
             var cam = Camera.main;
             if (cam != null)
             {
@@ -135,11 +144,12 @@ namespace ChainKnights.Client.Battle
             transition = ScreenTransition.Create(canvasRect);
 
             // 확인용 실행(-autoshot)은 내 저장을 건드리지 않고 새 데이터로 돈다.
-            ProfileStore.ReadOnly = Environment.GetCommandLineArgs().Contains("-autoshot");
+            ProfileStore.ReadOnly = Environment.GetCommandLineArgs().Contains("-autoshot") || Environment.GetCommandLineArgs().Contains("-soak");
             profile = ProfileStore.Load();
             var cmd = Environment.GetCommandLineArgs();
             // 체험 모드(-festival): 내 저장은 건드리지 않고, 손님마다 새 사람으로 시작한다 (BattleScreen.Festival.cs)
             festival = cmd.Contains("-festival");
+            GameSettings.Kiosk = festival;
             if (festival)
             {
                 ProfileStore.ReadOnly = true;
@@ -167,6 +177,7 @@ namespace ChainKnights.Client.Battle
             else
                 ShowTitle();
             StartAutoShotIfRequested();
+            StartSoakIfRequested();
         }
 
         // 화면 전환: 다음 ClearScreens가 쓸 연출. 보통은 Fade, 출격은 Slash + 의뢰 카드 (LaunchBattle이 정한다).
@@ -232,6 +243,10 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             atTitle = true;
+            // 꿈 · 안내 도중에 타이틀로 오면 (5분 무입력 · 처음부터) 그 상태를 걷는다 (몽키 테스트에서 찾음)
+            dreamActive = false;
+            tutorialActive = false;
+            tutorialHold = false;
             ApplyBackground("Backgrounds/bg_title");
             Sound.Music("bgm_lobby");
             if (festival)
@@ -246,14 +261,10 @@ namespace ChainKnights.Client.Battle
             TitleScreen.Build(overlayLayer, this, summary, () =>
             {
                 // 첫 실행: 이름을 한 번 묻는다 (확인용 실행은 건너뛴다)
-                bool fresh = profile.Name == NameEntry.DefaultName && profile.ClearedQuests.Count == 0 && profile.Renown == 0;
+                // 첫 실행: 네 사람의 아침부터 (이름은 접수대에서 파티 이름으로 묻는다). 확인용 실행은 건너뛴다
+                bool fresh = profile.Name == NameEntry.DefaultName && profile.ClearedQuests.Count == 0 && profile.Renown == 0 && !TownProgress.Has(profile, "pro:start");
                 if (fresh && !ProfileStore.ReadOnly)
-                    NameEntry.Build(overlayLayer, profile.Name, name =>
-                    {
-                        profile.Name = name;
-                        ProfileStore.Save(profile);
-                        ShowHome();
-                    });
+                    BeginPrologue();
                 else
                     ShowHome();
             }, BeginFestival); // 오른쪽 아래 「체험 시작」: 이 실행이 끝날 때까지 체험 모드 (내 저장은 그대로)
@@ -364,7 +375,7 @@ namespace ChainKnights.Client.Battle
             pause = OpenMenu(L.T("pause.title"), Close,
                 (L.T("pause.resume"), Close, false, true),
                 (L.T("pause.settings"), () => { Close(); OpenSettings(OpenPause); }, false, false),
-                (L.T(coop != null ? "pause.leaveParty" : "pause.giveUp"), () => { Close(); if (coop != null) { LeaveCoop(); ShowHome(); } else if (festival) ShowFestivalSetup(); else ShowSetup(); }, true, false),
+                (L.T(coop != null ? "pause.leaveParty" : "pause.giveUp"), () => { Close(); if (coop != null) { LeaveCoop(); ShowHome(); } else if (DreamActive) EndDream(); else if (ProSortieActive && CurrentQuest.Id == "start-1") ReturnToGuild(); else if (festival) ShowFestivalSetup(); else ShowSetup(); }, true, false),
                 (L.T(festival ? "festival.restart" : "lobby.menu.toTitle"), () => { Close(); FestivalRestart(); }, true, false));
         }
 
@@ -613,7 +624,7 @@ namespace ChainKnights.Client.Battle
                 NextWaves = waves.Skip(1).ToList(),
                 Random = new SeededBattleRandom(Environment.TickCount),
                 // 첫 전투 안내: 1턴에 동료 신호와 같은 속성이 내 손에도 있어 체인이 반드시 한 번 보인다
-                OpeningChain = (festival || !GameSettings.TutorialDone) && q.Id == "start-1",
+                OpeningChain = (festival || !GameSettings.TutorialDone || ProSortieActive) && q.Id == "start-1",
             });
         }
 
@@ -645,6 +656,8 @@ namespace ChainKnights.Client.Battle
             enemyTarget = TargetRef.None;
             allyTarget = Me;
             session = new BattleSession(setup);
+            // 보이는 HP를 새 전투 것으로 (전 전투의 배열이 남아 있으면 적 · 부위 수가 달라 어긋난다)
+            SyncShown();
             SendPlazaStatus(2);
 
             BuildBattleView();
@@ -773,25 +786,47 @@ namespace ChainKnights.Client.Battle
         private void BuildElementWheel()
         {
             wheelGlyphs.Clear();
+            // 고리 뒤 어두운 원판: 밝은 하늘에서도 아이콘이 묻히지 않게
             elementWheel = Ui.Rect(battleLayer, "ElementWheel");
-            elementWheel.TopRight(186, 22, 116, 116);
-            var dash = Ui.Rect(elementWheel, "Ring").gameObject.AddComponent<Image>();
-            dash.sprite = KitArt.Draw("wheelRing", 128, 100, pen =>
+            elementWheel.TopRight(182, 6, 172, 172);
+            var disc = Ui.Rect(elementWheel, "Disc").gameObject.AddComponent<Image>();
+            disc.sprite = KitArt.Draw("timerDisc", 128, 100, pen => pen.Fill(1f, Disc(50, 50, 46)));
+            disc.color = Kit.Night.WithAlpha(0.55f);
+            disc.raycastTarget = false;
+            disc.rectTransform.Fill();
+            // 화 → 풍 → 빙 → 화 (시계 방향, 화살표가 가리키는 쪽에 2배). 붓 좌표는 y가 아래로.
+            var arrows = Ui.Rect(elementWheel, "Arrows").gameObject.AddComponent<Image>();
+            arrows.sprite = KitArt.Draw("wheelArrows", 192, 100, pen =>
             {
-                pen.Width(1.2f);
-                for (int i = 0; i < 24; i++)
+                pen.Width(2.2f);
+                const float r = 35;
+                foreach (float from in new[] { -90f, 30f, 150f })
                 {
-                    float a0 = i / 24f * Mathf.PI * 2, a1 = a0 + Mathf.PI / 24;
-                    pen.Line(50 + 36 * Mathf.Cos(a0), 50 + 36 * Mathf.Sin(a0), 50 + 36 * Mathf.Cos(a1), 50 + 36 * Mathf.Sin(a1));
+                    float a0 = (from + 24) * Mathf.Deg2Rad, a1 = (from + 120 - 26) * Mathf.Deg2Rad;
+                    for (int i = 0; i < 12; i++)
+                    {
+                        float t0 = Mathf.Lerp(a0, a1, i / 12f), t1 = Mathf.Lerp(a0, a1, (i + 1) / 12f);
+                        pen.Line(50 + r * Mathf.Cos(t0), 50 + r * Mathf.Sin(t0), 50 + r * Mathf.Cos(t1), 50 + r * Mathf.Sin(t1));
+                    }
+                    // 끝의 화살촉: 접선 방향으로 뾰족하게
+                    var tip = new Vector2(50 + r * Mathf.Cos(a1 + 0.1f), 50 + r * Mathf.Sin(a1 + 0.1f));
+                    var dir = new Vector2(-Mathf.Sin(a1), Mathf.Cos(a1));
+                    var side = new Vector2(Mathf.Cos(a1), Mathf.Sin(a1));
+                    var back = tip - dir * 7;
+                    pen.Fill(1f, tip.x, tip.y, back.x + side.x * 4.5f, back.y + side.y * 4.5f, back.x - side.x * 4.5f, back.y - side.y * 4.5f);
                 }
+                // 광 ⇄ 암: 가운데 짧은 양쪽 화살표
+                pen.Line(44, 66, 56, 66);
+                pen.Fill(1f, 41, 66, 46, 63, 46, 69);
+                pen.Fill(1f, 59, 66, 54, 63, 54, 69);
             });
-            dash.color = Kit.Edge.WithAlpha(0.5f);
-            dash.raycastTarget = false;
-            dash.rectTransform.Fill();
+            arrows.color = Kit.Gold.WithAlpha(0.85f);
+            arrows.raycastTarget = false;
+            arrows.rectTransform.Fill();
             var spots = new (Element element, Vector2 at, float size)[]
             {
-                (Element.Fire, new Vector2(0, 41), 32), (Element.Wind, new Vector2(36, -21), 32), (Element.Ice, new Vector2(-36, -21), 32),
-                (Element.Light, new Vector2(-12, 2), 24), (Element.Dark, new Vector2(12, 2), 24),
+                (Element.Fire, new Vector2(0, 60), 46), (Element.Wind, new Vector2(52, -30), 46), (Element.Ice, new Vector2(-52, -30), 46),
+                (Element.Light, new Vector2(-19, 6), 32), (Element.Dark, new Vector2(19, 6), 32),
             };
             foreach (var (element, at, size) in spots)
             {
@@ -810,9 +845,16 @@ namespace ChainKnights.Client.Battle
                 holder.gameObject.AddComponent<CanvasGroup>();
                 wheelGlyphs[element] = holder;
             }
-            Kit.Label(battleLayer, L.T("battle.wheelCaption"), 13, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Shadow)
-                .rectTransform.TopRight(186, 142, 300, 20);
+            // 왼쪽: 고른 적의 속성과 약점 (큰 글씨 두 줄), 그 아래 상성 한 줄
+            weakTitle = Kit.Label(battleLayer, "", 19, Kit.Text, TextAlignmentOptions.MidlineRight, look: Kit.Look.Shadow);
+            weakTitle.rectTransform.TopRight(366, 44, 270, 28);
+            weakLine = Kit.Label(battleLayer, "", 24, Kit.Gold, TextAlignmentOptions.MidlineRight, Kit.Face.Bold, Kit.Look.Shadow);
+            weakLine.rectTransform.TopRight(366, 74, 270, 34);
+            Kit.Label(battleLayer, L.T("battle.wheelCaption"), 15, Kit.Dim, TextAlignmentOptions.MidlineRight, look: Kit.Look.Shadow)
+                .rectTransform.TopRight(366, 116, 270, 22);
         }
+
+        private static string Tint(string text, Element element) => $"<color=#{ColorUtility.ToHtmlStringRGB(Color.Lerp(Ui.ElementColor(element), Color.white, 0.35f))}>{text}</color>";
 
         /// <summary>어떤 속성에 강한지 (화 → 풍 → 빙 → 화, 광 ⇄ 암).</summary>
         private static Element StrongAgainst(Element target)
@@ -844,6 +886,34 @@ namespace ChainKnights.Client.Battle
                 var glow = pair.Value.Find("Ring").GetComponent<Image>();
                 glow.color = isStrong ? Kit.Gold.WithAlpha(0.85f) : isTarget ? Color.white.WithAlpha(0.45f) : Color.clear;
             }
+            if (weakTitle != null)
+            {
+                if (enemy == null)
+                {
+                    weakTitle.text = L.T("battle.weak.none");
+                    weakLine.text = "";
+                }
+                else
+                {
+                    var t = enemy.Element;
+                    weakTitle.text = L.F("battle.weak.target", enemy.Name, Tint(CardText.ElementName(t), t));
+                    var all = new[] { Element.Fire, Element.Wind, Element.Ice, Element.Light, Element.Dark };
+                    string strongText = string.Join("·", all.Where(e => ElementChart.Multiplier(e, t) > 1).Select(e => Tint(CardText.ElementName(e), e)));
+                    string weakText = string.Join("·", all.Where(e => ElementChart.Multiplier(e, t) < 1).Select(e => CardText.ElementName(e)));
+                    weakLine.text = L.F("battle.weak.strong", strongText)
+                        + (weakText.Length > 0 ? "   <size=70%><color=#8FA0B4>" + L.F("battle.weak.resist", weakText) + "</color></size>" : "");
+                }
+            }
+            // 대상 속성이 바뀌면 손패의 ×2 · ×½ 표시를 다시 그린다
+            if (handArea != null && !resolving && (!handTargetDrawn || handTargetElement != target) && !HoverLift.AnyDragging)
+                RebuildHand();
+        }
+
+        /// <summary>손패 대상(적) 속성. 아군 대상 카드와는 상관없이 지금 노리는 적.</summary>
+        private Element? HandTargetElement()
+        {
+            var enemy = enemyTarget.Side == BattleSide.Enemy && enemyTarget.Index >= 0 && enemyTarget.Index < session.Enemies.Count ? session.Enemies[enemyTarget.Index] : null;
+            return enemy?.Element;
         }
 
         private void BuildEnemies()
@@ -1086,9 +1156,10 @@ namespace ChainKnights.Client.Battle
 
             // 손패 위 효과 설명: 카드에 마우스를 올리면 전문이 뜬다 (카드에는 숫자만 있으므로).
             var hintPlate = Kit.Fade(battleLayer, "HandHint", Kit.Night, (0, 0), (0.12f, 0.92f), (0.88f, 0.92f), (1, 0));
-            hintPlate.rectTransform.At(0.5f, 0, -150, 566, 900, 44);
-            Kit.Fade(hintPlate.transform, "Top", Kit.Cyan, (0, 0), (0.2f, 0.6f), (0.8f, 0.6f), (1, 0)).rectTransform.TopLeft(0, 0, 900, 1);
+            hintPlate.rectTransform.At(0.5f, 0, -150, 578, 1000, 72);
+            Kit.Fade(hintPlate.transform, "Top", Kit.Cyan, (0, 0), (0.2f, 0.6f), (0.8f, 0.6f), (1, 0)).rectTransform.TopLeft(0, 0, 1000, 1);
             handHint = Kit.Label(hintPlate.transform, "", 18, Kit.Text, TextAlignmentOptions.Center, look: Kit.Look.Plain);
+            handHint.lineSpacing = 8;
             handHint.rectTransform.Fill();
             handHintGroup = hintPlate.gameObject.AddComponent<CanvasGroup>();
             handHintGroup.alpha = 0;
@@ -1181,6 +1252,7 @@ namespace ChainKnights.Client.Battle
                 new Kit.KeyAction { Cap = "Q" },
                 new Kit.KeyAction { Cap = "E", Label = L.T("battle.key.target"), Run = () => CycleTarget(1) },
                 new Kit.KeyAction { Cap = "Tab", Label = L.T("battle.key.journal"), Run = ToggleJournal },
+                new Kit.KeyAction { Cap = "H", Label = L.T("battle.key.rules"), Run = ToggleRules },
                 new Kit.KeyAction { Cap = "Esc", Label = L.T("battle.key.menu"), Run = OpenPause },
                 new Kit.KeyAction { Cap = "Enter", Label = L.T("battle.confirm"), Primary = true, Run = Confirm });
         }
@@ -1205,6 +1277,7 @@ namespace ChainKnights.Client.Battle
         private void BeginTurn()
         {
             session.StartTurn();
+            DreamTurnArrange();
             picked.Clear();
             timeLeft = PlanSeconds;
             planElapsed = 0;
@@ -1224,6 +1297,7 @@ namespace ChainKnights.Client.Battle
                 {
                     if (i == Me)
                         continue;
+                    aiHeed[i] = null;
                     aiSubmitAt[i] = UnityEngine.Random.Range(1.5f, 6f);
                     aiSignalAt[i] = UnityEngine.Random.value < 0.7f ? UnityEngine.Random.Range(0.6f, aiSubmitAt[i] - 0.3f) : -1;
                 }
@@ -1255,16 +1329,28 @@ namespace ChainKnights.Client.Battle
                     Signal(ally, SignalKind.Chain, session.OpeningChainElement.Value);
                 }
             }
+            DreamTurnSignal();
             TutorialOnTurn(session.Turn);
         }
 
         private void Update()
         {
+            // 멈춤 안전망 (예외 연속 · 연출 멈춤 · 요원 키 Ctrl+Shift+R)
+            if (TickSafetyNet())
+                return;
             TickFestivalIdle();
+            PlayTimeTick();
             PulseTelegraphs();
             TickCoop();
             PumpPlaza();
+            SyncPlazaIdentity();
             UpdateLobby();
+            // 안내 말풍선이 떠 있으면 키보드로 넘긴다: E · Enter · Space · 패드 A 다음, Esc 안내 건너뛰기 (일시정지 대신)
+            if (tutorialHold && tutorialBox != null && !settingsOpen && TutorialKeys())
+                return;
+            // 전투 규칙 창 (H): 여닫기, 열려 있는 동안 혼자면 시간도 멈춘다
+            if (session != null && !settingsOpen && !introHold && !tutorialHold && RulesKeys())
+                return;
             if (session != null && !settingsOpen && !introHold && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 OpenPause();
             if (session == null || resolving || introHold || session.Phase != BattlePhase.Planning || settingsOpen)
@@ -1293,7 +1379,7 @@ namespace ChainKnights.Client.Battle
                     }
                     if (planElapsed >= aiSubmitAt[i])
                     {
-                        session.Submit(i, BattleAI.ChoosePlays(session, i));
+                        session.Submit(i, BattleAI.ChoosePlays(session, i, aiHeed[i]));
                         RefreshView();
                     }
                 }
@@ -1304,8 +1390,11 @@ namespace ChainKnights.Client.Battle
             timerLabel.text = clockRunning ? Mathf.CeilToInt(Mathf.Max(timeLeft, 0)).ToString() : "…";
             timerLabel.color = clockRunning && timeLeft < 5 ? Ui.Hex("#FFB4A8") : Color.white;
 
-            HandleKeys();
-            HandleGamepad();
+            if (rulesPanel == null)
+            {
+                HandleKeys();
+                HandleGamepad();
+            }
 
             if (coop == null)
             {
@@ -1363,7 +1452,7 @@ namespace ChainKnights.Client.Battle
                 for (int i = 0; i < session.Arthurs.Count; i++)
                 {
                     if (i != Me && session.Arthurs[i].IsAlive && !session.HasSubmitted(i))
-                        session.Submit(i, BattleAI.ChoosePlays(session, i));
+                        session.Submit(i, BattleAI.ChoosePlays(session, i, aiHeed[i]));
                 }
             }
 
@@ -1411,6 +1500,53 @@ namespace ChainKnights.Client.Battle
             picked.Add(instanceId);
             RebuildHand();
             RefreshView();
+        }
+
+        /// <summary>
+        /// 카드를 끌어다 놓았을 때: 적 위에 놓으면 그 적을 노리고 카드를 고른다. 손패 위쪽(전장)에 놓으면 고른다.
+        /// 고른 카드를 손패 쪽으로 도로 끌어내리면 뺀다. 그 밖엔 제자리로.
+        /// </summary>
+        private void OnCardDropped(int instanceId, Vector2 screen)
+        {
+            if (MyTurnLocked)
+            {
+                RebuildHand();
+                return;
+            }
+            var canvas = handArea.GetComponentInParent<Canvas>();
+            var cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            bool selected = picked.Contains(instanceId);
+            foreach (var pair in pieces)
+            {
+                var shape = pair.Value.Shape;
+                if (shape != null && shape.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(shape, screen, cam))
+                {
+                    OnPieceClicked(pair.Key.enemy, pair.Key.part);
+                    if (!selected)
+                        ToggleCard(instanceId);
+                    else
+                        RebuildHand();
+                    Sound.Play("sfx_card_play", "sfx_button", 0.6f);
+                    return;
+                }
+            }
+            // 손패 영역의 위쪽 가장자리보다 위면 「낸다」, 아래면 「도로 넣는다」
+            var corners = new Vector3[4];
+            handArea.GetWorldCorners(corners);
+            float handTop = RectTransformUtility.WorldToScreenPoint(cam, corners[1]).y;
+            float handMid = RectTransformUtility.WorldToScreenPoint(cam, (corners[0] + corners[1]) * 0.5f).y;
+            if (screen.y > handTop - 40 && !selected)
+            {
+                ToggleCard(instanceId);
+                Sound.Play("sfx_card_play", "sfx_button", 0.6f);
+                return;
+            }
+            if (screen.y < handMid && selected)
+            {
+                ToggleCard(instanceId);
+                return;
+            }
+            RebuildHand();
         }
 
         private int PickedCost => picked.Sum(id => session.Arthurs[Me].FindInHand(id)?.Card.Cost ?? 0);
@@ -1576,7 +1712,7 @@ namespace ChainKnights.Client.Battle
                 Signal(index, SignalKind.NeedHeal);
                 return;
             }
-            var cards = BattleAI.ChoosePlays(session, index).Select(p => arthur.FindInHand(p.InstanceId).Card).ToList();
+            var cards = BattleAI.ChoosePlays(session, index, aiHeed[index]).Select(p => arthur.FindInHand(p.InstanceId).Card).ToList();
             if (cards.Count == 0)
                 return;
 
@@ -1626,6 +1762,7 @@ namespace ChainKnights.Client.Battle
             Sound.Play("sfx_memo", "sfx_button", 0.6f);
             StartCoroutine(Pop(bubble));
             RefreshView();
+            AlliesHear(signal);
         }
 
         private string SignalText(BattleSignal signal)
@@ -1666,6 +1803,10 @@ namespace ChainKnights.Client.Battle
 
         private void RefreshView()
         {
+            // 첫 턴 전(등장 연출 중)엔 보이는 HP가 아직 없다. 그 사이 파티 · 적을 눌러도 그냥 넘긴다 (몽키 테스트에서 찾음)
+            if (session == null || shownArthurHp == null || shownEnemyHp == null || shownPartHp == null
+                || shownArthurHp.Length < party.Count)
+                return;
             bool planning = session.Phase == BattlePhase.Planning && !resolving;
             for (int i = 0; i < party.Count; i++)
                 party[i].Refresh(session.Arthurs[i], shownArthurHp[i], Ready(i), planning, i == allyTarget && allyTarget != Me);
@@ -1853,6 +1994,11 @@ namespace ChainKnights.Client.Battle
             bool locked = MyTurnLocked;
             int budget = session.Cost - PickedCost;
             float mid = (hand.Count - 1) / 2f;
+            // 카드가 많으면 간격을 좁혀 손패가 오른쪽 신호 · 확정 판 밑으로 들어가 가려지지 않게 (부채꼴 폭을 976 안에)
+            float spacing = hand.Count > 1 ? Mathf.Min(172f, (976f - CardWidget.Width) / (hand.Count - 1)) : 172f;
+            handTargetElement = HandTargetElement();
+            handTargetDrawn = true;
+            handSpacing = spacing;
 
             for (int i = 0; i < hand.Count; i++)
             {
@@ -1865,10 +2011,12 @@ namespace ChainKnights.Client.Battle
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
 
                 float offset = i - mid;
-                var position = new Vector2(offset * 172, -Mathf.Abs(offset) * 12 + (selected ? 60 : 0));
+                var position = new Vector2(offset * spacing, -Mathf.Abs(offset) * 12 + (selected ? 60 : 0));
                 var lift = rect.gameObject.AddComponent<HoverLift>();
                 lift.Place(position, selected ? 0 : -offset * 4, i, selected);
-                string description = $"<color=#E6C98A>{card.Card.Name}</color>   " + string.Join("  ·  ", CardText.DescribeSkill(card.Card.SkillFor(me.Job), card.Level, card.Card.MaxLevel));
+                if (!locked)
+                    lift.Dropped = screen => OnCardDropped(id, screen);
+                string description = CardHint(card);
                 lift.RightClicked = () => ShowCardDetail(card);
                 lift.Hovered = on =>
                 {
@@ -1908,17 +2056,40 @@ namespace ChainKnights.Client.Battle
                     var gem = Kit.Diamond(badge, "Gem", Ui.Hex("#7CC4E2"), 28);
                     Kit.Label(badge, (order + 1).ToString(), 22, Ui.Hex("#0F2638"), TextAlignmentOptions.Center, Kit.Face.Title, Kit.Look.Plain).rectTransform.Fill();
                 }
+                // 지금 노리는 적에게 이 카드가 2배(약점)인지 반감인지: 카드 위쪽 한가운데 알약
+                var category = card.Card.Category;
+                if (handTargetElement.HasValue && (category == SkillCategory.Physical || category == SkillCategory.Magic))
+                {
+                    double multiplier = ElementChart.Multiplier(card.Card.Element, handTargetElement.Value);
+                    if (multiplier != 1.0)
+                    {
+                        bool good = multiplier > 1;
+                        var pill = Ui.Rect(rect, "Affinity").gameObject.AddComponent<Image>();
+                        pill.sprite = KitArt.Draw("hexpill", 128, 100, pen => pen.Fill(1f, 8, 0, 92, 0, 100, 50, 92, 100, 8, 100, 0, 50));
+                        pill.color = good ? Kit.Gold : Ui.Hex("#3A4250");
+                        pill.raycastTarget = false;
+                        pill.rectTransform.At(0.5f, 1, 0, -62, good ? 118 : 96, 32);
+                        var text = Kit.Label(pill.transform, good ? L.T("battle.weak.cardStrong") : L.T("battle.weak.cardResist"), good ? 19 : 17,
+                            good ? Ui.Hex("#2A1A06") : Ui.Hex("#C9D2DE"), TextAlignmentOptions.Center, Kit.Face.Bold, Kit.Look.Plain);
+                        text.rectTransform.Fill();
+                        if (good)
+                        {
+                            var shine = Ui.Rect(pill.transform, "Glow").gameObject.AddComponent<Image>();
+                            shine.sprite = KitArt.Glow;
+                            shine.color = Kit.Gold.WithAlpha(0.5f);
+                            shine.raycastTarget = false;
+                            shine.rectTransform.At(0.5f, 0.5f, 0, 0, 200, 90);
+                            shine.transform.SetAsFirstSibling();
+                        }
+                    }
+                }
                 var key = Kit.Label(rect, (i + 1).ToString(), 18, Kit.Dim, TextAlignmentOptions.Bottom, Kit.Face.Title, Kit.Look.Shadow);
                 key.rectTransform.Fill();
                 key.rectTransform.offsetMin = new Vector2(0, -30);
             }
 
-            // 고른 카드는 이웃 카드에 가려지지 않게 맨 위로
-            foreach (var lift in handArea.GetComponentsInChildren<HoverLift>())
-            {
-                if (lift.KeepOnTop)
-                    lift.transform.SetAsLastSibling();
-            }
+            // 고른 카드는 이웃 카드에 가려지지 않게 맨 위로 (나머지는 원래 순서)
+            HoverLift.Reorder(handArea);
 
             if (hand.Count == 0)
                 Ui.Label(handArea, L.T("battle.noHand"), 22, Ui.Dim, TextAnchor.MiddleCenter);
@@ -2056,6 +2227,9 @@ namespace ChainKnights.Client.Battle
                     var members = played.Where(p => p.Element == chain.Element).Select(p => p.ActorIndex).Distinct().ToList();
                     chainBoxes.Add(ChainBox(chain.Element, chain.Chain, members, chainRow++));
                     yield return new WaitForSeconds(0.55f);
+                    // 넷이 한 속성으로 이었다: 넷의 얼굴이 차례로 들어오는 컷인
+                    if (chain.Chain >= BattleRules.MaxArthurs)
+                        yield return FullChainCutIn(chain.Element, members);
                 }
             }
 
@@ -2114,6 +2288,12 @@ namespace ChainKnights.Client.Battle
             yield return new WaitForSeconds(0.3f);
             Time.timeScale = 1f;
 
+            // 꿈: 3턴의 브레스까지 (또는 전투가 끝나면) 하얗게 끊기고 깨어난다
+            if (DreamActive && (session.Phase == BattlePhase.Ended || session.Turn >= DreamTurns))
+            {
+                StartCoroutine(WakeFromDream());
+                yield break;
+            }
             if (session.Phase == BattlePhase.Ended)
             {
                 // 승패 한 박자: 띠가 지나간 뒤 정산서
@@ -2462,6 +2642,18 @@ namespace ChainKnights.Client.Battle
                         ? new Kit.KeyAction { Cap = "Q", Label = L.T("festival.restart"), Key = Key.Q, Run = FestivalRestart }
                         : new Kit.KeyAction { Cap = "Q", Label = L.T("result.home"), Key = Key.Q, Run = () => { LeaveCoop(); ShowDesk(); } },
                 };
+            }
+            else if (ProSortieActive && q.Id == "start-1" && !FestivalCoopLaptop)
+            {
+                // 프롤로그의 첫 정찰: 이기든 지든 길드 홀로 돌아가 마르그리트에게 (귀환 도장)
+                var list = new List<Kit.KeyAction>
+                {
+                    new Kit.KeyAction { Cap = "Enter", Label = L.T("pro.result.guild"), Key = Key.Enter, Primary = true, Run = ReturnToGuild },
+                    new Kit.KeyAction { Cap = "R", Label = L.T("result.again"), Key = Key.R, Run = StartBattle },
+                };
+                if (festival)
+                    list.Add(new Kit.KeyAction { Cap = "Q", Label = L.T("festival.restart"), Key = Key.Q, Run = FestivalRestart });
+                actions = list.ToArray();
             }
             else if (festival)
             {

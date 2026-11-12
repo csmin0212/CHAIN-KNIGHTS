@@ -373,6 +373,9 @@ namespace ChainKnights.Core.Town
                 Actions = { Talk(), new TownAction { Kind = TownActionKind.Trade, Key = "trade", LabelKey = "town.act.trade" }, Observe(), Hero(Job.Guardian, "haggle") } },
             new TownNpc { Key = "olga", NameKey = "town.npc.olga", RoleKey = "town.role.olga", Map = "plaza", X = 3180, Y = 1200, Facing = 1, SpriteKey = "olga", ArtKey = "olga",
                 Actions = { Talk(), Observe(), Hero(Job.Priest, "comfort"), Hero(Job.Mage, "inquire") } },
+            // 프롤로그: 산을 넘어온 피난민. 셀린의 아침은 이 사람 앞에서 시작한다
+            new TownNpc { Key = "granny", NameKey = "town.npc.granny", RoleKey = "town.role.granny", Map = "plaza", X = 960, Y = 640, Facing = 1, SpriteKey = "granny", ArtKey = "granny",
+                Actions = { Talk(), Observe() } },
             new TownNpc { Key = "pip", NameKey = "town.npc.pip", RoleKey = "town.role.pip", Map = "plaza", X = 1680, Y = 660, Facing = 2, SpriteKey = "pip", ArtKey = "pip",
                 Actions = { Talk(), Observe(), Hero(Job.Priest, "comfort") } },
             new TownNpc { Key = "born", NameKey = "town.npc.born", RoleKey = "town.role.born", Map = "field", X = 2100, Y = 1740, Facing = 0, SpriteKey = "born", ArtKey = "born",
@@ -397,7 +400,10 @@ namespace ChainKnights.Core.Town
         /// <summary>v1 의뢰 줄기: 보른(순찰 → 소탕) → 이네스(재료 던전) → 마르그리트(기사 보어스).</summary>
         public static readonly IReadOnlyList<TownQuest> Quests = new[]
         {
-            new TownQuest { Id = "born-1", Npc = "born", QuestId = "start-1", RewardGold = 200, RewardMaterials = 1 },
+            // 프롤로그 (설계_프롤로그.md): 보른의 쪽지 「길목 정찰」을 게시판 앞에서 넷이 잡고, 접수는 마르그리트가 한다.
+            // 귀환 보고 때 born-1도 끝난 것으로 찍는다 (보른의 다음은 본진 소탕). 예전 저장은 born-1이 끝났으면 clerk-0도 끝난 것으로 본다.
+            new TownQuest { Id = "clerk-0", Npc = "clerk", QuestId = "start-1", RewardGold = 200, RewardMaterials = 1 },
+            new TownQuest { Id = "born-1", Npc = "born", QuestId = "start-1", After = "clerk-0", RewardGold = 200, RewardMaterials = 1 },
             new TownQuest { Id = "born-2", Npc = "born", QuestId = "start-2", After = "born-1", RewardGold = 300, RewardTokens = 1 },
             new TownQuest { Id = "ines-1", Npc = "ines", QuestId = "dungeon-exp-1", After = "born-2", RewardMaterials = 3 },
             new TownQuest { Id = "clerk-boss", Npc = "clerk", QuestId = "start-3", After = "ines-1", RewardTokens = 2, RewardGold = 500 },

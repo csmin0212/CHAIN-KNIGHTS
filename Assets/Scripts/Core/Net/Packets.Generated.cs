@@ -44,6 +44,7 @@ namespace ChainKnights.Core.Net.Packets
         public sbyte job = 0;
         public short level = 0;
         public sbyte map = 0;
+        public short version = 0;
 
         public byte[] Serialize()
         {
@@ -53,6 +54,7 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(job);
             bodyWriter.Write(level);
             bodyWriter.Write(map);
+            bodyWriter.Write(version);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -72,6 +74,7 @@ namespace ChainKnights.Core.Net.Packets
             packet.job = reader.ReadSByte();
             packet.level = reader.ReadInt16();
             packet.map = reader.ReadSByte();
+            packet.version = reader.ReadInt16();
             return packet;
         }
 
@@ -98,6 +101,8 @@ namespace ChainKnights.Core.Net.Packets
         public sbyte facing = 0;
         public sbyte state = 0;
         public sbyte map = 0;
+        public int clock = 0;
+        public short version = 0;
 
         public byte[] Serialize()
         {
@@ -113,6 +118,8 @@ namespace ChainKnights.Core.Net.Packets
             bodyWriter.Write(facing);
             bodyWriter.Write(state);
             bodyWriter.Write(map);
+            bodyWriter.Write(clock);
+            bodyWriter.Write(version);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -138,6 +145,8 @@ namespace ChainKnights.Core.Net.Packets
             packet.facing = reader.ReadSByte();
             packet.state = reader.ReadSByte();
             packet.map = reader.ReadSByte();
+            packet.clock = reader.ReadInt32();
+            packet.version = reader.ReadInt16();
             return packet;
         }
 
@@ -523,12 +532,16 @@ namespace ChainKnights.Core.Net.Packets
         public const uint ID = 6;
 
         public sbyte state = 0;
+        public sbyte job = 0;
+        public string username = string.Empty;
 
         public byte[] Serialize()
         {
             using var bodyMs = new MemoryStream();
             using var bodyWriter = new BinaryWriter(bodyMs);
             bodyWriter.Write(state);
+            bodyWriter.Write(job);
+            PacketHelper.WritePacketString(bodyWriter, username);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -545,6 +558,8 @@ namespace ChainKnights.Core.Net.Packets
         {
             var packet = new C2S_Status();
             packet.state = reader.ReadSByte();
+            packet.job = reader.ReadSByte();
+            packet.username = PacketHelper.ReadPacketString(reader);
             return packet;
         }
 
@@ -563,6 +578,8 @@ namespace ChainKnights.Core.Net.Packets
 
         public int userid = 0;
         public sbyte state = 0;
+        public sbyte job = 0;
+        public string username = string.Empty;
 
         public byte[] Serialize()
         {
@@ -570,6 +587,8 @@ namespace ChainKnights.Core.Net.Packets
             using var bodyWriter = new BinaryWriter(bodyMs);
             bodyWriter.Write(userid);
             bodyWriter.Write(state);
+            bodyWriter.Write(job);
+            PacketHelper.WritePacketString(bodyWriter, username);
 
             byte[] bodyBytes = bodyMs.ToArray();
             uint packetSize = (uint)(8 + bodyBytes.Length);
@@ -587,6 +606,8 @@ namespace ChainKnights.Core.Net.Packets
             var packet = new S2C_Status();
             packet.userid = reader.ReadInt32();
             packet.state = reader.ReadSByte();
+            packet.job = reader.ReadSByte();
+            packet.username = PacketHelper.ReadPacketString(reader);
             return packet;
         }
 

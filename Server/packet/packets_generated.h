@@ -85,6 +85,7 @@ struct C2S_Connect
     int8_t job = 0;
     int16_t level = 0;
     int8_t map = 0;
+    int16_t version = 0;
 
     static C2S_Connect deserialize(std::span<const std::byte> payload)
     {
@@ -94,6 +95,7 @@ struct C2S_Connect
         packet.job = reader.read<int8_t>();
         packet.level = reader.read<int16_t>();
         packet.map = reader.read<int8_t>();
+        packet.version = reader.read<int16_t>();
         return packet;
     }
 
@@ -104,6 +106,7 @@ struct C2S_Connect
         body.write<int8_t>(job);
         body.write<int16_t>(level);
         body.write<int8_t>(map);
+        body.write<int16_t>(version);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -131,6 +134,8 @@ struct S2C_Connect
     int8_t facing = 0;
     int8_t state = 0;
     int8_t map = 0;
+    int32_t clock = 0;
+    int16_t version = 0;
 
     static S2C_Connect deserialize(std::span<const std::byte> payload)
     {
@@ -146,6 +151,8 @@ struct S2C_Connect
         packet.facing = reader.read<int8_t>();
         packet.state = reader.read<int8_t>();
         packet.map = reader.read<int8_t>();
+        packet.clock = reader.read<int32_t>();
+        packet.version = reader.read<int16_t>();
         return packet;
     }
 
@@ -162,6 +169,8 @@ struct S2C_Connect
         body.write<int8_t>(facing);
         body.write<int8_t>(state);
         body.write<int8_t>(map);
+        body.write<int32_t>(clock);
+        body.write<int16_t>(version);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -489,12 +498,16 @@ struct C2S_Status
     static constexpr uint32_t ID = 6;
 
     int8_t state = 0;
+    int8_t job = 0;
+    std::string username = "";
 
     static C2S_Status deserialize(std::span<const std::byte> payload)
     {
         Reader reader(payload);
         C2S_Status packet;
         packet.state = reader.read<int8_t>();
+        packet.job = reader.read<int8_t>();
+        packet.username = reader.read_string();
         return packet;
     }
 
@@ -502,6 +515,8 @@ struct C2S_Status
     {
         Writer body;
         body.write<int8_t>(state);
+        body.write<int8_t>(job);
+        body.write_string(username);
 
         PacketHeader header;
         header.packet_id = ID;
@@ -521,6 +536,8 @@ struct S2C_Status
 
     int32_t userid = 0;
     int8_t state = 0;
+    int8_t job = 0;
+    std::string username = "";
 
     static S2C_Status deserialize(std::span<const std::byte> payload)
     {
@@ -528,6 +545,8 @@ struct S2C_Status
         S2C_Status packet;
         packet.userid = reader.read<int32_t>();
         packet.state = reader.read<int8_t>();
+        packet.job = reader.read<int8_t>();
+        packet.username = reader.read_string();
         return packet;
     }
 
@@ -536,6 +555,8 @@ struct S2C_Status
         Writer body;
         body.write<int32_t>(userid);
         body.write<int8_t>(state);
+        body.write<int8_t>(job);
+        body.write_string(username);
 
         PacketHeader header;
         header.packet_id = ID;

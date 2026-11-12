@@ -84,7 +84,8 @@ namespace ChainKnights.Core.Battle
         /// 레이드 보스 빙결룡 글라키에스. 중급은 본체와 얼음 발톱, 상급부터 서리 날개가 붙는다.
         /// 발톱과 날개는 풍 150%, 화 25%, 빙·광·암 50%를 받는다.
         /// </summary>
-        public static EnemySetup Glacies(RaidDifficulty difficulty)
+        /// <param name="dream">새 게임 맨 앞의 꿈: 날개까지 붙은 상급의 몸에 중급의 공격 (3턴 동안 보여 주기만 한다).</param>
+        public static EnemySetup Glacies(RaidDifficulty difficulty, bool dream = false)
         {
             int bodyHp, clawHp, wingHp, frostBolt, breath, claw;
             switch (difficulty)
@@ -98,6 +99,12 @@ namespace ChainKnights.Core.Battle
                 default:
                     bodyHp = 48000; clawHp = 15000; wingHp = 0; frostBolt = 1100; breath = 1700; claw = 1000;
                     break;
+            }
+            if (dream)
+            {
+                frostBolt = 1100;
+                breath = 1700;
+                claw = 1000;
             }
 
             var partMultipliers = new Dictionary<Element, double>

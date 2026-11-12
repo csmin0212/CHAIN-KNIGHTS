@@ -28,6 +28,8 @@ namespace ChainKnights.Client.Menu
         public static string ServerAddress { get => PlayerPrefs.GetString("server.address", "127.0.0.1:8080"); set => PlayerPrefs.SetString("server.address", value); }
         /// <summary>설정에서 서버 주소를 바꿨을 때. 광장이 바로 다시 붙는다.</summary>
         public static Action ServerAddressChanged;
+        /// <summary>체험 모드(-festival): 손님이 게임을 끌 수 없게 「게임 종료」를 숨긴다 (진행 요원은 Alt+F4).</summary>
+        public static bool Kiosk;
 
         public static bool TutorialDone { get => PlayerPrefs.GetInt("tutorial.done", 0) == 1; set => PlayerPrefs.SetInt("tutorial.done", value ? 1 : 0); }
 
@@ -178,9 +180,10 @@ namespace ChainKnights.Client.Menu
             resetRow.TopRight(30, y, 320, 50);
             BuildResetButton();
 
-            // 아래: 게임 종료
+            // 아래: 게임 종료 (체험 모드에는 없다)
             Kit.Hairline(t, 30, H - 74, W - 60, 0.3f);
-            Band(t, L.T("ui.quit"), Kit.Navy, Ui.Hex("#F3A79C"), () => { GameSettings.Save(); Application.Quit(); }).TopRight(30, H - 64, 200, 46);
+            if (!GameSettings.Kiosk)
+                Band(t, L.T("ui.quit"), Kit.Navy, Ui.Hex("#F3A79C"), () => { GameSettings.Save(); Application.Quit(); }).TopRight(30, H - 64, 200, 46);
 
             root.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;
             return root;

@@ -109,7 +109,7 @@ namespace ChainKnights.Core.Battle
                 var deck = BuildDeck(a, ref nextInstanceId);
                 if (setup.ShuffleDecks)
                     Arthur.Shuffle(deck, random);
-                arthurs.Add(new Arthur(i, a.Name, a.Job, a.MaxHp, a.PhysicalDefense, a.MagicDefense, deck));
+                arthurs.Add(new Arthur(i, a.Name, a.Job, a.MaxHp, a.PhysicalDefense, a.MagicDefense, deck) { HpFloor = Math.Max(0, setup.ArthurHpFloor) });
             }
             for (int i = 0; i < setup.Enemies.Count; i++)
                 enemies.Add(new Enemy(i, setup.Enemies[i]));
@@ -361,6 +361,22 @@ namespace ChainKnights.Core.Battle
                     if (ally.SwapIn(c => Playable(c) && c.Card.Element == element))
                         return element;
             return null;
+        }
+
+        /// <summary>
+        /// 살아 있는 아서 모두의 손에 이번 턴 낼 수 있는 그 속성 카드를 한 장씩 쥐어 준다 (없으면 덱 · 버린 더미에서 끌어온다).
+        /// 꿈 3턴의 넷 체인처럼 연출로 맞출 때 쓴다. 모두 쥐었으면 true. 결정론적.
+        /// </summary>
+        public bool ArrangeChain(Element element)
+        {
+            if (Phase != BattlePhase.Planning)
+                return false;
+            bool all = true;
+            bool Playable(CardInstance c) => c.Card.Cost <= Cost && c.Card.Element == element;
+            foreach (var arthur in arthurs.Where(a => a.IsAlive))
+                if (!arthur.Hand.Any(Playable) && !arthur.SwapInAnywhere(Playable))
+                    all = false;
+            return all;
         }
 
         private static Dictionary<Element, int> CountChains(List<PendingPlay> plays, List<BattleEvent> events)

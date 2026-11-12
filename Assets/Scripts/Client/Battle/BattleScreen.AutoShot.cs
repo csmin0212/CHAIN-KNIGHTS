@@ -7,7 +7,9 @@ using ChainKnights.Client.Menu;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
+using ChainKnights.Core.Profile;
 using ChainKnights.Core.Text;
+using ChainKnights.Core.Town;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -34,6 +36,11 @@ namespace ChainKnights.Client.Battle
             int join = Array.IndexOf(args, "-coopjoin");
             if (args.Contains("-demo"))
                 runner.BeginDemo(this, args[index + 1], args.Contains("-demopeer"));
+            else if (args.Contains("-prologue"))
+            {
+                int at = Array.IndexOf(args, "-prologue");
+                runner.BeginPrologue(this, args[index + 1], at + 1 < args.Length && !args[at + 1].StartsWith("-") ? args[at + 1] : "warrior", args.Contains("-festival"));
+            }
             else if (args.Contains("-festival"))
                 runner.BeginFestival(this, args[index + 1]);
             else if (args.Contains("-plazatest"))
@@ -100,6 +107,281 @@ namespace ChainKnights.Client.Battle
                 folder = outputFolder;
                 Directory.CreateDirectory(folder);
                 StartCoroutine(RunFestival());
+            }
+
+            public void BeginPrologue(BattleScreen target, string outputFolder, string job, bool viaFestival)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunPrologue(job, viaFestival));
+            }
+
+            /// <summary>
+            /// 프롤로그 한 바퀴 (-prologue warrior|guardian|mage|priest): 누구의 아침으로 → 아침 글 → 아침 대화 → 걷기(할 일 칩)
+            /// → 길드 홀 → 게시판의 쪽지 → 서로 이름 → 접수대(마음 +1) → 파티 이름 → 도장 → 따라나서기(처음이에요, 마음 +1) → 첫 정찰(안내)
+            /// → 정산 → 길드로: 귀환 도장 · 선물 → 할 일 「성문 밖 보른에게」 → 보른. 대사 줄 수와 장면을 로그에 남긴다.
+            /// </summary>
+            /// <summary>꿈 전투: 안내를 넘기며 손에 든 카드를 코스트만큼 내고 확정, 깨어나는 글을 지나 누구의 아침으로까지.</summary>
+            private IEnumerator StepDream(string tag)
+            {
+                while (screen.session == null || screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(0.8f);
+                Shot(tag + "d1_dream");
+                yield return null;
+                int turn = 0;
+                while (screen.dreamActive && screen.session != null)
+                {
+                    int tips = 0;
+                    while (screen.tutorialHold)
+                    {
+                        if (tips == 2 && turn == 0)
+                        {
+                            Shot(tag + "d2_dream_tip");
+                            yield return null;
+                        }
+                        tips++;
+                        screen.ShowNextTip();
+                        yield return new WaitForSeconds(0.1f);
+                    }
+                    if (screen.session == null || screen.session.Phase != BattlePhase.Planning)
+                    {
+                        yield return null;
+                        continue;
+                    }
+                    turn++;
+                    // 3턴은 이사의 풍 체인 신호를 따른다 (풍 카드 먼저)
+                    foreach (var card in screen.session.Arthurs[screen.Me].Hand.OrderBy(c => turn == 3 && c.Card.Element == Element.Wind ? 0 : 1).ToList())
+                        if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
+                            screen.ToggleCard(card.InstanceId);
+                    yield return new WaitForSeconds(0.3f);
+                    if (turn == 2)
+                    {
+                        // 내 부탁 신호에 동료가 답한다
+                        screen.SendMySignal(SignalKind.FocusPart);
+                        yield return new WaitForSeconds(1.6f);
+                        Shot(tag + "d6_replies");
+                        yield return null;
+                    }
+                    if (turn == 1)
+                    {
+                        Shot(tag + "d3_dream_pick");
+                        yield return null;
+                    }
+                    if (turn == 2)
+                    {
+                        screen.OpenRules();
+                        yield return new WaitForSeconds(0.4f);
+                        Shot(tag + "d5_rules");
+                        yield return null;
+                        screen.CloseRules();
+                    }
+                    screen.Confirm();
+                    while (screen.session != null && !screen.resolving && screen.session.Phase == BattlePhase.Planning)
+                        yield return null;
+                    bool cutShot = false;
+                    while (screen.resolving && screen.dreamActive)
+                    {
+                        if (!cutShot && turn == 3 && GameObject.Find("FullChain") != null)
+                        {
+                            cutShot = true;
+                            yield return new WaitForSeconds(1.25f);
+                            Shot(tag + "d7_fullchain");
+                        }
+                        yield return null;
+                    }
+                    yield return new WaitForSeconds(0.4f);
+                }
+                Debug.Log($"[prologue] 꿈 {turn}턴 · pro:dream {TownProgress.Has(screen.profile, "pro:dream")}");
+                yield return new WaitForSeconds(1.6f);
+                Shot(tag + "d4_wake");
+                yield return null;
+                while (screen.proseOpen)
+                {
+                    screen.proseNudge = true;
+                    yield return new WaitForSeconds(0.3f);
+                }
+            }
+
+            private IEnumerator RunPrologue(string jobKey, bool viaFestival)
+            {
+                var job = jobKey == "guardian" ? Job.Guardian : jobKey == "mage" ? Job.Mage : jobKey == "priest" ? Job.Priest : Job.Warrior;
+                string tag = "p_" + jobKey + "_";
+                if (viaFestival)
+                {
+                    screen.ShowTitle();
+                    yield return new WaitForSeconds(1.2f);
+                    Shot(tag + "00_title");
+                    yield return null;
+                    screen.BeginFestival();
+                    yield return StepDream(tag);
+                }
+                else
+                {
+                    screen.profile = PlayerProfile.CreateNew();
+                    screen.ShowProloguePick();
+                }
+                yield return new WaitForSeconds(0.6f);
+                screen.pickCursor = Array.IndexOf(PlayerProfile.Jobs.ToArray(), job);
+                yield return new WaitForSeconds(0.6f);
+                Shot(tag + "01_pick");
+                yield return null;
+                screen.PickMorning(job);
+                yield return new WaitForSeconds(1.0f);
+                for (int i = 0; i < 6 && screen.proseOpen; i++)
+                {
+                    // 한 줄이 다 찍힐 만큼 기다렸다가 넘긴다 (넷째 줄에서 한 장)
+                    yield return new WaitForSeconds(2.6f);
+                    if (i == 3)
+                    {
+                        Shot(tag + "02_prose");
+                        yield return null;
+                    }
+                    screen.proseNudge = true;
+                }
+                while (screen.proseOpen)
+                {
+                    screen.proseNudge = true;
+                    yield return new WaitForSeconds(0.3f);
+                }
+                yield return new WaitForSeconds(0.9f);
+                yield return StepDialogue(tag, new Dictionary<string, string> { { "pro.m." + jobKey + "#2", "03_morning" } }, new Dictionary<string, int>());
+                yield return new WaitForSeconds(0.8f);
+                Shot(tag + "04_walk");
+                yield return null;
+
+                screen.TravelTo("hall", new Vector2(1600, 700), 3);
+                yield return new WaitForSeconds(0.8f);
+                Shot(tag + "05_hall");
+                yield return null;
+                var clerk = TownData.Npc("clerk");
+                screen.StartDialogue("pro.board", clerk);
+                yield return StepDialogue(tag, new Dictionary<string, string>
+                {
+                    { "pro.board#2", "06_board_narr" }, { "pro.board#5", "07_board_hands" }, { "pro.board#11", "08_board_clerk" },
+                    { "pro.names#4", "09_names" }, { "pro.desk.g#choice", "10_desk" }, { "pro.desk.o#choice", "10_desk" },
+                    { "pro.reg#2", "11_reg_narr" }, { "pro.stamp2#0", "13_stamp" }, { "pro.follow#choice", "14_follow" },
+                    { "pro.supply#2", "15_supply" },
+                }, new Dictionary<string, int> { { "pro.desk.g", 1 }, { "pro.desk.o", 1 }, { "pro.follow", 0 } });
+                Debug.Log($"[prologue] {jobKey} 등록 · 마음 {screen.Warmth()} · 파티 {screen.profile.Name}");
+
+                while (screen.session == null || screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(0.8f);
+                Shot(tag + "16_battle_tip");
+                yield return null;
+                int tips = 0;
+                while (screen.tutorialHold)
+                {
+                    tips++;
+                    screen.ShowNextTip();
+                    yield return null;
+                }
+                Debug.Log($"[prologue] 1턴 안내 {tips}칸");
+                for (int turn = 1; turn <= 14 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
+                {
+                    foreach (var card in screen.session.Arthurs[screen.Me].Hand.ToList())
+                        if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
+                            screen.ToggleCard(card.InstanceId);
+                    screen.Confirm();
+                    while (screen.session != null && !screen.resolving && screen.session.Phase == BattlePhase.Planning)
+                        yield return null;
+                    while (screen.resolving)
+                        yield return null;
+                    yield return new WaitForSeconds(0.4f);
+                    while (screen.tutorialHold)
+                    {
+                        screen.ShowNextTip();
+                        yield return null;
+                    }
+                }
+                yield return new WaitForSeconds(2.6f);
+                Shot(tag + "17_result");
+                yield return null;
+
+                screen.ReturnToGuild();
+                yield return new WaitForSeconds(0.6f);
+                yield return StepDialogue(tag, new Dictionary<string, string>
+                {
+                    { "pro.ret.w#0", "18_return" }, { "pro.ret.w2#0", "19_return_seal" }, { "pro.gift2#0", "20_gift" },
+                }, new Dictionary<string, int>());
+                yield return new WaitForSeconds(0.9f);
+                Shot(tag + "21_goal_born");
+                yield return null;
+                Debug.Log($"[prologue] {jobKey} 끝 · pro:done {TownProgress.Has(screen.profile, "pro:done")} · 선물 {TownProgress.Has(screen.profile, "item:bookmark")} · born-1 {TownProgress.Has(screen.profile, "q:born-1:done")}");
+
+                screen.TravelTo("field", new Vector2(1900, 1600), 2);
+                yield return new WaitForSeconds(0.8f);
+                Shot(tag + "22_field_goal");
+                yield return null;
+                var born = TownData.Npc("born");
+                screen.StartDialogue(TownScript.StartFor(born, screen.profile, screen.myJob), born);
+                yield return StepDialogue(tag, new Dictionary<string, string> { { "born-2.meet#2", "23_born" } }, new Dictionary<string, int> { { "born-2.offer.plain", 1 } });
+                yield return new WaitForSeconds(0.4f);
+                // 살펴보기 말풍선 (긴 줄이 머리 위에서 어떻게 감기는지)
+                screen.PickInteract(born, born.Actions.First(a => a.Kind == TownActionKind.Observe));
+                yield return new WaitForSeconds(0.6f);
+                Shot(tag + "24_observe");
+                yield return null;
+                Application.Quit();
+            }
+
+            /// <summary>대화를 끝까지 넘긴다. "노드#줄" 또는 "노드#choice"에서 한 장, 선택지는 picks의 번호(없으면 첫째), 파티 이름 칸엔 「손님」.</summary>
+            private IEnumerator StepDialogue(string tag, Dictionary<string, string> shots, Dictionary<string, int> picks)
+            {
+                int guard = 0;
+                int lines = 0;
+                while (screen.dialogue != null && guard++ < 600)
+                {
+                    var view = screen.dialogue;
+                    if (view.Closing)
+                    {
+                        yield return null;
+                        continue;
+                    }
+                    if (view.WaitingName)
+                    {
+                        yield return new WaitForSecondsRealtime(0.6f);
+                        Shot(tag + "12_party_name");
+                        yield return null;
+                        var entry = screen.overlayLayer.Find("NameEntry");
+                        if (entry != null)
+                            UnityEngine.Object.Destroy(entry.gameObject);
+                        screen.partyNameSubmit?.Invoke("손님");
+                        yield return new WaitForSecondsRealtime(0.4f);
+                        continue;
+                    }
+                    if (view.ChoicesShown)
+                    {
+                        string choiceKey = view.Node.Id + "#choice";
+                        if (shots.TryGetValue(choiceKey, out var choiceShot))
+                        {
+                            yield return new WaitForSecondsRealtime(0.5f);
+                            Shot(tag + choiceShot);
+                            yield return null;
+                            shots.Remove(choiceKey);
+                        }
+                        screen.PickDialogueChoice(picks.TryGetValue(view.Node.Id, out int pick) ? pick : 0);
+                        yield return new WaitForSecondsRealtime(0.35f);
+                        continue;
+                    }
+                    string key = view.Node.Id + "#" + view.Line;
+                    if (shots.TryGetValue(key, out var shot))
+                    {
+                        yield return new WaitForSecondsRealtime(0.75f);
+                        Shot(tag + shot);
+                        yield return null;
+                        shots.Remove(key);
+                    }
+                    screen.AdvanceDialogue();
+                    yield return null;
+                    if (screen.dialogue != null && screen.dialogue.Typing)
+                        screen.AdvanceDialogue();
+                    lines++;
+                    yield return new WaitForSecondsRealtime(0.06f);
+                }
+                Debug.Log($"[prologue] 대화 {lines}번 넘김");
             }
 
             /// <summary>체험 모드 동선 그대로: 타이틀 → 이름 → 출격 준비 → 첫 전투(안내 한 칸) → 끝까지 → 정산 → 광장.</summary>

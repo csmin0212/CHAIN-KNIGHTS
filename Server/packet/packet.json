@@ -18,6 +18,10 @@
                 "map": {
                     "type": "int",
                     "size": 1
+                },
+                "version": {
+                    "type": "int",
+                    "size": 2
                 }
             },
             "server": {
@@ -59,6 +63,14 @@
                 "map": {
                     "type": "int",
                     "size": 1
+                },
+                "clock": {
+                    "type": "int",
+                    "size": 4
+                },
+                "version": {
+                    "type": "int",
+                    "size": 2
                 }
             }
         },
@@ -216,6 +228,13 @@
                 "state": {
                     "type": "int",
                     "size": 1
+                },
+                "job": {
+                    "type": "int",
+                    "size": 1
+                },
+                "username": {
+                    "type": "string"
                 }
             },
             "server": {
@@ -226,6 +245,13 @@
                 "state": {
                     "type": "int",
                     "size": 1
+                },
+                "job": {
+                    "type": "int",
+                    "size": 1
+                },
+                "username": {
+                    "type": "string"
                 }
             }
         },

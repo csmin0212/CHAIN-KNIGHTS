@@ -35,11 +35,17 @@ namespace ChainKnights.Client.Net
 
         public string HostAddress { get; private set; }
 
-        public static CoopClient Host(int port, string questId, double planSeconds, Func<Job, IReadOnlyList<DeckCard>> aiDeck, Func<Job, string> aiName, out string error)
+        /// <param name="listen">false면 포트를 열지 않는다: 광장 서버 중계로만 받는다 (노트북에 방화벽 허용 창이 뜨지 않게).</param>
+        public static CoopClient Host(int port, string questId, double planSeconds, Func<Job, IReadOnlyList<DeckCard>> aiDeck, Func<Job, string> aiName, out string error, bool listen = true)
         {
-            var server = TcpHost.Open(port, out error);
-            if (server == null)
-                return null;
+            error = null;
+            TcpHost server = null;
+            if (listen)
+            {
+                server = TcpHost.Open(port, out error);
+                if (server == null)
+                    return null;
+            }
             var client = new CoopClient { Server = server };
             client.Room = new CoopRoom(0, questId, aiDeck, aiName) { PlanSeconds = planSeconds };
             LoopbackLink.CreatePair(out var mine, out var rooms);

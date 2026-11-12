@@ -68,7 +68,8 @@ namespace ChainKnights.Client.Menu
             var hit = Ui.Rect(root, "Hit").gameObject.AddComponent<Image>();
             hit.color = Color.clear;
             hit.rectTransform.Fill();
-            var quit = Band(root, L.T("ui.quit"), Application.Quit, left: true);
+            // 체험 모드에는 「게임 종료」가 없다 (손님이 누르면 다음 손님 앞에서 꺼진 화면이 된다)
+            var quit = GameSettings.Kiosk ? null : Band(root, L.T("ui.quit"), Application.Quit, left: true);
             // 오른쪽 아래 「체험 시작」 (페스티벌 체험 모드). 체험 모드로 켜졌을 때는 없다
             var demo = onFestival != null ? Band(root, L.T("festival.start"), () => { Sound.Play("sfx_stamp", "sfx_button"); onFestival(); }, left: false) : null;
 
@@ -87,7 +88,8 @@ namespace ChainKnights.Client.Menu
             click.Run = Start;
             click.Label = press;
             click.Rest = click.Hover = press.color;
-            quit.SetAsLastSibling();
+            if (quit != null)
+                quit.SetAsLastSibling();
             if (demo != null)
                 demo.SetAsLastSibling();
             var keys = root.gameObject.AddComponent<AnyKey>();

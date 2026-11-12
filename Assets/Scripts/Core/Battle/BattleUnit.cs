@@ -56,10 +56,13 @@ namespace ChainKnights.Core.Battle
             statuses.Add(status);
         }
 
+        /// <summary>HP가 이 아래로는 깎이지 않는다 (꿈 전투: 1). 보통은 0.</summary>
+        public int HpFloor { get; internal set; }
+
         /// <summary>실제로 깎인 HP를 돌려준다.</summary>
         public int TakeDamage(int amount)
         {
-            int dealt = Math.Min(Math.Max(amount, 0), Hp);
+            int dealt = Math.Min(Math.Max(amount, 0), Math.Max(Hp - HpFloor, 0));
             Hp -= dealt;
             return dealt;
         }

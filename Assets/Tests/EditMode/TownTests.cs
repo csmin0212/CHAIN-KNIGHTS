@@ -72,17 +72,52 @@ namespace ChainKnights.Tests
             }
         }
 
+        /// <summary>다음 노드 키가 가리키는 노드들: 보통 키 하나, 갈림길 "?조건|참|거짓"이면 둘, 파티 이름 칸 "!askname"이면 없음.</summary>
+        private static string[] Targets(string next)
+        {
+            if (next == null || next == "!askname")
+                return new string[0];
+            if (next.StartsWith("?"))
+            {
+                var parts = next.Split('|');
+                Assert.AreEqual(3, parts.Length, "route " + next);
+                return new[] { parts[1], parts[2] };
+            }
+            return new[] { next };
+        }
+
+        /// <summary>이 노드에서 (갈림길 · 다음 · 선택지를 따라) 닿는 노드 전부.</summary>
+        private static System.Collections.Generic.List<DialogueNode> Reachable(string start)
+        {
+            var seen = new System.Collections.Generic.HashSet<string>();
+            var list = new System.Collections.Generic.List<DialogueNode>();
+            var queue = new System.Collections.Generic.Queue<string>(Targets(start));
+            while (queue.Count > 0)
+            {
+                string id = queue.Dequeue();
+                if (!seen.Add(id)) continue;
+                var node = TownScript.Get(id);
+                if (node == null) continue;
+                list.Add(node);
+                foreach (var t in Targets(node.Next)) queue.Enqueue(t);
+                foreach (var c in node.Choices) foreach (var t in Targets(c.Next)) queue.Enqueue(t);
+            }
+            return list;
+        }
+
         [Test]
         public void Script_EveryNextAndChoiceResolves_AndNoEmptyNodes()
         {
             foreach (var node in TownScript.All)
             {
-                Assert.IsTrue(node.Lines.Count > 0, node.Id + " has no lines");
-                if (node.Next != null)
-                    Assert.IsNotNull(TownScript.Get(node.Next), node.Id + " -> " + node.Next);
+                // 줄 없는 노드는 갈림길만 (프롤로그 · 의뢰 안내가 쓴다)
+                Assert.IsTrue(node.Lines.Count > 0 || (node.Next != null && node.Next.StartsWith("?")), node.Id + " has no lines");
+                foreach (var t in Targets(node.Next))
+                    Assert.IsNotNull(TownScript.Get(t), node.Id + " -> " + t);
                 foreach (var c in node.Choices)
                 {
-                    Assert.IsNotNull(TownScript.Get(c.Next), node.Id + " choice -> " + c.Next);
+                    foreach (var t in Targets(c.Next))
+                        Assert.IsNotNull(TownScript.Get(t), node.Id + " choice -> " + t);
                     Assert.IsFalse(string.IsNullOrWhiteSpace(c.Text), node.Id + " empty choice");
                 }
                 foreach (var l in node.Lines)
@@ -108,8 +143,10 @@ namespace ChainKnights.Tests
                     Assert.IsNotNull(TownData.Quest(q.After), q.Id + " after");
                 foreach (var n in new[] { q.OfferNode, q.WaitNode, q.ReportNode })
                     Assert.IsNotNull(TownScript.Get(n), n);
-                Assert.IsTrue(TownScript.Get(q.OfferNode).Choices.Any(c => c.Effect == "accept:" + q.Id), q.Id + " offer has no accept");
-                Assert.AreEqual("report:" + q.Id, TownScript.Get(q.ReportNode).Effect, q.Id + " report effect");
+                // 받기 · 보고는 그 노드에서 닿는 어딘가에 (프롤로그의 접수원 의뢰는 게시판 장면 끝 · 귀환 장면 끝에서)
+                var offer = Reachable(q.OfferNode);
+                Assert.IsTrue(offer.Any(n => n.Choices.Any(c => (c.Effect ?? "").Contains("accept:" + q.Id)) || (n.Effect ?? "").Contains("accept:" + q.Id)), q.Id + " offer has no accept");
+                Assert.IsTrue(Reachable(q.ReportNode).Any(n => (n.Effect ?? "").Split('|').Contains("report:" + q.Id)), q.Id + " report effect");
             }
             foreach (var t in TownData.Things)
             {
@@ -130,6 +167,10 @@ namespace ChainKnights.Tests
             var p = PlayerProfile.CreateNew();
             var born = TownData.Npc("born");
             var q1 = TownData.Quest("born-1");
+            // 첫 정찰은 접수원 의뢰(clerk-0, 게시판의 보른 쪽지)가 먼저다. 보른은 그 뒤
+            Assert.IsNull(TownProgress.CurrentQuest(p, "born"));
+            Assert.AreEqual("clerk-0.offer", TownScript.StartFor(TownData.Npc("clerk"), p, Job.Warrior));
+            TownProgress.Set(p, "q:clerk-0:done");
             Assert.AreSame(q1, TownProgress.CurrentQuest(p, "born"));
             Assert.AreEqual("born-1.offer", TownScript.StartFor(born, p, Job.Warrior));
             Assert.AreEqual("!", TownProgress.Marker(p, born, Job.Mage));
