@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-15",
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "key": "warrior",
+      "source": "Docs/Art/FullChain_raw/arthur_cutin_warrior_refined_source.png",
+      "output": "Assets/Resources/Art/Characters/arthur_cutin_warrior.png",
+      "reference": "Docs/Art/FullChain_raw/arthur_cutin_warrior_source.png",
+      "prompt": "Revise the attached Garen action cut-in while preserving exactly the same face identity, amber eyes, open battle roar with visible canine, red hair, red scarf, steel breastplate and cel shading. Move HIS FACE UP IN THE CANVAS by about 8% of canvas height, so visible skin from forehead to chin is centered at exactly x 50%, y 30% of the full 5:8 image. Enlarge face slightly, forehead to chin about 21% of the canvas height, keep both eyes clear. Reposition the greatsword to angle diagonally just behind his shoulder and hair, to one side of the face rather than standing upright above it. Show its complete tip within the upper central area (x 23–76%, y 8–23%); do not touch any edge with the tip. One gloved hand close to his shoulder. Bold dark clean outlines, absolutely no white sticker border, no aura, no background, transparent alpha. Waist-up. Only one person. Strong upper-front light.",
+      "size": [
+        1000,
+        1600
+      ],
+      "initial_prompt": "Garen, 18-year-old young adult warrior, amber orange eyes, short messy auburn hair falling over his eyes, steel breastplate and brown leather sleeves, torn vivid red muffler whipping sideways, roaring with one visible canine. His gloved hand grips the exact reference greatsword on the shoulder, blade tilts steeply upwards behind his head with its tip near upper central area; clear face silhouette. Angular sharp lines. NEW action cut-in for one existing character, reference is canonical identity, clothing, props, and anime linework. Match eyes/hair/outfit exactly. Ultra-clean original Japanese RPG cel illustration, two-tone shadows and crisp dark local-color outlines. No white sticker border anywhere; no contrasting contour halo. Strong upper-front narrow rim light only on individual lit edges, lower face subtly shaded. Subtle low-angle, frontal to mild three-quarter, facing camera; powerful expression. Wind blows hair and cloth behind. Draw from crown through waist, bottom cut at waist. Tall 5:8 canvas. CRITICAL face placement in full canvas x=50%, y=30%; measure face skin from visible forehead to jaw at ~21% of total canvas height. Head has transparent safe space above. Both eyes and mouth fully visible. Center eyes, mouth, hands and focal prop detail inside x=22% to 78%; flowing hair and cloth can extend sideways. Entire figure isolated with real alpha; no text, background, speed lines, elemental effects, external aura, border. Neutral highlights and character colors only. Exact intended export 1000x1600.",
+      "initial_reference": "Assets/Resources/Art/Characters/arthur_bust_warrior.png",
+      "source_face": [
+        516,
+        538
+      ],
+      "export_face": [
+        500,
+        480
+      ],
+      "source_sha256": "4b18604234cfc7f6735557b1ea7669e3dfff758859cc11b06996296353859487",
+      "sha256": "90129e8175a98b179bb69bcf8218260674777c5b681612d8de9a37638dc1db9c"
+    },
+    {
+      "key": "guardian",
+      "source": "Docs/Art/FullChain_raw/arthur_cutin_guardian_source.png",
+      "output": "Assets/Resources/Art/Characters/arthur_cutin_guardian.png",
+      "reference": "Assets/Resources/Art/Characters/arthur_bust_guardian.png",
+      "prompt": "Isa, 24-year-old guardian with short midnight navy hair and sharp steel-blue eyes. Forceful short gritted-teeth shout, mouth visibly open but controlled. Heavy silver plate with gold trim, deep navy fabric under it and his short red cape lining flying aside. Lift the upper edge of the reference navy shield below chin, compass-star and gold chain crest visible at chest. Strong heavy linework. NEW action cut-in for one existing character, reference is canonical identity, clothing, props, and anime linework. Match eyes/hair/outfit exactly. Ultra-clean original Japanese RPG cel illustration, two-tone shadows and crisp dark local-color outlines. No white sticker border anywhere; no contrasting contour halo. Strong upper-front narrow rim light only on individual lit edges, lower face subtly shaded. Subtle low-angle, frontal to mild three-quarter, facing camera; powerful expression. Wind blows hair and cloth behind. Draw from crown through waist, bottom cut at waist. Tall 5:8 canvas. CRITICAL face placement in full canvas x=50%, y=30%; measure face skin from visible forehead to jaw at ~21% of total canvas height. Head has transparent safe space above. Both eyes and mouth fully visible. Center eyes, mouth, hands and focal prop detail inside x=22% to 78%; flowing hair and cloth can extend sideways. Entire figure isolated with real alpha; no text, background, speed lines, elemental effects, external aura, border. Neutral highlights and character colors only. Exact intended export 1000x1600.",
+      "size": [
+        1000,
+        1600
+      ],
+      "source_face": [
+        539,
+        496
+      ],
+      "export_face": [
+        500,
+        480
+      ],
+      "source_sha256": "e10e97f688fb4f4076ecb00256bffa2509ec4cdde34617cb80d7e924e74f959e",
+      "sha256": "b017bd0b201774df492d1a29dcb94719f925136426750ccc2876194bc06e4764"
+    },
+    {
+      "key": "mage",
+      "source": "Docs/Art/FullChain_raw/arthur_cutin_mage_source.png",
+      "output": "Assets/Resources/Art/Characters/arthur_cutin_mage.png",
+      "reference": "Assets/Resources/Art/Characters/arthur_bust_mage.png",
+      "prompt": "Lumiere, 21-year-old mage with long wavy black-violet hair and the same braid and violet crystal earrings, glowing amethyst eyes. Confident open-mouthed incantation with one lip corner raised. Keep the exact black off-shoulder outfit and violet lining. Show the crystal head of her diagonal staff and a white broken magic ring forming in the raised palm of her other hand, in front of her chest but below the chin. Flowing clean lines. NEW action cut-in for one existing character, reference is canonical identity, clothing, props, and anime linework. Match eyes/hair/outfit exactly. Ultra-clean original Japanese RPG cel illustration, two-tone shadows and crisp dark local-color outlines. No white sticker border anywhere; no contrasting contour halo. Strong upper-front narrow rim light only on individual lit edges, lower face subtly shaded. Subtle low-angle, frontal to mild three-quarter, facing camera; powerful expression. Wind blows hair and cloth behind. Draw from crown through waist, bottom cut at waist. Tall 5:8 canvas. CRITICAL face placement in full canvas x=50%, y=30%; measure face skin from visible forehead to jaw at ~21% of total canvas height. Head has transparent safe space above. Both eyes and mouth fully visible. Center eyes, mouth, hands and focal prop detail inside x=22% to 78%; flowing hair and cloth can extend sideways. Entire figure isolated with real alpha; no text, background, speed lines, elemental effects, external aura, border. Neutral highlights and character colors only. Exact intended export 1000x1600.",
+      "size": [
+        1000,
+        1600
+      ],
+      "source_face": [
+        551,
+        460
+      ],
+      "export_face": [
+        500,
+        480
+      ],
+      "source_sha256": "cc87ce838880c9683694dc09bdb1ca79553a8727cbd8554dcc56af82c339ce05",
+      "sha256": "1ccde9eff25c3e5928e5971cda67c3a7c1a8da856f8227dcd4949c293cfab687"
+    },
+    {
+      "key": "priest",
+      "source": "Docs/Art/FullChain_raw/arthur_cutin_priest_source.png",
+      "output": "Assets/Resources/Art/Characters/arthur_cutin_priest.png",
+      "reference": "Assets/Resources/Art/Characters/arthur_bust_priest.png",
+      "prompt": "Selin, 19-year-old priestess with golden blonde medium hair, leaf-green tie, green eyes and white monastic robe with green hooded cloak and reference gold fasteners. Earnest determined open-mouth cry, brows engaged, no smile. Clutch her holy book to her chest and reach her other hand forward just below chin, luminous small WHITE light in anatomically clear palm. Rounded crisp lines. NEW action cut-in for one existing character, reference is canonical identity, clothing, props, and anime linework. Match eyes/hair/outfit exactly. Ultra-clean original Japanese RPG cel illustration, two-tone shadows and crisp dark local-color outlines. No white sticker border anywhere; no contrasting contour halo. Strong upper-front narrow rim light only on individual lit edges, lower face subtly shaded. Subtle low-angle, frontal to mild three-quarter, facing camera; powerful expression. Wind blows hair and cloth behind. Draw from crown through waist, bottom cut at waist. Tall 5:8 canvas. CRITICAL face placement in full canvas x=50%, y=30%; measure face skin from visible forehead to jaw at ~21% of total canvas height. Head has transparent safe space above. Both eyes and mouth fully visible. Center eyes, mouth, hands and focal prop detail inside x=22% to 78%; flowing hair and cloth can extend sideways. Entire figure isolated with real alpha; no text, background, speed lines, elemental effects, external aura, border. Neutral highlights and character colors only. Exact intended export 1000x1600.",
+      "size": [
+        1000,
+        1600
+      ],
+      "source_face": [
+        567,
+        523
+      ],
+      "export_face": [
+        500,
+        480
+      ],
+      "source_sha256": "7325018ce40200cea45ac57069b576713e1c173d2c02631abac21b85e1ca9cae",
+      "sha256": "a82f7e8b62f21a0c1425c1680e420a03b3bf8be52ffcb65b29bb5e895a520d40"
+    },
+    {
+      "key": "logo",
+      "source": "Docs/Art/FullChain_raw/cutin_logo_source.png",
+      "output": "Assets/Resources/Art/UI/cutin_logo.png",
+      "reference": null,
+      "prompt": "One ornate gold metallic fantasy wordmark reading exactly FOUR CHAIN, spelling F O U R then C H A I N. A SINGLE HORIZONTAL LINE in wide 4:1 composition. Classical Cinzel-like serif capitals, creamy warm gold highlights to deep amber base, narrow dark brown outline, restrained engraved bevel, two small elegant interlinked chain links weaving between the two words through the gap, never crossing a letter. Tiny restrained sparkles. Centered complete logotype, clean readability on dark battle scenes. Genuine transparent background. No other text, no silhouette panel or frame, no giant emblem, no 3D extrusion. Final 1600x400 with safe margin.",
+      "size": [
+        1600,
+        400
+      ],
+      "source_sha256": "e250ba96e560a9c824921f72decdd185e43269da0f0c30d45c86e934aebf3915",
+      "sha256": "bd7ea1a55cfa71807355906ca729bfcc1c5a036371d2bd61b61a36934291360a"
+    }
+  ]
+}
