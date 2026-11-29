@@ -50,7 +50,7 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             plazaOpen = true;
             // 광장에는 방을 연 사람만 「파티 모집 중」으로 보인다 (게시판에서 그 사람의 방에 들어간다)
             SendPlazaStatus(coop != null && coop.IsHost ? 1 : 0);
@@ -77,8 +77,11 @@ namespace ChainKnights.Client.Battle
                     JoinTab = plazaJoinTab,
                     Address = joinAddress,
                     Status = plazaStatus,
-                    Recent = RecentRooms(),
-                    Rooms = PlazaOnline ? OpenRooms() : null,
+                    // 스팀이 켜져 있으면 방은 스팀 로비, 아니면 광장 서버 중계, 그것도 없으면 주소 (Docs/설계_스팀_온라인.md 1장)
+                    Recent = SteamOnline || PlazaOnline ? null : RecentRooms(),
+                    Rooms = SteamOnline ? SteamRoomChips() : PlazaOnline ? OpenRooms().Select(r => (r.id, r.name, RoomCode.Encode(r.id))).ToList() : null,
+                    Relay = SteamOnline || PlazaOnline,
+                    Code = SteamOnline ? SteamNextCode() : PlazaOnline ? RoomCode.Encode(plazaMyId) : null,
                 }, new PartyScreen.EntryActions
                 {
                     Host = HostRoom,
@@ -105,7 +108,10 @@ namespace ChainKnights.Client.Battle
                 MySeat = coop.Seat,
                 Roster = coop.Roster,
                 Quest = QuestCatalog.Get(coop.QuestId) ?? CurrentQuest,
-                Address = coop.IsHost ? PartyScreen.PreferredAddresses().FirstOrDefault() ?? coop.HostAddress : coop.HostAddress,
+                // 광장 중계로 연 방(포트를 열지 않음)은 주소 대신 방 코드
+                Address = !coop.IsHost ? coop.HostAddress : coop.Server == null ? null : PartyScreen.PreferredAddresses().FirstOrDefault() ?? coop.HostAddress,
+                Code = SteamLobby.Current != 0 ? SteamLobby.CurrentCode
+                    : coop.Link is RelayLink relay ? RoomCode.Encode(relay.PeerId) : coop.IsHost && coop.Server == null ? RoomCode.Encode(plazaMyId) : null,
                 Problem = problem,
                 Animate = animate,
             }, new PartyScreen.RoomActions
@@ -115,6 +121,7 @@ namespace ChainKnights.Client.Battle
                 ChangeQuest = () => OpenQuestCounter(true),
                 Go = StartCoopFromHost,
                 Leave = () => { LeaveCoop(); ShowPlaza(); },
+                Invite = SteamLobby.Current != 0 ? InviteSteamFriends : (Action)null,
                 Blocked = () => settingsOpen,
             }, this);
         }
@@ -169,7 +176,8 @@ namespace ChainKnights.Client.Battle
             foreach (var entry in PlayerPrefs.GetString(RecentKey, "").Split(';'))
             {
                 var parts = entry.Split('|');
-                if (parts.Length == 2 && parts[0].Length > 0)
+                // 예전 판이 중계 방의 호스트 이름을 주소 자리에 적어 둔 것은 건너뛴다 (주소는 . 이나 : 가 있다)
+                if (parts.Length == 2 && parts[0].Length > 0 && (parts[0].Contains(".") || parts[0].Contains(":")))
                     list.Add((parts[0], parts[1]));
             }
             return list;
@@ -192,6 +200,11 @@ namespace ChainKnights.Client.Battle
         {
             if (coop != null)
                 return;
+            if (SteamOnline)
+            {
+                HostSteamRoom();
+                return;
+            }
             // 체험 모드 협동은 처음 하는 둘이라 턴 시간을 넉넉히 (설정이 더 길면 그것)
             var client = CoopClient.Host(Coop.DefaultPort, CurrentQuest.Id, festival ? Math.Max(40, GameSettings.PlanSeconds) : GameSettings.PlanSeconds,
                 job => DeckRules.Validate(profile, profile.DeckFor(job)) == null ? profile.BattleDeck(job) : StarterDecks.For(job),
@@ -216,6 +229,11 @@ namespace ChainKnights.Client.Battle
         {
             if (coop != null)
                 return;
+            if (SteamOnline)
+            {
+                JoinSteamRoomAt(hostUserId);
+                return;
+            }
             if (!PlazaOnline)
             {
                 plazaStatus = L.T("plaza.needPlaza");
@@ -234,21 +252,35 @@ namespace ChainKnights.Client.Battle
         {
             if (coop != null)
                 return;
-            // 광장 서버에 붙어 있으면 방은 서버가 중계한다: 주소를 적을 필요가 없다.
-            // 광장 서버 주소(…:8080)를 적고 누르면 협력 연결이 아니라 서버에 붙어 버리니, 열린 방으로 안내한다
-            if (PlazaOnline && IsPlazaServerAddress(joinAddress))
+            if (SteamOnline)
             {
-                var rooms = OpenRooms();
-                if (rooms.Count == 1)
+                JoinSteamByCode();
+                return;
+            }
+            // 광장 서버에 붙어 있으면 방은 서버가 중계한다: 방 코드(4글자)로 찾는다. 빈칸이면 열린 방이 하나일 때 그리로
+            if (PlazaOnline)
+            {
+                string typed = (joinAddress ?? "").Trim().ToUpperInvariant();
+                if (typed.Length == 0)
                 {
-                    JoinRoomOf(rooms[0].id, rooms[0].name);
+                    JoinOpenRoomOrAsk();
                     return;
                 }
-                plazaStatus = L.T(rooms.Count == 0 ? "plaza.noRoomYet" : "plaza.pickRoom");
+                if (RoomCode.TryDecode(typed, out int hostId))
+                {
+                    var room = OpenRooms().FirstOrDefault(r => r.id == hostId);
+                    if (room.name != null)
+                    {
+                        JoinRoomOf(room.id, room.name);
+                        return;
+                    }
+                }
+                plazaStatus = L.F("plaza.codeNotFound", typed);
+                Sound.Play("sfx_defeat", "sfx_button", 0.3f);
                 RefreshPlaza();
                 return;
             }
-            var client = CoopClient.Join(joinAddress, out string error);
+            var client = CoopClient.Join(joinAddress, out string error, 4000);
             if (client == null)
             {
                 plazaStatus = L.F("plaza.joinFailed", error);
@@ -263,16 +295,18 @@ namespace ChainKnights.Client.Battle
             ShowPlaza();
         }
 
-        /// <summary>적은 주소가 광장 서버(지금 붙은 주소이거나 포트 8080)인지.</summary>
-        private bool IsPlazaServerAddress(string address)
+        /// <summary>광장에 열린 방이 하나면 바로 들어가고, 없거나 여럿이면 그렇게 알린다.</summary>
+        private void JoinOpenRoomOrAsk()
         {
-            if (string.IsNullOrWhiteSpace(address))
-                return false;
-            string a = address.Trim();
-            string host = a.Contains(":") ? a.Substring(0, a.LastIndexOf(':')) : a;
-            string port = a.Contains(":") ? a.Substring(a.LastIndexOf(':') + 1) : "";
-            string plazaHost = plaza != null && plaza.Address != null && plaza.Address.Contains(":") ? plaza.Address.Substring(0, plaza.Address.LastIndexOf(':')) : plaza?.Address;
-            return port == "8080" || (plazaHost != null && host == plazaHost);
+            var rooms = OpenRooms();
+            if (rooms.Count == 1)
+            {
+                JoinRoomOf(rooms[0].id, rooms[0].name);
+                return;
+            }
+            plazaStatus = L.T(rooms.Count == 0 ? "plaza.noRoomYet" : "plaza.pickRoom");
+            Sound.Play("sfx_defeat", "sfx_button", 0.3f);
+            RefreshPlaza();
         }
 
         private void ToggleReady()
@@ -306,12 +340,15 @@ namespace ChainKnights.Client.Battle
                 return;
             }
             coop.Room.Start(Environment.TickCount);
+            // 전투가 시작되면 스팀 방 목록에서 빠진다
+            SteamLobby.SetJoinable(false);
         }
 
         private void LeaveCoop()
         {
             coop?.Close();
             coop = null;
+            SteamLobby.Leave();
             coopClockRunning = false;
         }
 
@@ -328,8 +365,9 @@ namespace ChainKnights.Client.Battle
 
         private void OnApplicationQuit()
         {
-            coop?.Close();
+            LeaveCoop();
             LeavePlaza();
+            SteamNet.Shutdown();
         }
 
         // ───────────────────────── 매 프레임 ─────────────────────────
@@ -384,7 +422,8 @@ namespace ChainKnights.Client.Battle
                     coop.PlanSeconds = Coop.ReadDouble(m, 1, coop.PlanSeconds);
                     coop.ReadRoster(m, 2);
                     FollowSeatJob();
-                    if (!coop.IsHost && coop.Seat >= 0 && coop.Roster[0] != null)
+                    // 최근 방은 주소로 들어간 것만 (중계로 들어간 방은 주소가 아니라 이름이라 다시 쓸 수 없다)
+                    if (!coop.IsHost && coop.Seat >= 0 && coop.Roster[0] != null && !(coop.Link is RelayLink))
                         RememberRoom(coop.HostAddress, coop.Roster[0].Name);
                     RefreshPlaza();
                     break;

@@ -1448,7 +1448,7 @@ namespace ChainKnights.Client.Battle
 
         private void SubmitLobbyChat(string text)
         {
-            text = (text ?? "").Trim();
+            text = Ui.WithIme(text).Trim();
             lobbyChatInput.text = "";
             lobbyChatInput.DeactivateInputField();
             if (text.Length == 0)

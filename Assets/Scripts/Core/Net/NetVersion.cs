@@ -6,6 +6,6 @@ namespace ChainKnights.Core.Net
     /// </summary>
     public static class NetVersion
     {
-        public const int Protocol = 3;
+        public const int Protocol = 4;
     }
 }

@@ -146,6 +146,55 @@ namespace ChainKnights.Core.Battle
                 Brain = brain,
             };
         }
+
+        /// <summary>하얀 왕 그림 키. 클라이언트는 이 그림이면 왕 + 떠 있는 결정 둘로 늘어놓는다.</summary>
+        public const string WhiteKingArt = "Enemies/boss_whiteking_body";
+
+        /// <summary>
+        /// 꿈 전용 보스 하얀 왕 (Docs/설계_꿈.md). 눈보라 속 얼음 왕관의 거인, 양옆에 결정 둘이 떠 있다.
+        /// 창의 결정(부위 0)이 서리 창을 쏘고, 숨의 결정(부위 1)이 2턴에 숨을 모아 3턴의 흰 숨(전원)을 키운다.
+        /// 결정은 풍 150%, 화 25%, 빙 · 광 · 암 50%. 창의 결정은 한두 번 노리면 깨지게 낮다 (안내가 「결정부터」라고 한다).
+        /// </summary>
+        public static EnemySetup WhiteKing()
+        {
+            var crystal = new Dictionary<Element, double>
+            {
+                { Element.Wind, 1.5 },
+                { Element.Fire, 0.25 },
+                { Element.Ice, 0.5 },
+                { Element.Light, 0.5 },
+                { Element.Dark, 0.5 },
+            };
+            var parts = new List<PartSetup>
+            {
+                new PartSetup { Name = L.T("enemy.spearCrystal"), MaxHp = 9000, ElementMultipliers = crystal },
+                new PartSetup { Name = L.T("enemy.breathCrystal"), MaxHp = 16000, ElementMultipliers = crystal },
+            };
+            var spear = EnemyAction.Attack(L.T("enemy.frostSpear"), StatType.Magic, 1000, sourcePart: 0);
+            var blade = EnemyAction.Attack(L.T("enemy.kingBlade"), StatType.Physical, 1100);
+            var gather = EnemyAction.PowerUp(L.T("enemy.gatherBreath"), StatType.Magic, 600, turns: 2, sourcePart: 1);
+            var breath = EnemyAction.Attack(L.T("enemy.whiteBreath"), StatType.Magic, 1700, targetsAll: true);
+            var brain = new PatternBrain(turn =>
+            {
+                switch (turn % 3)
+                {
+                    case 1: return new[] { spear, blade };
+                    case 2: return new[] { gather, spear };
+                    default: return new[] { breath };
+                }
+            });
+            return new EnemySetup
+            {
+                Name = L.T("enemy.whiteKing"),
+                Element = Element.Ice,
+                MaxHp = 130000,
+                PhysicalDefense = 60,
+                MagicDefense = 60,
+                Parts = parts,
+                Brain = brain,
+                Art = WhiteKingArt,
+            };
+        }
     }
 
     /// <summary>처음 시작할 때 받는 카드로 직업별 덱을 짠다.</summary>

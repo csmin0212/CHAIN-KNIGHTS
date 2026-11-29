@@ -1,0 +1,42 @@
+CHAIN KNIGHTS - Credits / 크레딧
+
+== Music / 음악 ==
+
+"Fantasy Orchestral Theme" by Joth
+    CC0 - https://opengameart.org/content/fantasy-orchestral-theme
+
+"Enchanted Festival" - Music by Matthew Pablo (www.matthewpablo.com)
+    CC-BY 3.0 - https://creativecommons.org/licenses/by/3.0/
+    Source: https://opengameart.org/content/enchanted-festival
+    Used the loop version, converted to OGG.
+
+"Medieval: The Old Tower Inn" by RandomMind
+    CC0 - https://opengameart.org/content/medieval-the-old-tower-inn
+
+"Heartfelt Battle" by request
+    CC0 - https://opengameart.org/content/heartfelt-battle-loopable-fantasy-stringspianohorn
+
+"Determined Pursuit (epic orchestra loop)" by Emma_MA
+    CC0 - https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
+
+"The Final Battle" by skrjablin
+    CC0 - https://opengameart.org/node/73591
+
+== Sound effects / 효과음 ==
+
+Original sound effects by the CHAIN KNIGHTS team.
+Instrument samples: GeneralUser GS 2.0.3 by S. Christian Collins
+    https://www.schristiancollins.com/generaluser  (Licenses/GeneralUser-GS-LICENSE.txt)
+
+== Fonts / 글꼴 ==
+
+Pretendard by Kil Hyung-jin - SIL Open Font License 1.1 (Licenses/Pretendard-OFL.txt)
+    https://github.com/orioncactus/pretendard
+Cinzel by Natanael Gama - SIL Open Font License 1.1 (Licenses/Cinzel-OFL.txt)
+    https://fonts.google.com/specimen/Cinzel
+
+== Built with / 도구 ==
+
+Unity - Unity Technologies
+Steamworks.NET by Riley Labrecque - MIT License (Licenses/SteamworksNET-MIT.txt)
+    https://github.com/rlabrecque/Steamworks.NET

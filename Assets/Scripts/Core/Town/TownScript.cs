@@ -159,7 +159,7 @@ namespace ChainKnights.Core.Town
                 .Say("clerk", "오늘 처리할 일거리 말이죠?")
                 .Say("clerk", "마침 게시판에 새로운 의뢰가 막 올라왔어요.")
                 .Say("clerk", "이쪽 접수대에서 자세히 보여 드릴게요.")
-                .Hero("응, 볼게.", (Job.Warrior, "좋아, 바로 출발하지."), (Job.Guardian, "감사합니다. 내용을 바로 확인하죠."), (Job.Mage, "또 시시한 구골 사냥이겠죠. 뭐, 제가 금방 끝내 드릴게요."), (Job.Priest, "네, 챙겨 주셔서 고마워요."));
+                .Hero("응, 볼게.", (Job.Warrior, "좋아, 바로 출발하자고!"), (Job.Guardian, "감사합니다. 내용을 바로 확인하죠."), (Job.Mage, "또 시시한 구골 사냥이겠죠. 뭐, 제가 금방 끝내 드릴게요."), (Job.Priest, "네, 챙겨 주셔서 고마워요."));
             N("clerk-boss.offer")
                 .Say("clerk", "무사히 돌아오셨네요. 다치신 곳은 없나요?")
                 .Say("clerk", "…다행이에요. 다들 멀쩡하시네요.")
@@ -390,7 +390,7 @@ namespace ChainKnights.Core.Town
                 .Say("compass", "(자세히 보니 바늘 끝이 정북쪽에서 우물가 쪽으로 조금 비켜나 있다)");
             nodes["egg.compass"].Effect = "flag:egg:compass";
             N("egg.statue")
-                .Hero("구골 동상. 「만지지 마시오」.", (Job.Warrior, "팻말에 만지지 말라고? …에이, 이미 만져 버렸다."), (Job.Guardian, "「만지지 마시오」라. …사소한 규칙이라도 규칙은 지켜야지."), (Job.Mage, "「만지지 마시오」라니. 평범한 사람한테나 해당되는 말이지, 저한테 하는 말은 아니겠죠."), (Job.Priest, "만지지 마시오… 네, 얌전히 눈으로만 볼게요. …아니, 손끝으로 조금만."))
+                .Hero("구골 동상. 「만지지 마시오」.", (Job.Warrior, "팻말에 만지지 말라고? …에이, 벌써 만져 버렸네."), (Job.Guardian, "「만지지 마시오」라. …사소한 규칙이라도 규칙은 지켜야지."), (Job.Mage, "「만지지 마시오」라니. 평범한 사람한테나 해당되는 말이지, 저한테 하는 말은 아니겠죠."), (Job.Priest, "만지지 마시오… 네, 얌전히 눈으로만 볼게요. …아니, 손끝으로 조금만."))
                 .Say("statue", "(손을 대자 낡은 동상이 끼익거리며 살짝 흔들린다)");
             nodes["egg.statue"].Effect = "flag:egg:statue|shake";
 
@@ -517,7 +517,7 @@ namespace ChainKnights.Core.Town
 
             // ───────── 이스터에그 (새 맵) ─────────
             N("egg.oldsign")
-                .Hero("옛 표지판. 글자가 지워졌다.", (Job.Warrior, "…다 지워져서 한 글자도 못 읽겠다. 시간 낭비 말고 그냥 가자."), (Job.Guardian, "세월에 깎인 옛 글씨로군. 화살표가 남쪽 관문 방향을 가리키고 있다."), (Job.Mage, "남들 눈엔 다 지워진 낙서겠지만, 마력의 흔적을 읽는 제 눈엔 선명히 보이네요."), (Job.Priest, "이렇게 외진 길목에 대체 누가 길 안내 표지판을 세워 두었을까요…"))
+                .Hero("옛 표지판. 글자가 지워졌다.", (Job.Warrior, "…다 지워져서 한 글자도 못 읽겠네. 그냥 가자고."), (Job.Guardian, "세월에 깎인 옛 글씨로군. 화살표가 남쪽 관문 방향을 가리키고 있다."), (Job.Mage, "남들 눈엔 다 지워진 낙서겠지만, 마력의 흔적을 읽는 제 눈엔 선명히 보이네요."), (Job.Priest, "이렇게 외진 길목에 대체 누가 길 안내 표지판을 세워 두었을까요…"))
                 .Say("sign", "(부러진 나무판의 화살표 하나가 묵묵히 남쪽 관문을 가리킨다)");
             nodes["egg.oldsign"].Effect = "flag:egg:oldsign";
             N("egg.altar")
@@ -532,7 +532,7 @@ namespace ChainKnights.Core.Town
             N("pip.if.egg:letter")
                 .Say("pip", "어? 아까 우리 집에 몰래 들어갔었어?")
                 .Say("pip", "…책상 위에 있던 아빠 편지도 봤어?")
-                .Hero("응. 고양이 밥 얘기.", (Job.Warrior, "슬쩍 봤다. 아빠 말대로 고양이 밥이나 거르지 말고 잘 챙겨 줘라."), (Job.Guardian, "허락 없이 보게 되어 미안하다. 소중히 덮어 두었어."), (Job.Mage, "펼쳐져 있길래 봤죠. 급하게 썼는지 글씨가 영 삐뚤빼뚤하던데."), (Job.Priest, "응, 우연히 봤어. 핍 아버지가 우리 핍 생각을 정말 많이 하시더라."))
+                .Hero("응. 고양이 밥 얘기.", (Job.Warrior, "슬쩍 봤어. 아빠 말대로 고양이 밥 거르지 말고 잘 챙겨 줘!"), (Job.Guardian, "허락 없이 보게 되어 미안하다. 소중히 덮어 두었어."), (Job.Mage, "펼쳐져 있길래 봤죠. 급하게 썼는지 글씨가 영 삐뚤빼뚤하던데."), (Job.Priest, "응, 우연히 봤어. 핍 아버지가 우리 핍 생각을 정말 많이 하시더라."))
                 .Say("pip", "……응, 맞아.", "smile")
                 .Say("pip", "고양이 밥그릇은 내가 매일매일 채워 주고 있어!", "smile");
             nodes["pip.if.egg:letter"].Effect = "flag:seen:egg:letter:pip";
@@ -727,6 +727,7 @@ namespace ChainKnights.Core.Town
             N("harley-1.offer")
                 .Say("harley", "요즘 레이드 뛴다는 모험가 녀석들한테 팔아먹을 방한용품을 좀 떼왔는데 말이야.")
                 .Say("harley", "…거기 사는 얼음 룡이란 놈이 얼마나 지독한지 알아야 물건값을 매기지.")
+                .K("harley", "harley-1.offer.rumor1").K("harley", "harley-1.offer.rumor2")
                 .Say("harley", "네가 슬쩍 가서 놈의 덩치나 찬 바람 세기 좀 보고 와 줘.")
                 .Say("harley", "다녀오면 강화 재료는 섭섭지 않게 챙겨 줄게.")
                 .Pick("좋아요, 한번 보고 올게요.", "harley-1.accepted", "accept:harley-1")
@@ -793,11 +794,11 @@ namespace ChainKnights.Core.Town
 
             // ───────── 이스터에그 (확장 2) ─────────
             N("egg.stele")
-                .Hero("비문이다. 글자가 반쯤 지워졌다.", (Job.Warrior, "…이게 글자야, 그림이야? 도통 못 읽겠다."), (Job.Guardian, "초대 길드원들이 남긴 옛 기록이군."), (Job.Mage, "비바람에 깎여 나간 고대 문자도 제 해독술 앞에서는 다 보여요."), (Job.Priest, "추운 산을 넘던 옛날 사람들을 위해 누가 정성껏 새겼을까요…"))
+                .Hero("비문이다. 글자가 반쯤 지워졌다.", (Job.Warrior, "…이게 글자야, 그림이야? 도통 못 읽겠네."), (Job.Guardian, "초대 길드원들이 남긴 옛 기록이군."), (Job.Mage, "비바람에 깎여 나간 고대 문자도 제 해독술 앞에서는 다 보여요."), (Job.Priest, "추운 산을 넘던 옛날 사람들을 위해 누가 정성껏 새겼을까요…"))
                 .Say("stele", "「추위 속에 북을 잃은 자여, 멈추지 말고 여기서 새로운 길을 찾으라」");
             nodes["egg.stele"].Effect = "flag:egg:stele|hint:ruins";
             N("egg.view")
-                .Hero("…마을이 다 보인다.", (Job.Warrior, "위에서 내려다보니까 우리 마을도 손바닥만 하게 작다."), (Job.Guardian, "저 멀리 성문이 보이는군. 내가 방패를 들고 끝까지 지켜야 할 곳이다."), (Job.Mage, "…높은 탑 위에서 내려다보던 것만큼이나 나쁘지 않네요, 이 풍경은."), (Job.Priest, "……소중한 사람들이 모두 저 작은 지붕들 아래에 모여 있구나."))
+                .Hero("…마을이 다 보인다.", (Job.Warrior, "와, 위에서 보니까 우리 마을이 손바닥만 하네!"), (Job.Guardian, "저 멀리 성문이 보이는군. 내가 방패를 들고 끝까지 지켜야 할 곳이다."), (Job.Mage, "…높은 탑 위에서 내려다보던 것만큼이나 나쁘지 않네요, 이 풍경은."), (Job.Priest, "……소중한 사람들이 모두 저 작은 지붕들 아래에 모여 있구나."))
                 .Say("view", "(가슴이 탁 트이는 절벽 끝으로 서늘하고 강한 바람이 불어온다)");
             nodes["egg.view"].Effect = "flag:egg:view|hint:summit";
             N("egg.poster")

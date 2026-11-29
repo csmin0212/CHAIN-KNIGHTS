@@ -6,6 +6,8 @@
 #include <concepts>
 #include <string>
 #include <atomic>
+#include <chrono>
+#include <deque>
 #include "packet.h"
 
 class Session;
@@ -53,6 +55,18 @@ public:
     State get_state() const { return state_; }
     void set_state(State state) { state_ = state; }
 
+    /// 접속한 곳 (IPv4 점 표기). 한 IP의 동시 접속 수를 셀 때 쓴다.
+    const std::string& get_remote_ip() const { return remote_ip_; }
+    void set_remote_ip(std::string ip) { remote_ip_ = std::move(ip); }
+
+    /// 마지막으로 무엇이든 받은 때 (리액터 스레드가 쓰고 청소 스레드가 읽는다).
+    void touch();
+    std::int64_t idle_ms() const;
+
+    /// 도배 막기: 정한 만큼까지만 허락한다. 넘으면 false (그 패킷은 버린다). 디스패처 스레드에서만 부른다.
+    bool allow_chat();
+    bool allow_relay();
+
 public:
     struct PosInfo
     {
@@ -73,6 +87,11 @@ private:
     std::int8_t job_{ 1 };
     std::int16_t level_{ 1 };
     State state_{ State::Plaza };
+    std::string remote_ip_;
+    std::atomic<std::int64_t> last_seen_ms_{ 0 };
+    std::deque<std::int64_t> chat_times_;
+    std::int64_t relay_window_start_ms_{ 0 };
+    int relay_count_{ 0 };
 
     // 광장 기본 위치: 나침반 한가운데 (월드 2560×1440, 원점 왼쪽 아래)
     PosInfo pos_{ 1280.0f, 560.0f, 0, 0 };

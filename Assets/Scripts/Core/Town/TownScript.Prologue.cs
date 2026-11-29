@@ -58,6 +58,8 @@ namespace ChainKnights.Core.Town
             // ───────── 게시판 앞: 쪽지 한 장에 손 넷 ─────────
             N("pro.board", "pro.names")
                 .K("narr", "pro.board.1").K("narr", "pro.board.2").K("narr", "pro.board.3")
+                // 꿈의 「약속」 잔향 (얼굴은 기억 못 한다)
+                .K("narr", "pro.board.3b").K("hero", "pro.board.3c")
                 .K("warrior", "pro.board.4").K("guardian", "pro.board.5").K("mage", "pro.board.6").K("priest", "pro.board.7")
                 .K("clerk", "pro.board.8").K("clerk", "pro.board.9").K("mage", "pro.board.10")
                 .K("clerk", "pro.board.11").K("clerk", "pro.board.12", "smile")

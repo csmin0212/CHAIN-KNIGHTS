@@ -96,7 +96,9 @@ namespace ChainKnights.Client.Menu
 
             void Submit()
             {
-                string name = (input.text ?? "").Trim();
+                string name = Ui.WithIme(input.text).Trim();
+                if (name.Length > input.characterLimit)
+                    name = name.Substring(0, input.characterLimit);
                 if (name.Length == 0)
                     name = DefaultName;
                 if (name.Length < 2)

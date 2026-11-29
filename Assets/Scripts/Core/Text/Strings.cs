@@ -61,10 +61,11 @@ namespace ChainKnights.Core.Text
             // 공통 UI
             ["ui.back"] = "◀ 광장", ["ui.close"] = "닫기", ["ui.next"] = "다음", ["ui.ok"] = "알겠어요", ["ui.quit"] = "게임 종료", ["ui.register"] = "등록",
             // 타이틀
-            ["title.tagline"] = "보이지 않는 협동 · 4인 체인 카드 배틀", ["title.press"] = "아무 키나 누르세요", ["title.version"] = "v{0} · 페스티벌 빌드",
+            ["title.tagline"] = "보이지 않는 협동 · 4인 체인 카드 배틀", ["title.press"] = "아무 키나 누르세요", ["title.version"] = "v{0}", ["title.skipTutorial"] = "Tab   튜토리얼 건너뛰기", ["title.credits"] = "크레딧",
+            ["credits.music"] = "음악", ["credits.sound"] = "효과음", ["credits.original"] = "자체 제작", ["credits.fonts"] = "글꼴", ["credits.tools"] = "도구",
             ["title.continue"] = "이어서 · {0} ({1}) · 깬 의뢰 {2} / {3} · 명성 {4:N0}",
             // 이름 입력
-            ["festival.start"] = "체험 시작", ["festival.title"] = "체험판 · 첫 의뢰 한 판 · 10분", ["festival.restart"] = "처음부터", ["festival.onlyFirst"] = "체험은 첫 의뢰부터예요",
+            ["festival.start"] = "체험 시작", ["festival.restart"] = "처음부터", ["festival.onlyFirst"] = "체험은 첫 의뢰부터예요",
             ["festival.idleWarn"] = "아무 키나 누르면 계속 · {0}초", ["festival.townHint"] = "성문 밖 보른에게 보고 · M 세계 지도", ["festival.pipHint"] = "어이! 문지기 보른 아저씨가 성문 밖에서 할 말 있다고 기다려!",
             ["name.default"] = "모험가", ["name.clerk"] = "마르그리트 · 길드 접수원", ["name.ask"] = "길드에 처음 오셨네요. 등록증에 적을 이름을 알려 주세요.",
             ["name.card"] = "모험가 등록증", ["name.label"] = "이름", ["name.rule"] = "2~8글자 · 비우면 「모험가」", ["name.tooShort"] = "이름은 2글자 이상이어야 해요.",
@@ -151,6 +152,8 @@ namespace ChainKnights.Core.Text
             ["rank.bronze"] = "동", ["rank.silver"] = "은", ["rank.gold"] = "금",
             ["enemy.golem"] = "{0}형 구골", ["enemy.golemHit"] = "구골 내려찍기", ["enemy.knight"] = "기사 {0}", ["enemy.chiari"] = "치아리 요정", ["enemy.goldFairy"] = "환금 요정", ["enemy.fairyHit"] = "요정의 장난",
             ["enemy.glacies"] = "빙결룡 글라키에스", ["enemy.claw"] = "얼음 발톱", ["enemy.wing"] = "서리 날개",
+            ["enemy.whiteKing"] = "하얀 왕", ["enemy.spearCrystal"] = "창의 결정", ["enemy.breathCrystal"] = "숨의 결정",
+            ["enemy.frostSpear"] = "서리 창", ["enemy.kingBlade"] = "왕의 검", ["enemy.gatherBreath"] = "숨을 모은다", ["enemy.whiteBreath"] = "흰 숨",
             ["enemy.frostBolt"] = "냉기탄", ["enemy.breath"] = "빙결 브레스", ["enemy.clawStrike"] = "발톱 찍기", ["enemy.wingBeat"] = "서리 날갯짓",
             ["boss.borsSingle"] = "보어스의 도끼", ["boss.borsAll"] = "불꽃 선풍", ["boss.nadezhdaSingle"] = "서리 창", ["boss.nadezhdaAll"] = "얼음 파도", ["boss.lamorakSingle"] = "쌍검 난무", ["boss.lamorakAll"] = "바람 가르기",
             // 전투 HUD · 출격 준비 · 결과 (BattleScreen)
@@ -173,7 +176,7 @@ namespace ChainKnights.Core.Text
             ["battle.journal"] = "일지", ["battle.journalFull"] = "모험 일지", ["battle.deckCount"] = "덱 {0} · 버림 {1}", ["battle.keys"] = "1~5 카드 · ◀▶ 커서 · Space 고르기 · Enter 확정 · 패드 A 고르기 · Start 확정",
             ["battle.signals"] = "신호 · 남은 {0}", ["battle.confirm"] = "확정", ["battle.pass"] = "패스", ["battle.wait"] = "대기", ["battle.down"] = "쓰러짐", ["battle.noHand"] = "손패 없음",
             ["signal.attack"] = "공격 갈게", ["signal.defense"] = "방어 부탁", ["signal.heal"] = "회복 부탁", ["signal.buff"] = "버프 걸게", ["signal.part"] = "부위 노리자", ["signal.chain"] = "체인 가자",
-            ["signal.partAt"] = "{0} 노리자", ["signal.chainAt"] = "{0} 체인 가자", ["signal.reply.yes.warrior"] = "좋아, 간다", ["signal.reply.no.warrior"] = "난 내 쪽부터", ["signal.reply.cant.warrior"] = "그건 손에 없어", ["signal.reply.yes.guardian"] = "좋아, 맞추지", ["signal.reply.no.guardian"] = "이번엔 내 판단대로 하지", ["signal.reply.cant.guardian"] = "맞출 패가 없어", ["signal.reply.yes.mage"] = "뭐, 맞춰 드리죠", ["signal.reply.no.mage"] = "제 방식이 낫습니다", ["signal.reply.cant.mage"] = "지금은 없네요. 흥", ["signal.reply.yes.priest"] = "네, 맞출게요", ["signal.reply.no.priest"] = "죄송해요, 이번엔 다른 걸로요", ["signal.reply.cant.priest"] = "그건 지금 없어요", ["battle.fullChain"] = "{0}체인", ["battle.fullChainSub"] = "넷이 한 속성으로 · 피해 ×{0}", ["signal.partWord"] = "부위",
+            ["signal.partAt"] = "{0} 노리자", ["signal.chainAt"] = "{0} 체인 가자", ["signal.reply.yes.warrior"] = "좋아, 간다", ["signal.reply.no.warrior"] = "난 내 쪽부터", ["signal.reply.cant.warrior"] = "그건 손에 없어", ["signal.reply.yes.guardian"] = "좋아, 맞추지", ["signal.reply.no.guardian"] = "이번엔 내 판단대로 하지", ["signal.reply.cant.guardian"] = "맞출 패가 없어", ["signal.reply.yes.mage"] = "뭐, 맞춰 드리죠", ["signal.reply.no.mage"] = "제 방식이 낫습니다", ["signal.reply.cant.mage"] = "지금은 없네요. 흥", ["signal.reply.yes.priest"] = "네, 맞출게요", ["signal.reply.no.priest"] = "죄송해요, 이번엔 다른 걸로요", ["signal.reply.cant.priest"] = "그건 지금 없어요", ["battle.fullChainLogo"] = "FOUR CHAIN", ["signal.partWord"] = "부위",
             ["battle.toast.pick"] = "낼 카드를 고르세요 · 넘기려면 패스", ["battle.toast.cost"] = "코스트 부족 · {0} / {1}", ["battle.toast.dead"] = "이미 쓰러진 적입니다",
             ["battle.toast.partGone"] = "이미 파괴된 부위입니다", ["battle.toast.allyDown"] = "쓰러진 아군은 고를 수 없습니다", ["battle.toast.chainFirst"] = "체인할 속성의 카드를 먼저 고르세요", ["battle.toast.noPart"] = "노릴 부위가 없습니다",
             ["battle.intent.powerUp"] = "▲ {0} +{1}", ["battle.intent.attack"] = "{0} {1:N0} → {2}", ["battle.intent.all"] = "전체", ["battle.intent.me"] = "나", ["battle.stun"] = "행동 정지", ["battle.stunned"] = "행동 정지!", ["battle.canceled"] = "행동 취소!",
@@ -207,7 +210,7 @@ namespace ChainKnights.Core.Text
             // 튜토리얼
             ["tut.clerk"] = "마르그리트 · 길드 접수원", ["tut.next"] = "다음  E", ["tut.ok"] = "알겠어요  E", ["tut.skip"] = "안내 건너뛰기  Esc",
             ["tut.1a"] = "화면 아래에 있는 게 당신의 손패예요.\n카드를 누르면 선택되고, 다시 누르면 취소돼요.",
-            ["tut.1b"] = "왼쪽 위에 적힌 숫자가 행동 코스트예요.\n이번 턴에는 코스트가 3이니 그 안에서 카드를 내야 해요.",
+            ["tut.1b"] = "카드 오른쪽 위에 적힌 숫자가 행동 코스트예요.\n이번 턴에는 코스트가 3이니 그 안에서 카드를 내야 해요.",
             ["tut.1c"] = "적을 누르면 그쪽을 노려요.\n카드 아래 큰 숫자가 위력이고요.",
             ["tut.1d"] = "오른쪽 위에 빛나는 속성 고리가 보이시나요?\n저기서 밝게 커진 속성의 카드를 쓰면 위력이 두 배가 돼요.",
             ["tut.1e"] = "동료들이 낸 카드는 다 같이 공개하기 전까진 알 수 없어요.\n그래서 미리 신호를 주고받는 게 중요해요.", ["tut.1f"] = "동료 이름 아래 띠가 신호예요.\n「화 체인 가자」면 화를 맞춰 봐요.", ["tut.1fChain"] = "동료 이름 아래에 뜨는 띠가 바로 신호예요.\n「{0} 속성 체인을 잇자」는 뜻이죠. 마침 손패에 {0} 카드가 있네요!", ["tut.1g"] = "낼 카드를 다 골랐다면 빨간색 확정 버튼을 누르세요.\n네 분 모두 확정을 누르면 카드가 동시에 펼쳐져요.",
@@ -221,8 +224,7 @@ namespace ChainKnights.Core.Text
             ["supply.short"] = "길드 증표가 모자랍니다", ["supply.shortDetail"] = "길드 증표가 모자랍니다 ({0} / {1})", ["supply.guarantee"] = "★4 이상 1장 보장", ["supply.single"] = "보급 상자에서 카드 1장 지급",
             ["supply.guide"] = "보급 안내", ["supply.rates"] = "보급 확률", ["supply.pool"] = "{0}종 · 겹치면 명성으로", ["supply.receipt"] = "이번 보급 정산", ["supply.receiptEmpty"] = "아직 보급 내역이 없습니다",
             ["supply.newCard"] = "신규", ["supply.dup"] = "명성 +{0}", ["supply.summaryNew"] = "새 카드 {0}장", ["supply.summaryBoth"] = "새 카드 {0}장 · 명성 +{1}", ["supply.tenNote"] = "10장 보급 · ★4 이상 1장 확정",
-            ["home.level"] = "Lv {0} · 명성 {1:N0}", ["home.record"] = " · 토벌 {0}승 {1}패", ["home.bestChain"] = " · 최대 {0}체인", ["home.build"] = "CHAIN KNIGHTS · 페스티벌 빌드",
-            // 광장 (4인 협력)
+            ["home.level"] = "Lv {0} · 명성 {1:N0}", ["home.record"] = " · 토벌 {0}승 {1}패", ["home.bestChain"] = " · 최대 {0}체인",             // 광장 (4인 협력)
             ["plaza.title"] = "파티 모집", ["plaza.subtitle"] = "최대 4명 · 빈자리는 AI 동료",
             ["plaza.hostTitle"] = "방 열기", ["plaza.hostDesc"] = "방을 열고 의뢰를 고릅니다.\n친구는 아래 주소로 들어옵니다.", ["plaza.myAddress"] = "내 주소", ["plaza.open"] = "방 열기",
             ["plaza.lan"] = "같은 네트워크에서 연결됩니다 · 포트 {0}",
@@ -231,10 +233,10 @@ namespace ChainKnights.Core.Text
             ["plaza.seatEmpty"] = "비어 있음", ["plaza.seatAi"] = "AI 동료가 대신 출격", ["plaza.host"] = "호스트", ["plaza.you"] = "나", ["plaza.readyMark"] = "준비 완료", ["plaza.notReady"] = "준비 중",
             ["plaza.ready"] = "준비 완료", ["plaza.unready"] = "준비 취소", ["plaza.go"] = "출발", ["plaza.leave"] = "나가기", ["plaza.myJob"] = "내 직업 · {0}",
             ["plaza.address"] = "방 주소  {0}  ·  친구에게 알려 주세요", ["plaza.connected"] = "{0} 의 방에 들어왔습니다", ["plaza.waitHost"] = "호스트의 출발을 기다리는 중",
-            ["plaza.needReady"] = "전원 준비 완료가 필요합니다", ["safety.recovered"] = "문제가 생겨 처음 화면으로 돌아왔습니다", ["plaza.versionMismatch"] = "서버와 버전이 다릅니다 · 서버 v{0} · 이 PC v{1}", ["plaza.noRoomYet"] = "아직 열린 방이 없어요. 방을 연 사람이 생기면 위에 이름이 떠요", ["plaza.pickRoom"] = "위 「열린 방」에서 들어갈 방을 고르세요", ["plaza.joinFailed"] = "연결하지 못했습니다 · {0}", ["plaza.hostFailed"] = "방을 열지 못했습니다 · {0}",
+            ["plaza.needReady"] = "전원 준비 완료가 필요합니다", ["safety.recovered"] = "문제가 생겨 처음 화면으로 돌아왔습니다", ["plaza.versionMismatch"] = "서버와 버전이 다릅니다 · 서버 v{0} · 이 PC v{1}", ["plaza.noRoomYet"] = "아직 열린 방이 없어요", ["plaza.pickRoom"] = "방 코드를 입력하거나 아래 방을 고르세요", ["plaza.joinFailed"] = "연결하지 못했습니다 · {0}", ["plaza.hostFailed"] = "방을 열지 못했습니다 · {0}",
             ["plaza.rejected"] = "입장할 수 없습니다 · {0}", ["plaza.hostLeft"] = "호스트가 방을 닫았습니다", ["plaza.left"] = "{0} 님이 나갔습니다 · AI 동료가 이어서 싸웁니다", ["plaza.joined"] = "{0} 님이 들어왔습니다",
             ["plaza.deckProblem"] = "{0} · 덱 편성에서 채우기", ["plaza.humans"] = "모험가 {0}명 · AI {1}명",
-            ["coop.jobTaken"] = "다른 모험가가 고른 직업입니다", ["plaza.entrySub"] = "최대 4명 · 빈자리는 AI 동료", ["plaza.hostNote"] = "호스트", ["plaza.joinNote"] = "주소 입력", ["plaza.toDesk"] = "접수대로", ["plaza.addressHint"] = "친구에게 알려 주세요", ["plaza.otherNet"] = "다른 네트워크", ["plaza.lanShort"] = "같은 네트워크에서 바로 연결됩니다", ["plaza.jobLater"] = "직업은 방에서 변경", ["plaza.joinHint"] = "호스트의 주소를 입력하세요", ["plaza.recentRoom"] = "{0}의 방", ["plaza.keyPick"] = "고르기", ["plaza.keyRecent"] = "최근 주소", ["plaza.keyDesk"] = "접수대", ["plaza.roomSub"] = "모험가 {0}명 · AI {1}명", ["plaza.roomSubAll"] = "모험가 {0}명 · 모두 준비 완료", ["plaza.quest"] = "의뢰", ["plaza.hostQuest"] = "호스트가 고른 의뢰", ["plaza.tell"] = "친구에게 알려 주세요", ["plaza.roomOf"] = "{0} 님의 방", ["plaza.rooms"] = "열린 방", ["plaza.needPlaza"] = "광장 서버에 연결되어 있지 않습니다", ["plaza.waitBand"] = "{0} 님의 출발을 기다리는 중", ["plaza.notReadyWho"] = "{0} 님이 아직 준비 중", ["plaza.aiWill"] = "AI 동료 · {0}", ["plaza.invite"] = "친구를 기다리는 중", ["plaza.aiSeat"] = "빈자리 · AI 동료", ["plaza.readyHint"] = "Space · 준비 완료", ["plaza.waiting"] = "준비 중…", ["plaza.keyJob"] = "직업", ["plaza.closeRoom"] = "방 닫기", ["plaza.questTitle"] = "파티 의뢰", ["plaza.pickThis"] = "이 의뢰로",
+            ["coop.jobTaken"] = "다른 모험가가 고른 직업입니다", ["plaza.entrySub"] = "최대 4명 · 빈자리는 AI 동료", ["plaza.hostNote"] = "호스트", ["plaza.joinNote"] = "주소 입력", ["plaza.toDesk"] = "접수대로", ["plaza.addressHint"] = "친구에게 알려 주세요", ["plaza.otherNet"] = "다른 네트워크", ["plaza.lanShort"] = "같은 네트워크에서 바로 연결됩니다", ["plaza.jobLater"] = "직업은 방에서 변경", ["plaza.joinHint"] = "호스트의 주소를 입력하세요", ["plaza.recentRoom"] = "{0}의 방", ["plaza.keyPick"] = "고르기", ["plaza.keyRecent"] = "최근 주소", ["plaza.keyDesk"] = "접수대", ["plaza.roomSub"] = "모험가 {0}명 · AI {1}명", ["plaza.roomSubAll"] = "모험가 {0}명 · 모두 준비 완료", ["plaza.quest"] = "의뢰", ["plaza.hostQuest"] = "호스트가 고른 의뢰", ["plaza.tell"] = "친구에게 알려 주세요", ["plaza.roomOf"] = "{0} 님의 방", ["plaza.rooms"] = "열린 방", ["plaza.joinNoteCode"] = "방 코드", ["plaza.codeNotFound"] = "「{0}」 코드로 열린 방이 없어요", ["steam.invite"] = "친구 초대", ["lobby.chatSlow"] = "말이 너무 빨라요. 잠깐 쉬었다 보내세요", ["steam.opening"] = "방을 여는 중…", ["steam.finding"] = "방을 찾는 중…", ["steam.joining"] = "방에 들어가는 중…", ["steam.otherVersion"] = "버전이 다른 방이에요", ["steam.inviteFailed"] = "스팀 오버레이를 열 수 없어요", ["plaza.needPlaza"] = "광장 서버에 연결되어 있지 않습니다", ["plaza.waitBand"] = "{0} 님의 출발을 기다리는 중", ["plaza.notReadyWho"] = "{0} 님이 아직 준비 중", ["plaza.aiWill"] = "AI 동료 · {0}", ["plaza.invite"] = "친구를 기다리는 중", ["plaza.aiSeat"] = "빈자리 · AI 동료", ["plaza.readyHint"] = "Space · 준비 완료", ["plaza.waiting"] = "준비 중…", ["plaza.keyJob"] = "직업", ["plaza.closeRoom"] = "방 닫기", ["plaza.questTitle"] = "파티 의뢰", ["plaza.pickThis"] = "이 의뢰로",
             ["coop.waitClock"] = "동료를 기다리는 중", ["coop.desync"] = "동기화가 어긋났습니다 · {0}턴 · 결과가 다를 수 있습니다", ["coop.timeout"] = "시간 종료 · 고른 카드를 그대로 냈습니다",
             ["coop.full"] = "방이 가득 찼습니다", ["coop.version"] = "게임 버전이 다릅니다", ["coop.badDeck"] = "덱이 10장이 아니거나 겹칩니다", ["coop.inBattle"] = "이미 전투 중인 방입니다",
             ["coop.noQuest"] = "의뢰를 먼저 고르세요", ["coop.noPlayers"] = "참가자가 없습니다", ["coop.lost"] = "연결이 끊어졌습니다", ["coop.hostOnly"] = "호스트만 할 수 있습니다",

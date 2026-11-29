@@ -1,0 +1,22 @@
+CHAIN KNIGHTS - Credits
+
+Music
+  "Enchanted Festival" - Music by Matthew Pablo (www.matthewpablo.com)
+      CC-BY 3.0  https://opengameart.org/content/enchanted-festival
+  "Fantasy Orchestral Theme" - Joth
+      CC0  https://opengameart.org/content/fantasy-orchestral-theme
+  "Medieval: The Old Tower Inn" - RandomMind
+      CC0  https://opengameart.org/content/medieval-the-old-tower-inn
+  "Heartfelt Battle" - request
+      CC0  https://opengameart.org/content/heartfelt-battle-loopable-fantasy-stringspianohorn
+  "Determined Pursuit (epic orchestra loop)" - Emma_MA
+      CC0  https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
+  "The Final Battle" - skrjablin
+      CC0  https://opengameart.org/node/73591
+
+Fonts
+  Pretendard (OFL)  https://github.com/orioncactus/pretendard
+  Cinzel (OFL)      https://fonts.google.com/specimen/Cinzel
+
+Sound samples
+  GeneralUser GS

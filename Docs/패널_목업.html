@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CHAIN KNIGHTS 포스터</title>
+<!-- 전시 포스터 A1 (2026-11-15). 화면 1190×1684 → 인쇄 594×841mm. 설계: Docs/패널_설계.md -->
+<style>
+  @font-face { font-family: "Pretendard"; font-weight: 500; src: url("../Assets/Resources/Fonts/Pretendard-Medium.ttf"); }
+  @font-face { font-family: "Pretendard"; font-weight: 800; src: url("../Assets/Resources/Fonts/Pretendard-ExtraBold.ttf"); }
+  @font-face { font-family: "Pretendard"; font-weight: 900; src: url("../Assets/Resources/Fonts/Pretendard-Black.ttf"); }
+  @font-face { font-family: "Cinzel"; font-weight: 700; src: url("../Assets/Resources/Fonts/Cinzel-Bold.ttf"); }
+  @page { size: 594mm 841mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #2A2F3A; }
+  @media print {
+    html, body { background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .panel { zoom: 1.8866; margin: 0; }
+  }
+
+  .panel { width: 1190px; height: 1684px; position: relative; overflow: hidden; font-family: "Pretendard"; color: #1E2635;
+           background: radial-gradient(ellipse 90% 60% at 50% 38%, #FBF6EC 0%, #F1E7D4 70%, #E6D8BD 100%); }
+
+  /* 머리 */
+  .head { position: absolute; left: 56px; right: 56px; top: 34px; display: flex; justify-content: space-between; align-items: center;
+          font-size: 17px; font-weight: 800; letter-spacing: .02em; color: #5B4A33; }
+  .head .team b { color: #1E2635; }
+  .rule { position: absolute; left: 56px; right: 56px; top: 70px; height: 2px; background: linear-gradient(90deg, transparent, #B8913F 15%, #B8913F 85%, transparent); }
+
+  .logo { position: absolute; left: 50%; top: 92px; width: 760px; transform: translateX(-50%);
+          filter: drop-shadow(0 6px 10px rgba(40,28,10,.35)); }
+  .genre { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+  .genre span { display: inline-block; font-size: 30px; font-weight: 900; letter-spacing: .14em; color: #1E2635; padding: 0 28px; position: relative; }
+  .genre span::before, .genre span::after { content: ""; position: absolute; top: 50%; width: 90px; height: 2px; background: #B8913F; }
+  .genre span::before { right: 100%; } .genre span::after { left: 100%; }
+
+  /* 키 아트 */
+  .art { position: absolute; left: 10px; top: 318px; width: 1170px; mix-blend-mode: multiply; }
+
+  /* 아래 띠 */
+  .band { position: absolute; left: 0; right: 0; top: 1150px; bottom: 0; background: linear-gradient(180deg, #1C2433 0%, #121825 100%);
+          clip-path: polygon(0 70px, 100% 0, 100% 100%, 0 100%); }
+  .band::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 74px; background: #B8913F;
+                  clip-path: polygon(0 70px, 100% 0, 100% 6px, 0 76px); }
+
+  .shots { position: absolute; left: 62px; right: 62px; top: 1234px; display: flex; gap: 20px; }
+  .shot { flex: 1; }
+  .frame { height: 236px; transform: skewX(-7deg); overflow: hidden; border: 3px solid #D8B566; box-shadow: 0 10px 22px rgba(0,0,0,.5); background: #000; }
+  .frame img { width: 150%; height: 100%; object-fit: cover; transform: skewX(7deg) translateX(-17%); display: block; }
+  .cap { margin-top: 12px; text-align: center; transform: translateX(-12px); }
+  .cap b { display: block; font-family: "Cinzel"; font-size: 24px; letter-spacing: .16em; color: #E9C97F; }
+  .cap span { display: block; margin-top: 2px; font-size: 18px; font-weight: 800; color: #C9D2E0; letter-spacing: .1em; }
+
+  .foot { position: absolute; left: 62px; right: 62px; bottom: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .chibis { display: flex; gap: 6px; }
+  .chibis img { width: 46px; height: 69px; image-rendering: pixelated; }
+  .meta { font-family: "Cinzel"; font-size: 22px; letter-spacing: .2em; color: #E9C97F; padding-bottom: 10px; }
+  .meta i { font-style: normal; color: #6C778A; margin: 0 14px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <img class="art" src="Art/panel/note_illust.png">
+
+  <div class="head">
+    <div>2026 한동 AI-SW 페스티벌 · 스마트 SW공모전 게임 부문</div>
+    <div class="team">[4] <b>내하하</b> · 최성민</div>
+  </div>
+  <div class="rule"></div>
+
+  <img class="logo" src="../Assets/Resources/Art/UI/logo_chain_knights.png">
+  <div class="genre"><span>4인 협동 카드 배틀 RPG</span></div>
+
+  <div class="band"></div>
+  <div class="shots">
+    <div class="shot"><div class="frame"><img src="Art/panel/raid_big.jpg"></div><div class="cap"><b>DREAM</b><span>꿈</span></div></div>
+    <div class="shot"><div class="frame"><img src="Art/panel/flow_morning.jpg"></div><div class="cap"><b>MORNING</b><span>아침</span></div></div>
+    <div class="shot"><div class="frame"><img src="Art/panel/scene_board.jpg"></div><div class="cap"><b>GUILD</b><span>길드</span></div></div>
+    <div class="shot"><div class="frame"><img src="Art/panel/scene_battle.jpg"></div><div class="cap"><b>BATTLE</b><span>전투</span></div></div>
+  </div>
+
+  <div class="foot">
+    <div class="chibis">
+      <img src="Art/panel/chibi_warrior.png"><img src="Art/panel/chibi_guardian.png"><img src="Art/panel/chibi_mage.png"><img src="Art/panel/chibi_priest.png">
+    </div>
+    <div class="meta">1–4P<i>◆</i>CO-OP<i>◆</i>WINDOWS</div>
+  </div>
+</div>
+</body>
+</html>

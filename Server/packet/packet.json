@@ -290,6 +290,17 @@
                     "type": "string"
                 }
             }
+        },
+        {
+            "id": 9,
+            "name": "Ping",
+            "client": {},
+            "server": {
+                "clock": {
+                    "type": "int",
+                    "size": 4
+                }
+            }
         }
     ]
 }

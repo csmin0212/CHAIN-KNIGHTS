@@ -233,6 +233,57 @@ namespace ChainKnights.Client.Net
         public void Close() => Alive = false;
     }
 
+    /// <summary>
+    /// 스팀 P2P 협력 연결 (SteamNetworkingMessages, 스팀 중계를 거쳐 공유기 너머로도 닿는다).
+    /// 받기는 SteamNet.Pump가 보낸 사람 SteamID로 나눠 Push로 넣는다. 모양은 RelayLink와 같다.
+    /// </summary>
+    public sealed class SteamLink : ICoopLink
+    {
+        private readonly Queue<NetMessage> inbox = new Queue<NetMessage>();
+
+        public ulong PeerId { get; }
+        public bool Alive { get; private set; } = true;
+        public string Error { get; private set; }
+
+        public SteamLink(ulong peerId) => PeerId = peerId;
+
+        public void Send(NetMessage message)
+        {
+            if (Alive && !SteamNet.Send(PeerId, message.Encode()))
+                Drop("steam send");
+        }
+
+        public bool TryReceive(out NetMessage message)
+        {
+            if (inbox.Count > 0)
+            {
+                message = inbox.Dequeue();
+                return true;
+            }
+            message = null;
+            return false;
+        }
+
+        public void Push(string payload)
+        {
+            var message = NetMessage.Decode(payload);
+            if (message != null)
+                inbox.Enqueue(message);
+        }
+
+        public void Drop(string why = null)
+        {
+            Alive = false;
+            Error = why;
+        }
+
+        public void Close()
+        {
+            Alive = false;
+            SteamNet.CloseSession(PeerId);
+        }
+    }
+
     public sealed class TcpHost
     {
         private readonly TcpListener listener;

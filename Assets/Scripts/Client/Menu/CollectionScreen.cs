@@ -589,7 +589,8 @@ namespace ChainKnights.Client.Menu
                 rect.anchoredPosition = start + new Vector2(0, 120 * t);
                 group.alpha = t < 0.6f ? 1 : 1 - (t - 0.6f) / 0.4f;
             });
-            UnityEngine.Object.Destroy(rect.gameObject);
+            if (rect != null)
+                UnityEngine.Object.Destroy(rect.gameObject);
         }
 
         private void Upgrade(int times)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ChainKnights.Client.Net;
 using ChainKnights.Client.UI;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
@@ -59,7 +60,7 @@ namespace ChainKnights.Client.Battle
             ClearScreens();
             counterParty = party;
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             Kit.Blurred(overlayLayer, Art.Get("Backgrounds/bg_guild_desk") ?? Art.Get("Backgrounds/bg_title"), 0.5f);
             counterCategory = counterForce ?? CategoryOf(CurrentQuest);
             counterForce = null;
@@ -181,6 +182,7 @@ namespace ChainKnights.Client.Battle
             if (counterParty && coop != null && coop.IsHost)
             {
                 coop.QuestId = q.Id;
+                SteamLobby.SetQuest(q.Id);
                 coop.Room.SetQuest(q.Id);
                 ShowPlaza();
                 return;

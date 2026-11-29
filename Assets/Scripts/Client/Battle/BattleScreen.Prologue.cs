@@ -58,7 +58,7 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_title");
             var root = Ui.Rect(overlayLayer, "ProloguePick").Fill();
             var dim = Ui.Rect(root, "Dim").gameObject.AddComponent<Image>();
             dim.color = Ui.Ink.WithAlpha(0.66f);
@@ -199,8 +199,12 @@ namespace ChainKnights.Client.Battle
             }
         }
 
+        /// <summary>아침의 글. 1 다음의 1b는 꿈의 잔향 한 줄 (Docs/요청_꿈_대화_스토리.md). 비어 있는 줄은 건너뛴다.</summary>
         private static string[] MorningLines(Job job) =>
-            Enumerable.Range(1, 5).Select(i => L.T($"pro.morning.{Ui.JobKey(job)}.{i}")).ToArray();
+            new[] { "1", "1b", "2", "3", "4", "5" }
+                .Select(i => L.T($"pro.morning.{Ui.JobKey(job)}.{i}"))
+                .Where(s => s.Length > 0 && !s.StartsWith("pro.morning."))
+                .ToArray();
 
         private void BeginMorning(Job job)
         {

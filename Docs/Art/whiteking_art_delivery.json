@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-18",
+  "mode": "built-in image_gen",
+  "scope": "Dream boss White-Breath King and two optional crystal parts",
+  "assets": [
+    {
+      "key": "body",
+      "output": "Assets/Resources/Art/Enemies/boss_whiteking_body.png",
+      "source": "Docs/Art/WhiteKing_raw/boss_whiteking_body_source.png",
+      "size": [
+        800,
+        800
+      ],
+      "attempts": [
+        {
+          "source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-ecdabd62-d7d5-4ce3-aa9d-d9dd7aced00f.png",
+          "prompt": "Use case: stylized-concept. Create one production game boss sprite for CHAIN KNIGHTS, the White-Breath King. Square 800x800 composition with genuine transparent background. Anime cel shaded fantasy illustration, clean dark-colored linework, two hard-edged shadow tones and limited rim light. A colossal tall ice king standing facing the viewer symmetrically, nearly a dark silhouette. Body armor is deep navy black #0B1424 to #18263C, with cold pale blue #B8E2FF rim light only from upper left. The crown, sword and narrow glowing eyes are the bright accents. Hooded great helm with all facial features concealed in complete darkness except two narrow icy-blue eyes. Crown made of tall sharp ice spikes, central spike tallest. Broad angular pauldrons with ice spikes, long heavy tattered cloak reaching to bottom. Both armored hands resting together on the pommel of a massive translucent ice greatsword planted straight vertically in front. Broken iron chains hang from BOTH wrists, the king's right-hand chain ends in a clearly broken open link. Frost vapor flows down from the chin like a beard. Small snow wisps near the bottom 10 percent of the cloak. Full figure and crown contained. Crown highest point at y=3 percent. Crucial framing: midpoint BETWEEN THE TWO EYES at x=50 percent and y=25.5 percent of full square canvas, equivalent to (400,204) in 800x800. Cloak hem reaches near y=98 percent, broad enough to anchor square composition. Restrained menace, a shadow within a blizzard, dark mass is dominant. No other characters or floating crystals, text, logo, white outline, sticker border, scenery, ground, background, ground-shadow rectangle, exposed face, red eyes, warm colors, gore, extra limbs or cropped crown."
+        },
+        {
+          "source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-c0c6685a-d096-4d0a-9ba5-3fdfd8f346ff.png",
+          "prompt": "Revise this ice king sprite, preserving its exact character design, navy-black silhouette, same cel shaded finish, hidden face, hands, broken chains, frost beard, ice sword, and complete silhouette. Correct the canvas framing and proportions for a square game asset. Keep the entire figure inside the square with clear transparent space around all sides. Crown peak at 3% from top, cloak hem at 98% from top. Crucial: move the midpoint between the two blue eyes DOWN to exactly x50%, y25.5% on the final square canvas. Current eyes are too high at approximately21%. Adjust the crown-to-eye region by lengthening the hood/crown area above the eyes, and slightly shorten the lower torso/cloak so all fits. Preserve the central tallest crown spike. Make the body an almost black deep navy #0B1424 to #18263C shadow with restrained pale-blue upper-left rim light, while crown sword and eyes remain the bright accents. Complete ice king only, no floating crystals. True transparent background. 800x800 square target. No sticker outline, scenery, text, exposed face, warm colors, red eyes.",
+          "references": [
+            "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-ecdabd62-d7d5-4ce3-aa9d-d9dd7aced00f.png"
+          ]
+        }
+      ],
+      "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-3673960f-f474-4420-b070-b34e18ce4cdc.png",
+      "prompt": "Make one precise correction to this transparent square ice king sprite. In the current1254x1254 image the blue eye pair is at approximately (627,350), which is 28 percent down. Move ONLY the eyes and immediately surrounding hood opening UP by30 pixels so the eye midpoint is (627,320), exactly25.5 percent of square height. Shorten the hood brow region by30pixels and extend the dark chin space below the eyes. Keep the crown tip fixed at its existing position near (627,30), do not move or resize the crown. Keep shoulders, hands, sword, frost beard, broken chains, cape hem, overall size, colors, linework and transparency exactly as they are. Output a complete square transparent game sprite with eyes at25.5percent height. Face remains pitch black with only two narrow glowing ice-blue eyes. No text, no background, no sticker outlines.",
+      "references": [
+        "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-c0c6685a-d096-4d0a-9ba5-3fdfd8f346ff.png"
+      ],
+      "export_translation_px": [
+        0,
+        8
+      ],
+      "export_operation": "Uniform Lanczos resize to 800x800, then shift down 8 pixels on transparent canvas to align the eye midpoint. Alpha preserved.",
+      "source_sha256": "241f76a2334108300ac8878bc62b4c557c7e6b7bf58ae83318ba702db8c72581",
+      "sha256": "b1eb581f345e257c1f992be46d19cd91453375ab8bf8a2d69dbb5e52f937f46a",
+      "placeholder_sha256": "a7d5c294284ab34d33cef4d0abc70eed37f2635268bc74031e14b38d9346335a"
+    },
+    {
+      "key": "spear",
+      "output": "Assets/Resources/Art/Enemies/boss_whiteking_spear.png",
+      "source": "Docs/Art/WhiteKing_raw/boss_whiteking_spear_source.png",
+      "size": [
+        380,
+        440
+      ],
+      "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-ebf673c3-ba3d-4d41-ba08-a3f6802332e0.png",
+      "prompt": "Use case: stylized-concept. Single standalone fantasy game enemy-part sprite, the Spear Crystal of an ice king. Genuine transparent background. Portrait aspect 380:440, centered at (50%,50%) with clear transparent margins for soft outer glow. A floating SLENDER sky-blue #6FB6E8 elongated hexagonal BIPYRAMID ice crystal, two long sharply pointed tips top and bottom, six-sided faceted central belt at mid-height. ONE crystal only. Crisp anime cel-shaded game illustration with clean dark-blue facet lines, two or three clearly separated flat icy facet values, a thin luminous WHITE core through center. Very faint soft blue glow fading to transparent around the edges. Main crystal occupies about 80% of canvas height, about 35% width, slender spear-like silhouette. Vertical upright orientation, visually balanced around the canvas center. No text, letters, logo, scenery, ground, shadow plane, frame, white sticker outline, base, pedestal, jewelry, metal setting, extra crystals, shards, multicolored aura, photorealism, 3D render, dark background or checkerboard baked into pixels.",
+      "references": [],
+      "source_sha256": "024b0f1a0affe43ace66c81a369b091ed42333e0bd1065879fbce95afe506e05",
+      "sha256": "254fd494bcdd48b3e0e47a54c536baa0d34b83d2a110e9a04d98e39e2dc4377f",
+      "placeholder_sha256": "548ede06af0c1d3f00888edcb2d2238a467a4927b4facf083f62d1adffd9e6f1"
+    },
+    {
+      "key": "breath",
+      "output": "Assets/Resources/Art/Enemies/boss_whiteking_breath.png",
+      "source": "Docs/Art/WhiteKing_raw/boss_whiteking_breath_source.png",
+      "size": [
+        380,
+        440
+      ],
+      "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-8bb7d229-c630-4261-99a6-e7ac59d59ec4.png",
+      "prompt": "Use case: stylized-concept. Single standalone fantasy game enemy-part sprite, the Breath Crystal of an ice king. Genuine transparent background. Portrait aspect 380:440, centered at (50%,50%) with clear transparent margins for soft outer glow. A floating STOUT pale lavender-white #AEB4E8 elongated hexagonal BIPYRAMID ice crystal, sharply pointed tips top and bottom, six-sided faceted central belt at mid-height. ONE crystal only. Crisp anime cel-shaded game illustration with clean dark muted violet-blue facet lines, two or three clearly separated flat pale lavender facet values, a luminous WHITE core at the center. Very faint soft pale lavender-white glow fading to transparent around edges. Main crystal occupies about 80% of canvas height and 60% width, a broad full-bodied crystal silhouette. Vertical upright orientation, visually balanced around the canvas center. No text, letters, logo, scenery, ground, shadow plane, frame, white sticker outline, base, pedestal, jewelry, metal setting, extra crystals, shards, multicolored aura, photorealism, 3D render, dark background or checkerboard baked into pixels.",
+      "references": [],
+      "source_sha256": "65e88b832d6d7cf13fbce1c388c5c96bab63931f5b321f6b81fcd288f97ba122",
+      "sha256": "ea056348f453c22b4eaeeeacb845f756748fcec5acd07a33bd9b8f4e560d1576",
+      "placeholder_sha256": "c265b766117a46e413c0bb6d86fbf01494a44ea80dcf190bbc3bbdc8e01d37a7"
+    }
+  ],
+  "export_operation": "Lanczos resize to requested dimensions, preserving generated alpha.",
+  "gameplay_verification": "Not run in Unity."
+}

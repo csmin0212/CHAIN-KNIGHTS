@@ -42,8 +42,15 @@ namespace ChainKnights.Client.Battle
             return at + 1 < args.Length && !args[at + 1].StartsWith("-") ? args[at + 1] : "";
         }
 
-        /// <summary>타이틀에서 아무 키: 새 사람. 이름을 묻고 출격 준비로.</summary>
+        /// <summary>타이틀에서 아무 키: 새 사람. 꿈부터 프롤로그로.</summary>
         private void BeginFestival()
+        {
+            BeginFestivalGuest();
+            BeginPrologue();
+        }
+
+        /// <summary>새 손님 한 사람을 준비한다 (저장 없음, -name이 있으면 그 이름).</summary>
+        private void BeginFestivalGuest()
         {
             festival = true;
             ProfileStore.ReadOnly = true;
@@ -62,7 +69,22 @@ namespace ChainKnights.Client.Battle
             lastInputAt = Time.unscaledTime;
             // 이름은 접수대에서 파티 이름으로 묻는다 (-name이 있으면 그 이름이 칸에 미리 들어 있다)
             PlayTimeGuestStart();
-            BeginPrologue();
+        }
+
+        /// <summary>
+        /// 타이틀의 「튜토리얼 건너뛰기」(Tab): 새 사람으로 시작하되 꿈 · 아침 · 등록 · 첫 정찰을 끝낸 상태로 바로 광장.
+        /// 서버 · 협동 확인처럼 안내를 볼 틈이 없을 때. 저장은 쓰지 않는다 (체험 모드 그대로).
+        /// </summary>
+        private void SkipToTown()
+        {
+            BeginFestivalGuest();
+            foreach (var flag in new[] { "pro:dream", "pro:start", "intro", "morning:" + Ui.JobKey(myJob), "pro:morning", "pro:registered", "pro:short",
+                "pro:board", "q:clerk-0:accepted", "q:clerk-0:done", "q:born-1:accepted", "q:born-1:done", "pro:done" })
+                TownProgress.Set(profile, flag);
+            var first = QuestCatalog.Regions[0].Quests[0];
+            if (!profile.ClearedQuests.Contains(first.Id))
+                profile.ClearedQuests.Add(first.Id);
+            ShowLobby();
         }
 
         /// <summary>출격 준비: 직업만 고른다. 의뢰는 첫 의뢰로 고정, Esc는 타이틀.</summary>
@@ -71,7 +93,7 @@ namespace ChainKnights.Client.Battle
             quest = QuestCatalog.Regions[0].Quests[0];
             ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             SetupScreen.Build(overlayLayer, profile, CurrentQuest, myJob, this, new SetupScreen.Actions
             {
                 Pick = job => { myJob = job; profile.MainJob = job; },

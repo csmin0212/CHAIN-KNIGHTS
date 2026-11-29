@@ -83,12 +83,8 @@ namespace ChainKnights.Client.Battle
                     yield break;
                 string text = L.T($"signal.reply.{key}.{JobKey(session.Arthurs[index].Job)}");
                 Log($"<color=#7A6A50>{session.Arthurs[index].Name} › {text}</color>");
-                bubbleLabels[index].text = text;
-                bubbleIcons[index].enabled = false;
-                bubbleLabels[index].rectTransform.offsetMin = new Vector2(12, 0);
-                bubbles[index].gameObject.SetActive(true);
+                ShowSignalNote(index, text, null);
                 Sound.Play("sfx_memo", "sfx_button", 0.35f);
-                StartCoroutine(Pop(bubbles[index]));
             }
         }
     }

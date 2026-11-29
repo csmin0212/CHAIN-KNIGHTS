@@ -34,8 +34,12 @@ namespace ChainKnights.Client.Battle
             public string Address;
             public string Status;
             public IReadOnlyList<(string address, string name)> Recent;
-            /// <summary>광장에 방을 연 사람들 (광장 userid, 이름). 광장 서버가 없으면 null.</summary>
-            public IReadOnlyList<(int id, string name)> Rooms;
+            /// <summary>열린 방 (번호, 호스트 이름, 방 코드). 광장 중계면 번호는 광장 userid, 스팀이면 목록 순번. 없으면 null.</summary>
+            public IReadOnlyList<(int id, string name, string code)> Rooms;
+            /// <summary>광장 서버에 붙어 있다: 방은 서버 중계로 열리고, 참가는 방 코드나 「열린 방」에서.</summary>
+            public bool Relay;
+            /// <summary>내가 방을 열면 쓰일 코드 (RoomCode, 광장 번호에서). 광장 번호를 아직 못 받았으면 null.</summary>
+            public string Code;
         }
 
         public sealed class EntryActions
@@ -96,7 +100,7 @@ namespace ChainKnights.Client.Battle
             var bands = new[]
             {
                 KitBand.Create(menuRoot, "host", L.T("plaza.hostTitle"), L.T("plaza.hostNote"), null, actions.Host),
-                KitBand.Create(menuRoot, "join", L.T("plaza.joinTitle"), L.T("plaza.joinNote"), null, actions.Join),
+                KitBand.Create(menuRoot, "join", L.T("plaza.joinTitle"), L.T(view.Relay ? "plaza.joinNoteCode" : "plaza.joinNote"), null, actions.Join),
                 KitBand.Create(menuRoot, "back", L.T("plaza.toDesk"), null, null, actions.Back),
             };
             for (int i = 0; i < bands.Length; i++)
@@ -124,6 +128,16 @@ namespace ChainKnights.Client.Battle
             glass.rectTransform.Fill();
             var t = glass.transform;
             float x = 41, w = PanelW - 82;
+            if (view.Relay)
+            {
+                // 광장 서버 중계: 방 코드 4글자를 크게 (친구는 참가하기에 이 코드를 치거나 「열린 방」에서 고른다)
+                Kicker(t, "ROOM CODE", x, 36);
+                Kit.Label(t, view.Code ?? "····", 104, Color.white, TextAlignmentOptions.Left, Kit.Face.Title, Kit.Look.Glow, 28).rectTransform.TopLeft(x - 4, 82, w, 140);
+                Kit.Hairline(t, x, 268, w, 0.5f);
+                MeRow(t, view, x, 268 + 24, w);
+                DecideBand(t, L.T("plaza.open"), actions.Host);
+                return null;
+            }
             Kicker(t, $"ROOM ADDRESS  ·  TCP {Coop.DefaultPort}", x, 36);
 
             var addresses = PreferredAddresses();
@@ -146,9 +160,84 @@ namespace ChainKnights.Client.Battle
             return null;
         }
 
-        /// <summary>참가하기 판: 주소 칸, 실패 이유, 최근에 들어간 방, 나, 「참가」 띠.</summary>
+        /// <summary>참가하기 판 (광장 중계): 방 코드 칸, 실패 이유, 열린 방 목록(누르면 바로 들어간다), 나, 「참가」 띠.</summary>
+        private static TMP_InputField JoinCodePanel(RectTransform panel, EntryView view, EntryActions actions)
+        {
+            var glass = Kit.Glass(panel, "Glass", PanelW, PanelH);
+            glass.rectTransform.Fill();
+            var t = glass.transform;
+            float x = 41, w = PanelW - 82;
+            Kicker(t, "ROOM CODE", x, 36);
+            var input = InputBox(t, x, 92, w, 96, 64, "ABCD", RoomCode.Length, view.Address, actions);
+            input.onValidateInput = (text, index, c) => RoomCode.Accept(c);
+            input.textComponent.characterSpacing = 28;
+            ((TextMeshProUGUI)input.placeholder).characterSpacing = 28;
+
+            float y = 196;
+            if (!string.IsNullOrEmpty(view.Status))
+            {
+                var status = Kit.Label(t, view.Status, 18, Ui.Hex("#F3A79C"), TextAlignmentOptions.TopLeft, look: Kit.Look.Plain);
+                status.textWrappingMode = TextWrappingModes.Normal;
+                status.rectTransform.TopLeft(x, y, w, 48);
+            }
+            y = 250;
+            Kit.Hairline(t, x, y, w, 0.5f);
+            Kicker(t, L.T("plaza.rooms"), x, y + 14, 13);
+            var rooms = view.Rooms ?? new List<(int id, string name, string code)>();
+            int shown = Mathf.Min(rooms.Count, 3);
+            for (int i = 0; i < shown; i++)
+            {
+                var (id, name, code) = rooms[i];
+                var chip = Kit.PillTab(t, $"{L.F("plaza.roomOf", name)}    <color=#9FE1F7>{code}</color>", false, () => actions.JoinRoomOf?.Invoke(id, name), height: 42);
+                chip.TopLeft(x, y + 44 + i * 50, chip.sizeDelta.x, 42);
+            }
+            if (shown == 0)
+                Kit.Label(t, L.T("plaza.noRoomYet"), 18, Kit.Dim, TextAlignmentOptions.MidlineLeft, look: Kit.Look.Plain).rectTransform.TopLeft(x, y + 44, w, 42);
+            y += 44 + Mathf.Max(1, shown) * 50 + 4;
+            Kit.Hairline(t, x, y, w, 0.5f);
+            MeRow(t, view, x, y + 16, w);
+            DecideBand(t, L.T("plaza.join"), actions.Join);
+            return input;
+        }
+
+        /// <summary>글을 치는 칸: 어두운 칸 + 아래 하늘색 실선. Enter는 참가.</summary>
+        private static TMP_InputField InputBox(Transform t, float x, float y, float w, float h, float size, string hint, int limit, string value, EntryActions actions)
+        {
+            var field = Ui.Rect(t, "Field").gameObject.AddComponent<Image>();
+            field.color = Ui.Hex("#060C18").WithAlpha(0.75f);
+            field.rectTransform.TopLeft(x, y, w, h);
+            Kit.Fade(field.transform, "Line", Kit.Cyan, (0, 1), (1, 0.1f)).rectTransform.BottomLeft(0, 0, w, 2);
+            var area = Ui.Rect(field.transform, "Area");
+            area.Inset(22, 6, 22, 6);
+            area.gameObject.AddComponent<RectMask2D>();
+            var text = Kit.Label(area, "", size, Color.white, face: Kit.Face.Title, look: Kit.Look.Plain);
+            text.rectTransform.Fill();
+            text.richText = false;
+            var placeholder = Kit.Label(area, hint, size, Kit.Dim.WithAlpha(0.35f), face: Kit.Face.Title, look: Kit.Look.Plain);
+            placeholder.rectTransform.Fill();
+            var input = field.gameObject.AddComponent<TMP_InputField>();
+            input.textViewport = area;
+            input.textComponent = text;
+            input.placeholder = placeholder;
+            input.fontAsset = text.font;
+            input.pointSize = size;
+            input.characterLimit = limit;
+            input.caretColor = Kit.Cyan;
+            input.customCaretColor = true;
+            input.caretWidth = 2;
+            input.selectionColor = Kit.Sky.WithAlpha(0.4f);
+            input.restoreOriginalTextOnEscape = false;
+            input.text = value ?? "";
+            input.onValueChanged.AddListener(v => actions.AddressChanged?.Invoke(v));
+            input.onSubmit.AddListener(_ => actions.Join?.Invoke());
+            return input;
+        }
+
+        /// <summary>참가하기 판 (광장 서버 없이 직접 연결): 주소 칸, 실패 이유, 최근에 들어간 방, 나, 「참가」 띠.</summary>
         private static TMP_InputField JoinPanel(RectTransform panel, EntryView view, EntryActions actions)
         {
+            if (view.Relay)
+                return JoinCodePanel(panel, view, actions);
             var glass = Kit.Glass(panel, "Glass", PanelW, PanelH);
             glass.rectTransform.Fill();
             var t = glass.transform;
@@ -198,7 +287,7 @@ namespace ChainKnights.Client.Battle
             {
                 Kicker(t, L.T("plaza.rooms"), x, y + 14, 13);
                 float rx = x;
-                foreach (var (id, name) in view.Rooms)
+                foreach (var (id, name, _) in view.Rooms)
                 {
                     int captured = id;
                     string who = name;
@@ -294,6 +383,8 @@ namespace ChainKnights.Client.Battle
             public PlayerInfo[] Roster;
             public QuestDef Quest;
             public string Address;
+            /// <summary>광장 중계 방의 코드 (호스트 · 참가자 모두). 직접 연결 방이면 null.</summary>
+            public string Code;
             /// <summary>출발 못 하는 이유 (호스트만, 없으면 출발 가능).</summary>
             public string Problem;
             public bool Animate;
@@ -303,6 +394,8 @@ namespace ChainKnights.Client.Battle
         {
             public Action<int> ChangeJob;
             public Action ToggleReady, ChangeQuest, Go, Leave;
+            /// <summary>스팀 친구 초대 (스팀 로비 방일 때만). 없으면 띠를 그리지 않는다.</summary>
+            public Action Invite;
             public Func<bool> Blocked;
         }
 
@@ -327,7 +420,13 @@ namespace ChainKnights.Client.Battle
             else
                 WaitBand(layer, L.F("plaza.waitBand", hostName), host);
             SetupScreen.QuestLine(layer, view.Quest, L.T(view.IsHost ? "plaza.quest" : "plaza.hostQuest"), 1000);
-            Ticket(layer, view.IsHost ? view.Address : null, view.IsHost ? null : L.F("plaza.roomOf", hostName));
+            float ticketW = Ticket(layer, view.Code ?? (view.IsHost ? view.Address : null), !view.IsHost ? L.F("plaza.roomOf", hostName) : null);
+            if (actions.Invite != null)
+            {
+                // 방 표 왼쪽: 스팀 친구 초대 (오버레이 창)
+                var invite = Kit.PillTab(layer, L.T("steam.invite"), false, actions.Invite, height: 42);
+                invite.TopRight(72 + ticketW + 16, 155, invite.sizeDelta.x, 42);
+            }
 
             // 빈자리에 앉을 AI 영웅: 사람이 안 고른 직업부터 (CoopRoom.Start와 같은 규칙)
             var aiJobs = new Job[BattleRules.MaxArthurs];
@@ -628,7 +727,7 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>의뢰 줄 오른쪽의 방 표: ROOM 주소(호스트) 또는 「누구의 방」(참가자).</summary>
-        private static void Ticket(Transform layer, string address, string note)
+        private static float Ticket(Transform layer, string address, string note)
         {
             var row = Ui.Rect(layer, "Ticket");
             var roomLabel = Kit.Label(row, "ROOM", 13, Kit.Gold, face: Kit.Face.Title, look: Kit.Look.Plain, spacing: 30);
@@ -653,6 +752,7 @@ namespace ChainKnights.Client.Battle
             }
             if (hint != null)
                 hint.rectTransform.TopLeft(x, 0, Kit.Width(hint) + 4, h);
+            return width;
         }
 
         private static IEnumerator Appear(RectTransform rect, float delay)

@@ -28,6 +28,8 @@ namespace ChainKnights.Client.Battle
             public string Highlight;
             /// <summary>말하는 동료 (꿈 속 안내). null이면 접수원 마르그리트.</summary>
             public Job? Speaker;
+            /// <summary>손패에서 이 종류의 카드 한 장을 짚는다 (없으면 손패 전체). Highlight보다 먼저 본다.</summary>
+            public SkillCategory? HandKind;
         }
 
         private bool tutorialActive;
@@ -55,8 +57,8 @@ namespace ChainKnights.Client.Battle
             if (DreamActive)
             {
                 DreamTips(turn);
-                if (tutorialQueue.Count > 0)
-                    ShowNextTip();
+                // 안내 앞에 보스 연출 (깨진 결정 · 3턴의 흰 숨 예고)
+                StartCoroutine(DreamTurnEvents(turn));
                 return;
             }
             switch (turn)
@@ -148,7 +150,16 @@ namespace ChainKnights.Client.Battle
             }
             tutorialHold = true;
             var tip = tutorialQueue.Dequeue();
-            if (tip.Highlight != null)
+            if (tip.HandKind.HasValue && session != null)
+            {
+                var hand = session.Arthurs[Me].Hand;
+                int at = -1;
+                for (int i = 0; i < hand.Count && at < 0; i++)
+                    if (hand[i].Card.Category == tip.HandKind.Value)
+                        at = i;
+                Highlight(at >= 0 ? "Hand/HandCard" + at : "Hand");
+            }
+            else if (tip.Highlight != null)
                 Highlight(tip.Highlight);
 
             // 리링크풍 안내: 어두운 유리 판 + 위 하늘빛 실선, 왼쪽에 접수원 마름모 얼굴, 아래 「안내 건너뛰기」와 하늘색 「다음」 띠

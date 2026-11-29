@@ -99,9 +99,49 @@ namespace ChainKnights.Client.Net
                 mine.Drop("plaza");
         }
 
-        public static CoopClient Join(string address, out string error)
+        // ───────────── 스팀 P2P (Docs/설계_스팀_온라인.md) ─────────────
+
+        /// <summary>스팀으로 들어온 참가자: SteamID → 연결 (호스트만).</summary>
+        private readonly Dictionary<ulong, SteamLink> steamPeers = new Dictionary<ulong, SteamLink>();
+
+        /// <summary>스팀 로비 주인(호스트)에게 P2P로 붙는다.</summary>
+        public static CoopClient JoinSteam(ulong hostSteamId, string hostName)
         {
-            var link = TcpLink.Connect(address, out error);
+            return new CoopClient { Link = new SteamLink(hostSteamId), HostAddress = hostName };
+        }
+
+        /// <summary>스팀으로 온 협력 메시지. 호스트면 보낸 사람의 연결에 (처음이면 새 참가 연결), 참가자면 호스트에게서 온 것만.</summary>
+        public void RouteSteam(ulong from, string payload)
+        {
+            if (Room != null)
+            {
+                if (!steamPeers.TryGetValue(from, out var link))
+                {
+                    link = new SteamLink(from);
+                    steamPeers[from] = link;
+                    peers[nextPeer++] = link;
+                }
+                link.Push(payload);
+            }
+            else if (Link is SteamLink mine && mine.PeerId == from)
+                mine.Push(payload);
+        }
+
+        /// <summary>그 사람과의 스팀 연결을 끊긴 것으로 (로비에서 나감 · 세션 실패).</summary>
+        public void SteamPeerLeft(ulong steamId)
+        {
+            if (steamPeers.TryGetValue(steamId, out var link))
+                link.Drop();
+            if (Link is SteamLink mine && mine.PeerId == steamId)
+                mine.Drop("steam");
+        }
+
+        /// <summary>호스트가 받아도 되는 스팀 세션인지: 이미 이어진 사람이거나, 받을 자리가 있을 때.</summary>
+        public bool KnowsSteamPeer(ulong steamId) => steamPeers.ContainsKey(steamId) || (Link is SteamLink mine && mine.PeerId == steamId);
+
+        public static CoopClient Join(string address, out string error, int timeoutMs = 4000)
+        {
+            var link = TcpLink.Connect(address, out error, timeoutMs);
             if (link == null)
                 return null;
             return new CoopClient { Link = link, HostAddress = address.Trim() };
@@ -161,6 +201,11 @@ namespace ChainKnights.Client.Net
                 peers.Remove(peer);
                 if (gone is RelayLink relay)
                     relayPeers.Remove(relay.PeerId);
+                if (gone is SteamLink steam)
+                {
+                    steamPeers.Remove(steam.PeerId);
+                    steam.Close();
+                }
             }
 
             Room.Tick(dt);

@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using ChainKnights.Client.Menu;
+using ChainKnights.Client.Net;
 using ChainKnights.Client.UI;
+using ChainKnights.Core.Net;
 using ChainKnights.Core.Battle;
 using ChainKnights.Core.Cards;
 using ChainKnights.Core.Profile;
@@ -127,18 +129,62 @@ namespace ChainKnights.Client.Battle
             {
                 while (screen.session == null || screen.introHold)
                     yield return null;
+                yield return null;
+                // 하얀 왕 등장 컷씬: 떠오름 · 이름 · 한마디
+                if (screen.bossEventHold)
+                {
+                    float introStart = Time.time;
+                    foreach (var (at, name) in new[] { (1.3f, "d0a_boss_rise"), (2.75f, "d0b_boss_title"), (4.9f, "d0c_boss_line") })
+                    {
+                        while (Time.time - introStart < at && screen.bossEventHold)
+                            yield return null;
+                        if (screen.bossEventHold)
+                            Shot(tag + name);
+                    }
+                    // 컷씬이 끝나면 곧바로 1턴 대화가 이어진다: 그건 아래 턴 고리에서 찍는다
+                    while (screen.bossEventHold && !(screen.bossEventName ?? "").StartsWith("talk"))
+                        yield return null;
+                }
+                if (screen.bossEventHold && (screen.bossEventName ?? "").StartsWith("talk"))
+                {
+                    yield return new WaitForSeconds(1.6f);
+                    Shot(tag + "d1t_talk1");
+                    while (screen.bossEventHold)
+                        yield return null;
+                }
                 yield return new WaitForSeconds(0.8f);
                 Shot(tag + "d1_dream");
                 yield return null;
                 int turn = 0;
                 while (screen.dreamActive && screen.session != null)
                 {
+                    // 턴 머리의 보스 연출 (깨진 결정 · 흰 숨 예고): 장면마다 한 장
+                    string lastEvent = null;
+                    while (screen.bossEventHold)
+                    {
+                        if (screen.bossEventName != null && screen.bossEventName != lastEvent)
+                        {
+                            lastEvent = screen.bossEventName;
+                            bool talk = lastEvent.StartsWith("talk");
+                            yield return new WaitForSeconds(lastEvent == "warn" ? 1.3f : talk ? 1.6f : 0.75f);
+                            if (screen.bossEventName == lastEvent)
+                                Shot(tag + (talk ? "d1t_" + lastEvent : lastEvent == "warn" ? "d6b_boss_warn" : "d6a_boss_break"));
+                        }
+                        yield return null;
+                    }
                     int tips = 0;
                     while (screen.tutorialHold)
                     {
                         if (tips == 2 && turn == 0)
                         {
                             Shot(tag + "d2_dream_tip");
+                            yield return null;
+                        }
+                        // 카드 종류 안내: 1턴 공격 카드, 2턴 방어 카드를 짚는 장면
+                        if (tips == 1 && (turn == 0 || turn == 1))
+                        {
+                            yield return new WaitForSeconds(0.3f);
+                            Shot(tag + (turn == 0 ? "d2a_kind_attack" : "d2c_kind_defense"));
                             yield return null;
                         }
                         tips++;
@@ -151,6 +197,9 @@ namespace ChainKnights.Client.Battle
                         continue;
                     }
                     turn++;
+                    // 1턴은 안내대로 창의 결정을 노린다 (2턴 머리에 깨지는 연출을 찍으려고)
+                    if (turn == 1 && screen.session.Enemies.Count == 1 && screen.session.Enemies[0].Parts.Count > 0)
+                        screen.enemyTarget = TargetRef.Enemy(0, 0);
                     // 3턴은 이사의 풍 체인 신호를 따른다 (풍 카드 먼저)
                     foreach (var card in screen.session.Arthurs[screen.Me].Hand.OrderBy(c => turn == 3 && c.Card.Element == Element.Wind ? 0 : 1).ToList())
                         if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
@@ -186,15 +235,33 @@ namespace ChainKnights.Client.Battle
                         if (!cutShot && turn == 3 && GameObject.Find("FullChain") != null)
                         {
                             cutShot = true;
-                            yield return new WaitForSeconds(1.25f);
-                            Shot(tag + "d7_fullchain");
+                            // 흐름을 네 장으로: 판이 꽂히는 중 · 번개와 로고 · 반짝 · 멈춘 장면
+                            float cutStart = Time.time;
+                            foreach (var (at, name) in new[] { (0.27f, "d7a_strips"), (0.66f, "d7b_strike"), (1.02f, "d7c_glint"), (1.4f, "d7_fullchain") })
+                            {
+                                while (Time.time - cutStart < at)
+                                    yield return null;
+                                Shot(tag + name);
+                            }
                         }
                         yield return null;
                     }
                     yield return new WaitForSeconds(0.4f);
                 }
                 Debug.Log($"[prologue] 꿈 {turn}턴 · pro:dream {TownProgress.Has(screen.profile, "pro:dream")}");
-                yield return new WaitForSeconds(1.6f);
+                // 하얀 화면 위 왕의 마지막 말
+                float lastDeadline = Time.time + 4f;
+                while (screen.bossEventName != "last" && Time.time < lastDeadline)
+                    yield return null;
+                if (screen.bossEventName == "last")
+                {
+                    yield return new WaitForSeconds(1.9f);
+                    Shot(tag + "d8_boss_last");
+                }
+                float proseDeadline = Time.time + 8f;
+                while (!screen.proseOpen && Time.time < proseDeadline)
+                    yield return null;
+                yield return new WaitForSeconds(1.0f);
                 Shot(tag + "d4_wake");
                 yield return null;
                 while (screen.proseOpen)
@@ -717,6 +784,23 @@ namespace ChainKnights.Client.Battle
                     screen.ShowNextTip();
                     yield return null;
                 }
+                // -cutin fire|water|wind|...: 넷 체인 컷인만 바로 틀어 0.1초마다 찍는다 (속성마다 깨져 보이는지 확인)
+                var cmd = Environment.GetCommandLineArgs();
+                int cutAt = Array.IndexOf(cmd, "-cutin");
+                if (cutAt >= 0 && cutAt + 1 < cmd.Length && Enum.TryParse(cmd[cutAt + 1], true, out Element cutElement))
+                {
+                    screen.StartCoroutine(screen.FullChainCutIn(cutElement, new List<int> { 0, 1, 2, 3 }));
+                    float start = Time.time;
+                    for (int i = 0; GameObject.Find("FullChain") != null || Time.time - start < 0.2f; i++)
+                    {
+                        Shot($"cut_{cutElement}_{i:00}");
+                        yield return new WaitForSeconds(0.1f);
+                        if (Time.time - start > 4f)
+                            break;
+                    }
+                    Application.Quit();
+                    yield break;
+                }
                 for (int turn = 1; turn <= 3 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
                 {
                     yield return new WaitForSeconds(0.6f);
@@ -785,6 +869,7 @@ namespace ChainKnights.Client.Battle
                     ("m3_collection", () => screen.ShowCollection(), 1.3f),
                     ("m3b_stories", () => { foreach (var k in new[] { "cat", "compass", "statue", "letter", "stele" }) ChainKnights.Core.Town.TownProgress.Set(screen.profile, "egg:" + k); screen.ShowCollection(); screen.StartCoroutine(OpenStoriesSoon()); }, 1.6f),
                     ("m4_title", () => screen.ShowTitle(), 1.3f),
+                    ("m4b_credits", () => { screen.ShowTitle(); CreditsPanel.Open(screen.overlayLayer, null); }, 1.0f),
                     ("m5_name", () => { screen.ShowDesk(); NameEntry.Build(screen.overlayLayer, "모험가", _ => { }); }, 1.3f),
                     ("m6_settings", () => { screen.ShowDesk(); screen.OpenSettings(null); }, 1.3f),
                     ("m7_plaza", () => screen.ShowHome(), 1.3f),
@@ -1233,6 +1318,12 @@ namespace ChainKnights.Client.Battle
             {
                 string tag = host ? "host" : "join";
                 screen.ShowHome();
+                // 광장 서버를 찾는 중(안내 방송 2.5초)이거나 붙는 중이면 끝날 때까지 기다린다: 그 전에 방을 열면 광장 없는 방이 된다
+                float plazaDeadline = Time.realtimeSinceStartup + 12;
+                while (Time.realtimeSinceStartup < plazaDeadline && !screen.PlazaOnline
+                    && (screen.plazaDiscovery != null || (screen.plaza != null && (screen.plaza.State == PlazaLink.LinkState.Connecting || screen.plaza.State == PlazaLink.LinkState.Connected)) || Time.realtimeSinceStartup < 4))
+                    yield return null;
+                Debug.Log("AutoShot coop: plaza online=" + screen.PlazaOnline);
                 yield return new WaitForSeconds(0.8f);
                 screen.ShowPlaza();
                 yield return new WaitForSeconds(0.6f);
@@ -1266,9 +1357,20 @@ namespace ChainKnights.Client.Battle
                         Application.Quit(1);
                         yield break;
                     }
+                    screen.plazaJoinTab = true;
+                    screen.joinAddress = RoomCode.Encode(rooms[0].id);
+                    screen.RefreshPlaza();
+                    yield return new WaitForSeconds(0.4f);
                     Shot($"50c_plaza_rooms_{tag}");
                     yield return null;
-                    screen.JoinRoomOf(rooms[0].id, rooms[0].name);
+                    // 없는 코드는 막히고, 맞는 코드는 들어간다
+                    screen.joinAddress = "ZZZZ";
+                    screen.JoinRoom();
+                    yield return new WaitForSeconds(0.3f);
+                    Shot($"50d_plaza_badcode_{tag}");
+                    yield return null;
+                    screen.joinAddress = RoomCode.Encode(rooms[0].id);
+                    screen.JoinRoom();
                 }
                 else
                 {

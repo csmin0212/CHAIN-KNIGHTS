@@ -1,0 +1,25 @@
+# CHAIN KNIGHTS 광장 서버 (systemd). install.sh가 /etc/systemd/system/에 둔다.
+[Unit]
+Description=CHAIN KNIGHTS plaza server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=chainknights
+Group=chainknights
+WorkingDirectory=/opt/chainknights
+ExecStart=/opt/chainknights/gameserver 8080
+# 한 IP 동시 접속 수 (학교 · PC방은 여럿이 한 공인 IP를 쓴다), 무응답 끊김(초)
+Environment=PLAZA_MAX_PER_IP=8
+Environment=PLAZA_IDLE_SECONDS=45
+Restart=always
+RestartSec=3
+# 서버가 할 일 말고는 막는다
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

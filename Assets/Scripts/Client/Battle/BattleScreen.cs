@@ -28,6 +28,8 @@ namespace ChainKnights.Client.Battle
         /// <summary>내 아서 번호. 혼자 출격은 0, 협력은 로비에서 받은 자리.</summary>
         private int Me;
         private const float RevealWidth = 150, RevealHeight = 210;
+        /// <summary>공개 줄이 차지할 수 있는 가로 폭 (내 초상 오른쪽 x 400 ~ 화면 오른쪽 여백).</summary>
+        private const float RevealRowMax = 1460;
         private static readonly Job[] Jobs = { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest };
         private static readonly Key[] CardKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5 };
         private static readonly Color Bronze = Ui.Hex("#8A5A1A");
@@ -116,6 +118,7 @@ namespace ChainKnights.Client.Battle
         {
             Application.targetFrameRate = 60;
             InstallSafetyNet();
+            InitSteam();
             var cam = Camera.main;
             if (cam != null)
             {
@@ -219,6 +222,7 @@ namespace ChainKnights.Client.Battle
             nextCard = null;
             nextTransition = ScreenTransition.Kind.Fade;
             afterIntro = null;
+            bossEventHold = false;
             introHold = card != null;
             transition.Change(kind, background, root, new[] { battleLayer, fxLayer, overlayLayer }, card, card != null ? (Action)EndIntro : null);
             Time.timeScale = 1f;
@@ -248,11 +252,11 @@ namespace ChainKnights.Client.Battle
             tutorialActive = false;
             tutorialHold = false;
             ApplyBackground("Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_title");
             if (festival)
             {
-                // 체험 모드: 아무 키가 새 손님. 저장 요약 자리에 체험판 한 줄, 「체험 시작」 띠는 없다
-                TitleScreen.Build(overlayLayer, this, L.T("festival.title"), BeginFestival, null);
+                // 체험 모드: 아무 키가 새 손님. 타이틀에는 체험판 표시를 두지 않는다
+                TitleScreen.Build(overlayLayer, this, null, BeginFestival, null, SkipToTown);
                 return;
             }
             string summary = profile.ClearedQuests.Count > 0 || profile.Renown > 0
@@ -267,7 +271,7 @@ namespace ChainKnights.Client.Battle
                     BeginPrologue();
                 else
                     ShowHome();
-            }, BeginFestival); // 오른쪽 아래 「체험 시작」: 이 실행이 끝날 때까지 체험 모드 (내 저장은 그대로)
+            }, null); // 체험 모드는 실행 인자 -festival로만 (타이틀에 「체험 시작」 띠를 두지 않는다)
         }
 
         /// <summary>접수대 (리링크풍 메뉴 띠). 메인은 광장(ShowHome → ShowLobby)이고, 여기는 Esc 메뉴에서 온다.</summary>
@@ -275,7 +279,7 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             DeskScreen.Build(overlayLayer, profile, this, new DeskScreen.Actions
             {
                 Solo = ShowQuestCounter,
@@ -386,7 +390,7 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             new DeckScreen(profile, Toast, back).Build(overlayLayer);
         }
 
@@ -397,7 +401,7 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             gacha = new GachaScreen(profile, this, Toast, back);
             gacha.Build(overlayLayer);
         }
@@ -408,7 +412,7 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             new CollectionScreen(profile, this, Toast, back).Build(overlayLayer);
         }
 
@@ -418,7 +422,7 @@ namespace ChainKnights.Client.Battle
         {
             ClearScreens();
             ApplyBackground(Art.Get("Backgrounds/bg_guild_desk") != null ? "Backgrounds/bg_guild_desk" : "Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_guild");
             SetupScreen.Build(overlayLayer, profile, CurrentQuest, myJob, this, new SetupScreen.Actions
             {
                 Pick = job =>
@@ -635,7 +639,8 @@ namespace ChainKnights.Client.Battle
             nextTransition = ScreenTransition.Kind.Slash;
             nextCard = new ScreenTransition.Card
             {
-                Art = QuestArt.Get(q) ?? QuestArt.Backdrop(q),
+                // 꿈은 레이드 그림(빙결룡) 대신 얼음 동굴 배경: 보스는 바로 뒤 등장 컷씬에서 처음 보인다
+                Art = (q.Id == "dream" ? null : QuestArt.Get(q)) ?? QuestArt.Backdrop(q),
                 Kicker = L.F("transition.kicker", L.T("result.kind." + q.Kind.ToString().ToLowerInvariant())),
                 Title = q.Name,
                 Detail = q.Description,
@@ -667,6 +672,13 @@ namespace ChainKnights.Client.Battle
             {
                 if (coop == null)
                     BeginTutorialIfNeeded();
+                // 꿈: 1턴 전에 하얀 왕 등장 컷씬 (BattleScreen.DreamBoss)
+                if (DreamKing && !dreamIntroDone)
+                {
+                    dreamIntroDone = true;
+                    StartCoroutine(DreamBossIntro(BeginTurn));
+                    return;
+                }
                 BeginTurn();
             };
             if (!introHold)
@@ -922,6 +934,16 @@ namespace ChainKnights.Client.Battle
             enemyArea.At(0.5f, 1, 0, -380, 1100, 520);
 
             var enemies = session.Enemies;
+            if (enemies.Count == 1 && enemies[0].Art == Encounters.WhiteKingArt)
+            {
+                // 꿈의 보스: 왕 + 떠 있는 결정 둘 (BattleScreen.DreamBoss)
+                BuildWhiteKing(enemies[0]);
+                var kingLabels = Ui.Rect(enemyArea, "Labels").Fill();
+                foreach (var piece in pieces.Values)
+                    piece.LiftLabels(kingLabels);
+                BuildBossBar();
+                return;
+            }
             if (enemies.Count == 1 && enemies[0].Parts.Count > 0)
             {
                 // 부위가 있는 보스: 따로 그린 부위를 본체에 붙여 한 몸으로 보이게 한다.
@@ -1089,17 +1111,25 @@ namespace ChainKnights.Client.Battle
                 note.sprite = KitArt.Fade((0, 0.95f), (1, 0.55f));
                 note.color = Ui.Hex("#122038");
                 note.raycastTarget = false;
-                note.rectTransform.BottomRight(0, 4, 170, 24);
+                note.rectTransform.BottomRight(0, 8, SignalNoteMaxWidth, SignalNoteHeight);
                 var edge = Ui.Rect(note.transform, "Edge").gameObject.AddComponent<Image>();
                 edge.color = Kit.Cyan;
                 edge.raycastTarget = false;
-                edge.rectTransform.TopLeft(0, 0, 2, 24);
+                edge.rectTransform.anchorMin = Vector2.zero;
+                edge.rectTransform.anchorMax = new Vector2(0, 1);
+                edge.rectTransform.pivot = new Vector2(0, 0.5f);
+                edge.rectTransform.offsetMin = Vector2.zero;
+                edge.rectTransform.offsetMax = new Vector2(2, 0);
                 var icon = Ui.Rect(note.transform, "Icon").gameObject.AddComponent<Image>();
-                icon.rectTransform.TopLeft(6, 3, 18, 18);
+                icon.rectTransform.At(0, 0.5f, 6 + 9, 0, 18, 18);
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
-                var text = Kit.Label(note.transform, "", 15, Ui.Hex("#EAF8FF"), look: Kit.Look.Plain);
-                text.rectTransform.TopLeft(28, 0, 140, 24);
+                var text = Kit.Label(note.transform, "", 15, Ui.Hex("#EAF8FF"), TextAlignmentOptions.MidlineLeft, look: Kit.Look.Plain);
+                text.textWrappingMode = TextWrappingModes.NoWrap;
+                text.enableAutoSizing = true;
+                text.fontSizeMin = 11;
+                text.fontSizeMax = 15;
+                text.overflowMode = TextOverflowModes.Ellipsis;
                 note.gameObject.SetActive(false);
                 bubbles.Add(note.rectTransform);
                 bubbleLabels.Add(text);
@@ -1341,10 +1371,14 @@ namespace ChainKnights.Client.Battle
             TickFestivalIdle();
             PlayTimeTick();
             PulseTelegraphs();
+            TickSteam();
             TickCoop();
             PumpPlaza();
             SyncPlazaIdentity();
             UpdateLobby();
+            // 보스 연출(꿈) 동안은 시계 · 일시정지 · 안내 키를 멈춘다. 넘기기는 연출이 직접 받는다
+            if (bossEventHold)
+                return;
             // 안내 말풍선이 떠 있으면 키보드로 넘긴다: E · Enter · Space · 패드 A 다음, Esc 안내 건너뛰기 (일시정지 대신)
             if (tutorialHold && tutorialBox != null && !settingsOpen && TutorialKeys())
                 return;
@@ -1752,17 +1786,37 @@ namespace ChainKnights.Client.Battle
             string text = SignalText(signal);
             Log($"<color=#7A6A50>{session.Arthurs[index].Name} › {text}</color>");
 
-            var bubble = bubbles[index];
-            bubbleLabels[index].text = text;
-            var icon = Art.Get(SignalIcon(kind));
-            bubbleIcons[index].sprite = icon;
-            bubbleIcons[index].enabled = icon != null;
-            bubbleLabels[index].rectTransform.offsetMin = new Vector2(icon != null ? 42 : 12, 0);
-            bubble.gameObject.SetActive(true);
+            ShowSignalNote(index, text, Art.Get(SignalIcon(kind)));
             Sound.Play("sfx_memo", "sfx_button", 0.6f);
-            StartCoroutine(Pop(bubble));
             RefreshView();
             AlliesHear(signal);
+        }
+
+        private const float SignalNoteMaxWidth = 168, SignalNoteHeight = 26;
+
+        /// <summary>
+        /// 파티 줄 오른쪽 아래 신호 띠: 하늘색 선 · 아이콘 · 글자. 띠는 글자 길이에 맞춰 오른쪽에서 왼쪽으로 늘고(HP 숫자를 덮지 않게 최대 폭까지),
+        /// 넘치면 글자가 작아진다. 신호와 대답(BattleScreen.Heed)이 같이 쓴다.
+        /// </summary>
+        private void ShowSignalNote(int index, string text, Sprite icon)
+        {
+            var note = bubbles[index];
+            var label = bubbleLabels[index];
+            bubbleIcons[index].sprite = icon;
+            bubbleIcons[index].enabled = icon != null;
+            float left = icon != null ? 30 : 12, right = 10;
+            label.text = text;
+            label.fontSize = 15;
+            float width = Mathf.Min(SignalNoteMaxWidth, left + label.GetPreferredValues(text, 999, SignalNoteHeight).x + right);
+            note.BottomRight(0, 8, width, SignalNoteHeight);
+            var rect = label.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(0, 0.5f);
+            rect.offsetMin = new Vector2(left, 0);
+            rect.offsetMax = new Vector2(-right, 0);
+            note.gameObject.SetActive(true);
+            StartCoroutine(Pop(note));
         }
 
         private string SignalText(BattleSignal signal)
@@ -2008,6 +2062,7 @@ namespace ChainKnights.Client.Battle
                 bool selected = order >= 0;
                 bool usable = !locked && card.Card.Cost <= budget;
                 var rect = CardWidget.Build(handArea, card, me.Job, selected, usable, () => ToggleCard(id));
+                rect.name = "HandCard" + i;
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
 
                 float offset = i - mid;
@@ -2147,8 +2202,12 @@ namespace ChainKnights.Client.Battle
             if (played.Count > 0)
             {
                 row = Ui.Rect(fxLayer, "Reveal");
-                row.At(0.5f, 0, -150, 200, 10, 10);
-                float spacing = Mathf.Min(RevealWidth + 14, 1500f / played.Count);
+                // 카드는 겹치지 않게 늘 같은 간격. 많으면 줄 전체를 줄이고, 왼쪽 아래 내 초상(x 400까지)을 비켜 오른쪽으로 민다
+                float spacing = RevealWidth + 14;
+                float natural = played.Count * spacing - 14;
+                float fit = Mathf.Min(1f, RevealRowMax / natural);
+                row.At(0.5f, 0, Mathf.Max(-150f, -560f + natural * fit / 2 + 16), 200, 10, 10);
+                row.localScale = Vector3.one * fit;
                 float mid = (played.Count - 1) / 2f;
                 var faces = new List<(GameObject back, GameObject face)>();
                 for (int i = 0; i < played.Count; i++)
@@ -2177,9 +2236,9 @@ namespace ChainKnights.Client.Battle
                         j++;
                     float left = (i - mid) * spacing - RevealWidth / 2, right = (j - mid) * spacing + RevealWidth / 2;
                     var label = Kit.Label(row, group, 14, Kit.Dim, TextAlignmentOptions.BottomLeft, Kit.Face.Title, Kit.Look.Shadow, spacing: 30);
-                    label.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 40, right - left, 24);
+                    label.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 74, right - left, 24);
                     var line = Kit.Fade(row, "GroupLine", Color.white, (0, 0.35f), (1, 0.35f));
-                    line.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 26, right - left, 1);
+                    line.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 60, right - left, 1);
                     for (int k = i; k <= j; k++)
                         revealGroups[k] = (label, line);
                     i = j + 1;
@@ -2234,6 +2293,7 @@ namespace ChainKnights.Client.Battle
             }
 
             int current = -1;
+            var homes = slots.Select(slotRect => slotRect.anchoredPosition).ToList();
             foreach (var e in events)
             {
                 if (row != null && IsAfterPlayerPhase(e.Type))
@@ -2250,7 +2310,21 @@ namespace ChainKnights.Client.Battle
                 if (e.Type == BattleEventType.CardPlayed)
                 {
                     if (current >= 0)
-                        slots[current].GetComponent<CanvasGroup>().alpha = 0.4f;
+                    {
+                        // 끝난 카드는 흐려지며 제자리 · 제 크기로 (커진 채 남으면 옆 카드를 덮었다)
+                        var done = slots[current];
+                        var doneHome = homes[current];
+                        done.GetComponent<CanvasGroup>().alpha = 0.4f;
+                        var from = done.anchoredPosition;
+                        float fromScale = done.localScale.x;
+                        StartCoroutine(Tween(0.15f, t =>
+                        {
+                            if (done == null)
+                                return;
+                            done.localScale = Vector3.one * Mathf.Lerp(fromScale, 1f, t);
+                            done.anchoredPosition = Vector2.Lerp(from, doneHome, t);
+                        }));
+                    }
                     current++;
                     // 지금 처리하는 갈래 이름은 하늘색
                     foreach (var pair in revealGroups)
@@ -2264,9 +2338,11 @@ namespace ChainKnights.Client.Battle
                     var slot = slots[current];
                     currentSlot = slot;
                     slot.SetAsLastSibling();
-                    var home = slot.anchoredPosition;
+                    var home = homes[current];
                     StartCoroutine(Tween(0.15f, t =>
                     {
+                        if (slot == null)
+                            return;
                         slot.localScale = Vector3.one * (1 + 0.18f * t);
                         slot.anchoredPosition = home + new Vector2(0, 34 * t);
                     }));
@@ -2853,11 +2929,15 @@ namespace ChainKnights.Client.Battle
 
         private IEnumerator FadeOutAndDestroy(RectTransform rect)
         {
+            // 처음 화면으로 되돌린 뒤 남은 공개 연출이 이미 지워진 것을 부를 수 있다
+            if (rect == null)
+                yield break;
             var group = rect.GetComponent<CanvasGroup>();
             if (group == null)
                 group = rect.gameObject.AddComponent<CanvasGroup>();
-            yield return Tween(0.2f, t => group.alpha = 1 - t);
-            Destroy(rect.gameObject);
+            yield return Tween(0.2f, t => { if (group != null) group.alpha = 1 - t; });
+            if (rect != null)
+                Destroy(rect.gameObject);
         }
 
         /// <summary>속성 색 빛구슬이 카드에서 대상까지 포물선으로 날아간다. 꼬리를 남긴다.</summary>

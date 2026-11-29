@@ -11,7 +11,7 @@ namespace
 {
     constexpr std::size_t MaxNameBytes = 32;
     // 클라이언트(Core/Net/NetVersion.cs)와 같은 약속 번호. 패킷 모양을 바꾸면 둘 다 올린다.
-    constexpr std::int16_t ProtocolVersion = 3;
+    constexpr std::int16_t ProtocolVersion = 4;
     constexpr std::size_t MaxChatBytes = 256;
     constexpr float WorldWidth = 4096.0f; // 가장 큰 맵(들판 2880×1620)까지 넉넉히
     constexpr float WorldHeight = 4096.0f;
@@ -92,6 +92,7 @@ void Dispatcher::init_handlers()
     register_handler<Packet::C2S_Chat>([this](auto user, const auto& packet) { return handle_chat(user, packet); });
     register_handler<Packet::C2S_CoopRelay>([this](auto user, const auto& packet) { return handle_coop_relay(user, packet); });
     register_handler<Packet::C2S_Status>([this](auto user, const auto& packet) { return handle_status(user, packet); });
+    register_handler<Packet::C2S_Ping>([this](auto user, const auto& packet) { return handle_ping(user, packet); });
 }
 
 void Dispatcher::send_error(std::shared_ptr<User> user, std::int16_t code, const std::string& message)
@@ -230,6 +231,11 @@ Error Dispatcher::handle_chat(std::shared_ptr<User> user, const Packet::C2S_Chat
         return Error::NotLoggedIn;
     if (packet.message.empty() || packet.message.size() > MaxChatBytes)
         return Error::None;
+    if (!user->allow_chat())
+    {
+        send_error(user, 3, "slow");
+        return Error::None;
+    }
 
     Packet::S2C_Chat chat;
     chat.userid = static_cast<std::int32_t>(user->get_user_id());
@@ -247,6 +253,8 @@ Error Dispatcher::handle_coop_relay(std::shared_ptr<User> user, const Packet::C2
 {
     if (!user->is_login())
         return Error::NotLoggedIn;
+    if (!user->allow_relay())
+        return Error::None;
     auto target = world_->get_user(static_cast<User::userid_t>(packet.target));
     if (!target || !target->is_login())
         return Error::None;
@@ -254,6 +262,15 @@ Error Dispatcher::handle_coop_relay(std::shared_ptr<User> user, const Packet::C2
     relay.from = static_cast<std::int32_t>(user->get_user_id());
     relay.payload = packet.payload;
     target->send(relay);
+    return Error::None;
+}
+
+/// 살아 있다는 신호 (클라이언트가 10초마다). 받은 때는 리액터가 이미 적어 두었다. 서버 시계를 돌려준다.
+Error Dispatcher::handle_ping(std::shared_ptr<User> user, [[ maybe_unused ]] const Packet::C2S_Ping& packet)
+{
+    Packet::S2C_Ping pong;
+    pong.clock = static_cast<std::int32_t>(std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count());
+    user->send(pong);
     return Error::None;
 }
 

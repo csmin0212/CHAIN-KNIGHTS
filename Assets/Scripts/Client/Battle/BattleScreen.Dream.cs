@@ -14,7 +14,7 @@ namespace ChainKnights.Client.Battle
 {
     /// <summary>
     /// 꿈 (새 게임의 맨 앞, Docs/설계_꿈.md). 언젠가의 겨울, 넷이 한 파티로 빙결룡 글라키에스와 싸운다.
-    /// 동료들이 한마디씩 하며 손패 · 코스트 · 속성 · 부위 · 신호 · 체인 · 예고를 알려 주는 첫 전투 안내를 겸한다.
+    /// 턴 머리마다 넷이 주고받는 대화(BattleScreen.DreamTalk) 뒤에, 동료가 한마디씩 손패 · 코스트 · 속성 · 부위 · 신호 · 예고를 짚는 안내가 이어진다.
     /// 3턴의 브레스에서 하얗게 끊기고, 「누구의 아침으로」(지금의 아침)로 넘어간다. 대사 키는 dream.* (StoryStrings).
     /// </summary>
     public sealed partial class BattleScreen
@@ -28,8 +28,9 @@ namespace ChainKnights.Client.Battle
         {
             Id = "dream", Kind = QuestKind.Raid, RankKey = "rank.gold", IsBoss = true,
             NameFn = () => L.T("dream.title"), DescriptionFn = () => L.T("dream.detail"),
-            Background = "Backgrounds/bg_raid_ice_cave", Music = "bgm_boss", TurnGoal = 12,
-            Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Glacies(RaidDifficulty.Hard, dream: true) } },
+            Background = "Backgrounds/bg_raid_ice_cave", Music = "bgm_raid", TurnGoal = 12,
+            // 꿈 전용 보스 (BattleScreen.DreamBoss). 진짜 레이드는 빙결룡 글라키에스 그대로
+            Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.WhiteKing() } },
             Reward = new QuestReward(),
         };
 
@@ -37,6 +38,8 @@ namespace ChainKnights.Client.Battle
         private void BeginDream()
         {
             dreamActive = true;
+            dreamIntroDone = false;
+            brokenShown.Clear();
             myJob = Job.Warrior;
             Me = 0;
             quest = DreamQuest;
@@ -90,6 +93,10 @@ namespace ChainKnights.Client.Battle
                 }
             }
             bool Attack(CardDefinition c) => c.Category == SkillCategory.Physical || c.Category == SkillCategory.Magic;
+            // 직접 조작하는 가렌은 1턴 손패가 종류별 한 장씩: 공격(풍) · 버프(풍) · 방어 · 회복 · 방해(풍).
+            // 안내가 한 장씩 짚으며 카드 종류를 알려 준다 (DreamTips). 풍이 셋이라 개막 체인도 풍
+            if (job == Job.Warrior)
+                Add(DreamTutorialHand.Select(CardCatalog.Get).Where(c => c != null));
             var wind = CardCatalog.All.Where(c => c.Element == Element.Wind && c.Cost <= 3 && Attack(c))
                 .OrderBy(c => c.Job == job ? 0 : 1).ThenBy(c => c.Cost).ThenByDescending(c => c.Rarity);
             Add(wind.Take(3));
@@ -127,6 +134,9 @@ namespace ChainKnights.Client.Battle
                     aiHeed[i] = call;
         }
 
+        /// <summary>가렌의 1턴 손패 (카드 번호): 바람 쌍검 · 바람결 호각 · 성에 방패 · 햇살 약초 · 돌풍 족쇄.</summary>
+        private static readonly int[] DreamTutorialHand = { 81, 77, 39, 131, 106 };
+
         /// <summary>꿈 속 안내 (턴마다). 말하는 사람은 동료 넷.</summary>
         private void DreamTips(int turn)
         {
@@ -134,6 +144,9 @@ namespace ChainKnights.Client.Battle
             {
                 case 1:
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Priest, Text = L.T("dream.tut.hand"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
+                    // 카드 종류: 이번 턴에 쓸 공격 · 버프만. 방어 · 회복 · 방해는 맞기 시작하는 2턴에
+                    tutorialQueue.Enqueue(new Tip { Speaker = Job.Warrior, Text = L.T("dream.tut.kind.physical"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, HandKind = SkillCategory.Physical });
+                    tutorialQueue.Enqueue(new Tip { Speaker = Job.Mage, Text = L.T("dream.tut.kind.support"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, HandKind = SkillCategory.Support });
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Guardian, Text = L.T("dream.tut.cost"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Mage, Text = L.T("dream.tut.element"), AnchorX = 1, AnchorY = 1, X = -560, Y = -330, Highlight = "ElementWheel" });
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Warrior, Text = L.T("dream.tut.part"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -600, Highlight = "Enemies" });
@@ -147,13 +160,14 @@ namespace ChainKnights.Client.Battle
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Warrior, Text = L.T("dream.tut.confirm"), AnchorX = 1, AnchorY = 0, X = -520, Y = 330, Highlight = "Controls/Actions/Confirm" });
                     break;
                 case 2:
-                    tutorialQueue.Enqueue(new Tip { Speaker = Job.Mage, Text = L.T("dream.tut.chain"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Guardian, Text = L.T("dream.tut.intent"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -600, Highlight = "Enemies" });
+                    tutorialQueue.Enqueue(new Tip { Speaker = Job.Guardian, Text = L.T("dream.tut.kind.defense"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, HandKind = SkillCategory.Defense });
+                    tutorialQueue.Enqueue(new Tip { Speaker = Job.Priest, Text = L.T("dream.tut.kind.heal"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, HandKind = SkillCategory.Heal });
+                    tutorialQueue.Enqueue(new Tip { Speaker = Job.Mage, Text = L.T("dream.tut.kind.hinder"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, HandKind = SkillCategory.Hinder });
                     break;
                 case 3:
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Priest, Text = L.T("dream.tut.rules"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560 });
                     tutorialQueue.Enqueue(new Tip { Speaker = Job.Guardian, Text = L.T("dream.tut.fourChain"), AnchorX = 0.5f, AnchorY = 0, X = -80, Y = 560, Highlight = "Hand" });
-                    tutorialQueue.Enqueue(new Tip { Speaker = Job.Warrior, Text = L.T("dream.tut.breath"), AnchorX = 0.5f, AnchorY = 1, X = 0, Y = -600, Highlight = "Enemies" });
                     break;
             }
         }
@@ -174,6 +188,9 @@ namespace ChainKnights.Client.Battle
             Sound.Play("sfx_cutin", "sfx_button", 0.8f);
             yield return Tween(0.9f, t => white.color = new Color(0.94f, 0.97f, 1f, t * t));
             yield return new WaitForSecondsRealtime(0.5f);
+            // 하얀 왕이 남기는 말 (하얀 화면 위)
+            if (session != null && session.Enemies.Count == 1 && session.Enemies[0].Art == Encounters.WhiteKingArt)
+                yield return DreamBossLastWords(white.transform);
             EndDream();
         }
 
@@ -185,7 +202,7 @@ namespace ChainKnights.Client.Battle
             TownProgress.Set(profile, "pro:dream");
             ClearScreens();
             ApplyBackground("Backgrounds/bg_title");
-            Sound.Music("bgm_lobby");
+            Sound.Music("bgm_title");
             var lines = Enumerable.Range(1, 4).Select(i => L.T("dream.wake." + i)).Where(s => s.Length > 0).ToArray();
             ShowProse(lines, ShowProloguePick);
         }

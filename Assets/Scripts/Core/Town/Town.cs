@@ -14,7 +14,7 @@ namespace ChainKnights.Core.Town
         public string Background;
         public float Width, Height, Scale;
         public float SpawnX, SpawnY;
-        public string Music = "bgm_lobby";
+        public string Music = "bgm_town";
         /// <summary>걸을 수 있는 다각형 (x, y 쌍).</summary>
         public float[] Floor;
         public List<TownExit> Exits = new List<TownExit>();
@@ -180,7 +180,7 @@ namespace ChainKnights.Core.Town
             new TownMap
             {
                 Id = "field", NameKey = "town.map.field", Background = "Backgrounds/map_field_start", Width = 3840, Height = 2160, Scale = 1f,
-                SpawnX = 1920, SpawnY = 1770, Music = "bgm_lobby", Scene = TownScenes.Field,
+                SpawnX = 1920, SpawnY = 1770, Music = "bgm_town", Scene = TownScenes.Field,
                 Floor = new float[] { 36, 36, 3804, 36, 3804, 2124, 36, 2124 },
                 Exits =
                 {
@@ -194,7 +194,7 @@ namespace ChainKnights.Core.Town
             new TownMap
             {
                 Id = "hall", NameKey = "town.map.hall", Background = "", Width = 2304, Height = 1080, Scale = 1f,
-                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Hall,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_guild", Scene = TownScenes.Hall,
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 // 아래 가운데 문 → 광장 길드 홀 앞
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 1920, ArriveY = 1320, ArriveFacing = 0 } },
@@ -261,28 +261,28 @@ namespace ChainKnights.Core.Town
             new TownMap
             {
                 Id = "inn", NameKey = "town.map.inn", Background = "", Width = 2304, Height = 1080, Scale = 1f,
-                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Inn,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_guild", Scene = TownScenes.Inn,
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 3000, ArriveY = 1320, ArriveFacing = 0 } },
             },
             new TownMap
             {
                 Id = "supply", NameKey = "town.map.supply", Background = "", Width = 2304, Height = 1080, Scale = 1f,
-                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Supply,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_guild", Scene = TownScenes.Supply,
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 900, ArriveY = 1320, ArriveFacing = 0 } },
             },
             new TownMap
             {
                 Id = "smithy", NameKey = "town.map.smithy", Background = "", Width = 2304, Height = 1080, Scale = 1f,
-                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Smithy,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_guild", Scene = TownScenes.Smithy,
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 3510, ArriveY = 270, ArriveFacing = 0 } },
             },
             new TownMap
             {
                 Id = "house", NameKey = "town.map.house", Background = "", Width = 2304, Height = 1080, Scale = 1f,
-                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.PipHouse,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_guild", Scene = TownScenes.PipHouse,
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "plaza", ArriveX = 270, ArriveY = 790, ArriveFacing = 0 } },
             },
@@ -320,7 +320,7 @@ namespace ChainKnights.Core.Town
             new TownMap
             {
                 Id = "alley", NameKey = "town.map.alley", Background = "", Width = 3840, Height = 1440, Scale = 1f,
-                SpawnX = 600, SpawnY = 600, Music = "bgm_lobby", Scene = TownScenes.Alley,
+                SpawnX = 600, SpawnY = 600, Music = "bgm_town", Scene = TownScenes.Alley,
                 Floor = new float[] { 36, 36, 3804, 36, 3804, 1404, 36, 1404 },
                 Exits =
                 {
@@ -332,14 +332,14 @@ namespace ChainKnights.Core.Town
             new TownMap
             {
                 Id = "olgahouse", NameKey = "town.map.olgahouse", Background = "", Width = 2304, Height = 1080, Scale = 1f,
-                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.OlgaHouse,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_guild", Scene = TownScenes.OlgaHouse,
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "alley", ArriveX = 990, ArriveY = 840, ArriveFacing = 0 } },
             },
             new TownMap
             {
                 Id = "storehouse", NameKey = "town.map.storehouse", Background = "", Width = 2304, Height = 1080, Scale = 1f,
-                SpawnX = 1152, SpawnY = 120, Music = "bgm_lobby", Scene = TownScenes.Storehouse,
+                SpawnX = 1152, SpawnY = 120, Music = "bgm_guild", Scene = TownScenes.Storehouse,
                 Floor = new float[] { 36, 0, 2268, 0, 2268, 1044, 36, 1044 },
                 Exits = { new TownExit { X = 1056, Y = 0, W = 192, H = 60, ToMap = "alley", ArriveX = 2640, ArriveY = 840, ArriveFacing = 0 } },
             },

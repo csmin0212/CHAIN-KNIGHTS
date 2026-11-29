@@ -15,6 +15,18 @@ namespace ChainKnights.Client.UI
     /// </summary>
     public static class Ui
     {
+        /// <summary>
+        /// 입력 칸 글 + 아직 조합 중인 한글. Enter가 IME 확정보다 먼저 오면 마지막 글자(예: 「가렌」의 「렌」)가 빠지고,
+        /// 한 글자만 쳤을 때는 빈 칸으로 보여 「모험가」가 되던 일 (2026-11-19).
+        /// </summary>
+        public static string WithIme(string text)
+        {
+            string composing = "";
+            try { composing = Input.compositionString ?? ""; }
+            catch (System.InvalidOperationException) { }
+            return (text ?? "") + composing;
+        }
+
         // ───────────── 색 ─────────────
 
         public static readonly Color Ink = Hex("#15161B");

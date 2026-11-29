@@ -87,9 +87,6 @@ namespace ChainKnights.Client.Menu
             }
 
             Registration(layer, profile);
-
-            var version = Ui.Label(layer, L.T("home.build"), Ui.Caption, Ui.Dim.WithAlpha(0.6f), TextAnchor.MiddleRight);
-            version.rectTransform.BottomRight(Ui.Margin, 10, 400, 18);
         }
 
         private static string NextQuestStatus(PlayerProfile profile)

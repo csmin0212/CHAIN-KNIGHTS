@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-19",
+  "mode": "built-in image_gen",
+  "asset": "cg_dream_promise",
+  "output": "Assets/Resources/Art/Backgrounds/cg_dream_promise.png",
+  "source": "Docs/Art/DreamPromise_raw/cg_dream_promise_source_v2.png",
+  "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-5a026823-4e53-4cce-876b-760e51b76a6b.png",
+  "size": [
+    1920,
+    1080
+  ],
+  "references": [
+    "Docs/Art/DreamPromise_raw/cg_dream_promise_source.png"
+  ],
+  "prompt": "Edit this fantasy CG to remove the entire shared-hand gesture and golden chain ring, fixing the overly long arms. The four adventurers simply stand side by side facing the gigantic ice king, seen from behind. Give every person anatomically normal short relaxed arms close to their OWN torso, with elbows naturally bent. No arms reach across or behind another character. Isa on far left keeps her large round shield, her other arm resting naturally at her side; Garen second from left keeps his greatsword on his back and both arms relaxed at his sides; Lumiere second from right holds her crystal staff naturally near her right shoulder with her other arm resting down beside her own body; Selin on far right holds her holy book close against her chest with both hands. Their hands do not touch each other. Replace the central hand stack and entire glowing gold ring with natural character garments and cold snowy cave ground visible between them. Remove ALL golden magical glow from the bottom center. Preserve the four characters' left-to-right order, hairstyles, costume identities, complete heads, rear-facing viewpoint, cold blue palette, ice cave, falling snow and gigantic distant crowned king with blue eyes. All faces remain hidden from viewer. Maintain the same cinematic widescreen 16:9 composition, clean anime cel shading, opaque image, target1920x1080. No text, logos, extra people, extra arms, stretched arms, detached hands, handshake or hand-stack gesture.",
+  "export_operation": "Lanczos resize to 1920x1080 and RGB PNG export. No content edits.",
+  "verification": {
+    "visual_review": "Four rear-facing adventurers ordered Isa, Garen, Lumiere, Selin stand facing the distant king. Arms rest beside their own torsos or hold their equipment, with no shared hand gesture or golden ring. Faces hidden. No text.",
+    "gameplay": "Not run in Unity.",
+    "resource_key": "Backgrounds/cg_dream_promise",
+    "unity_meta_unchanged": true,
+    "format": {
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "opaque": true
+    }
+  },
+  "source_size": [
+    1672,
+    941
+  ],
+  "source_sha256": "cdea9c2298d6a57682f4ff4f7220e356e416b40da0ad7b9c09e8004697d1fc1d",
+  "sha256": "be3694fbd5decfce473de6696c67f4550e9360066dd277fd8842cfe37c296bfd",
+  "reference_sha256": {
+    "Docs/Art/DreamPromise_raw/cg_dream_promise_source.png": "94a033726f7ea3ba53f7890c18002136af519224cab8f8192dc28520d600f1cf"
+  },
+  "revisions": [
+    {
+      "version": 1,
+      "source": "Docs/Art/DreamPromise_raw/cg_dream_promise_source.png",
+      "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-1de15068-3ffe-45b1-8b99-196f6e5f2ce1.png",
+      "prompt": "Use case: illustration-story. Create ONE finished cinematic anime cel-shaded CG for the fantasy game CHAIN KNIGHTS, title internally \"Promise\", but NO text drawn. Opaque 16:9 landscape, target1920x1080.\nThe five reference images are character/costume identity references, NOT objects to paste. Image1 Isa the tall short navy-haired armored knight WOMAN; image2 Garen the auburn-haired young swordsman; image3 Lumiere the violet-haired mage woman; image4 Selin the blond priestess; image5 the colossal White King. Preserve recognizable hair, clothing and equipment, viewed FROM BEHIND. Do not copy the reference white sticker outlines.\nScene: inside a vast frozen cave during a blizzard. Four adventurers occupy the LOWER HALF, ordered LEFT TO RIGHT exactly Isa, Garen, Lumiere, Selin. All four face away toward the distant king, all heads fully within frame, no visible faces. Isa has short dark navy hair, heavy full plate, a short red-lined cape and a LARGE ROUND shield bearing a compass-and-chain crest. Garen has short messy auburn hair, long torn red scarf, steel armor, a greatsword secured on his back. Lumiere has long dark violet wavy hair with one braid, black-and-purple robes and a crystal staff held in her other hand. Selin has shoulder-length blond hair, a white nun-like robe and green hooded cloak, a thick holy book held against her body with her other arm.\nMost important storytelling gesture: EXACTLY ONE HAND FROM EACH OF THE FOUR ADVENTURERS extends inward and the FOUR HANDS stack together in one clear pile near the central lower-middle of frame. Show the BACKS of those four hands touching in a shared vow. Each arm visibly connects to its correct person, with anatomically natural reaching positions. Arrange the group in a shallow inward-curving shoulder-to-shoulder arc so the outer two can reach the SAME central hand pile naturally. The hands must be readable through a central gap between the inner two bodies. Camera is behind them and slightly high enough to SEE the joined hands without revealing any faces. A SINGLE luminous ring MADE OF INDIVIDUAL GOLDEN CHAIN LINKS circles this hand pile, radiating gentle warm golden light. It visually foreshadows a guild notice scene where the same four hands cover one paper together. No paper in this dream scene.\nFar above them, in the UPPER HALF, the White King's gigantic ice-crowned silhouette looms through snow and mist, very distant and almost indistinct, with ONLY two cold narrow ice-blue eyes clear. Broken wrist chains hang on either side, cloak and sword suggested by dark silhouette. His crown and oppressive scale should be recognizable from reference5.\nCold blue palette, dramatic icy rim light, drifting snow, cinematic depth. The shared golden chain ring is the only warm LIGHT. Character red scarf and colored clothes are subdued by cold blue lighting. Clean anime linework, crisp two-tone cel shading with atmospheric background. No text, logo, watermark, visible faces, additional people, extra arms, detached hands, extra fingers, red eyes, cropped heads, white outlines, sticker borders, photorealism or3D.",
+      "references": [
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Characters/arthur_full_guardian.png",
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Characters/arthur_full_warrior.png",
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Characters/arthur_full_mage.png",
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Characters/arthur_full_priest.png",
+        "C:/Users/joy64/바탕 화면/MyCode/CHAIN-KNIGHTS/Assets/Resources/Art/Enemies/boss_whiteking_body.png"
+      ],
+      "source_size": [
+        1672,
+        941
+      ],
+      "source_sha256": "94a033726f7ea3ba53f7890c18002136af519224cab8f8192dc28520d600f1cf",
+      "sha256": "6e66f63c4b1323b2aec2c570ffddad0b6a5ab5f20fe70e019d786fd5559aad0c",
+      "verification": {
+        "visual_review": "Four adventurers ordered Isa, Garen, Lumiere, Selin, rear view with no visible faces. Shared stacked hands with a single golden chain ring, distant crowned king and cold blue eyes, no text.",
+        "gameplay": "Not run in Unity.",
+        "format": {
+          "size": [
+            1920,
+            1080
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "opaque": true
+        },
+        "resource_key": "Backgrounds/cg_dream_promise"
+      }
+    }
+  ],
+  "version": 2,
+  "revision_reason": "User requested removal of stacked hands and facing the king with normal arm proportions."
+}

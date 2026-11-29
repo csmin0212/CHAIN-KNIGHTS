@@ -46,6 +46,7 @@ namespace ChainKnights.Client.Battle
         private float plazaMoveSentAt;
         private bool plazaWasMoving, plazaWasRunning;
         private float plazaRetryAt;
+        private float plazaPingAt;
         // 서버와 빌드가 달라 거절됐다 (다시 시도하지 않는다). 서버 쪽 번호
         private int plazaVersionMismatch;
         private bool plazaLostTold; // 끊김 알림을 이미 띄웠는지 (재시도마다 또 띄우지 않게)
@@ -78,6 +79,17 @@ namespace ChainKnights.Client.Battle
                 }
             }
             catch (Exception) { }
+            // 빌드에 박힌 바깥 광장 서버 (스팀판). 주석(#)만 있으면 없는 것
+            var baked = Resources.Load<TextAsset>("Net/plaza");
+            if (baked != null)
+            {
+                foreach (var raw in baked.text.Split('\n'))
+                {
+                    string line = raw.Trim();
+                    if (line.Length > 0 && !line.StartsWith("#"))
+                        return line;
+                }
+            }
             explicitAddress = false;
             return GameSettings.ServerAddress;
         }
@@ -177,6 +189,13 @@ namespace ChainKnights.Client.Battle
                 plazaSentJob = myJob;
                 plazaSentName = MyPlazaName();
                 plaza.Send(new C2S_Connect { username = plazaSentName, job = (sbyte)myJob, level = (short)profile.AdventurerLevel, map = (sbyte)TownMapIndex, version = (short)NetVersion.Protocol }.Serialize());
+                plazaPingAt = Time.unscaledTime + 10;
+            }
+            // 살아 있다는 신호: 서버는 45초 동안 아무것도 안 오면 끊는다 (가만히 서 있어도 끊기지 않게 10초마다)
+            if (Time.unscaledTime > plazaPingAt)
+            {
+                plazaPingAt = Time.unscaledTime + 10;
+                plaza.Send(new C2S_Ping().Serialize());
             }
             int guard = 0;
             while (plaza != null && guard++ < 128 && plaza.TryReceive(out uint id, out byte[] payload))
@@ -383,9 +402,23 @@ namespace ChainKnights.Client.Battle
                     }
                     break;
                 }
+                case PacketId.Ping:
+                {
+                    // 서버 시계로 시간대를 다시 맞춘다 (오래 켜 둔 PC의 시계가 밀려도 모두 같은 낮 · 저녁 · 밤)
+                    var p = S2C_Ping.Deserialize(payload);
+                    plazaClockAtConnect = p.clock;
+                    plazaClockLocalAt = Time.realtimeSinceStartupAsDouble;
+                    break;
+                }
                 case PacketId.Error:
                 {
                     var p = S2C_Error.Deserialize(payload);
+                    if (p.code == 3)
+                    {
+                        // 채팅을 너무 빨리 쳤다: 서버가 그 줄을 버렸다
+                        AddLobbyChat($"<color=#9A9AA6>{L.T("lobby.chatSlow")}</color>");
+                        break;
+                    }
                     if (p.code == 2 && p.message.StartsWith("version:"))
                     {
                         int.TryParse(p.message.Substring(8), out int server);

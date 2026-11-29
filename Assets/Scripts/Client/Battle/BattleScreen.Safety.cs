@@ -144,6 +144,7 @@ namespace ChainKnights.Client.Battle
             {
                 Time.timeScale = 1f;
                 dreamActive = false;
+                bossEventHold = false;
                 tutorialHold = false;
                 tutorialActive = false;
                 if (festival)

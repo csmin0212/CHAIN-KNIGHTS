@@ -29,7 +29,9 @@ python3 packet/packet_gen.py
 | 4 | Move | x, y, vx, vy, 방향, 걷는 중 | userid + 같음 (남들에게) |
 | 5 | Chat | 문장 | userid, 이름, 문장 (전원, 보낸 사람 포함) |
 | 6 | Status | 상태(0 광장 1 파티 2 전투) | userid, 상태 (남들에게) |
-| 7 | Error | — | 코드, 문장 |
+| 7 | Error | — | 코드(1 이름 · 2 판 다름 · 3 채팅이 너무 빠름), 문장 |
+| 8 | CoopRelay | 상대 userid, 본문 | 보낸 userid, 본문 (상대에게만. 스팀이 없을 때 협력 전투 중계) |
+| 9 | Ping | — | 서버 시계 (클라이언트가 10초마다) |
 
 월드 좌표는 광장 배경 픽셀(2560×1440, 원점 왼쪽 아래). 서버는 범위 밖 좌표를 버린다.
 
@@ -51,7 +53,25 @@ New-NetFirewallRule -Name 'ChainKnights8080' -DisplayName 'CHAIN KNIGHTS TCP 808
 ```
 클라이언트는 설정 → 광장 서버에 `192.168.0.32:8080`, 또는 실행 인자 `-server 192.168.0.32:8080`.
 
+## 막는 것
+- 한 IP 동시 접속 `PLAZA_MAX_PER_IP` (기본 8). 넘으면 바로 닫는다
+- 아무것도 안 보낸 지 `PLAZA_IDLE_SECONDS` (기본 45초)면 끊는다. 클라이언트는 10초마다 Ping
+- 채팅 1초 2줄 · 10초 8줄, 넘으면 버리고 Error 3. 협력 중계 1초 120개
+- 패킷 64KB, 이름 32바이트, 채팅 256바이트, 판(ProtocolVersion) 다르면 거절
+
+검사: `PLAZA_MAX_PER_IP=4 PLAZA_IDLE_SECONDS=6 ./bin/gameserver 8090` 을 켜고 `python3 tools/smoke_client.py 127.0.0.1 8090 limits` (22항목).
+
+## 바깥 서버에 올리기 (스팀판)
+스팀판은 협력 전투를 스팀 P2P로 하고, 이 서버는 광장 · 채팅만 맡는다 (`Docs/설계_스팀_온라인.md`).
+1. 리눅스 VM 한 대 (Ubuntu 24.04, 1 vCPU · 1 GB). 클라우드 콘솔의 방화벽(보안 그룹)에서 TCP 8080을 연다
+2. 저장소를 받고 `Server/`에서 `sudo bash deploy/install.sh` — 빌드, `chainknights` 계정, systemd 등록, 스모크 검사까지
+3. 도메인을 붙이면 (예: `plaza.example.com`) 클라이언트의 `Assets/Resources/Net/plaza.txt`에 `plaza.example.com:8080` 한 줄 → 빌드
+4. 로그: `journalctl -u chainknights-plaza -f`, 다시 올리기: 같은 install.sh
+
+도커를 쓰면 `deploy/Dockerfile` (설명은 파일 맨 위).
+
 ## 다음
+- 스팀 로그인 확인: 클라이언트가 `GetAuthTicketForWebApi` 표를 Connect에 실어 보내고 서버가 Steam Web API로 확인 (AppID · 퍼블리셔 키를 받은 뒤)
 - 파티방 패킷 (목록 · 생성 · 참가 · 준비 · 출발) → 광장 게시판 화면
 - 전투 판정: `CoopRoom`(C#)을 C++로 옮기고, 같은 시드 시나리오로 C#과 지문 비교
 - 저장: 로그인 토큰 + SQLite

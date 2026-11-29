@@ -25,12 +25,16 @@ private:
 
     void accept_work(std::stop_token token);
     void reactor_work(std::stop_token token);
+    /// 5초마다: 오래 아무것도 안 보낸 사람을 끊는다 (선이 조용히 죽은 노트북 · 붙기만 하고 말이 없는 연결).
+    void sweep_work(std::stop_token token);
     void on_disconnect(const std::shared_ptr<Session>& session);
 
 private:
     std::shared_ptr<Reactor> reactor_;
     std::unique_ptr<Acceptor> acceptor_;
-    std::jthread accept_thread_, reactor_thread_, dispatcher_thread_;
+    std::jthread accept_thread_, reactor_thread_, dispatcher_thread_, sweep_thread_;
+    int max_per_ip_ = 8;
+    int idle_seconds_ = 45;
 
     std::shared_ptr<World> world_;
     std::shared_ptr<Dispatcher> dispatcher_;

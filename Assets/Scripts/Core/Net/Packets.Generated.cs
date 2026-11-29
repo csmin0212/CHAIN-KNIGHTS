@@ -16,6 +16,7 @@ namespace ChainKnights.Core.Net.Packets
         Status = 6,
         Error = 7,
         CoopRelay = 8,
+        Ping = 9,
     }
 
     public static class PacketHelper
@@ -764,6 +765,71 @@ namespace ChainKnights.Core.Net.Packets
         }
 
         public static S2C_CoopRelay Deserialize(byte[] payload, int offset = 0, int length = -1)
+        {
+            if (length < 0) length = payload.Length - offset;
+            using var ms = new MemoryStream(payload, offset, length);
+            using var reader = new BinaryReader(ms);
+            return Deserialize(reader);
+        }
+    }
+
+    public class C2S_Ping
+    {
+        public const uint ID = 9;
+
+
+        public byte[] Serialize()
+        {
+            uint packetSize = 8;
+            using var packetMs = new MemoryStream();
+            using var packetWriter = new BinaryWriter(packetMs);
+            packetWriter.Write(ID);
+            packetWriter.Write(packetSize);
+            return packetMs.ToArray();
+        }
+
+        public static C2S_Ping Deserialize(BinaryReader reader)
+        {
+            return new C2S_Ping();
+        }
+
+        public static C2S_Ping Deserialize(byte[] payload, int offset = 0, int length = -1)
+        {
+            return new C2S_Ping();
+        }
+    }
+
+    public class S2C_Ping
+    {
+        public const uint ID = 9;
+
+        public int clock = 0;
+
+        public byte[] Serialize()
+        {
+            using var bodyMs = new MemoryStream();
+            using var bodyWriter = new BinaryWriter(bodyMs);
+            bodyWriter.Write(clock);
+
+            byte[] bodyBytes = bodyMs.ToArray();
+            uint packetSize = (uint)(8 + bodyBytes.Length);
+
+            using var packetMs = new MemoryStream();
+            using var packetWriter = new BinaryWriter(packetMs);
+            packetWriter.Write(ID);
+            packetWriter.Write(packetSize);
+            packetWriter.Write(bodyBytes);
+            return packetMs.ToArray();
+        }
+
+        public static S2C_Ping Deserialize(BinaryReader reader)
+        {
+            var packet = new S2C_Ping();
+            packet.clock = reader.ReadInt32();
+            return packet;
+        }
+
+        public static S2C_Ping Deserialize(byte[] payload, int offset = 0, int length = -1)
         {
             if (length < 0) length = payload.Length - offset;
             using var ms = new MemoryStream(payload, offset, length);

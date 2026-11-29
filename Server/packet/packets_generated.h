@@ -695,6 +695,60 @@ struct S2C_CoopRelay
 };
 using CoopRelayServerPacket = S2C_CoopRelay;
 
+struct C2S_Ping
+{
+    static constexpr uint32_t ID = 9;
+
+
+    static C2S_Ping deserialize([[maybe_unused]] std::span<const std::byte> payload)
+    {
+        return C2S_Ping{};
+    }
+
+    std::vector<std::byte> serialize() const
+    {
+        PacketHeader header;
+        header.packet_id = ID;
+        header.packet_size = static_cast<uint32_t>(sizeof(PacketHeader));
+
+        Writer writer;
+        writer.write(header);
+        return writer.buffer();
+    }
+};
+using PingClientPacket = C2S_Ping;
+
+struct S2C_Ping
+{
+    static constexpr uint32_t ID = 9;
+
+    int32_t clock = 0;
+
+    static S2C_Ping deserialize(std::span<const std::byte> payload)
+    {
+        Reader reader(payload);
+        S2C_Ping packet;
+        packet.clock = reader.read<int32_t>();
+        return packet;
+    }
+
+    std::vector<std::byte> serialize() const
+    {
+        Writer body;
+        body.write<int32_t>(clock);
+
+        PacketHeader header;
+        header.packet_id = ID;
+        header.packet_size = static_cast<uint32_t>(sizeof(PacketHeader) + body.buffer().size());
+
+        Writer writer;
+        writer.write(header);
+        writer.write_raw(body.buffer());
+        return writer.buffer();
+    }
+};
+using PingServerPacket = S2C_Ping;
+
 } // namespace Packet
 
 #endif // __PACKETS_GENERATED_H__

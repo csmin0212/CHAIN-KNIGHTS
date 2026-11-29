@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-18",
+  "assets": [
+    {
+      "key": "body",
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.504,
+      "visible_bounds_alpha_over_128": [
+        29,
+        27,
+        773,
+        788
+      ],
+      "unity_meta_unchanged": true,
+      "sha256": "b1eb581f345e257c1f992be46d19cd91453375ab8bf8a2d69dbb5e52f937f46a",
+      "eye_midpoint_px": [
+        400.0,
+        204.27586206896552
+      ],
+      "eye_target_px": [
+        400,
+        204
+      ],
+      "eye_tolerance_px": 1
+    },
+    {
+      "key": "spear",
+      "size": [
+        380,
+        440
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.7681,
+      "visible_bounds_alpha_over_128": [
+        137,
+        15,
+        243,
+        423
+      ],
+      "unity_meta_unchanged": true,
+      "sha256": "254fd494bcdd48b3e0e47a54c536baa0d34b83d2a110e9a04d98e39e2dc4377f"
+    },
+    {
+      "key": "breath",
+      "size": [
+        380,
+        440
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "transparent_fraction": 0.627,
+      "visible_bounds_alpha_over_128": [
+        89,
+        27,
+        292,
+        411
+      ],
+      "unity_meta_unchanged": true,
+      "sha256": "ea056348f453c22b4eaeeeacb845f756748fcec5acd07a33bd9b8f4e560d1576"
+    }
+  ],
+  "gameplay_verification": "Not run in Unity."
+}

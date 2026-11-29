@@ -64,6 +64,7 @@ private:
     Error handle_chat(std::shared_ptr<User> user, const Packet::C2S_Chat& packet);
     Error handle_coop_relay(std::shared_ptr<User> user, const Packet::C2S_CoopRelay& packet);
     Error handle_status(std::shared_ptr<User> user, const Packet::C2S_Status& packet);
+    Error handle_ping(std::shared_ptr<User> user, const Packet::C2S_Ping& packet);
 
     void send_error(std::shared_ptr<User> user, std::int16_t code, const std::string& message);
 
