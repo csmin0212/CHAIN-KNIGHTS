@@ -14,6 +14,7 @@ using ChainKnights.Core.Text;
 using ChainKnights.Core.Town;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 namespace ChainKnights.Client.Battle
 {
@@ -61,6 +62,10 @@ namespace ChainKnights.Client.Battle
                 runner.BeginCounter(this, args[index + 1]);
             else if (args.Contains("-transition"))
                 runner.BeginTransition(this, args[index + 1]);
+            else if (args.Contains("-fxdemo"))
+                runner.BeginFxDemo(this, args[index + 1]);
+            else if (args.Contains("-fxgallery"))
+                runner.BeginFxGallery(this, args[index + 1]);
             else if (args.Contains("-menus"))
                 runner.BeginMenus(this, args[index + 1]);
             else if (args.Contains("-battle"))
@@ -847,6 +852,128 @@ namespace ChainKnights.Client.Battle
                     }
                 }
                 yield return new WaitForSeconds(0.5f);
+                Application.Quit();
+            }
+
+            public void BeginFxDemo(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunFxDemo());
+            }
+
+            /// <summary>-fxdemo: 첫 적에게 무기 × 속성 타격을 하나씩 틀고 0.1 · 0.22 · 0.38 · 0.6초에 찍는다 (-fx 낱말로 거를 수 있다).</summary>
+            private IEnumerator RunFxDemo()
+            {
+                screen.StartBattle();
+                while (screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(0.8f);
+                while (screen.tutorialHold)
+                {
+                    screen.ShowNextTip();
+                    yield return null;
+                }
+                yield return new WaitForSeconds(0.3f);
+                var piece = screen.PieceFor(0, -1);
+                var cases = new List<(string name, HitStyle style, Element element, bool lightning, bool crit)>();
+                foreach (var (style, elements) in new (HitStyle, Element[])[]
+                {
+                    (HitStyle.Slash, new[] { Element.Fire, Element.Light }),
+                    (HitStyle.Great, new[] { Element.Wind, Element.Dark }),
+                    (HitStyle.Twin, new[] { Element.Wind }),
+                    (HitStyle.Dagger, new[] { Element.Ice }),
+                    (HitStyle.Thrust, new[] { Element.Light, Element.Wind }),
+                    (HitStyle.Smash, new[] { Element.Fire, Element.Ice }),
+                    (HitStyle.Claw, new[] { Element.Ice }),
+                    (HitStyle.Core, new[] { Element.Fire, Element.Ice, Element.Wind }),
+                    (HitStyle.Magic, new[] { Element.Fire, Element.Ice, Element.Wind, Element.Light, Element.Dark }),
+                })
+                    foreach (var element in elements)
+                        cases.Add(($"{style}_{element}", style, element, false, false));
+                cases.Add(("Magic_Thunder", HitStyle.Magic, Element.Wind, true, false));
+                cases.Add(("Slash_Ice_crit", HitStyle.Slash, Element.Ice, false, true));
+                var cmd = Environment.GetCommandLineArgs();
+                int filterAt = Array.IndexOf(cmd, "-fx");
+                if (filterAt >= 0 && filterAt + 1 < cmd.Length)
+                    cases = cases.Where(c => c.name.IndexOf(cmd[filterAt + 1], StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+                foreach (var c in cases)
+                {
+                    var label = Kit.Label(screen.fxLayer, c.name, 30, Color.white, TMPro.TextAlignmentOptions.Center, look: Kit.Look.Shadow);
+                    label.rectTransform.At(0.5f, 1, 0, -150, 900, 40);
+                    float lead = screen.PlayAttackFx(c.style, c.element, c.lightning, c.crit, piece.Shape);
+                    float t0 = Time.time;
+                    int k = 0;
+                    foreach (float at in new[] { 0.1f, 0.22f, 0.38f, 0.6f })
+                    {
+                        while (Time.time - t0 < at)
+                            yield return null;
+                        Shot($"hit_{c.name}_{k++}");
+                    }
+                    yield return new WaitForSeconds(0.9f);
+                    screen.hitFx.Clear();
+                    Destroy(label.gameObject);
+                }
+                Application.Quit();
+            }
+
+            public void BeginFxGallery(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunFxGallery());
+            }
+
+            /// <summary>-fxgallery: Cartoon FX 프리팹을 한 장에 12개씩 늘어놓고 시간별로 찍는다 (무기 · 속성별로 고르기 전 진열장).</summary>
+            private IEnumerator RunFxGallery()
+            {
+                screen.StartBattle();
+                while (screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(0.5f);
+                // 이펙트 층 맨 아래에 어두운 판: 왼쪽 위 넉 칸은 깜깜하게, 나머지는 전장이 비치게 (실제 바탕에서 어떤지)
+                var fxSpace = GameObject.Find("HitFxView").transform.parent;
+                var veil = Ui.Rect(fxSpace, "Veil").gameObject.AddComponent<Image>();
+                veil.color = Ui.Ink.WithAlpha(0.93f);
+                veil.raycastTarget = false;
+                veil.rectTransform.Fill();
+                veil.transform.SetAsFirstSibling();
+                var names = screen.hitFx.Names.OrderBy(n => n, StringComparer.Ordinal).ToList();
+                var cmd = Environment.GetCommandLineArgs();
+                int filterAt = Array.IndexOf(cmd, "-fx");
+                if (filterAt >= 0 && filterAt + 1 < cmd.Length)
+                    names = names.Where(n => n.IndexOf(cmd[filterAt + 1], StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+                float scale = 1;
+                int scaleAt = Array.IndexOf(cmd, "-fxscale");
+                if (scaleAt >= 0 && scaleAt + 1 < cmd.Length)
+                    float.TryParse(cmd[scaleAt + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out scale);
+                for (int page = 0; page * 6 < names.Count; page++)
+                {
+                    var labels = new List<GameObject>();
+                    for (int i = 0; i < 6 && page * 6 + i < names.Count; i++)
+                    {
+                        int col = i % 3, row = i / 3;
+                        var point = new Vector2(-640 + col * 640, 250 - row * 520);
+                        string name = names[page * 6 + i];
+                        screen.hitFx.PlayAt(name, point, scale);
+                        var label = Kit.Label(screen.fxLayer, $"{page * 6 + i:00}  {name}", 22, Color.white, TMPro.TextAlignmentOptions.Center, look: Kit.Look.Shadow);
+                        label.rectTransform.At(0.5f, 0.5f, point.x, point.y - 230, 620, 30);
+                        labels.Add(label.gameObject);
+                    }
+                    float t0 = Time.time;
+                    foreach (float at in new[] { 0.1f, 0.25f, 0.45f, 0.8f, 1.3f })
+                    {
+                        while (Time.time - t0 < at)
+                            yield return null;
+                        Shot($"fx_p{page:00}_{(int)(at * 100):000}");
+                    }
+                    screen.hitFx.Clear();
+                    foreach (var go in labels)
+                        Destroy(go);
+                    yield return null;
+                }
                 Application.Quit();
             }
 

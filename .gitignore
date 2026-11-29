@@ -123,3 +123,11 @@ __pycache__/
 
 # art pipeline scratch output (walk demos, previews)
 /output/
+
+# Cartoon FX Remaster Free (Unity Asset Store): 저장소가 공개라 원본은 올리지 않는다 (에셋 스토어 약관).
+# 각자 에셋 스토어에서 받아 가져온다. 없으면 전투 타격은 예전 그림 터짐으로 돈다.
+/[Aa]ssets/JMO Assets/
+/[Aa]ssets/JMO Assets.meta
+
+# 스팀 업로드 때 잠깐 생기는 파일
+/Tools/Steam/app_build.upload.vdf

@@ -22,6 +22,11 @@ CHAIN KNIGHTS - Credits / 크레딧
 "The Final Battle" by skrjablin
     CC0 - https://opengameart.org/node/73591
 
+== Visual effects / 이펙트 ==
+
+Cartoon FX Remaster Free by Jean Moreno (JMO) - Unity Asset Store (Standard Unity Asset Store EULA)
+    https://assetstore.unity.com/packages/vfx/particles/cartoon-fx-remaster-free-109565
+
 == Sound effects / 효과음 ==
 
 Original sound effects by the CHAIN KNIGHTS team.

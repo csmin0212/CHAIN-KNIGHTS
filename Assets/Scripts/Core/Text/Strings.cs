@@ -62,7 +62,7 @@ namespace ChainKnights.Core.Text
             ["ui.back"] = "◀ 광장", ["ui.close"] = "닫기", ["ui.next"] = "다음", ["ui.ok"] = "알겠어요", ["ui.quit"] = "게임 종료", ["ui.register"] = "등록",
             // 타이틀
             ["title.tagline"] = "보이지 않는 협동 · 4인 체인 카드 배틀", ["title.press"] = "아무 키나 누르세요", ["title.version"] = "v{0}", ["title.skipTutorial"] = "Tab   튜토리얼 건너뛰기", ["title.credits"] = "크레딧",
-            ["credits.music"] = "음악", ["credits.sound"] = "효과음", ["credits.original"] = "자체 제작", ["credits.fonts"] = "글꼴", ["credits.tools"] = "도구",
+            ["credits.music"] = "음악", ["credits.sound"] = "효과음", ["credits.original"] = "자체 제작", ["credits.fonts"] = "글꼴", ["credits.tools"] = "도구", ["credits.effects"] = "이펙트",
             ["title.continue"] = "이어서 · {0} ({1}) · 깬 의뢰 {2} / {3} · 명성 {4:N0}",
             // 이름 입력
             ["festival.start"] = "체험 시작", ["festival.restart"] = "처음부터", ["festival.onlyFirst"] = "체험은 첫 의뢰부터예요",

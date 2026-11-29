@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace ChainKnights.Client.Menu
 {
     /// <summary>
-    /// 타이틀의 「크레딧」: 음악 · 글꼴 · 효과음 · 도구를 두 칸으로 한 화면에. Esc나 아무 곳 클릭으로 닫는다.
+    /// 타이틀의 「크레딧」: 음악 · 이펙트 · 효과음 · 글꼴 · 도구를 두 칸으로 한 화면에. Esc나 아무 곳 클릭으로 닫는다.
     /// 「Enchanted Festival」(CC-BY 3.0)은 크레딧 표기가 라이선스 조건이라 이 화면과 빌드 폴더의 CREDITS.txt 둘 다에 적는다.
     /// 곡을 바꾸면 여기, Docs/CREDITS.txt, Docs/에셋_목록.md 「사용한 무료 에셋」을 같이 고친다.
     /// 곡 이름 · 사람 이름 · 라이선스 이름은 고유명사라 번역하지 않는다.
@@ -57,6 +57,11 @@ namespace ChainKnights.Client.Menu
                 y += 84;
             }
             Kit.Label(root, "opengameart.org", 17, Kit.Dim.WithAlpha(0.7f), look: Kit.Look.Plain).rectTransform.TopLeft(Left, y + 4, 820, 24);
+            // 타격 이펙트 (에셋 스토어 표준 약관이라 표기 의무는 없지만 적는다)
+            y += 62;
+            Heading(root, L.T("credits.effects"), Left, y);
+            y += 58;
+            Entry(root, "Cartoon FX Remaster Free", "Jean Moreno (JMO)  ·  Unity Asset Store", y, Left);
 
             // 오른쪽: 효과음 · 글꼴 · 도구
             y = Top;
@@ -90,10 +95,10 @@ namespace ChainKnights.Client.Menu
             Kit.Hairline(root, x, y + 40, 640, 0.5f);
         }
 
-        private static float Entry(Transform root, string name, string by, float y)
+        private static float Entry(Transform root, string name, string by, float y, float x = Right)
         {
-            Kit.Label(root, name, 25, Kit.Text).rectTransform.TopLeft(Right, y, 680, 34);
-            Kit.Label(root, by, 18, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(Right, y + 36, 680, 26);
+            Kit.Label(root, name, 25, Kit.Text).rectTransform.TopLeft(x, y, 680, 34);
+            Kit.Label(root, by, 18, Kit.Dim, look: Kit.Look.Plain).rectTransform.TopLeft(x, y + 36, 680, 26);
             return y + 84;
         }
     }

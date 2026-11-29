@@ -47,6 +47,7 @@ namespace ChainKnights.Client.Battle
 
         // 층: 배경 → 전투 → 연출 → 덮개(준비, 결과)
         private RectTransform root, battleLayer, fxLayer, overlayLayer;
+        private HitFx hitFx; // 파티클 타격 이펙트 (적 그림 위, fxLayer 아래)
         private Image background;
 
         // 전투 화면 조각
@@ -141,6 +142,7 @@ namespace ChainKnights.Client.Battle
             root = Ui.SafeArea(canvas);
 
             battleLayer = Ui.Rect(root, "Battle").Fill();
+            hitFx = HitFx.Create(Ui.Rect(root, "HitFx").Fill());
             fxLayer = Ui.Rect(root, "Fx").Fill();
             overlayLayer = Ui.Rect(root, "Overlay").Fill();
             BuildToast();
@@ -239,6 +241,7 @@ namespace ChainKnights.Client.Battle
             Ui.Clear(battleLayer);
             Ui.Clear(fxLayer);
             Ui.Clear(overlayLayer);
+            hitFx.Clear();
         }
 
         // ───────────────────────── 메인 메뉴 · 덱 편성 ─────────────────────────
@@ -2464,19 +2467,40 @@ namespace ChainKnights.Client.Battle
                         var piece = PieceFor(e.TargetIndex, e.PartIndex);
                         if (e.PartIndex >= 0)
                             shownPartHp[e.TargetIndex][e.PartIndex] = Mathf.Max(0, shownPartHp[e.TargetIndex][e.PartIndex] - e.Value);
-                        // 투사체 → 터짐, 파편, 붉게 물들며 밀려남. 치명타는 잠깐 멈춘다.
+                        // 무기 궤적(베기 · 찌르기 · 강타 …) → 맞는 순간 속성 터짐, 파편, 붉게 물들며 밀려남. 치명타는 잠깐 멈춘다.
+                        // 구슬 투사체는 핵 · 카드 없는 피해에만 (나머지는 궤적이 적 위에서 바로 돈다)
                         var elementColor = Ui.ElementColor(e.Element);
-                        if (currentSlot != null)
+                        var hitCard = e.CardId > 0 ? CardCatalog.Get(e.CardId) : null;
+                        var style = HitStyles.Of(hitCard);
+                        bool particles = HasHitFx;
+                        if (currentSlot != null && (!particles || style == HitStyle.Core || style == HitStyle.Plain))
                             yield return Projectile(currentSlot, piece.Shape, elementColor, e.IsCritical);
-                        StartCoroutine(Punch(piece.Shape, 0.07f, 0.18f));
-                        StartCoroutine(HitReaction(piece, 18));
-                        Burst(piece.Shape, "Effects/fx_hit", Color.Lerp(Color.white, elementColor, 0.5f), e.IsCritical ? 300 : 230);
-                        Particles(piece.Shape, Color.Lerp(elementColor, Color.white, 0.3f), e.IsCritical ? 22 : 12, e.IsCritical ? 420 : 300);
-                        bool magic = e.CardId > 0 && CardCatalog.Get(e.CardId).Category == SkillCategory.Magic;
-                        Sound.Play(magic ? "sfx_magic" : "sfx_hit");
+                        if (particles)
+                        {
+                            float lead = PlayAttackFx(style, e.Element, HitStyles.IsLightning(hitCard), e.IsCritical, piece.Shape);
+                            if (lead > 0)
+                                yield return new WaitForSeconds(lead);
+                        }
+                        bool heavy = style == HitStyle.Great || style == HitStyle.Smash || style == HitStyle.Core;
+                        StartCoroutine(Punch(piece.Shape, heavy ? 0.1f : 0.07f, 0.18f));
+                        StartCoroutine(HitReaction(piece, style == HitStyle.Thrust ? 34 : heavy ? 26 : 18));
+                        if (heavy && !e.IsCritical)
+                            StartCoroutine(Shake(6, 0.18f));
+                        if (!particles)
+                        {
+                            Burst(piece.Shape, "Effects/fx_hit", Color.Lerp(Color.white, elementColor, 0.5f), e.IsCritical ? 300 : 230);
+                            bool magic = hitCard != null && hitCard.Category == SkillCategory.Magic;
+                            Sound.Play(magic ? "sfx_magic" : "sfx_hit");
+                        }
+                        else if (style == HitStyle.Plain)
+                        {
+                            Sound.Play("sfx_hit");
+                        }
+                        Particles(piece.Shape, Color.Lerp(elementColor, Color.white, 0.3f), e.IsCritical ? 18 : 8, e.IsCritical ? 420 : 300);
                         if (e.IsCritical)
                         {
-                            Burst(piece.Shape, "Effects/fx_critical", Color.white, 360);
+                            if (!particles)
+                                Burst(piece.Shape, "Effects/fx_critical", Color.white, 360);
                             Sound.Play("sfx_critical");
                             StartCoroutine(Shake(10, 0.25f));
                             yield return HitStop(0.09f);

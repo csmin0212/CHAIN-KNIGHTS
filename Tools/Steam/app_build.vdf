@@ -1,0 +1,12 @@
+"AppBuild"
+{
+	"AppID" "APPID"
+	"Desc" "CHAIN KNIGHTS"
+	"ContentRoot" "..\..\Builds\SteamDepot\"
+	"BuildOutput" "..\..\Builds\SteamOutput\"
+	"SetLive" ""
+	"Depots"
+	{
+		"DEPOTID" "depot_build.vdf"
+	}
+}
