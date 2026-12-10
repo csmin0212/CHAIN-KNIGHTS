@@ -50,6 +50,9 @@ namespace ChainKnights.Core.Battle
         public int Chain { get; set; }
         public bool IsCritical { get; set; }
         public bool IsAwakened { get; set; }
+
+        /// <summary>CardPlayed: 앞 카드로 적이 다 쓰러져 효과 없이 공개만 된 카드.</summary>
+        public bool Fizzled { get; set; }
         public BattleOutcome Outcome { get; set; }
 
         /// <summary>디버그와 로그용 한 줄 설명.</summary>

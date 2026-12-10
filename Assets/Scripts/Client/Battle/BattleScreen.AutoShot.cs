@@ -68,6 +68,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginFxGallery(this, args[index + 1]);
             else if (args.Contains("-menus"))
                 runner.BeginMenus(this, args[index + 1]);
+            else if (args.Contains("-chaincheck"))
+                runner.BeginChainCheck(this, args[index + 1]);
             else if (args.Contains("-battle"))
                 runner.BeginBattle(this, args[index + 1]);
             else if (args.Contains("-coophost"))
@@ -853,6 +855,171 @@ namespace ChainKnights.Client.Battle
                 }
                 yield return new WaitForSeconds(0.5f);
                 Application.Quit();
+            }
+
+            public void BeginChainCheck(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunChainCheck());
+            }
+
+            /// <summary>
+            /// 체인 표기 확인 (-chaincheck). 턴마다 넷이 낼 카드를 정해 넣고 공개 연출을 0.25초마다 찍는다. 낸 카드는 chain.txt에.
+            /// 1턴: 두 속성이 둘씩 (체인 두 갈래가 엇갈려도 줄이 겹치지 않는지, 체인 아닌 카드가 묶여 보이지 않는지)
+            /// 2턴: 나 혼자 같은 속성 두 장, 동료는 저마다 다른 속성 (체인 표시가 하나도 없어야 한다)
+            /// 3턴: 적을 하나만 남기고 HP 1로 깎은 뒤 넷이 한 속성 (첫 카드에 무리가 끝나도 넷 모두 공개 · 4체인 · 컷인)
+            /// </summary>
+            private IEnumerator RunChainCheck()
+            {
+                screen.quest = QuestCatalog.Regions[0].Quests[1];
+                screen.StartBattle();
+                while (screen.introHold)
+                    yield return null;
+                yield return new WaitForSeconds(0.8f);
+                while (screen.tutorialHold)
+                {
+                    screen.ShowNextTip();
+                    yield return null;
+                }
+                var notes = new StreamWriter(Path.Combine(folder, "chain.txt"), false);
+                for (int turn = 1; turn <= 3 && screen.session != null && screen.session.Phase == BattlePhase.Planning; turn++)
+                {
+                    yield return new WaitForSeconds(0.6f);
+                    var s = screen.session;
+                    if (turn == 3)
+                    {
+                        var alive = s.Enemies.Where(e => e.IsAlive).ToList();
+                        for (int k = 1; k < alive.Count; k++)
+                            alive[k].TakeDamage(alive[k].Hp);
+                        alive[0].TakeDamage(alive[0].Hp - 1);
+                        screen.SyncShown();
+                        screen.FixTargets();
+                        screen.RebuildIntents();
+                    }
+                    var plan = turn == 1 ? PlanCrossedChains(s) : turn == 2 ? PlanLoneDouble(s) : PlanAllOne(s);
+                    screen.RebuildHand();
+                    screen.RefreshView();
+                    yield return null;
+                    Shot($"c{turn}_0_hand");
+                    yield return null;
+                    foreach (var pair in plan)
+                    {
+                        var arthur = s.Arthurs[pair.Key];
+                        notes.WriteLine($"turn {turn} {arthur.Name}: " + string.Join(", ", pair.Value.Select(c => $"{c.Card.NameKo}({c.Card.Element}, {c.Card.Category})")));
+                        if (pair.Key == screen.Me)
+                            continue;
+                        var result = s.Submit(pair.Key, pair.Value.Select(c => new CardPlay(c.InstanceId, TargetFor(s, arthur, c))).ToList());
+                        if (!result.Success)
+                            notes.WriteLine($"  submit failed: {result.Error}");
+                    }
+                    notes.Flush();
+                    if (plan.TryGetValue(screen.Me, out var mine))
+                        foreach (var card in mine)
+                            screen.ToggleCard(card.InstanceId);
+                    yield return new WaitForSeconds(0.5f);
+                    Shot($"c{turn}_1_picked");
+                    yield return null;
+                    screen.Confirm();
+                    while (!screen.resolving)
+                        yield return null;
+                    for (int i = 0; screen.resolving && i < 44; i++)
+                    {
+                        yield return new WaitForSeconds(0.25f);
+                        Shot($"c{turn}_2_resolve_{i:00}");
+                    }
+                    while (screen.resolving)
+                        yield return null;
+                    yield return new WaitForSeconds(0.8f);
+                    while (screen.tutorialHold)
+                    {
+                        screen.ShowNextTip();
+                        yield return null;
+                    }
+                }
+                notes.Close();
+                yield return new WaitForSeconds(0.5f);
+                Application.Quit();
+            }
+
+            private static TargetRef TargetFor(BattleSession s, Arthur arthur, CardInstance card)
+            {
+                var skill = card.Card.SkillFor(arthur.Job);
+                if (skill.Effects.Any(e => e.Target == EffectTarget.EnemySingle))
+                    return TargetRef.Enemy(s.Enemies.First(e => e.IsAlive).Index);
+                if (skill.Effects.Any(e => e.Target == EffectTarget.AllySingle))
+                    return TargetRef.Ally(arthur.Index);
+                return TargetRef.None;
+            }
+
+            private static List<CardInstance> One(CardInstance card) => card != null ? new List<CardInstance> { card } : new List<CardInstance>();
+
+            private static CardInstance Playable(BattleSession s, Arthur arthur, Element element)
+            {
+                return arthur.Hand.Where(c => c.Card.Element == element && c.Card.Cost <= s.Cost)
+                    .OrderBy(c => c.Card.Category == SkillCategory.Physical || c.Card.Category == SkillCategory.Magic ? 0 : 1).FirstOrDefault();
+            }
+
+            /// <summary>모두에게 e1을 쥐여 주고, e2를 쥔 둘은 e2를, 나머지는 e1을 낸다.</summary>
+            private Dictionary<int, List<CardInstance>> PlanCrossedChains(BattleSession s)
+            {
+                var me = s.Arthurs[screen.Me];
+                var e1 = me.Hand.Where(c => c.Card.Cost <= s.Cost).OrderBy(c => c.Card.Cost).First().Card.Element;
+                s.ArrangeChain(e1);
+                var alive = s.Arthurs.Where(a => a.IsAlive).ToList();
+                var plan = new Dictionary<int, List<CardInstance>>();
+                foreach (Element e2 in Enum.GetValues(typeof(Element)))
+                {
+                    if (e2 == e1)
+                        continue;
+                    var holders = alive.Where(a => Playable(s, a, e2) != null).Take(2).ToList();
+                    if (holders.Count < 2 || alive.Count - holders.Count < 2)
+                        continue;
+                    foreach (var a in alive)
+                        plan[a.Index] = One(holders.Contains(a) ? Playable(s, a, e2) : Playable(s, a, e1));
+                    return plan;
+                }
+                foreach (var a in alive)
+                    plan[a.Index] = One(Playable(s, a, e1));
+                return plan;
+            }
+
+            /// <summary>나는 같은 속성 두 장, 동료는 저마다 아직 안 나온 속성 한 장 (없으면 넘김).</summary>
+            private Dictionary<int, List<CardInstance>> PlanLoneDouble(BattleSession s)
+            {
+                var me = s.Arthurs[screen.Me];
+                var plan = new Dictionary<int, List<CardInstance>>();
+                var pair = me.Hand.GroupBy(c => c.Card.Element)
+                    .Select(g => g.OrderBy(c => c.Card.Cost).Take(2).ToList())
+                    .FirstOrDefault(g => g.Count == 2 && g.Sum(c => c.Card.Cost) <= s.Cost)
+                    ?? new List<CardInstance> { me.Hand.OrderBy(c => c.Card.Cost).First() };
+                plan[screen.Me] = pair;
+                var used = new HashSet<Element>(pair.Select(c => c.Card.Element));
+                foreach (var a in s.Arthurs.Where(a => a.IsAlive && a.Index != screen.Me))
+                {
+                    var card = a.Hand.Where(c => c.Card.Cost <= s.Cost && !used.Contains(c.Card.Element)).OrderBy(c => c.Card.Cost).FirstOrDefault();
+                    plan[a.Index] = card != null ? new List<CardInstance> { card } : new List<CardInstance>();
+                    if (card != null)
+                        used.Add(card.Card.Element);
+                }
+                return plan;
+            }
+
+            /// <summary>넷이 한 속성 (공격 카드를 먼저 고른다).</summary>
+            private Dictionary<int, List<CardInstance>> PlanAllOne(BattleSession s)
+            {
+                var me = s.Arthurs[screen.Me];
+                var e1 = me.Hand.Where(c => c.Card.Cost <= s.Cost)
+                    .OrderBy(c => c.Card.Category == SkillCategory.Physical || c.Card.Category == SkillCategory.Magic ? 0 : 1).First().Card.Element;
+                s.ArrangeChain(e1);
+                var plan = new Dictionary<int, List<CardInstance>>();
+                foreach (var a in s.Arthurs.Where(a => a.IsAlive))
+                {
+                    var card = Playable(s, a, e1);
+                    plan[a.Index] = card != null ? new List<CardInstance> { card } : new List<CardInstance>();
+                }
+                return plan;
             }
 
             public void BeginFxDemo(BattleScreen target, string outputFolder)

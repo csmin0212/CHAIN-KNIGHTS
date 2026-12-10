@@ -89,10 +89,9 @@ namespace ChainKnights.Client.Battle
             ClearPadMark();
             if (padCursor < 0 || padCursor >= handCount)
                 return;
-            float mid = (handCount - 1) / 2f;
             padMark = Ui.Rect(handArea, "PadMark");
             padMark.anchorMin = padMark.anchorMax = new Vector2(0.5f, 0.5f);
-            padMark.anchoredPosition = new Vector2((padCursor - mid) * handSpacing, -CardFace.BaseHeight / 2 - 30);
+            padMark.anchoredPosition = FanSlot(padCursor, handCount, handSpacing).position + new Vector2(0, -30);
             padMark.sizeDelta = new Vector2(60, 28);
             var label = Ui.Label(padMark, "▲", Ui.H3, Ui.GoldHi, TextAnchor.MiddleCenter, bold: true);
             label.AddOutline(0.8f, 1.5f);

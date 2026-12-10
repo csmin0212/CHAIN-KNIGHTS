@@ -113,6 +113,12 @@ namespace ChainKnights.Client.Battle
 
         // 연출 중에 화면에 보이는 HP. 이벤트를 하나씩 보여주면서 실제 값까지 따라간다.
         private int[] shownArthurHp, shownEnemyHp;
+        /// <summary>
+        /// 화면에 서 있는 적 무리와 그 번호. 턴을 처리하면 세션은 이미 다음 무리로 넘어가 있어서,
+        /// 공개 연출 동안에는 이것을 본다 (예전엔 1턴 공개 중에 「WAVE 2 / 3」이 먼저 뜨고 이름 · 상태가 다음 무리 것이었다).
+        /// </summary>
+        private List<Enemy> shownEnemies = new List<Enemy>();
+        private int shownWave = 1;
         private int[][] shownPartHp;
 
         private void Start()
@@ -1067,9 +1073,9 @@ namespace ChainKnights.Client.Battle
 
         private void RefreshBossBar()
         {
-            if (bossBar == null || session.Enemies.Count != 1 || shownEnemyHp.Length != 1)
+            if (bossBar == null || shownEnemies.Count != 1 || shownEnemyHp.Length != 1)
                 return;
-            var boss = session.Enemies[0];
+            var boss = shownEnemies[0];
             float ratio = Mathf.Clamp01(shownEnemyHp[0] / (float)boss.MaxHp);
             bossGhost.Set(ratio);
             bossPct.text = $"{Mathf.CeilToInt(ratio * 100)}%";
@@ -1183,13 +1189,13 @@ namespace ChainKnights.Client.Battle
         {
             // 손패 (카드 앞면은 그대로, 0.86배): 목업 ①의 아래 가운데에서 조금 왼쪽
             handArea = Ui.Rect(battleLayer, "Hand");
-            handArea.At(0.5f, 0, -150, 252, 1200, 340);
+            handArea.At(0.5f, 0, -166, 252, 1200, 340);
             handArea.localScale = Vector3.one * HandScale;
             handGroup = handArea.gameObject.AddComponent<CanvasGroup>();
 
             // 손패 위 효과 설명: 카드에 마우스를 올리면 전문이 뜬다 (카드에는 숫자만 있으므로).
             var hintPlate = Kit.Fade(battleLayer, "HandHint", Kit.Night, (0, 0), (0.12f, 0.92f), (0.88f, 0.92f), (1, 0));
-            hintPlate.rectTransform.At(0.5f, 0, -150, 578, 1000, 72);
+            hintPlate.rectTransform.At(0.5f, 0, -166, 578, 1000, 72);
             Kit.Fade(hintPlate.transform, "Top", Kit.Cyan, (0, 0), (0.2f, 0.6f), (0.8f, 0.6f), (1, 0)).rectTransform.TopLeft(0, 0, 1000, 1);
             handHint = Kit.Label(hintPlate.transform, "", 18, Kit.Text, TextAlignmentOptions.Center, look: Kit.Look.Plain);
             handHint.lineSpacing = 8;
@@ -1350,6 +1356,7 @@ namespace ChainKnights.Client.Battle
             StartCoroutine(FadeGroup(controlsGroup, 1, 0.25f));
             StartCoroutine(FadeGroup(actionsGroup, 1, 0.25f));
             handGroup.interactable = controlsGroup.interactable = true;
+            handGroup.blocksRaycasts = true;
             StartCoroutine(Banner(L.F("battle.turnBanner", session.Turn), Kit.Gold, 0.45f, L.F("battle.costSub", session.Cost), small: true));
             // 첫 전투 안내(개막 체인): 손패·동료 칸이 다 선 뒤, 그 속성을 쥔 동료가 바로 체인 신호를 보낸다 (안내 1f가 가리킬 수 있게)
             if (coop == null && session.Turn == 1 && session.OpeningChainElement.HasValue)
@@ -1855,6 +1862,8 @@ namespace ChainKnights.Client.Battle
         {
             shownArthurHp = session.Arthurs.Select(a => a.Hp).ToArray();
             shownEnemyHp = session.Enemies.Select(e => e.Hp).ToArray();
+            shownEnemies = session.Enemies.ToList();
+            shownWave = session.Wave;
             shownPartHp = session.Enemies.Select(e => e.Parts.Select(p => p.Hp).ToArray()).ToArray();
         }
 
@@ -1871,9 +1880,9 @@ namespace ChainKnights.Client.Battle
             foreach (var pair in pieces)
             {
                 // 무리가 바뀌는 사이(전 무리의 그림이 아직 남아 있을 때)에는 지금 무리에 없는 적을 건너뛴다
-                if (pair.Key.enemy >= session.Enemies.Count || pair.Key.enemy >= shownEnemyHp.Length)
+                if (pair.Key.enemy >= shownEnemies.Count || pair.Key.enemy >= shownEnemyHp.Length)
                     continue;
-                var enemy = session.Enemies[pair.Key.enemy];
+                var enemy = shownEnemies[pair.Key.enemy];
                 bool isTarget = planning && enemyTarget.Index == pair.Key.enemy && enemyTarget.Part == pair.Key.part;
                 if (pair.Key.part < 0)
                 {
@@ -1894,7 +1903,7 @@ namespace ChainKnights.Client.Battle
             {
                 var region = QuestCatalog.RegionOf(CurrentQuest);
                 string place = region != null ? region.Name : L.T("result.kind." + CurrentQuest.Kind.ToString().ToLowerInvariant());
-                waveLabel.text = session.WaveCount > 1 ? $"{place}  ·  WAVE {session.Wave} / {session.WaveCount}" : place;
+                waveLabel.text = session.WaveCount > 1 ? $"{place}  ·  WAVE {shownWave} / {session.WaveCount}" : place;
             }
             int remaining = session.Cost - PickedCost;
             RebuildCoins(remaining, session.Cost);
@@ -2040,6 +2049,17 @@ namespace ChainKnights.Client.Battle
             }
         }
 
+        private const float FanTilt = 5f, FanDrop = 8f, FanRaise = 26f;
+
+        /// <summary>
+        /// 손패 i번째 카드의 자리 (카드 아래 가운데 기준)와 기울기. 가운데에서 멀수록 더 기울고 둥글게 처진다.
+        /// </summary>
+        private static (Vector2 position, float rotation) FanSlot(int i, int count, float spacing)
+        {
+            float offset = i - (count - 1) / 2f;
+            return (new Vector2(offset * spacing, -CardWidget.Height / 2 + FanRaise - offset * offset * FanDrop), -offset * FanTilt);
+        }
+
         /// <summary>손패를 부채꼴로 다시 깐다. 고른 카드는 위로 올라가고 고른 순서 번호(봉랍)가 붙는다.</summary>
         private void RebuildHand()
         {
@@ -2050,9 +2070,9 @@ namespace ChainKnights.Client.Battle
             var hand = me.Hand;
             bool locked = MyTurnLocked;
             int budget = session.Cost - PickedCost;
-            float mid = (hand.Count - 1) / 2f;
-            // 카드가 많으면 간격을 좁혀 손패가 오른쪽 신호 · 확정 판 밑으로 들어가 가려지지 않게 (부채꼴 폭을 976 안에)
-            float spacing = hand.Count > 1 ? Mathf.Min(172f, (976f - CardWidget.Width) / (hand.Count - 1)) : 172f;
+            // 카드가 많으면 간격을 좁혀 손패가 오른쪽 신호 · 확정 판 밑으로 들어가 가려지지 않게.
+            // 부채꼴은 바깥 카드 윗모서리가 기운 만큼 더 벌어지므로 그 몫을 빼고 920 안에
+            float spacing = hand.Count > 1 ? Mathf.Min(168f, (920f - CardWidget.Width) / (hand.Count - 1)) : 168f;
             handTargetElement = HandTargetElement();
             handTargetDrawn = true;
             handSpacing = spacing;
@@ -2067,18 +2087,22 @@ namespace ChainKnights.Client.Battle
                 var rect = CardWidget.Build(handArea, card, me.Job, selected, usable, () => ToggleCard(id));
                 rect.name = "HandCard" + i;
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+                // 아래 가운데를 축으로 돌려야 위쪽이 벌어지며 부채꼴이 된다 (가운데 축이면 카드가 제자리에서 돌기만 해 한데 뭉쳐 보였다)
+                rect.pivot = new Vector2(0.5f, 0f);
 
-                float offset = i - mid;
-                var position = new Vector2(offset * spacing, -Mathf.Abs(offset) * 12 + (selected ? 60 : 0));
+                var (position, rotation) = FanSlot(i, hand.Count, spacing);
+                // 고른 카드는 기운 방향 그대로 위로 빠진다 (예전엔 똑바로 서서 이웃 카드를 덮었다)
+                if (selected)
+                    position += (Vector2)(Quaternion.Euler(0, 0, rotation) * new Vector2(0, 58));
                 var lift = rect.gameObject.AddComponent<HoverLift>();
-                lift.Place(position, selected ? 0 : -offset * 4, i, selected);
+                lift.Place(position, rotation, i, selected);
                 if (!locked)
                     lift.Dropped = screen => OnCardDropped(id, screen);
                 string description = CardHint(card);
                 lift.RightClicked = () => ShowCardDetail(card);
                 lift.Hovered = on =>
                 {
-                    if (handHint == null)
+                    if (handHint == null || (on && resolving))
                         return;
                     if (on)
                         handHint.text = description;
@@ -2194,6 +2218,8 @@ namespace ChainKnights.Client.Battle
         private IEnumerator PlayResolution(IReadOnlyList<BattleEvent> events)
         {
             Time.timeScale = GameSettings.BattleSpeed;
+            // 숨긴 손패가 마우스를 받으면 공개 중에 카드 설명 띠가 적 위로 떴다
+            handGroup.blocksRaycasts = false;
             StartCoroutine(FadeGroup(handGroup, 0, 0.2f));
             StartCoroutine(FadeGroup(actionsGroup, 0, 0.2f));
             telegraphed.Clear();
@@ -2239,9 +2265,9 @@ namespace ChainKnights.Client.Battle
                         j++;
                     float left = (i - mid) * spacing - RevealWidth / 2, right = (j - mid) * spacing + RevealWidth / 2;
                     var label = Kit.Label(row, group, 14, Kit.Dim, TextAlignmentOptions.BottomLeft, Kit.Face.Title, Kit.Look.Shadow, spacing: 30);
-                    label.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 74, right - left, 24);
+                    label.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 88, right - left, 24);
                     var line = Kit.Fade(row, "GroupLine", Color.white, (0, 0.35f), (1, 0.35f));
-                    line.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 60, right - left, 1);
+                    line.rectTransform.At(0.5f, 0.5f, (left + right) / 2, RevealHeight / 2 + 74, right - left, 1);
                     for (int k = i; k <= j; k++)
                         revealGroups[k] = (label, line);
                     i = j + 1;
@@ -2273,12 +2299,18 @@ namespace ChainKnights.Client.Battle
 
                 // 체인: 같은 속성 카드가 불빛 테두리로 이어지고, 왼쪽에 「n CHAIN ×1.x」와 체인에 든 사람 얼굴 (목업 ②)
                 int chainRow = 0;
+                var lanes = new List<(int lane, int from, int to)>();
                 foreach (var chain in events.Where(e => e.Type == BattleEventType.Chain))
                 {
                     Sound.Play("sfx_chain");
                     var linked = Enumerable.Range(0, played.Count).Where(i => played[i].Element == chain.Element).ToList();
-                    for (int k = 0; k + 1 < linked.Count; k++)
-                        StartCoroutine(ChainLinks(row, slots[linked[k]], slots[linked[k + 1]], Ui.ElementColor(chain.Element)));
+                    // 체인마다 높이가 다른 줄 하나: 든 카드에만 고리 (예전엔 고리가 카드 아래를 한 줄로 이어 체인이 아닌 카드까지 묶여 보였다)
+                    // 줄 높이: 이미 그은 줄과 칸이 겹치지 않으면 가장 낮은 줄을 쓴다 (겹칠 때만 한 칸 위로)
+                    int from = linked[0], to = linked[linked.Count - 1], lane = 0;
+                    while (lanes.Any(l => l.lane == lane && l.from <= to && from <= l.to))
+                        lane++;
+                    lanes.Add((lane, from, to));
+                    StartCoroutine(ChainLane(row, slots, linked, chain.Element, lane));
                     foreach (int i in linked)
                     {
                         ChainGlow(slots[i], chain.Element);
@@ -2290,7 +2322,7 @@ namespace ChainKnights.Client.Battle
                     chainBoxes.Add(ChainBox(chain.Element, chain.Chain, members, chainRow++));
                     yield return new WaitForSeconds(0.55f);
                     // 넷이 한 속성으로 이었다: 넷의 얼굴이 차례로 들어오는 컷인
-                    if (chain.Chain >= BattleRules.MaxArthurs)
+                    if (chain.Chain >= BattleRules.MaxArthurs && members.Count >= BattleRules.MaxArthurs)
                         yield return FullChainCutIn(chain.Element, members);
                 }
             }
@@ -2312,7 +2344,7 @@ namespace ChainKnights.Client.Battle
 
                 if (e.Type == BattleEventType.CardPlayed)
                 {
-                    if (current >= 0)
+                    if (current >= 0 && !played[current].Fizzled)
                     {
                         // 끝난 카드는 흐려지며 제자리 · 제 크기로 (커진 채 남으면 옆 카드를 덮었다)
                         var done = slots[current];
@@ -2329,6 +2361,14 @@ namespace ChainKnights.Client.Battle
                         }));
                     }
                     current++;
+                    if (e.Fizzled)
+                    {
+                        // 앞 카드로 적이 다 쓰러졌다: 효과 없이 흐려진다 (체인 수에는 들어 있다)
+                        slots[current].GetComponent<CanvasGroup>().alpha = 0.4f;
+                        Log(e.Message);
+                        yield return new WaitForSeconds(0.08f);
+                        continue;
+                    }
                     // 지금 처리하는 갈래 이름은 하늘색
                     foreach (var pair in revealGroups)
                     {
@@ -2425,16 +2465,21 @@ namespace ChainKnights.Client.Battle
         private RectTransform ChainBox(Element element, int chain, List<int> members, int index)
         {
             var box = Ui.Rect(fxLayer, "ChainBox");
-            // 첫 체인은 왼쪽 (목업 ②), 같은 턴에 더 터지면 오른쪽으로 나란히 (아래의 내 반신을 가리지 않게)
-            box.TopLeft(36 + index * 440, 556, 430, 140);
+            // 첫 체인은 왼쪽 (목업 ②). 같은 턴에 더 터지면 오른쪽 가장자리에 (공개 중엔 신호 · 확정 판이 비어 있다).
+            // 예전엔 둘째 상자를 첫 상자 바로 옆에 붙여, 첫 상자의 배율과 둘째의 속성 아이콘이 맞붙고 얼굴 줄이 공개 줄의 갈래 이름에 닿았다.
+            const float boxW = 470;
+            float boxX = index == 0 ? 36 : 1920 - 36 - boxW;
+            float boxY = index <= 1 ? 548 : 548 - 150 * (index - 1);
+            box.TopLeft(boxX, boxY, boxW, 140);
             var icon = Ui.Icon(box, $"Icons/icon_element_{Ui.ElementKey(element)}", 56);
             if (icon != null)
                 icon.rectTransform.TopLeft(0, 8, 56, 56);
             var title = Kit.Label(box, $"{chain} CHAIN", 70, Color.white, face: Kit.Face.Title, look: Kit.Look.Glow);
             title.fontStyle = FontStyles.Italic;
             title.rectTransform.TopLeft(66, -6, 420, 84);
-            Kit.Label(box, $"×{BattleRules.ChainMultiplier(chain):0.0}", 26, Kit.Atk, face: Kit.Face.Title)
-                .rectTransform.TopLeft(66 + Kit.Width(title) + 12, 26, 120, 40);
+            // 배율은 들판 위에서도 읽히게 크고 빛나게
+            Kit.Label(box, $"×{BattleRules.ChainMultiplier(chain):0.0}", 38, Ui.Hex("#FFB547"), face: Kit.Face.Title, look: Kit.Look.Shadow)
+                .rectTransform.TopLeft(66 + Kit.Width(title) + 12, 18, 140, 52);
             for (int i = 0; i < session.Arthurs.Count; i++)
             {
                 bool inChain = members.Contains(i);
@@ -2565,7 +2610,7 @@ namespace ChainKnights.Client.Battle
                     Float(at, text, e.TargetSide == BattleSide.Ally ? Ui.GoldHi : Hex("#B48CE0"), 24, 40);
                     if (e.TargetSide == BattleSide.Ally)
                         Sound.Play("sfx_buff", volume: 0.5f);
-                    var target = e.TargetSide == BattleSide.Enemy ? (BattleUnit)session.Enemies[e.TargetIndex] : session.Arthurs[e.TargetIndex];
+                    var target = e.TargetSide == BattleSide.Enemy ? (BattleUnit)shownEnemies[e.TargetIndex] : session.Arthurs[e.TargetIndex];
                     Log($"{target.Name}: {text}");
                     yield return new WaitForSeconds(0.1f);
                     break;
@@ -2631,18 +2676,18 @@ namespace ChainKnights.Client.Battle
                     var piece = PieceFor(e.ActorIndex, e.PartIndex);
                     StartCoroutine(Punch(piece.Shape, 0.12f, 0.3f));
                     StartCoroutine(Nudge(piece.Shape, new Vector2(-60, -10), 0.32f));
-                    bool big = session.Enemies[e.ActorIndex].Intents.Any(i => i.Action.TargetsAll && e.Message.Contains(i.Action.Name));
+                    bool big = shownEnemies[e.ActorIndex].Intents.Any(i => i.Action.TargetsAll && e.Message.Contains(i.Action.Name));
                     Log($"<color=#9B2F25>{e.Message}</color>");
                     string name = e.Message.Contains("「") ? e.Message.Substring(e.Message.IndexOf('「')) : e.Message;
                     if (big)
                     {
                         // 큰 기술: 보스 그림이 화면을 가로지르는 컷인 + 붉은 물듦
                         StartCoroutine(Vignette(Ui.Wax, 0.6f));
-                        yield return CutIn(PieceFor(e.ActorIndex, -1).ArtImage.sprite, name, session.Enemies[e.ActorIndex].Name);
+                        yield return CutIn(PieceFor(e.ActorIndex, -1).ArtImage.sprite, name, shownEnemies[e.ActorIndex].Name);
                     }
                     else
                     {
-                        yield return Banner(name, Ui.Wax, 0.45f, session.Enemies[e.ActorIndex].Name, small: true);
+                        yield return Banner(name, Ui.Wax, 0.45f, shownEnemies[e.ActorIndex].Name, small: true);
                     }
                     break;
                 }
@@ -2659,6 +2704,7 @@ namespace ChainKnights.Client.Battle
                 case BattleEventType.WaveCleared:
                 {
                     Sound.Play("sfx_wave", "sfx_stamp", 0.7f);
+                    shownWave = e.Value;
                     // 전열 교체: 적 그림을 지우고 새 무리를 세운다. 아서는 그대로.
                     Log($"<color=#8A5A1A><b>{e.Message}</b></color>");
                     // 쓰러진 적과 도장(연출층)을 치우고 새 무리를 세운다
@@ -2666,6 +2712,9 @@ namespace ChainKnights.Client.Battle
                         piece.ClearTokens();
                     pieces.Clear();
                     telegraphed.Clear();
+                    // 앞 무리를 친 타격 이펙트가 「WAVE」 띠 위에 남아 겹치지 않게 걷는다
+                    if (hitFx != null)
+                        hitFx.Clear();
                     yield return FadeOutAndDestroy(enemyArea);
                     foreach (Transform child in fxLayer)
                         if (child.name == "StampAt" || child.name == "FloatText")
@@ -3127,15 +3176,70 @@ namespace ChainKnights.Client.Battle
             Destroy(veil.gameObject);
         }
 
-        /// <summary>체인으로 묶인 두 카드 사이에 사슬 고리가 하나씩 걸린다.</summary>
-        private IEnumerator ChainLinks(RectTransform parent, RectTransform a, RectTransform b, Color color)
+        /// <summary>
+        /// 체인 줄: 체인에 든 카드들 위로 속성 색 줄이 왼쪽에서 오른쪽으로 그어지고, 든 카드 위에만 고리와 짧은 눈금이 선다.
+        /// 체인마다 줄 높이(lane)가 달라 두 체인이 겹치지 않고, 빠진 카드 위로는 줄만 지나간다.
+        /// 예전에는 고리를 카드 아래 한 높이에 촘촘히 늘어놓아, 체인이 둘이면 사슬이 겹치고 체인이 아닌 카드까지 묶여 보였다.
+        /// </summary>
+        private IEnumerator ChainLane(RectTransform row, List<RectTransform> slots, List<int> linked, Element element, int lane)
         {
-            var sprite = Art.Get("Icons/icon_signal_chain");
-            Vector2 from = a.anchoredPosition, to = b.anchoredPosition;
-            int count = Mathf.Max(2, Mathf.RoundToInt(Vector2.Distance(from, to) / 34f));
-            for (int i = 1; i < count; i++)
+            if (row == null || linked.Count < 2)
+                yield break;
+            var color = Color.Lerp(Ui.ElementColor(element), Color.white, 0.2f);
+            float y = RevealHeight / 2 + ChainLaneBase + lane * ChainLaneStep;
+            float left = slots[linked[0]].anchoredPosition.x, right = slots[linked[linked.Count - 1]].anchoredPosition.x;
+
+            var holder = Ui.Rect(row, "ChainLane");
+            holder.anchorMin = holder.anchorMax = new Vector2(0.5f, 0.5f);
+            holder.anchoredPosition = Vector2.zero;
+            holder.sizeDelta = Vector2.zero;
+            // 카드 뒤에 깐다: 지금 처리하는 카드가 커지며 올라와도 줄을 덮을 뿐 줄이 카드를 가르지 않는다
+            holder.SetAsFirstSibling();
+
+            var glow = Ui.Rect(holder, "Glow").gameObject.AddComponent<Image>();
+            glow.sprite = KitArt.Glow;
+            glow.color = color.WithAlpha(0.45f);
+            glow.raycastTarget = false;
+            var line = Ui.Rect(holder, "Line").gameObject.AddComponent<Image>();
+            line.color = color;
+            line.raycastTarget = false;
+            foreach (var rect in new[] { glow.rectTransform, line.rectTransform })
             {
-                var link = Ui.Rect(parent, "Link").gameObject.AddComponent<Image>();
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0, 0.5f);
+                rect.anchoredPosition = new Vector2(left, y);
+            }
+
+            var sprite = Art.Get("Icons/icon_signal_chain");
+            foreach (int i in linked)
+            {
+                float x = slots[i].anchoredPosition.x;
+                // 눈금: 줄에서 카드 윗변까지
+                var tick = Ui.Rect(holder, "Tick").gameObject.AddComponent<Image>();
+                tick.color = color;
+                tick.raycastTarget = false;
+                tick.rectTransform.anchorMin = tick.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                tick.rectTransform.pivot = new Vector2(0.5f, 1);
+                tick.rectTransform.anchoredPosition = new Vector2(x, y);
+                tick.rectTransform.sizeDelta = new Vector2(3, y - RevealHeight / 2);
+            }
+
+            // 줄이 그어진다
+            yield return Tween(0.22f, t =>
+            {
+                if (line == null)
+                    return;
+                float w = (right - left) * t;
+                line.rectTransform.sizeDelta = new Vector2(w, 4);
+                glow.rectTransform.sizeDelta = new Vector2(w, 22);
+                glow.rectTransform.anchoredPosition = new Vector2(left, y);
+            });
+            // 든 카드 위에만 고리
+            foreach (int i in linked)
+            {
+                if (holder == null)
+                    yield break;
+                var link = Ui.Rect(holder, "Link").gameObject.AddComponent<Image>();
                 link.raycastTarget = false;
                 if (sprite != null)
                 {
@@ -3146,16 +3250,18 @@ namespace ChainKnights.Client.Battle
                 else
                 {
                     link.sprite = UiSprites.Ring(16);
-                    link.color = Ui.GoldHi;
+                    link.color = color;
                 }
                 var rect = link.rectTransform;
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-                rect.sizeDelta = new Vector2(34, 34);
-                rect.anchoredPosition = Vector2.Lerp(from, to, i / (float)count) + new Vector2(0, -RevealHeight * 0.5f + 8);
+                rect.sizeDelta = new Vector2(24, 24);
+                rect.anchoredPosition = new Vector2(slots[i].anchoredPosition.x, y);
                 StartCoroutine(Pop(rect));
-                yield return new WaitForSeconds(0.03f);
+                yield return new WaitForSeconds(0.05f);
             }
         }
+
+        private const float ChainLaneBase = 16f, ChainLaneStep = 20f;
 
         private IEnumerator Flash(RectTransform shape)
         {

@@ -341,7 +341,6 @@ namespace ChainKnights.Core.Battle
             return ordered;
         }
 
-        /// <summary>속성마다 그 속성 카드를 낸 서로 다른 아서의 수. 한 아서가 여러 장 내도 1로 센다.</summary>
         /// <summary>
         /// 개막 체인: 내(0번) 손패의 속성 중 다른 아서도 쥔 것을 고른다. 아무도 안 쥐었으면 1번 아서의 덱에서 끌어와 손에 쥐어 준다.
         /// 결정론적(무작위 없음)이라 협동에서도 모두 같은 결과.
@@ -379,6 +378,7 @@ namespace ChainKnights.Core.Battle
             return all;
         }
 
+        /// <summary>속성마다 그 속성 카드를 낸 서로 다른 아서의 수. 한 아서가 여러 장 내도 1로 센다.</summary>
         private static Dictionary<Element, int> CountChains(List<PendingPlay> plays, List<BattleEvent> events)
         {
             var chains = new Dictionary<Element, int>();
@@ -415,11 +415,26 @@ namespace ChainKnights.Core.Battle
             {
                 if (!play.Arthur.IsAlive)
                     continue;
-                if (enemies.All(e => !e.IsAlive))
-                    return;
 
                 var card = play.Card.Card;
                 bool awakened = card.IsAwakenedFor(play.Arthur.Job);
+                // 적이 이미 다 쓰러졌다: 효과는 없지만 낸 카드는 공개된다 (체인 수는 이 카드까지 센 값이라, 빼면 「n체인」과 공개 카드 수가 어긋난다)
+                if (enemies.All(e => !e.IsAlive))
+                {
+                    events.Add(new BattleEvent
+                    {
+                        Type = BattleEventType.CardPlayed,
+                        ActorSide = BattleSide.Ally,
+                        ActorIndex = play.Arthur.Index,
+                        CardId = card.Id,
+                        Element = card.Element,
+                        Chain = chains[card.Element],
+                        IsAwakened = awakened,
+                        Fizzled = true,
+                        Message = $"{play.Arthur.Name}: {card.Name} (대상 없음)",
+                    });
+                    continue;
+                }
                 var skill = card.SkillFor(play.Arthur.Job);
                 var context = new PlayContext
                 {

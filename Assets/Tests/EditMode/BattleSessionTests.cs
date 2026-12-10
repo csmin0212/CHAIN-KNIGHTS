@@ -411,6 +411,59 @@ namespace ChainKnights.Core.Tests
         }
 
         [Test]
+        public void Chain_CountMatchesRevealedCards_WhenTheFirstCardWinsTheBattle()
+        {
+            // 첫 카드에 적이 쓰러져도 둘째 카드는 공개된다: 「2체인」인데 카드가 한 장만 보이면 안 된다
+            var battle = Battle(NoLuck, Dummy(maxHp: 100),
+                Arthur("A", Job.Guardian, Deck(Bagdemagus)),
+                Arthur("B", Job.Guardian, Deck(Lamorak)));
+            battle.StartTurn();
+            SubmitOk(battle, 0, Play(battle, 0, Bagdemagus, TargetRef.Enemy(0)));
+            SubmitOk(battle, 1, Play(battle, 1, Lamorak, TargetRef.Enemy(0)));
+
+            var events = battle.ResolveTurn();
+
+            var chain = events.Single(e => e.Type == BattleEventType.Chain);
+            var played = events.Where(e => e.Type == BattleEventType.CardPlayed).ToList();
+            Assert.AreEqual(2, chain.Chain);
+            Assert.AreEqual(2, played.Count);
+            Assert.AreEqual(chain.Chain, played.Where(p => p.Element == chain.Element).Select(p => p.ActorIndex).Distinct().Count());
+            Assert.AreEqual(1, played.Count(p => p.Fizzled));
+            Assert.AreEqual(1, events.Count(e => e.Type == BattleEventType.Damage));
+            Assert.AreEqual(BattleOutcome.Victory, battle.Outcome);
+        }
+
+        [Test]
+        public void Chain_EveryChainEvent_MatchesDistinctArthursOfThatElementAmongRevealedCards()
+        {
+            // 넷이 아무렇게나 낸 판을 여러 번: 체인 이벤트 수치 = 공개된 그 속성 카드의 서로 다른 아서 수, 체인 없는 속성은 2명 미만
+            for (int seed = 1; seed <= 40; seed++)
+            {
+                var battle = FourParty(seed);
+                for (int turn = 0; turn < 6 && battle.Outcome == BattleOutcome.Ongoing; turn++)
+                {
+                    battle.StartTurn();
+                    foreach (var arthur in battle.Arthurs.Where(a => a.IsAlive))
+                        battle.Submit(arthur.Index, BattleAI.ChoosePlays(battle, arthur.Index));
+                    var events = battle.ResolveTurn();
+                    var played = events.Where(e => e.Type == BattleEventType.CardPlayed).ToList();
+                    int submitted = battle.Submissions.Values.Sum(p => p.Count);
+                    Assert.AreEqual(submitted, played.Count, $"seed {seed} turn {battle.Turn}: 낸 카드가 모두 공개돼야 한다");
+                    foreach (var group in played.GroupBy(p => p.Element))
+                    {
+                        int people = group.Select(p => p.ActorIndex).Distinct().Count();
+                        var chain = events.Where(e => e.Type == BattleEventType.Chain && e.Element == group.Key).ToList();
+                        if (people >= 2)
+                            Assert.AreEqual(people, chain.Single().Chain, $"seed {seed} turn {battle.Turn} {group.Key}");
+                        else
+                            Assert.IsEmpty(chain, $"seed {seed} turn {battle.Turn} {group.Key}: 혼자 낸 속성은 체인이 아니다");
+                        Assert.IsTrue(group.All(p => p.Chain == people), $"seed {seed} turn {battle.Turn} {group.Key}: 카드의 체인 수");
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void SupportCards_ResolveBeforeAttacks_EvenIfChosenLater()
         {
             // 수호자가 쓰면 불꽃 숫돌은 각성하지 않아 자신 물리 피해 +190.
