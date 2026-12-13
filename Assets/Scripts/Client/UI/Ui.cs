@@ -84,8 +84,11 @@ namespace ChainKnights.Client.UI
             }
         }
 
-        /// <summary>제목·카드 이름·양피지 글꼴. Noto Serif KR이 OS에 있으면 그것, 없으면 바탕.</summary>
-        public static Font Serif => serif != null ? serif : serif = Font.CreateDynamicFontFromOSFont(new[] { "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", "AppleMyungjo", "Malgun Gothic" }, 32);
+        /// <summary>제목·카드 이름·양피지 글꼴. Noto Serif KR이 OS에 있으면 그것, 없으면 바탕.
+        /// 웹(WebGL)은 OS 글꼴을 못 읽어 글자가 통째로 안 나오므로 들어 있는 Pretendard를 쓴다.</summary>
+        public static Font Serif => serif != null ? serif : serif = Application.platform == RuntimePlatform.WebGLPlayer
+            ? Sans
+            : Font.CreateDynamicFontFromOSFont(new[] { "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", "AppleMyungjo", "Malgun Gothic" }, 32);
 
         public static Color ElementColor(Element element)
         {
