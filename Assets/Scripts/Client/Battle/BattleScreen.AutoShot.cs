@@ -28,9 +28,32 @@ namespace ChainKnights.Client.Battle
         /// <summary>자동 촬영(-enemies) 중: 전투를 마지막 무리부터 연다.</summary>
         private bool autoShotLastWave;
 
+        /// <summary>
+        /// 실행 인자. 웹 빌드는 인자가 없으니 주소창 값(?autoshot=web&amp;coopmatch=host&amp;plazaname=A1 ...)을 같은 모양으로 바꾼다.
+        /// 웹에서 받는 것은 자동 협동 시험에 쓰는 몇 개뿐이다.
+        /// </summary>
+        private static string[] LaunchArgs()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var list = new List<string> { "ChainKnights" };
+            foreach (var key in new[] { "autoshot", "coopmatch", "plazaname", "coopjob", "coopsize" })
+            {
+                string value = Web.WebBridge.Query(key);
+                if (!string.IsNullOrEmpty(value))
+                {
+                    list.Add("-" + key);
+                    list.Add(value);
+                }
+            }
+            return list.ToArray();
+#else
+            return Environment.GetCommandLineArgs();
+#endif
+        }
+
         private void StartAutoShotIfRequested()
         {
-            var args = Environment.GetCommandLineArgs();
+            var args = LaunchArgs();
             int index = Array.IndexOf(args, "-autoshot");
             if (index < 0 || index + 1 >= args.Length)
                 return;
@@ -77,6 +100,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginEnemies(this, args[index + 1]);
             else if (args.Contains("-battle"))
                 runner.BeginBattle(this, args[index + 1]);
+            else if (Array.IndexOf(args, "-coopmatch") is int match && match >= 0 && match + 1 < args.Length)
+                runner.BeginCoopMatch(this, args[index + 1], args[match + 1]);
             else if (args.Contains("-coophost"))
                 runner.BeginCoop(this, args[index + 1], true, null);
             else if (join >= 0 && join + 1 < args.Length)
@@ -830,7 +855,7 @@ namespace ChainKnights.Client.Battle
             /// </summary>
             private IEnumerator RunBattle()
             {
-                if (!Environment.GetCommandLineArgs().Contains("-raid"))
+                if (!LaunchArgs().Contains("-raid"))
                     screen.quest = QuestCatalog.Regions[0].Quests[1];
                 screen.StartBattle();
                 while (screen.introHold)
@@ -842,7 +867,7 @@ namespace ChainKnights.Client.Battle
                     yield return null;
                 }
                 // -cutin fire|water|wind|...: 넷 체인 컷인만 바로 틀어 0.1초마다 찍는다 (속성마다 깨져 보이는지 확인)
-                var cmd = Environment.GetCommandLineArgs();
+                var cmd = LaunchArgs();
                 int cutAt = Array.IndexOf(cmd, "-cutin");
                 if (cutAt >= 0 && cutAt + 1 < cmd.Length && Enum.TryParse(cmd[cutAt + 1], true, out Element cutElement))
                 {
@@ -1111,7 +1136,7 @@ namespace ChainKnights.Client.Battle
                         cases.Add(($"{style}_{element}", style, element, false, false));
                 cases.Add(("Magic_Thunder", HitStyle.Magic, Element.Wind, true, false));
                 cases.Add(("Slash_Ice_crit", HitStyle.Slash, Element.Ice, false, true));
-                var cmd = Environment.GetCommandLineArgs();
+                var cmd = LaunchArgs();
                 int filterAt = Array.IndexOf(cmd, "-fx");
                 if (filterAt >= 0 && filterAt + 1 < cmd.Length)
                     cases = cases.Where(c => c.name.IndexOf(cmd[filterAt + 1], StringComparison.OrdinalIgnoreCase) >= 0).ToList();
@@ -1158,7 +1183,7 @@ namespace ChainKnights.Client.Battle
                 veil.rectTransform.Fill();
                 veil.transform.SetAsFirstSibling();
                 var names = screen.hitFx.Names.OrderBy(n => n, StringComparer.Ordinal).ToList();
-                var cmd = Environment.GetCommandLineArgs();
+                var cmd = LaunchArgs();
                 int filterAt = Array.IndexOf(cmd, "-fx");
                 if (filterAt >= 0 && filterAt + 1 < cmd.Length)
                     names = names.Where(n => n.IndexOf(cmd[filterAt + 1], StringComparison.OrdinalIgnoreCase) >= 0).ToList();
@@ -1676,6 +1701,176 @@ namespace ChainKnights.Client.Battle
                 Application.Quit();
             }
 
+            public void BeginCoopMatch(BattleScreen target, string outputFolder, string role)
+            {
+                screen = target;
+                folder = outputFolder;
+                if (!Web.WebBridge.IsWeb)
+                    Directory.CreateDirectory(folder);
+                StartCoroutine(RunCoopMatch(role));
+            }
+
+            private static string ArgAfter(string name, string fallback = null)
+            {
+                var args = LaunchArgs();
+                int at = Array.IndexOf(args, name);
+                return at >= 0 && at + 1 < args.Length ? args[at + 1] : fallback;
+            }
+
+            /// <summary>
+            /// 여럿이 한 광장에서 파티 여러 개로 한 판씩 (-coopmatch host | join:방장이름). 실제 광장 서버 중계로 붙는다.
+            /// -plazaname 이름, -coopjob 직업, -coopsize 사람 수(방장 포함, 기본 4). 방장은 그 수가 다 앉고 준비하면 출발한다.
+            /// 모두 손패를 코스트만큼 내며 전투가 끝날 때까지 둔다. 시각은 로그의 COOPMATCH 줄로 남긴다.
+            /// </summary>
+            private IEnumerator RunCoopMatch(string role)
+            {
+                bool host = role == "host";
+                string hostName = host ? null : role.StartsWith("join:") ? role.Substring(5) : null;
+                string me = ArgAfter("-plazaname", host ? "방장" : "참가");
+                int size = int.TryParse(ArgAfter("-coopsize", "4"), out int n) ? n : 4;
+                float t0 = Time.realtimeSinceStartup;
+                void Log(string what) => Debug.Log($"COOPMATCH {me} t={Time.realtimeSinceStartup - t0:0.0} {what}");
+                void Fail(string what)
+                {
+                    Debug.LogError($"COOPMATCH {me} t={Time.realtimeSinceStartup - t0:0.0} FAIL {what}");
+                    Shot("fail_" + me);
+                    Application.Quit(1);
+                }
+
+                screen.autoPlazaName = me;
+                screen.profile.Name = me;
+                if (Enum.TryParse(ArgAfter("-coopjob", "warrior"), true, out Job job) && job != Job.None)
+                    screen.myJob = job;
+                if (DeckRules.Validate(screen.profile, screen.profile.DeckFor(screen.myJob)) != null)
+                {
+                    // 이 직업 덱이 안 맞으면 맞는 직업으로 (참가자는 덱이 맞아야 준비할 수 있다)
+                    var ok = new[] { Job.Warrior, Job.Guardian, Job.Mage, Job.Priest }.FirstOrDefault(j => DeckRules.Validate(screen.profile, screen.profile.DeckFor(j)) == null);
+                    Log($"deck for {screen.myJob} invalid, using {ok}");
+                    if (ok != Job.None)
+                        screen.myJob = ok;
+                }
+
+                screen.ShowHome();
+                float deadline = Time.realtimeSinceStartup + 30;
+                while (Time.realtimeSinceStartup < deadline && !screen.PlazaOnline)
+                    yield return null;
+                if (!screen.PlazaOnline)
+                {
+                    Fail("plaza offline " + (screen.plaza != null ? screen.plaza.Error : "no link"));
+                    yield break;
+                }
+                Log($"plaza online id={screen.plazaMyId} job={screen.myJob}");
+                yield return new WaitForSeconds(0.5f);
+                screen.ShowPlaza();
+                yield return new WaitForSeconds(0.5f);
+
+                if (host)
+                {
+                    screen.HostRoom();
+                    Log("room opened code=" + RoomCode.Encode(screen.plazaMyId));
+                }
+                else
+                {
+                    deadline = Time.realtimeSinceStartup + 90;
+                    (int id, string name) room = default;
+                    while (Time.realtimeSinceStartup < deadline)
+                    {
+                        room = screen.OpenRooms().FirstOrDefault(r => r.name == hostName);
+                        if (room.name != null)
+                            break;
+                        yield return new WaitForSeconds(0.5f);
+                    }
+                    if (room.name == null)
+                    {
+                        Fail("no room of " + hostName + " (open: " + string.Join(",", screen.OpenRooms().Select(r => r.name)) + ")");
+                        yield break;
+                    }
+                    screen.JoinRoomOf(room.id, room.name);
+                    Log("joining " + hostName);
+                }
+
+                deadline = Time.realtimeSinceStartup + 120;
+                while (Time.realtimeSinceStartup < deadline && (screen.coop == null || screen.coop.Seat < 0))
+                    yield return null;
+                if (screen.coop == null || screen.coop.Seat < 0)
+                {
+                    Fail("no seat");
+                    yield break;
+                }
+                Log("seated seat=" + screen.coop.Seat);
+                if (!host)
+                {
+                    yield return new WaitForSeconds(0.5f);
+                    screen.ToggleReady();
+                    Log("ready");
+                }
+                else
+                {
+                    while (Time.realtimeSinceStartup < deadline && (screen.coop == null
+                        || screen.coop.Roster.Count(r => r != null && !r.IsAi) < size || !screen.coop.Room.CanStart(out _)))
+                        yield return null;
+                    if (screen.coop == null || !screen.coop.Room.CanStart(out _))
+                    {
+                        Fail("party not ready: humans=" + (screen.coop?.Roster.Count(r => r != null && !r.IsAi) ?? 0));
+                        yield break;
+                    }
+                    yield return new WaitForSeconds(0.5f);
+                    Log("start humans=" + screen.coop.Roster.Count(r => r != null && !r.IsAi));
+                    screen.StartCoopFromHost();
+                }
+
+                deadline = Time.realtimeSinceStartup + 120;
+                while (Time.realtimeSinceStartup < deadline && screen.session == null)
+                    yield return null;
+                if (screen.session == null)
+                {
+                    Fail("battle did not start");
+                    yield break;
+                }
+                while (screen.introHold)
+                    yield return null;
+                Log("battle " + screen.CurrentQuest.Id + " party=" + string.Join(",", screen.coop.Roster.Select(r => r == null ? "-" : (r.IsAi ? "AI:" : "") + r.Name + "/" + r.Job)));
+                Shot($"start_{me}");
+                yield return null;
+
+                int turn = 0;
+                float battleEnd = Time.realtimeSinceStartup + 900;
+                while (screen.session != null && screen.session.Phase != BattlePhase.Ended && Time.realtimeSinceStartup < battleEnd)
+                {
+                    // 내 차례(계획 시계가 돌기)까지
+                    while (screen.session != null && screen.session.Phase != BattlePhase.Ended && !screen.coopClockRunning && Time.realtimeSinceStartup < battleEnd)
+                        yield return null;
+                    if (screen.session == null || screen.session.Phase == BattlePhase.Ended)
+                        break;
+                    turn++;
+                    yield return new WaitForSeconds(0.5f + UnityEngine.Random.value);
+                    if (!screen.resolving && screen.session.Phase == BattlePhase.Planning)
+                    {
+                        foreach (var card in screen.session.Arthurs[screen.Me].Hand.ToList())
+                            if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
+                                screen.ToggleCard(card.InstanceId);
+                        float sent = Time.realtimeSinceStartup;
+                        screen.Confirm();
+                        // 모두 확정하고 호스트가 판정을 돌려줄 때까지 (다른 셋을 기다리는 시간 포함)
+                        while (screen.session != null && !screen.resolving && screen.session.Phase != BattlePhase.Ended && Time.realtimeSinceStartup < battleEnd)
+                            yield return null;
+                        Log($"turn {turn} confirmed, resolve after {Time.realtimeSinceStartup - sent:0.00}s");
+                    }
+                    while (screen.session != null && screen.resolving)
+                        yield return null;
+                }
+                if (screen.session == null || screen.session.Phase != BattlePhase.Ended)
+                {
+                    Fail("battle unfinished after turn " + turn);
+                    yield break;
+                }
+                Log($"END {screen.session.Outcome} turns={screen.session.Turn}");
+                yield return new WaitForSeconds(4f);
+                Shot($"end_{me}");
+                yield return new WaitForSeconds(host ? 3f : 1f);
+                Application.Quit();
+            }
+
             public void BeginCoop(BattleScreen target, string outputFolder, bool host, string address)
             {
                 screen = target;
@@ -1973,8 +2168,11 @@ namespace ChainKnights.Client.Battle
 
             private void Shot(string name)
             {
+                // 웹 빌드는 파일로 찍을 곳이 없다 (자동 협동 시험은 로그만 남긴다)
+                if (Web.WebBridge.IsWeb)
+                    return;
                 string path = Path.Combine(folder, name + ".png");
-                if (!Environment.GetCommandLineArgs().Contains("-render-shots"))
+                if (!LaunchArgs().Contains("-render-shots"))
                 {
                     ScreenCapture.CaptureScreenshot(path);
                     return;

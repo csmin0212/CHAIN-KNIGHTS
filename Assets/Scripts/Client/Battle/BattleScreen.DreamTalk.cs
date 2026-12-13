@@ -107,7 +107,7 @@ namespace ChainKnights.Client.Battle
             next.gameObject.SetActive(false);
 
             yield return Tween(0.22f, t => group.alpha = t);
-            bool auto = Array.IndexOf(Environment.GetCommandLineArgs(), "-autoshot") >= 0;
+            bool auto = Array.IndexOf(LaunchArgs(), "-autoshot") >= 0;
             Job last = Job.None;
 
             for (int i = 0; i < script.Length && !skipRequested; i++)

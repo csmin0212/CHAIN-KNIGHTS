@@ -40,7 +40,7 @@ namespace ChainKnights.Client.Battle
         private void BeginTutorialIfNeeded()
         {
             // 확인용 실행(-autoshot)은 늘 안내를 보여주고, 끝났다고 저장하지 않는다.
-            bool preview = Array.IndexOf(Environment.GetCommandLineArgs(), "-autoshot") >= 0;
+            bool preview = Array.IndexOf(LaunchArgs(), "-autoshot") >= 0;
             tutorialActive = DreamActive || ((preview || festival || !GameSettings.TutorialDone || ProSortieActive) && CurrentQuest.Id == "start-1");
             // 접수대에서 「해 봤어요. 짧게요.」를 골랐거나 꿈에서 이미 배웠으면 신호 · 체인 · 적의 예고만
             tutorialShort = TownProgress.Has(profile, "pro:short") || TownProgress.Has(profile, "pro:dream");

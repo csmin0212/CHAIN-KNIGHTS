@@ -261,7 +261,10 @@ namespace ChainKnights.Client.Battle
 
         /// <summary>머리 위 이름: 등록 전(프롤로그)엔 대표 이름, 그 뒤엔 파티 이름. 서버에도 이 이름으로 알린다.</summary>
         private string MyPlazaName() =>
-            TownProgress.Has(profile, "pro:start") && !TownProgress.Has(profile, "pro:registered") ? Ui.CharacterName(myJob) : profile.Name;
+            autoPlazaName ?? (TownProgress.Has(profile, "pro:start") && !TownProgress.Has(profile, "pro:registered") ? Ui.CharacterName(myJob) : profile.Name);
+
+        /// <summary>자동 협동 시험(-coopmatch)에서만: 창마다 다른 광장 이름.</summary>
+        private string autoPlazaName;
 
         /// <summary>
         /// 시간대. 광장 서버에 붙어 있으면 서버 시계로 정한다 (모든 PC가 같은 낮·저녁·밤, 5분마다 한 칸).

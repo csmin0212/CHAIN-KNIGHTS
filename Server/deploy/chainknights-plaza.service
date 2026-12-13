@@ -9,8 +9,8 @@ User=chainknights
 Group=chainknights
 WorkingDirectory=/opt/chainknights
 ExecStart=/opt/chainknights/gameserver 8080
-# 한 IP 동시 접속 수 (학교 · PC방은 여럿이 한 공인 IP를 쓴다), 무응답 끊김(초)
-Environment=PLAZA_MAX_PER_IP=8
+# 한 IP 동시 접속 수 (학교 · PC방 · 행사장은 여럿이 한 공인 IP를 쓴다), 무응답 끊김(초)
+Environment=PLAZA_MAX_PER_IP=40
 Environment=PLAZA_IDLE_SECONDS=45
 Restart=always
 RestartSec=3

@@ -155,9 +155,9 @@ namespace ChainKnights.Client.Battle
             transition = ScreenTransition.Create(canvasRect);
 
             // 확인용 실행(-autoshot)은 내 저장을 건드리지 않고 새 데이터로 돈다.
-            ProfileStore.ReadOnly = Environment.GetCommandLineArgs().Contains("-autoshot") || Environment.GetCommandLineArgs().Contains("-soak");
+            ProfileStore.ReadOnly = LaunchArgs().Contains("-autoshot") || LaunchArgs().Contains("-soak");
             profile = ProfileStore.Load();
-            var cmd = Environment.GetCommandLineArgs();
+            var cmd = LaunchArgs();
             // 체험 모드(-festival): 내 저장은 건드리지 않고, 손님마다 새 사람으로 시작한다 (BattleScreen.Festival.cs)
             festival = cmd.Contains("-festival");
             GameSettings.Kiosk = festival;
@@ -183,7 +183,7 @@ namespace ChainKnights.Client.Battle
                     RefreshLobbyPlayers();
                 }
             };
-            if (Environment.GetCommandLineArgs().Contains("-autoshot"))
+            if (LaunchArgs().Contains("-autoshot"))
                 ShowHome();
             else
                 ShowTitle();
