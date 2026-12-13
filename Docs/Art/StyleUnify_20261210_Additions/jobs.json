@@ -1,0 +1,782 @@
+[
+  {
+    "id": 0,
+    "asset": "Backgrounds/cg_dream_promise.png",
+    "prompt": "Same composition, camera and lighting as reference 1: the four heroes seen from behind in a snowy ice ruin, facing a giant shadowy crowned king, cold blue light. Redraw the four heroes so their hair, costume and props match references 2-5 exactly (Isa with the compass-and-chain shield on the left, Garen with the red muffler and greatsword, Lumiere in the closed purple-lined robe with the crystal staff, Selin in the white robe and green hooded cloak). Render the heroes in the same anime cel style as the references (own-color dark lines, two-step cel, rim light); the background may stay painterly. 1920x1080, no text.",
+    "refs": [
+      "Assets\\Resources\\Art\\Backgrounds\\cg_dream_promise.png",
+      "Assets\\Resources\\Art\\Characters\\arthur_full_warrior.png",
+      "Assets\\Resources\\Art\\Characters\\arthur_full_guardian.png",
+      "Assets\\Resources\\Art\\Characters\\arthur_full_mage.png",
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "be3694fbd5decfce473de6696c67f4550e9360066dd277fd8842cfe37c296bfd",
+    "meta_sha256": "d63e2fb7cd6fe923e96f5df1a9c9771f23941990f83ff333d6fd2b2ce5b9343c",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-8fbd50d8-aa0d-467e-8365-39cb32394322.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Backgrounds/cg_dream_promise.png",
+    "source_sha256": "19dbc2458809bb5a39156c1c0166e5ba00d47275c93f11704f57effa408b4e76",
+    "output": "Assets/Resources/Art/Backgrounds/cg_dream_promise.png",
+    "revision_prompt": "Edit target reference 1 with only two corrections to match the supplied character identities. Keep the exact composition, four heroes from behind, their positions, snowy ruins, crowned shadow king, camera, cold blue lighting, and all other details. First: Isa on the far left carries the LONG TALL navy-and-gold compass-and-chain shield with tapered lower point from reference 2, not a round shield; retain the compass motif and chain and place it naturally on his back/left arm. Second: Lumiere third from the left wears a CLOSED dark robe with purple lining: cover both shoulders and upper back with matching dark robe fabric and keep the long sleeves, purple trim, hair and crystal staff. Preserve every other character. The four simply face the king; nobody shakes hands. Opaque landscape image, no text.",
+    "revision_refs": [
+      "Attempts/cg_dream_promise_before_identity_correction.png",
+      "Assets/Resources/Art/Characters/arthur_full_guardian.png"
+    ],
+    "generation_prompt": "Same composition, camera and lighting as reference 1: the four heroes seen from behind in a snowy ice ruin, facing a giant shadowy crowned king, cold blue light. Redraw the four heroes so their hair, costume and props match references 2-5 exactly (Isa with the compass-and-chain shield on the left, Garen with the red muffler and greatsword, Lumiere in the closed purple-lined robe with the crystal staff, Selin in the white robe and green hooded cloak). Render the heroes in the same anime cel style as the references (own-color dark lines, two-step cel, rim light); the background may stay painterly. 1920x1080, no text."
+  },
+  {
+    "id": 1,
+    "asset": "Quests/quest_raid_medium.png",
+    "prompt": "Same scene, camera and lighting as reference 1. Redraw the ice dragon so its shape and rendering match reference 2: navy outlines breaking along the ice crystal facets, two-step cel shading in pale and mid blue, white highlight lines, glowing white eyes. Keep the cave background. 1920x1080, no text.",
+    "refs": [
+      "Assets\\Resources\\Art\\Quests\\quest_raid_medium.png",
+      "Assets\\Resources\\Art\\Enemies\\boss_glacies_body.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "9fedcb6c84d102ade9ecb9fcfac3a391579b669aaa5644c4863d1a03960431bb",
+    "meta_sha256": "0790deffd245115fbacd7e2910316f299606a5be2f07a4fad5119d6ca6e801c3",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-906e5e02-77ad-4ccb-a02d-a12aa7b221a2.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Quests/quest_raid_medium.png",
+    "source_sha256": "1c0bc2d1b99abe8cc4ae343698c4c5a59649511d2efe686c651ddd36cb2c0bac",
+    "output": "Assets/Resources/Art/Quests/quest_raid_medium.png",
+    "generation_prompt": "Same scene, camera and lighting as reference 1. Redraw the ice dragon so its shape and rendering match reference 2: navy outlines breaking along the ice crystal facets, two-step cel shading in pale and mid blue, white highlight lines, glowing white eyes. Keep the cave background. 1920x1080, no text."
+  },
+  {
+    "id": 2,
+    "asset": "Quests/quest_raid_hard.png",
+    "prompt": "Same scene, camera and lighting as reference 1. Redraw the ice dragon so its shape and rendering match reference 2: navy outlines breaking along the ice crystal facets, two-step cel shading in pale and mid blue, white highlight lines, glowing white eyes. Keep the cave background. 1920x1080, no text.",
+    "refs": [
+      "Assets\\Resources\\Art\\Quests\\quest_raid_hard.png",
+      "Assets\\Resources\\Art\\Enemies\\boss_glacies_body.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "f23b9e49babf413bb9427ca36d18c884c093da8ed77b2f073ccc1935877dfdb3",
+    "meta_sha256": "6900c3b5606e82d164a224fc3da3deb0334c8fa0679b998f8f68354536beb2a4",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-81e99758-30db-42c5-b171-7b76bb7ef6f6.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Quests/quest_raid_hard.png",
+    "source_sha256": "0c028b299b3ae77c20bbc9d7e6a5fd2439a566a1813203e856144a1d3e9a6f78",
+    "output": "Assets/Resources/Art/Quests/quest_raid_hard.png",
+    "generation_prompt": "Same scene, camera and lighting as reference 1. Redraw the ice dragon so its shape and rendering match reference 2: navy outlines breaking along the ice crystal facets, two-step cel shading in pale and mid blue, white highlight lines, glowing white eyes. Keep the cave background. 1920x1080, no text."
+  },
+  {
+    "id": 3,
+    "asset": "Quests/quest_raid_extreme.png",
+    "prompt": "Same scene, camera and lighting as reference 1. Redraw the ice dragon so its shape and rendering match reference 2: navy outlines breaking along the ice crystal facets, two-step cel shading in pale and mid blue, white highlight lines, glowing white eyes. Keep the cave background. 1920x1080, no text.",
+    "refs": [
+      "Assets\\Resources\\Art\\Quests\\quest_raid_extreme.png",
+      "Assets\\Resources\\Art\\Enemies\\boss_glacies_body.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "08c04058587f2a5bffebab138888e3b45e5fecbcbef428abee1d5c11b06afb71",
+    "meta_sha256": "a17eb4b24ec23130d7b2e53ab27207db8bb66a33744ecdf7bf7c3ba05b53fbb0",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-497e96da-bb2e-4018-9e5b-f7200e71c870.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Quests/quest_raid_extreme.png",
+    "source_sha256": "56c08acde5a7fdad6781f4feda4cc27e9ce29a7b91a8ab46cc69375a71c6ce52",
+    "output": "Assets/Resources/Art/Quests/quest_raid_extreme.png",
+    "generation_prompt": "Same scene, camera and lighting as reference 1. Redraw the ice dragon so its shape and rendering match reference 2: navy outlines breaking along the ice crystal facets, two-step cel shading in pale and mid blue, white highlight lines, glowing white eyes. Keep the cave background. 1920x1080, no text."
+  },
+  {
+    "id": 4,
+    "asset": "Characters/npc_born_full_smile.png",
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_born_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-2a301237-d165-4bdf-b728-19cdd5ee07c9.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_born_full_smile.png",
+    "source_sha256": "caa6780f8e958889bdf9fe906fe1cea2b49e0d5ef7f984b19aac98adef117bfb",
+    "output": "Assets/Resources/Art/Characters/npc_born_full_smile.png",
+    "generation_prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background."
+  },
+  {
+    "id": 5,
+    "asset": "Characters/npc_born_bust_smile.png",
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_born_bust.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-e6ea2c0f-2acc-488b-9024-d05ba54eabc7.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_born_bust_smile.png",
+    "source_sha256": "d2d5dad20bf7a71fccfe0ecb7939870a046af2e641542d4e9b9a33e04f74ba53",
+    "output": "Assets/Resources/Art/Characters/npc_born_bust_smile.png",
+    "generation_prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background."
+  },
+  {
+    "id": 6,
+    "asset": "Characters/npc_townsfolk_full_trouble.png",
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-d9200e4f-cb22-49ea-ad1c-0dbaceb642d5.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_townsfolk_full_trouble.png",
+    "source_sha256": "c31cc79e15be408e6c212bdc19e09672d98e564946c3571fea84d5bb6e89e9b4",
+    "output": "Assets/Resources/Art/Characters/npc_townsfolk_full_trouble.png",
+    "generation_prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background."
+  },
+  {
+    "id": 7,
+    "asset": "Characters/npc_townsfolk_bust_trouble.png",
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-1a20a4f2-ad77-47ea-92f9-fe9f76d688ec.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_townsfolk_bust_trouble.png",
+    "source_sha256": "3ff1a8fe4280721904f7fd46e1773969595f232dcc30f3db0b919e931eabfede",
+    "output": "Assets/Resources/Art/Characters/npc_townsfolk_bust_trouble.png",
+    "generation_prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background."
+  },
+  {
+    "id": 8,
+    "asset": "Characters/npc_farmer_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Teo, a weathered farmer in his fifties, sun-tanned, short greying brown hair, stubble, straw hat pushed back, rolled linen shirt, brown suspenders, mud on his boots, a hoe over one shoulder; friendly rural uncle, slightly tired. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-14ca945b-afd4-422f-87e4-b525463bc6fc.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_farmer_full.png",
+    "source_sha256": "c32956e7e8d61f8535ef9ce577dff5d8de675711d3411954baa4f2cd1df06c16",
+    "output": "Assets/Resources/Art/Characters/npc_farmer_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Teo, a weathered farmer in his fifties, sun-tanned, short greying brown hair, stubble, straw hat pushed back, rolled linen shirt, brown suspenders, mud on his boots, a hoe over one shoulder; friendly rural uncle, slightly tired. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 9,
+    "asset": "Characters/npc_farmer_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Teo, a weathered farmer in his fifties, sun-tanned, short greying brown hair, stubble, straw hat pushed back, rolled linen shirt, brown suspenders, mud on his boots, a hoe over one shoulder; friendly rural uncle, slightly tired. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_farmer_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-1b52ffca-ad4e-4016-9b68-b5151b10351a.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_farmer_bust.png",
+    "source_sha256": "9766edf9c797868f4933394a8bee611d5d7f58b5328403c5102a76ac3c5845be",
+    "output": "Assets/Resources/Art/Characters/npc_farmer_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Teo, a weathered farmer in his fifties, sun-tanned, short greying brown hair, stubble, straw hat pushed back, rolled linen shirt, brown suspenders, mud on his boots, a hoe over one shoulder; friendly rural uncle, slightly tired. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 10,
+    "asset": "Lobby/lobby_sprite_farmer.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (테오), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_farmer_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-3eba035a-5f06-4c7a-ae05-c817a8f5c96b.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_farmer.png",
+    "source_sha256": "65bc5182d80f2dfc8f6e9b84913cb1b0b89a6bc1db32a7ea60b9f3e60d26f747",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_farmer.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (테오), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  },
+  {
+    "id": 11,
+    "asset": "Characters/npc_guard_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Malo, a young rookie gate-squad soldier about nineteen, neat short black hair, earnest round eyes, light leather armor with a small blue squad tabard, an oversized helmet held under his arm, short spear; polite and a little nervous. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-1bfef3e0-8a52-4f4c-be66-3481f29bb7d5.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_guard_full.png",
+    "source_sha256": "3aec330aa93feef0a0d6298630764c848a39bd6636ac63234155745103366ea4",
+    "output": "Assets/Resources/Art/Characters/npc_guard_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Malo, a young rookie gate-squad soldier about nineteen, neat short black hair, earnest round eyes, light leather armor with a small blue squad tabard, an oversized helmet held under his arm, short spear; polite and a little nervous. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 12,
+    "asset": "Characters/npc_guard_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Malo, a young rookie gate-squad soldier about nineteen, neat short black hair, earnest round eyes, light leather armor with a small blue squad tabard, an oversized helmet held under his arm, short spear; polite and a little nervous. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_guard_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-f02938a5-6020-42b7-b08f-3e81cf50e757.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_guard_bust.png",
+    "source_sha256": "706dbcfde700c532d78f109d21d42122ac6ee862f445ec847542b875f37f89b4",
+    "output": "Assets/Resources/Art/Characters/npc_guard_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Malo, a young rookie gate-squad soldier about nineteen, neat short black hair, earnest round eyes, light leather armor with a small blue squad tabard, an oversized helmet held under his arm, short spear; polite and a little nervous. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 13,
+    "asset": "Lobby/lobby_sprite_guard.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (말로), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_guard_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-0060ca6a-ca0f-4968-84e1-fc7ef7edded1.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_guard.png",
+    "source_sha256": "59bf20f8c788c4f3e825c7b1e7f5fbd38685d667eb7674f30712cc2aab74da94",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_guard.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (말로), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  },
+  {
+    "id": 14,
+    "asset": "Characters/npc_innkeeper_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Berta, a warm innkeeper woman in her late thirties, auburn hair in a loose low bun, freckles, rolled sleeves, wine-red bodice over a cream blouse, white apron, a tray with a mug; easygoing big-sister smile. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-5c886484-cdfe-4951-abf0-13f44269d2a6.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_innkeeper_full.png",
+    "source_sha256": "c51c2f4a20f080f450420c1e23a19610ff1e037a688ab8aac198696ecb0430e9",
+    "output": "Assets/Resources/Art/Characters/npc_innkeeper_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Berta, a warm innkeeper woman in her late thirties, auburn hair in a loose low bun, freckles, rolled sleeves, wine-red bodice over a cream blouse, white apron, a tray with a mug; easygoing big-sister smile. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 15,
+    "asset": "Characters/npc_innkeeper_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Berta, a warm innkeeper woman in her late thirties, auburn hair in a loose low bun, freckles, rolled sleeves, wine-red bodice over a cream blouse, white apron, a tray with a mug; easygoing big-sister smile. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_innkeeper_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-00f5495e-5589-4a34-b4ec-cd3b8e3e1133.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_innkeeper_bust.png",
+    "source_sha256": "d502ecffee073b3418023422370d2a87bd6f63389f7b1dacba1af02277b8ac61",
+    "output": "Assets/Resources/Art/Characters/npc_innkeeper_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Berta, a warm innkeeper woman in her late thirties, auburn hair in a loose low bun, freckles, rolled sleeves, wine-red bodice over a cream blouse, white apron, a tray with a mug; easygoing big-sister smile. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 16,
+    "asset": "Lobby/lobby_sprite_innkeeper.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (베르타), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_innkeeper_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-5dac91f3-fb97-4d4c-8a1a-c253a23692a4.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_innkeeper.png",
+    "source_sha256": "1d3a36ca464193932d141cdeeecbc9bcea9629cff92126801ffc9365a4d98b2d",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_innkeeper.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (베르타), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  },
+  {
+    "id": 17,
+    "asset": "Characters/npc_shopkeeper_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Nina, a cheerful supply-depot clerk around twenty, short light-brown bob with a small hair clip, hazel eyes, teal work vest over a white shirt, a key ring with brass keys at her belt, holding a small locked supply box. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-009883d5-9582-40d2-aecc-f705dd2a5d99.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_shopkeeper_full.png",
+    "source_sha256": "e3e0b118dd8a395aab6d0d1513fdcfb19c242488eccf6b07747f065b8d5b5523",
+    "output": "Assets/Resources/Art/Characters/npc_shopkeeper_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Nina, a cheerful supply-depot clerk around twenty, short light-brown bob with a small hair clip, hazel eyes, teal work vest over a white shirt, a key ring with brass keys at her belt, holding a small locked supply box. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 18,
+    "asset": "Characters/npc_shopkeeper_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Nina, a cheerful supply-depot clerk around twenty, short light-brown bob with a small hair clip, hazel eyes, teal work vest over a white shirt, a key ring with brass keys at her belt, holding a small locked supply box. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_shopkeeper_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-098517c3-be17-4ea9-b9ba-7c9f6b60e47d.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_shopkeeper_bust.png",
+    "source_sha256": "8e2e3df79260ed089affca854fab1c421b3f03b306270a4cfdcfcf2ec83d5676",
+    "output": "Assets/Resources/Art/Characters/npc_shopkeeper_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Nina, a cheerful supply-depot clerk around twenty, short light-brown bob with a small hair clip, hazel eyes, teal work vest over a white shirt, a key ring with brass keys at her belt, holding a small locked supply box. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 19,
+    "asset": "Lobby/lobby_sprite_shopkeeper.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (니나), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_shopkeeper_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-b3182249-655e-4928-9e74-c981f2ff903f.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_shopkeeper.png",
+    "source_sha256": "1cfec6872edf18be59d850d390fd081fbc4bb35cc55d2dae6737738aeae3a654",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_shopkeeper.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (니나), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  },
+  {
+    "id": 20,
+    "asset": "Characters/npc_smith_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Greg, a stocky blacksmith in his forties, shaved head, thick dark beard, heavy brows, soot on his face, leather smithing apron over bare muscular arms with wrist wraps, a hammer in hand; curt and gruff. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-ede791df-4d72-45be-bae3-139e82958f5c.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_smith_full.png",
+    "source_sha256": "1f1c983037b1e0fc65d253246c84d62afa31548a28dbadf3750ffe10227a2d1f",
+    "output": "Assets/Resources/Art/Characters/npc_smith_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Greg, a stocky blacksmith in his forties, shaved head, thick dark beard, heavy brows, soot on his face, leather smithing apron over bare muscular arms with wrist wraps, a hammer in hand; curt and gruff. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 21,
+    "asset": "Characters/npc_smith_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Greg, a stocky blacksmith in his forties, shaved head, thick dark beard, heavy brows, soot on his face, leather smithing apron over bare muscular arms with wrist wraps, a hammer in hand; curt and gruff. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_smith_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-505a7bde-7c79-4f8f-ae8d-ae3a670cb08c.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_smith_bust.png",
+    "source_sha256": "8df54f90b6600501eb45ac78270b7ea74899b4cba33677e0c1df829a042f0c7e",
+    "output": "Assets/Resources/Art/Characters/npc_smith_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Greg, a stocky blacksmith in his forties, shaved head, thick dark beard, heavy brows, soot on his face, leather smithing apron over bare muscular arms with wrist wraps, a hammer in hand; curt and gruff. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 22,
+    "asset": "Lobby/lobby_sprite_smith.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (그레그), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_smith_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-9a72161b-3454-41b7-a04a-6a6aa9829b9b.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_smith.png",
+    "source_sha256": "0fe17f66dd8f6a5571fb45c55c75b455750bfbc92532cdc6ecf33cd15e1c3f46",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_smith.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (그레그), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  },
+  {
+    "id": 23,
+    "asset": "Characters/npc_hermit_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Rowan, an old mountain hermit in his seventies, long white hair and beard, thin and upright, layered grey-green wool cloak and scarf, a gnarled walking staff with a small lantern, a clay teapot at his belt; quiet and sharp-eyed. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-431a1ee8-8c93-43a1-b0f8-ffbbcd33f25c.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_hermit_full.png",
+    "source_sha256": "ade5f074e1a3f473ead61abc24d8e4b83bb1898f5c953f89f395416f34e5e478",
+    "output": "Assets/Resources/Art/Characters/npc_hermit_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Rowan, an old mountain hermit in his seventies, long white hair and beard, thin and upright, layered grey-green wool cloak and scarf, a gnarled walking staff with a small lantern, a clay teapot at his belt; quiet and sharp-eyed. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 24,
+    "asset": "Characters/npc_hermit_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Rowan, an old mountain hermit in his seventies, long white hair and beard, thin and upright, layered grey-green wool cloak and scarf, a gnarled walking staff with a small lantern, a clay teapot at his belt; quiet and sharp-eyed. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_hermit_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-0a0fe441-7092-40af-8fb1-6461da517cc4.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_hermit_bust.png",
+    "source_sha256": "b96703e04f5d8e1315365941f644f71d8e1b745cc04cc82d9f670e268f70ebaf",
+    "output": "Assets/Resources/Art/Characters/npc_hermit_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Rowan, an old mountain hermit in his seventies, long white hair and beard, thin and upright, layered grey-green wool cloak and scarf, a gnarled walking staff with a small lantern, a clay teapot at his belt; quiet and sharp-eyed. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 25,
+    "asset": "Lobby/lobby_sprite_hermit.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (로완), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_hermit_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-47d038f8-a8c6-4625-93c1-d8d8d70fcb01.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_hermit.png",
+    "source_sha256": "af3207621d5d8af5399dde79bae35b8655a071180a6f6a7df84ffd2a334e3f1f",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_hermit.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (로완), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  },
+  {
+    "id": 26,
+    "asset": "Characters/npc_scholar_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Elias, an excitable young scholar in his mid twenties, messy dark-blond hair, round spectacles, ink-stained fingers, long brown coat with many pockets, a satchel of scrolls, holding an open notebook and a charcoal stick. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-b41131be-5e29-41ae-81e5-dfc4d1c487f2.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_scholar_full.png",
+    "source_sha256": "e84d1cc5b43106977f01053eaff2120bc50e39c8c7550bc00534e37e76568d7e",
+    "output": "Assets/Resources/Art/Characters/npc_scholar_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Elias, an excitable young scholar in his mid twenties, messy dark-blond hair, round spectacles, ink-stained fingers, long brown coat with many pockets, a satchel of scrolls, holding an open notebook and a charcoal stick. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 27,
+    "asset": "Characters/npc_scholar_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Elias, an excitable young scholar in his mid twenties, messy dark-blond hair, round spectacles, ink-stained fingers, long brown coat with many pockets, a satchel of scrolls, holding an open notebook and a charcoal stick. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_scholar_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-355f26c4-b643-4709-aa87-2b3dee624290.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_scholar_bust.png",
+    "source_sha256": "e54448e7e8a93eb74bda08be60d4d3450df25038e4e058d7801d1b8b66660685",
+    "output": "Assets/Resources/Art/Characters/npc_scholar_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Elias, an excitable young scholar in his mid twenties, messy dark-blond hair, round spectacles, ink-stained fingers, long brown coat with many pockets, a satchel of scrolls, holding an open notebook and a charcoal stick. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 28,
+    "asset": "Lobby/lobby_sprite_scholar.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (엘리아스), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_scholar_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-2ba23cc8-05fc-46bc-a0b0-8259c72239d7.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_scholar.png",
+    "source_sha256": "f9ac426d8bed3b340fdb359ad294d7ea5204016ac7130a3ef4360aa98579e017",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_scholar.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (엘리아스), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  },
+  {
+    "id": 29,
+    "asset": "Characters/npc_hunter_full.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Bram, a taciturn hunter in his thirties, shaggy dark hair, a scar on his cheek, fur-trimmed hooded brown jacket, a hand axe and coiled snare rope at his belt, a short bow on his back. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_full_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-c09024af-0c06-4ac4-a03f-c5ec301c9b1a.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_hunter_full.png",
+    "source_sha256": "9c57e522d5760290bd1ba59173a94cf4c31ae191e8f4585b4f3d77d840c049c7",
+    "output": "Assets/Resources/Art/Characters/npc_hunter_full.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Bram, a taciturn hunter in his thirties, shaggy dark hair, a scar on his cheek, fur-trimmed hooded brown jacket, a hand axe and coiled snare rope at his belt, a short bow on his back. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people."
+  },
+  {
+    "id": 30,
+    "asset": "Characters/npc_hunter_bust.png",
+    "prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Bram, a taciturn hunter in his thirties, shaggy dark hair, a scar on his cheek, fur-trimmed hooded brown jacket, a hand axe and coiled snare rope at his belt, a short bow on his back. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\arthur_bust_priest.png",
+      "Assets\\Resources\\Art\\Characters\\npc_townsfolk_bust.png",
+      "Assets\\Resources\\Art\\Characters\\npc_hunter_full.png"
+    ],
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-244545c5-204c-47c0-8c62-8b51fc468639.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Characters/npc_hunter_bust.png",
+    "source_sha256": "c1458f9c69121493b19e3d545a920cac7aabbc51feaa4162089869e53563ff1f",
+    "output": "Assets/Resources/Art/Characters/npc_hunter_bust.png",
+    "generation_prompt": "Create a NEW townsperson character for a fantasy guild RPG dialogue screen: Bram, a taciturn hunter in his thirties, shaggy dark hair, a scar on his cheek, fur-trimmed hooded brown jacket, a hand axe and coiled snare rope at his belt, a short bow on his back. Front three-quarter standing pose looking at the viewer. Draw in exactly the style of the STYLE reference. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, head and shoulders in the upper half, the same framing as the style reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people. Reference 3 is the just-created full-body IDENTITY: match its face, hair, costume and props exactly."
+  },
+  {
+    "id": 31,
+    "asset": "Lobby/lobby_sprite_hunter.png",
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (브람), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "refs": [
+      "Assets\\Resources\\Art\\Characters\\npc_hunter_full.png",
+      "Assets\\Resources\\Art\\Lobby\\lobby_sprite_priest.png"
+    ],
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": null,
+    "meta_sha256": null,
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-4ce995e3-5c83-447e-891e-9162f075cd38.png",
+    "raw": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_hunter.png",
+    "source_sha256": "0601a6c48207ba441c1a9449b3213d7f771490e64e7b73102ace0a286878aebf",
+    "output": "Docs/Art/StyleUnify_20261210_Additions/Generated/Lobby/lobby_sprite_hunter.png",
+    "generation_prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (브람), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines."
+  }
+]

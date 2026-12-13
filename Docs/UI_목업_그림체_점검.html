@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>체인 나이츠 그림체 점검표</title>
+<style>
+/* 캐릭터 그림 전부를 같은 크기로 나란히 놓고, 아트 바이블 1절 기준에서 어디가 벗어나는지 적는다. */
+:root {
+  --page: #15161B; --panel: #202127; --panel-2: #2B2C34; --line: rgba(255,255,255,0.14);
+  --fg: #F2EFE8; --dim: #9A9AA6; --gold: #E0B64A; --wax: #C8352B; --pink: #FF7BA3; --ok: #6FC08A; --warn: #E3B53B;
+  --font: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --title: "Cinzel", "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.6; }
+.doc { width: 1840px; margin: 0 auto; padding: 48px 40px 96px; display: flex; flex-direction: column; gap: 56px; }
+h1 { margin: 0; font-size: 44px; font-weight: 900; }
+h2 { margin: 0; font-size: 28px; font-weight: 800; }
+h3 { margin: 0; font-size: 19px; font-weight: 800; }
+p { margin: 0; }
+.eyebrow { font-family: var(--title); letter-spacing: .22em; font-size: 13px; color: var(--gold); }
+.dim { color: var(--dim); }
+section { display: flex; flex-direction: column; gap: 18px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+
+/* 요약 */
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.summary .panel h3 { color: var(--gold); margin-bottom: 6px; }
+.big { font-size: 40px; font-weight: 900; line-height: 1.1; }
+
+/* 나란히 세우기 */
+.stage { position: relative; display: flex; align-items: flex-end; gap: 6px; padding: 40px 20px 0; background: linear-gradient(#2a2c35, #1b1c22); border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
+.stand { display: flex; flex-direction: column; align-items: center; flex: none; margin: 0 -19px; }
+.stand .box { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.stand .box img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.stand.hero .box { width: 162px; height: 270px; }
+.stand.npc .box { width: 180px; height: 294px; }
+.stand .name { font-size: 14px; font-weight: 800; margin-top: 6px; }
+.stand .fill { font-size: 12px; color: var(--dim); margin-bottom: 10px; }
+.stand.npc .fill.bad { color: var(--pink); }
+.stage .guide { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(224,182,74,.7); }
+.stage .guide span { position: absolute; right: 10px; top: -20px; font-size: 12px; color: var(--gold); }
+.divider { width: 2px; align-self: stretch; background: var(--line); margin: 0 10px; }
+
+/* 얼굴 */
+.faces { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.face { background: #50525c; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.face img { width: 100%; display: block; }
+.face .cap { background: var(--panel); padding: 8px 12px; font-size: 13px; }
+.face .cap b { display: block; font-size: 15px; }
+.face.hero { outline: 2px solid rgba(224,182,74,.55); }
+
+/* 도트 */
+.dots { display: flex; gap: 4px; align-items: flex-end; background: #3d4048; border-radius: 12px; padding: 24px 20px 12px; border: 1px solid var(--line); }
+.dot { display: flex; flex-direction: column; align-items: center; }
+.dot img { width: 128px; height: 192px; image-rendering: pixelated; }
+.dot .cap { font-size: 13px; font-weight: 800; }
+.dot .num { font-size: 12px; color: var(--dim); }
+.dot.hero .cap { color: var(--gold); }
+
+/* 적 */
+.enemies { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.enemy { background: #50525c; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+.enemy .pic { height: 220px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+.enemy .pic img { max-width: 100%; max-height: 100%; }
+.enemy .cap { background: var(--panel); padding: 8px 12px; font-size: 13px; min-height: 88px; }
+.enemy .cap b { display: block; font-size: 15px; }
+
+/* 표 */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--gold); font-weight: 800; background: var(--panel-2); position: sticky; top: 0; }
+td.who { font-weight: 800; white-space: nowrap; }
+td.who small { display: block; font-weight: 400; color: var(--dim); }
+.tag { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.tag.ok { background: rgba(111,192,138,.18); color: var(--ok); }
+.tag.mid { background: rgba(227,181,59,.18); color: var(--warn); }
+.tag.bad { background: rgba(200,53,43,.25); color: #ff8a80; }
+td .x { color: #ff8a80; }
+tr.group td { background: #1b1c22; color: var(--gold); font-weight: 800; font-size: 13px; letter-spacing: .04em; }
+
+/* 기준 후보 */
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.option { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.option.pick { border: 2px solid var(--gold); }
+.option .thumbs { display: flex; height: 300px; background: #50525c; align-items: flex-end; justify-content: center; gap: 4px; padding-top: 10px; }
+.option .thumbs img { height: 290px; }
+.option .body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+.option .body h3 span { color: var(--gold); font-family: var(--title); margin-right: 8px; }
+.option ul { margin: 0; padding-left: 18px; }
+.ribbon { align-self: flex-start; background: var(--gold); color: #1b1408; font-weight: 900; font-size: 12px; padding: 2px 10px; border-radius: 999px; }
+.rules-list { display: grid; grid-template-columns: 200px 1fr; gap: 0; }
+.rules-list div { padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.rules-list div:nth-child(odd) { color: var(--gold); font-weight: 800; }
+
+/* 요정 */
+.fairy { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 16px; align-items: stretch; }
+.fairy .now { background: #50525c; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+.fairy .now img { max-width: 100%; }
+.dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dir { background: var(--panel-2); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.dir b { color: var(--gold); display: block; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <div class="eyebrow">STYLE AUDIT · 2026-12-10 · 2026-12-12 반영 (8절) · 1~7절 그림은 바꾸기 전 · 승인: 일러스트 A 셀린 · 도트 1 기사 비율 · 요정 작은 사람형 / 장난스럽고 얄밉게</div>
+  <h1>캐릭터 그림체 점검표</h1>
+  <p class="dim">대상: <code>Assets/Resources/Art/</code>의 사람·몬스터 그림 전부 (전신 34 · 반신 31 · 초상 4 · 컷인 4 · 마을 도트 16 · 옆걷기 4 · 적 12). 카드 84장은 보급품 그림이라 빠짐. 기준은 <code>아트_바이블.md</code> 1절.</p>
+</header>
+
+<section>
+  <h2>한눈에</h2>
+  <div class="summary">
+    <div class="panel">
+      <h3>일러스트가 두 갈래</h3>
+      <p><b>기사 넷</b>은 검정에 가까운 선, 금속 광택, 날카로운 눈, 광택 띠가 선 머리. <b>NPC</b>는 갈색 선, 낮은 채도, 둥근 눈, 광택 없는 머리. 같은 대화창에 서면 다른 게임처럼 보인다.</p>
+    </div>
+    <div class="panel">
+      <h3>NPC가 작게 선다</h3>
+      <div class="big">80% <span class="dim" style="font-size:18px">vs 97%</span></div>
+      <p>NPC 전신 6명은 그림 높이의 80%만 채운다. 기사는 97%. 대화 화면에서 어른인 보른·할리가 18살 가렌보다 작아 보인다.</p>
+    </div>
+    <div class="panel">
+      <h3>마을 도트도 두 갈래</h3>
+      <div class="big">2.5 <span class="dim" style="font-size:18px">등신 vs</span> 3.5~4</div>
+      <p>기사 도트는 머리 큰 치비, 키 43~46px · 폭 28~30px · 눈 2~3px. NPC 도트는 키 36~40px · 폭 18~23px · 눈 1px. 할머니 도트는 외곽선 없는 세 번째 화풍.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>1. 대화 화면 크기로 나란히</h2>
+  <p class="dim">대화 화면이 세우는 상자 크기 그대로 (기사 540×900, NPC 600×980을 0.3배로). 점선은 가렌 머리 꼭대기. 표정 기본.</p>
+  <div class="stage">
+    <div class="guide" style="top:72px"><span>가렌 머리 높이</span></div>
+    <div class="stand hero"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/arthur_full_warrior.png"></div><div class="name">가렌</div><div class="fill">채움 97%</div></div>
+    <div class="stand hero"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/arthur_full_guardian.png"></div><div class="name">이사</div><div class="fill">97%</div></div>
+    <div class="stand hero"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/arthur_full_mage.png"></div><div class="name">뤼미에르</div><div class="fill">96%</div></div>
+    <div class="stand hero"><div class="box"><img src="../Assets/Resources/Art/Characters/arthur_full_priest.png"></div><div class="name">셀린</div><div class="fill">96%</div></div>
+    <div class="divider"></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_clerk_full.png"></div><div class="name">마르그리트</div><div class="fill">97%</div></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_born_full.png"></div><div class="name">보른</div><div class="fill bad">80%</div></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_olga_full.png"></div><div class="name">올가</div><div class="fill bad">80%</div></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_harley_full.png"></div><div class="name">할리</div><div class="fill bad">79%</div></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_ines_full.png"></div><div class="name">이네스</div><div class="fill bad">79%</div></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_pip_full.png"></div><div class="name">핍</div><div class="fill bad">80%</div></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_granny_full.png"></div><div class="name">할머니</div><div class="fill">96%</div></div>
+    <div class="stand npc"><div class="box"><img src="Art/StyleUnify_20261210/Before/Characters/npc_townsfolk_full.png"></div><div class="name">마을 사람</div><div class="fill bad">80%</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>2. 얼굴</h2>
+  <p class="dim">반신에서 머리만 같은 배율로 잘랐다. 금테가 기사. 눈 · 머리 광택 · 선 색을 보면 갈래가 바로 보인다.</p>
+  <div class="faces">
+    <div class="face hero"><img src="Art/StyleAudit/face_warrior.png"><div class="cap"><b>가렌</b>가는 눈, 굵은 속눈썹, 머리 광택 띠 3줄</div></div>
+    <div class="face hero"><img src="Art/StyleAudit/face_guardian.png"><div class="cap"><b>이사</b>선이 가장 검다 (#0B0A0C), 차가운 그림자</div></div>
+    <div class="face hero"><img src="Art/StyleAudit/face_mage.png"><div class="cap"><b>뤼미에르</b>어두운 면 22%, 홍채 발광</div></div>
+    <div class="face hero"><img src="Art/StyleAudit/face_priest.png"><div class="cap"><b>셀린</b>따뜻한 선, 부드러운 명암. NPC 쪽에 가장 가깝다</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_clerk.png"><div class="cap"><b>마르그리트</b>머리 광택은 기사 쪽, 옷 채도는 NPC 쪽</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_born.png"><div class="cap"><b>보른</b>서양 코믹풍 얼굴, 흉터 · 주름을 사실적으로</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_olga.png"><div class="cap"><b>올가</b>둥근 눈, 하이라이트 1점, 광택 없는 머리</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_harley.png"><div class="cap"><b>할리</b>두꺼운 갈색 선, 따뜻한 피부. 선은 기준에 맞다</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_ines.png"><div class="cap"><b>이네스</b>눈매는 기사형, 채색은 NPC형</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_pip.png"><div class="cap"><b>핍</b>아이 얼굴, 채도 가장 높음 (.55)</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_granny.png"><div class="cap"><b>할머니</b>주름을 반실사로 그렸다. 세 번째 화풍</div></div>
+    <div class="face"><img src="Art/StyleAudit/face_townsfolk.png"><div class="cap"><b>마을 사람</b>깨끗하고 밝다. 눈은 단순</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. 마을 도트 (실제 크기 ×4)</h2>
+  <p class="dim">시트 첫 칸(정면). 숫자는 캐릭터가 차지하는 키 × 폭 (32×48칸 안).</p>
+  <div class="dots">
+    <div class="dot hero"><img src="Art/StyleAudit/dot_warrior.png"><div class="cap">가렌</div><div class="num">46×28</div></div>
+    <div class="dot hero"><img src="Art/StyleAudit/dot_guardian.png"><div class="cap">이사</div><div class="num">43×30</div></div>
+    <div class="dot hero"><img src="Art/StyleAudit/dot_mage.png"><div class="cap">뤼미에르</div><div class="num">40×29</div></div>
+    <div class="dot hero"><img src="Art/StyleAudit/dot_priest.png"><div class="cap">셀린</div><div class="num">46×28</div></div>
+    <div class="divider"></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_clerk.png"><div class="cap">마르그리트</div><div class="num">39×18</div></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_born.png"><div class="cap">보른</div><div class="num">36×22</div></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_olga.png"><div class="cap">올가</div><div class="num">37×19</div></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_harley.png"><div class="cap">할리</div><div class="num">36×23</div></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_ines.png"><div class="cap">이네스</div><div class="num">39×22</div></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_pip.png"><div class="cap">핍</div><div class="num">37×20</div></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_granny.png"><div class="cap">할머니</div><div class="num">46×23</div></div>
+    <div class="dot"><img src="Art/StyleAudit/dot_townsfolk.png"><div class="cap">마을 사람</div><div class="num">40×18</div></div>
+  </div>
+  <div class="panel" style="display:flex;gap:24px;align-items:center">
+        <p><b>옆걷기 4장</b> (<code>Arthurs/arthur_walk_*</code>, 128px 옆모습)은 반투명 픽셀이 6천 개가 넘는 축소 일러스트라 도트가 아니다. 머리색도 다르다 (가렌이 갈색, 셀린이 남자 같은 짧은 머리). 10/27 첫 아트 묶음 때 만들었지만 10/30 광장이 4방향 도트로 가면서 한 번도 쓰이지 않았다 → <b>2026-12-10 지움</b>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>4. 적 · 요정</h2>
+  <div class="enemies">
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Enemies/enemy_chiari_fairy.png"></div><div class="cap"><b>치아리 요정</b>SD 2.5등신 소녀 + 잎 날개. 바이블과는 맞지만 원하던 모습이 아님</div></div>
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Enemies/enemy_gold_fairy.png"></div><div class="cap"><b>환금 요정</b>종 · 지갑 모양 마스코트. 치아리와 다른 종족처럼 보인다</div></div>
+    <div class="enemy"><div class="pic"><img src="../Assets/Resources/Art/Enemies/enemy_golem.png"></div><div class="cap"><b>구골</b>둥근 바위, 굵은 갈색 선. 바이블대로. 마스코트 쪽이라 기사보다 단순</div></div>
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Enemies/enemy_knight_bors.png"></div><div class="cap"><b>보어스</b>가챠 화보풍, 장식 과밀, 어두운 면 18%. NPC 보른과 이름 · 얼굴이 비슷해 헷갈림</div></div>
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Enemies/enemy_knight_lamorak.png"></div><div class="cap"><b>라모락</b>어두운 면 28% (전체 최대). 얼굴이 어둠에 묻힌다</div></div>
+    <div class="enemy"><div class="pic"><img src="../Assets/Resources/Art/Enemies/enemy_knight_nadezhda.png"></div><div class="cap"><b>나제즈다</b>밝고 깨끗. 기사 넷과 같은 결</div></div>
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Enemies/boss_glacies_body.png"></div><div class="cap"><b>글라키에스 ×3</b>어두운 선 0%. 외곽선 없는 밝은 그라데이션이라 모바일 캐주얼처럼 가볍다</div></div>
+    <div class="enemy"><div class="pic"><img src="../Assets/Resources/Art/Enemies/boss_whiteking_body.png"></div><div class="cap"><b>하얀 왕</b>선 없는 어두운 실루엣 (어두운 면 43%). 꿈 보스라 의도된 면이 있음</div></div>
+    <div class="enemy"><div class="pic"><img src="../Assets/Resources/Art/Enemies/boss_whiteking_spear.png"></div><div class="cap"><b>하얀 왕 창 · 숨</b>빛 결정 효과. 사람 그림이 아니라 점검 밖</div></div>
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Quests/quest_dungeon_exp_1.png" style="border-radius:6px"></div><div class="cap"><b>의뢰 그림 6장</b>재료 · 골드 던전 그림에 요정이 그대로 들어 있다. 요정을 바꾸면 같이 바뀐다</div></div>
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Quests/quest_spar_born.png" style="border-radius:6px"></div><div class="cap"><b>대련 그림 2장</b>보른 · 이네스가 NPC 화풍 그대로. NPC를 고치면 같이</div></div>
+    <div class="enemy"><div class="pic"><img src="Art/StyleUnify_20261210/Before/Quests/quest_peak_3.png" style="border-radius:6px"></div><div class="cap"><b>기사 토벌 그림 3장</b>보어스 · 라모락 · 나제즈다. 적 그림과 같이 움직인다</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>5. 그림마다 벗어난 곳</h2>
+  <p class="dim">바이블 1절 항목 기준. <span class="tag ok">맞음</span> <span class="tag mid">조금</span> <span class="tag bad">벗어남</span>. 기사 넷 사이의 선 차이(거침 · 무거움 · 흐름 · 부드러움)는 바이블이 정한 개성이라 벗어남으로 치지 않았다.</p>
+  <div class="panel" style="padding:0;overflow:hidden">
+  <table>
+    <thead><tr><th style="width:190px">그림</th><th>선</th><th>채색 · 명암</th><th>비율 · 크기</th><th>눈</th><th>해상도 · 외곽</th><th style="width:96px">판정</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="7">기사 일러스트 — 전신 12 · 반신 12 · 초상 4 · 컷인 4</td></tr>
+      <tr><td class="who">가렌<small>full · bust · portrait · cutin</small></td><td><span class="x">거의 검정</span> (#15100E). 바이블은 부위 색의 어두운 톤</td><td>금속 광택 강함, 대비 큼</td><td>7등신, 채움 97%</td><td>홍채 2단 + 점 2개. 맞음</td><td>규격대로, 흰 외곽 있음</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">이사<small>full · bust · portrait · cutin</small></td><td><span class="x">가장 검다</span> (#0F0E11)</td><td>갑옷 반사가 3단을 넘는다, 장식 밀도 높음</td><td>7등신</td><td>맞음</td><td>규격대로</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">뤼미에르<small>full · bust · portrait · cutin</small></td><td>보라 섞인 어두운 선. 맞음</td><td>어두운 면 20~22% (넷 중 최대)</td><td><span class="x">다리 트임 · 스틸레토 · 가슴 노출</span> — 바이블 「과한 노출」 금지, 축제 톤과 충돌</td><td>맞음</td><td>규격대로</td><td><span class="tag bad">벗어남</span></td></tr>
+      <tr><td class="who">셀린<small>full · bust · portrait · cutin</small></td><td>따뜻한 갈색 선</td><td>밝음 .68, 어두운 면 3%. 부드러운 셀</td><td>7등신</td><td>맞음</td><td>규격대로</td><td><span class="tag ok">맞음</span></td></tr>
+      <tr class="group"><td colspan="7">NPC 일러스트 — 전신 18 · 반신 17</td></tr>
+      <tr><td class="who">마르그리트<small>clerk ×6</small></td><td>검정에 가까움</td><td>머리는 기사식 광택, 옷은 채도 .24로 낮음</td><td>채움 97%. <span class="x">스타킹 · 하이힐 · 몸에 붙는 옷</span></td><td>맞음 (안경)</td><td>규격대로</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">보른<small>born ×4</small></td><td>검정에 가까움</td><td><span class="x">녹슨 갑옷을 회화 질감으로</span>, 어두움</td><td><span class="x">채움 80%</span></td><td><span class="x">서양 코믹풍 얼굴</span></td><td>규격대로</td><td><span class="tag bad">벗어남</span></td></tr>
+      <tr><td class="who">올가<small>olga ×6</small></td><td>갈색. 맞음</td><td><span class="x">채도 .25, 림 라이트 없음</span></td><td><span class="x">채움 80%</span></td><td><span class="x">둥근 눈, 점 1개</span></td><td>규격대로</td><td><span class="tag bad">벗어남</span></td></tr>
+      <tr><td class="who">할리<small>harley ×4</small></td><td>두꺼운 갈색. 맞음</td><td>따뜻하고 밝음. 맞음</td><td><span class="x">채움 79%</span></td><td>단순한 눈</td><td>규격대로</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">이네스<small>ines ×4</small></td><td>갈색</td><td>어두운 녹갈, 림 약함</td><td><span class="x">채움 79%</span></td><td>기사형에 가까움</td><td>규격대로</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">핍<small>pip ×4</small></td><td>갈색</td><td>채도 .51, 셀 또렷</td><td>아이 비율 (의도). <span class="x">채움 80%</span></td><td>큰 눈. 맞음</td><td>규격대로</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">할머니<small>granny ×2</small></td><td>갈색, 가늘다</td><td><span class="x">주름 반실사, 대비 낮음 (.18)</span></td><td>채움 96%</td><td><span class="x">처진 사실형 눈</span></td><td>규격대로</td><td><span class="tag bad">벗어남</span></td></tr>
+      <tr><td class="who">마을 사람<small>townsfolk ×4</small></td><td>갈색</td><td>밝고 깨끗</td><td><span class="x">채움 80%</span></td><td>단순, 점 1개</td><td>규격대로</td><td><span class="tag mid">조금</span></td></tr>
+      <tr class="group"><td colspan="7">마을 도트 — 기사 8장 (걷기 · 달리기) · NPC 8장</td></tr>
+      <tr><td class="who">기사 도트<small>warrior · guardian · mage · priest (+run)</small></td><td>자기 색 어두운 외곽 (가장자리의 순검정은 13~17%로 NPC보다 적다)</td><td>채도 .42~.61</td><td>2.5등신, 46×28</td><td>큰 눈 (2~3px)</td><td>32×48칸, 안티에일리어싱 없음</td><td><span class="tag ok">맞음</span></td></tr>
+      <tr><td class="who">NPC 도트<small>clerk · born · olga · harley · ines · pip · townsfolk</small></td><td>갈색 외곽. 맞음</td><td>채도 .29~.44</td><td><span class="x">3.5~4등신, 키 36~40 · 폭 18~23</span> — 기사 옆에서 다른 게임</td><td><span class="x">점 1px</span></td><td>32×48칸</td><td><span class="tag bad">벗어남</span></td></tr>
+      <tr><td class="who">할머니 도트<small>granny</small></td><td><span class="x">외곽선 없음</span></td><td>흐린 색면</td><td>키 46, 폭 23</td><td>안 보임</td><td>32×48칸</td><td><span class="tag bad">벗어남</span></td></tr>
+      <tr><td class="who">옆걷기<small>arthur_walk ×4</small></td><td>—</td><td>축소 일러스트</td><td>옆모습 치비</td><td>—</td><td><span class="x">도트 아님, 반투명 6천 픽셀</span>. 안 쓰임</td><td><span class="tag ok">지움</span></td></tr>
+      <tr class="group"><td colspan="7">적 — 12장</td></tr>
+      <tr><td class="who">치아리 요정</td><td>갈색. 맞음</td><td>밝음</td><td>2.5등신</td><td>큰 SD 눈</td><td>300×300</td><td><span class="tag bad">재설계</span></td></tr>
+      <tr><td class="who">환금 요정</td><td>갈색</td><td>채도 .62 (적 중 최대)</td><td><span class="x">물건형 마스코트</span></td><td>SD 눈</td><td>300×300</td><td><span class="tag bad">재설계</span></td></tr>
+      <tr><td class="who">구골</td><td>굵은 갈색. 맞음</td><td>무채색 바위 + 룬 빛</td><td>3등신</td><td>한 눈</td><td>400×400</td><td><span class="tag ok">맞음</span></td></tr>
+      <tr><td class="who">보어스 · 라모락</td><td>검정</td><td><span class="x">어두운 면 18 · 28%</span>, 장식 과밀</td><td>7등신</td><td>맞음</td><td>600×600</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">나제즈다</td><td>맞음</td><td>밝고 깨끗</td><td>7등신</td><td>맞음</td><td>600×600</td><td><span class="tag ok">맞음</span></td></tr>
+      <tr><td class="who">글라키에스 ×3</td><td><span class="x">어두운 선 없음</span>. 바이블은 「날카로운 결정 선」</td><td>밝은 그라데이션</td><td>부위 분리 맞음</td><td>—</td><td>800×600 · 400×300</td><td><span class="tag mid">조금</span></td></tr>
+      <tr><td class="who">하얀 왕</td><td>선 없음</td><td>어두운 면 43%</td><td>실루엣</td><td>안 보임 (의도)</td><td>800×800</td><td><span class="tag mid">조금</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>6. 기준 그림체 고르기</h2>
+  <p class="dim">기존 그림 중 하나를 기준으로 정하고, 나머지를 거기 맞춘다. 일러스트 셋 중 하나, 도트 둘 중 하나.</p>
+  <div class="options">
+    <div class="option pick">
+      <div class="thumbs"><img src="../Assets/Resources/Art/Characters/arthur_full_priest.png"><img src="../Assets/Resources/Art/Characters/arthur_bust_priest_smile.png" style="height:200px"></div>
+      <div class="body">
+        <div class="ribbon">추천</div>
+        <h3><span>A</span>셀린 기준</h3>
+        <ul>
+          <li>기사 넷 중 하나라 주인공 얼굴은 그대로 간다</li>
+          <li>따뜻한 선 · 부드러운 셀 · 노출 없음. 축제 톤과 맞는다</li>
+          <li>NPC와 기사 사이 가운데라 양쪽을 조금씩만 옮기면 된다</li>
+        </ul>
+        <p class="dim">다시 그릴 것: 뤼미에르 옷, NPC 8명 (채움 96% · 눈 · 림 라이트), 가렌 · 이사 · 보어스 · 라모락 선 색 낮추기</p>
+      </div>
+    </div>
+    <div class="option">
+      <div class="thumbs"><img src="Art/StyleUnify_20261210/Before/Characters/npc_townsfolk_full.png"><img src="Art/StyleUnify_20261210/Before/Characters/npc_harley_full.png"></div>
+      <div class="body">
+        <h3><span>B</span>마을 사람 · 할리 기준</h3>
+        <ul>
+          <li>가장 수수하고 동화책 같다. 도트 마을과 잘 붙는다</li>
+          <li>기사 넷 32장을 전부 다시 그려야 한다 (컷인 포함)</li>
+          <li>카드 전투 · 컷인의 박력이 줄어든다</li>
+        </ul>
+        <p class="dim">다시 그릴 것: 기사 32장, 마르그리트, 적 기사 3, 의뢰 그림 다수</p>
+      </div>
+    </div>
+    <div class="option">
+      <div class="thumbs"><img src="Art/StyleUnify_20261210/Before/Characters/arthur_full_warrior.png"><img src="Art/StyleUnify_20261210/Before/Characters/arthur_full_guardian.png"></div>
+      <div class="body">
+        <h3><span>C</span>가렌 · 이사 기준</h3>
+        <ul>
+          <li>가장 화려하다. 컷인 · 결과 화면에서 강하다</li>
+          <li>NPC까지 광택 · 검정 선으로 가면 서브컬처 색이 가장 진해진다</li>
+          <li>바이블의 「선은 부위 색의 어두운 톤」과 반대</li>
+        </ul>
+        <p class="dim">다시 그릴 것: NPC 8명 전부 + 셀린 톤 올리기</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="options" style="grid-template-columns:1fr 1fr">
+    <div class="option pick">
+      <div class="thumbs" style="height:220px;background:#3d4048"><img src="Art/StyleAudit/dot_warrior.png" style="height:192px;image-rendering:pixelated"><img src="Art/StyleAudit/dot_priest.png" style="height:192px;image-rendering:pixelated"></div>
+      <div class="body">
+        <div class="ribbon">추천</div>
+        <h3><span>1</span>도트는 기사 비율</h3>
+        <ul>
+          <li>2.5등신, 키 44~46 · 폭 26~30, 눈 2~3px. 걷는 마을이 「게임」으로 읽힌다</li>
+          <li>기사 도트는 그대로 둔다. 외곽선도 이미 자기 색 어두운 톤</li>
+        </ul>
+        <p class="dim">다시 그릴 것: NPC 도트 8장 (할머니 포함), 앞으로 만들 마을 사람 8명도 이 비율</p>
+      </div>
+    </div>
+    <div class="option">
+      <div class="thumbs" style="height:220px;background:#3d4048"><img src="Art/StyleAudit/dot_harley.png" style="height:192px;image-rendering:pixelated"><img src="Art/StyleAudit/dot_townsfolk.png" style="height:192px;image-rendering:pixelated"></div>
+      <div class="body">
+        <h3><span>2</span>도트는 NPC 비율</h3>
+        <ul>
+          <li>3.5~4등신, 옥토패스 쪽 차분함</li>
+          <li>기사 도트 8장 (걷기 · 달리기)을 다시 그린다. 작아서 머리색 말고는 누가 누군지 덜 보인다</li>
+        </ul>
+        <p class="dim">다시 그릴 것: 기사 도트 8장 + 할머니 1장</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-bottom:10px">A + 1을 고르면 바이블 1절에 더하는 규칙</h3>
+    <div class="rules-list">
+      <div>채움</div><div>전신 · 반신은 그림 높이의 96~97%를 채운다 (발끝 ~ 머리끝). 아이 · 노인도 캔버스는 같고 키 차이는 그림 안에서</div>
+      <div>선 색</div><div>순검정 금지. 머리는 머리색의 가장 어두운 톤, 피부는 적갈, 금속은 남회색. 셀린 전신의 선 색이 기준</div>
+      <div>명암</div><div>2단 셀 + 위 앞쪽 림 라이트 한 줄. 어두운 면은 그림의 15% 이하 (밤 · 그림자 연출 제외)</div>
+      <div>머리 광택</div><div>광택 띠 한 줄 (셀린 정도). 여러 줄의 반짝이 금지</div>
+      <div>눈</div><div>홍채 2단 + 하이라이트 2점, 속눈썹은 윗선 한 덩어리. 노인 · 아이도 같은 눈 구조, 크기만 다르게</div>
+      <div>금속</div><div>셀식 3단 + 흰 하이라이트 한 줄. 반사 무늬 · 녹 질감 금지</div>
+      <div>노출</div><div>어깨까지. 다리 트임 · 스타킹 강조 · 하이힐 금지</div>
+      <div>도트</div><div>2.5등신, 32×48칸 안에서 키 44~46 · 폭 24~30, 외곽 1px 자기 색 어두운 톤, 눈 2px 이상</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>6-1. 그림 오기 전에 먼저 바꾼 것 (게임 안 화면)</h2>
+  <p class="dim">NPC 전신 5명(11장)을 기사와 같은 96% 채움으로 키우고, 대화 화면 NPC 상자를 기사와 같은 540×900으로. 할리 · 올가가 가렌과 같은 키로 선다. 그림체 자체는 <code>요청_그림체_통일.md</code>의 새 그림이 와야 바뀐다.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <img src="Art/StyleAudit/ingame_62_town_dialogue.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+    <img src="Art/StyleAudit/ingame_59_town_intro.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+  </div>
+</section>
+
+<section>
+  <h2>7. 요정 — 고른 방향: 작은 사람형 · 장난스럽고 얄밉게</h2>
+  <div class="panel">
+    <div class="rules-list">
+      <div>공통</div><div>손바닥만 한 4.5등신 소년 · 소녀, 뾰족 귀, 잠자리 같은 투명한 날개 두 쌍(끝만 옅게 색). 찡긋 + 혀 내밀기, 훔친 것 자랑. 셀린 기준 눈 · 둥근 선. 둘은 같은 종족</div>
+      <div>치아리 요정</div><div>요정 숲. 잎 · 꽃잎 튜닉, 도토리 깍지 모자, 연두 #8FD16A + 크림. 빛나는 초록 결정 씨앗(강화 재료)을 품에 안고 약 올림</div>
+      <div>환금 요정</div><div>광산. 가죽 앞치마, 이마에 광부 고글, 금 #E3B53B + 갈색. 제 몸만 한 금화 자루를 메고 금화를 깨물며 찡긋</div>
+      <div>자세한 것</div><div><code>아트_바이블.md</code> 4-1, 프롬프트는 <code>에셋_목록.md</code> 맨 위 「2026-12-10 그림체 통일」</div>
+    </div>
+  </div>
+  <p class="dim">아래는 물어볼 때 쓴 지금 그림과 후보.</p>
+  <div class="fairy">
+    <div class="now"><img src="Art/StyleUnify_20261210/Before/Enemies/enemy_chiari_fairy.png"></div>
+    <div class="now"><img src="Art/StyleUnify_20261210/Before/Enemies/enemy_gold_fairy.png"></div>
+    <div class="panel">
+      <p style="margin-bottom:12px">지금은 치아리 = 잎 날개 SD 소녀, 환금 = 종 모양 마스코트. 쓰이는 곳: 재료 · 골드 던전 적, 첫 지역 2웨이브, 의뢰 그림 6장, 요정 숲 · 요정 샘 맵 분위기. 마을 대사에선 「난폭해진 요정」「요정 놈들이 금을 물고 다닌다」.</p>
+      <div class="dirs">
+        <div class="dir"><b>작은 사람형</b>손바닥만 한 소녀 · 소년, 투명한 날개. 4~5등신, 얼굴이 또렷</div>
+        <div class="dir"><b>빛 · 정령형</b>표정만 있는 빛 덩어리, 도깨비불. 날개 없음</div>
+        <div class="dir"><b>민담 꼬마형</b>뾰족 귀 · 모자 쓴 장난꾸러기 (브라우니 · 픽시). 동화책 삽화</div>
+        <div class="dir"><b>꽃 · 벌레 혼합형</b>꽃봉오리 · 버섯 · 나방 날개를 단 작은 생물</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>8. 반영 뒤 (2026-12-12 · 게임 안 화면)</h2>
+  <p class="dim">112장 모두 들어옴 (필요 84 + 선택 28). 크기는 <code>Tools/ArtPipeline/fit_style_unify.py</code>, 도트는 <code>export_npc_sheets.py</code>로 맞춤. 마을 사람 8명은 공용 그림 대신 제 도트 · 입상. 위 1~7절은 바꾸기 전 그림이다.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <figure style="margin:0"><img src="Art/StyleAudit/after_59_olga.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">올가 · 가렌</figcaption></figure>
+    <figure style="margin:0"><img src="Art/StyleAudit/after_62_harley.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">할리 · 가렌</figcaption></figure>
+    <figure style="margin:0"><img src="Art/StyleAudit/after_65_born.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">보른</figcaption></figure>
+    <figure style="margin:0"><img src="Art/StyleAudit/after_counter_dungeon.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">골드 던전 · 새 환금 요정</figcaption></figure>
+    <figure style="margin:0"><img src="Art/StyleAudit/after_counter_knight.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">기사 보어스 토벌</figcaption></figure>
+    <figure style="margin:0"><img src="Art/StyleAudit/after_raid.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">글라키에스 · 발톱 부위</figcaption></figure>
+  </div>
+  <figure style="margin:16px 0 0"><img src="Art/StyleAudit/after_talk_grid.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">마을 사람 8명: 테오 · 말로 · 베르타 · 니나 / 그레그 · 로완 · 엘리아스 · 브람</figcaption></figure>
+  <figure style="margin:16px 0 0"><img src="Art/StyleAudit/after_cutin.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">레이드 전투 · 넷 체인 컷인</figcaption></figure>
+  <figure style="margin:16px 0 0"><img src="Art/StyleAudit/after_dream_promise.jpg" style="width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="dim">꿈 레이드 3턴 뒤 약속 CG</figcaption></figure>
+</section>
+
+</div>
+</body>
+</html>

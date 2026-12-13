@@ -382,16 +382,16 @@ namespace ChainKnights.Core.Town
                 Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar") } },
             new TownNpc { Key = "ines", NameKey = "town.npc.ines", RoleKey = "town.role.ines", Map = "field", X = 3300, Y = 990, Facing = 1, SpriteKey = "ines", ArtKey = "ines",
                 Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar"), Hero(Job.Mage, "inquire") } },
-            // 2일차: 마을 사람들 (도트·그림은 공용 townsfolk, 색만 다르다)
-            new TownNpc { Key = "farmer", NameKey = "town.npc.farmer", RoleKey = "town.role.farmer", Map = "farm", X = 990, Y = 660, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
-            new TownNpc { Key = "guard", NameKey = "town.npc.guard", RoleKey = "town.role.guard", Map = "gate", X = 1560, Y = 900, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
-            new TownNpc { Key = "innkeeper", NameKey = "town.npc.innkeeper", RoleKey = "town.role.innkeeper", Map = "inn", X = 600, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Rest(), Observe() } },
-            new TownNpc { Key = "shopkeeper", NameKey = "town.npc.shopkeeper", RoleKey = "town.role.shopkeeper", Map = "supply", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
-            new TownNpc { Key = "smith", NameKey = "town.npc.smith", RoleKey = "town.role.smith", Map = "smithy", X = 1152, Y = 786, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe() } },
+            // 2일차: 마을 사람들 (2026-12-10부터 사람마다 제 도트 · 그림)
+            new TownNpc { Key = "farmer", NameKey = "town.npc.farmer", RoleKey = "town.role.farmer", Map = "farm", X = 990, Y = 660, Facing = 0, SpriteKey = "farmer", ArtKey = "farmer", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "guard", NameKey = "town.npc.guard", RoleKey = "town.role.guard", Map = "gate", X = 1560, Y = 900, Facing = 0, SpriteKey = "guard", ArtKey = "guard", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "innkeeper", NameKey = "town.npc.innkeeper", RoleKey = "town.role.innkeeper", Map = "inn", X = 600, Y = 786, Facing = 0, SpriteKey = "innkeeper", ArtKey = "innkeeper", Actions = { Talk(), Rest(), Observe() } },
+            new TownNpc { Key = "shopkeeper", NameKey = "town.npc.shopkeeper", RoleKey = "town.role.shopkeeper", Map = "supply", X = 1152, Y = 786, Facing = 0, SpriteKey = "shopkeeper", ArtKey = "shopkeeper", Actions = { Talk(), Observe() } },
+            new TownNpc { Key = "smith", NameKey = "town.npc.smith", RoleKey = "town.role.smith", Map = "smithy", X = 1152, Y = 786, Facing = 0, SpriteKey = "smith", ArtKey = "smith", Actions = { Talk(), Observe() } },
             // 3일차: 산 · 언덕 사람들
-            new TownNpc { Key = "hermit", NameKey = "town.npc.hermit", RoleKey = "town.role.hermit", Map = "pass", X = 900, Y = 1140, Facing = 0, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe(), Hero(Job.Priest, "comfort") } },
-            new TownNpc { Key = "scholar", NameKey = "town.npc.scholar", RoleKey = "town.role.scholar", Map = "ruins", X = 1200, Y = 810, Facing = 2, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe(), Hero(Job.Mage, "inquire") } },
-            new TownNpc { Key = "hunter", NameKey = "town.npc.hunter", RoleKey = "town.role.hunter", Map = "hill", X = 3000, Y = 780, Facing = 1, SpriteKey = "townsfolk", ArtKey = "townsfolk", Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar") } },
+            new TownNpc { Key = "hermit", NameKey = "town.npc.hermit", RoleKey = "town.role.hermit", Map = "pass", X = 900, Y = 1140, Facing = 0, SpriteKey = "hermit", ArtKey = "hermit", Actions = { Talk(), Observe(), Hero(Job.Priest, "comfort") } },
+            new TownNpc { Key = "scholar", NameKey = "town.npc.scholar", RoleKey = "town.role.scholar", Map = "ruins", X = 1200, Y = 810, Facing = 2, SpriteKey = "scholar", ArtKey = "scholar", Actions = { Talk(), Observe(), Hero(Job.Mage, "inquire") } },
+            new TownNpc { Key = "hunter", NameKey = "town.npc.hunter", RoleKey = "town.role.hunter", Map = "hill", X = 3000, Y = 780, Facing = 1, SpriteKey = "hunter", ArtKey = "hunter", Actions = { Talk(), Observe(), Hero(Job.Warrior, "spar") } },
         };
 
         public static TownNpc Npc(string key) => Npcs.FirstOrDefault(n => n.Key == key);

@@ -1,0 +1,1160 @@
+{
+  "generated_count": 80,
+  "mode": "built-in image_gen",
+  "format_and_hash_checks": "passed",
+  "exact_size_refit": "left to requester per brief",
+  "sprite_sheet_4x4_conversion": "left to requester per brief",
+  "portrait_crops": "left to requester per brief",
+  "game_capture": "not run",
+  "assets": [
+    {
+      "id": 0,
+      "asset": "Enemies/enemy_chiari_fairy.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "a3fb92bc06905eddfd698ffc81d30694b3840b237f424165966c8b9969967c10",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 1,
+      "asset": "Enemies/enemy_gold_fairy.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "1c4852ffef5c5d68fa3d98eecd637606307b5577d07837b11beb7f948b74089d",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 2,
+      "asset": "Characters/npc_born_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "bf26eecfbab9dd1eb420a7566687a10e7d84c94cae83cdf9f06f76180b2a33e7",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 3,
+      "asset": "Characters/npc_born_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "2d9d2b7368a860dece46d86848b435153dfa3e338608f762850d904ba5404243",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 4,
+      "asset": "Characters/npc_born_full_trouble.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "fa42961bf9413cf61d2f8d0992b49cc9f7db0c918609c74f0183db4e9f5df9f4",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 5,
+      "asset": "Characters/npc_born_bust_trouble.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "a6b94103644a89670c158623368df7ae12da0e4b50d8474ad0e192af931fd3c3",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 6,
+      "asset": "Characters/npc_olga_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "ba73601428440a5b1fdc8a2a213478afad60d30dc6fd8e48df90512a6d0b2835",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 7,
+      "asset": "Characters/npc_olga_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "f5415fe44a531be8b8d5e1c75bae0f72aa5088b6628811904817f6e95e46d360",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 8,
+      "asset": "Characters/npc_olga_full_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "582e3606641cb54f7ea24c74423070c234e4ed2e95119182965bf1ba543a1675",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 9,
+      "asset": "Characters/npc_olga_bust_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "cae65ab36233d79d999dc8e23fc7b939f1d5fa59e2a0de7ae83f9fb1dffbd2f4",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 10,
+      "asset": "Characters/npc_olga_full_trouble.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "6b2901f0c401908de36f89c8ca76d5834225fb63db4c0a3b026f8456e957acf9",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 11,
+      "asset": "Characters/npc_olga_bust_trouble.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "3e91d0d5cdcbeb475f90ae4c77fc076afad4bdf74879481bed597ebf5972e524",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 12,
+      "asset": "Characters/npc_harley_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "bc786cd6820a3036b752691f2f58da7b791e8cbaef79f7d6e5c6511ace93e7a8",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 13,
+      "asset": "Characters/npc_harley_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "037c11d995b78c5976e3744ce42cd5dd71836178060ef37c07f69ce8036defdc",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 14,
+      "asset": "Characters/npc_harley_full_smile.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "27dd30af07f3004b984550155e6c6cf8f01203a061558c18612f62f16dbfcb56",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 15,
+      "asset": "Characters/npc_harley_bust_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "35278edb2a20ad233613285783656b639ef39960cbf12e3f896147ad03fdaab2",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 16,
+      "asset": "Characters/npc_ines_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "b9158a193d12055b5482d6379a6e7b1ebf30bf46ae1d8ebedab42a7b84253f0d",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 17,
+      "asset": "Characters/npc_ines_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d9e9dbd7e054926a70e264352ecae54d70112d459c5ff4c9db60a6f51da2ede6",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 18,
+      "asset": "Characters/npc_ines_full_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "fa435bb4b7cbee19b7c1acec3098272c0af47d8f16cce30a8591ca2559bb7a9f",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 19,
+      "asset": "Characters/npc_ines_bust_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "7a22147d17c26e43f4da2eee438903d3fc422e3ec77e091e7dfed01cccbad932",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 20,
+      "asset": "Characters/npc_pip_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "60d34386feaf99728f961dea9731fcd0c757291650b9faa75b231e8a66b48253",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 21,
+      "asset": "Characters/npc_pip_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "dbae1250021d5d20f291f6410b26db74892c3d86b220ea0354a3196adc29e5a5",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 22,
+      "asset": "Characters/npc_pip_full_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "7db96bb1c051d955b934ece660eff2e2a2355fb76875c241b4e323ace22118c6",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 23,
+      "asset": "Characters/npc_pip_bust_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d9585f4aad9332cf797fc33a833fe2cf3a64e75980fc478f2386a8fe884f3a67",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 24,
+      "asset": "Characters/npc_townsfolk_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "340cec02a2fe4e1b83ba3f9ae5f5afda40055c94c7be212f147ca63c469453ee",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 25,
+      "asset": "Characters/npc_townsfolk_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "038beca313a0737ce0bb4cb1372397c99504f40076f40889bc261bc826a5cad8",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 26,
+      "asset": "Characters/npc_townsfolk_full_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "feb364de9319dfe6648ee5eafe58bf1a021b5bb923734a3632bc3140f1ebc4e5",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 27,
+      "asset": "Characters/npc_townsfolk_bust_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "892dac4d2657e9f5047dafd1c53a7da73f929ca5ab81004a1b3f00375649d97d",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 28,
+      "asset": "Characters/npc_granny_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "a65f4d3579780079f5e77cf67ffa6cbe53f3ffe42e493c4d1b75034079d225a4",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 29,
+      "asset": "Characters/npc_granny_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "8cee664bd02042c2d4d6f22055ea703e99204f6c158677a81a774596ada58253",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 30,
+      "asset": "Lobby/lobby_sprite_born.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "95bb920c862b7ec0d936722e89f63f7999aff74c9e66479561d55ab6e15f9126",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 31,
+      "asset": "Lobby/lobby_sprite_clerk.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "9fc7ec38128de16f82fcc7776fcf1be2ca66b86acfb641fcd57171fb324dbc5f",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 32,
+      "asset": "Lobby/lobby_sprite_olga.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "677bc69ff2c8fe2db5a654d4924a9b09241a39c5f7981fcc26f41b3db0417656",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 33,
+      "asset": "Lobby/lobby_sprite_harley.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "7994bc741918ceefd2e1d0b9d2947450dbb5e0e5aff0191a7794d66bc3957e66",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 34,
+      "asset": "Lobby/lobby_sprite_ines.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "dbf5434bd1f7b984d15ed74c33cffb68b6f5349084fdd5bffb903e820c1b2081",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 35,
+      "asset": "Lobby/lobby_sprite_pip.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "a654a3d1a79171efb03cc2a1091e103a7041c5cbfb1feb1f6d71a61950bc6ea1",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 36,
+      "asset": "Lobby/lobby_sprite_townsfolk.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "44f5fd75542a9deaa4e61fcf13215276c4a57fa2ca9648ae386924cbc0392ebd",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 37,
+      "asset": "Lobby/lobby_sprite_granny.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "2f6e833dc931043df6c182e84571ea147ad0e19d89886e461450f9a8b159b35c",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 38,
+      "asset": "Characters/npc_clerk_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "52c1ff86870faf1cc36c3341bb988567317eda0fcac48a9f195de04bd74f23ac",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 39,
+      "asset": "Characters/npc_clerk_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "46a54b7ef5a99755d22bb533a1b35ddee4fc3c9fba8d1c03671dec74636213f6",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 40,
+      "asset": "Characters/npc_clerk_full_smile.png",
+      "size": [
+        897,
+        1753
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ],
+      "sha256": "093c203cff492edd079c6b2e7547ec826971968ed4f7d6dafe7852b367f5f71c",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 41,
+      "asset": "Characters/npc_clerk_bust_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "27400f07d0a8313f1e9d7a0c917d0fec7a6e76070a2f67c4285ac6c14f6e6e37",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 42,
+      "asset": "Characters/npc_clerk_full_trouble.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "54fd02d79d523ede1eca4106949d7c0179845de4bfa2069803db41d638a27e5a",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 43,
+      "asset": "Characters/npc_clerk_bust_trouble.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "10f26ad933873bf57bcdf4f6a04c7ef7909b1a6765265297c5de6c5b816b7d23",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 44,
+      "asset": "Characters/arthur_full_mage.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "201954bc4aac11ca8d2998d9b3bc51c1e11a3e1abf2fa97308bdc77be4bbe963",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 45,
+      "asset": "Characters/arthur_full_mage_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d73b5bf40ef99c658dded983efdbcf578dcda6f6a9dea79d555bfc2ddfdbc02c",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 46,
+      "asset": "Characters/arthur_full_mage_trouble.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "410b0933181310dbf3fde9424656cc10533648c57d887da8ed6b94477eddc328",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 47,
+      "asset": "Characters/arthur_bust_mage.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "a522179e2b144469b57a3cde22c6437ca727ad072a3dbc048e31fbcc91ca6fc6",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 48,
+      "asset": "Characters/arthur_bust_mage_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "783388f591372e4d2b22cbaad139d89527c80192d0ab42514e67d6d3577357e1",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 49,
+      "asset": "Characters/arthur_bust_mage_trouble.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "27f73c47cf9c388eaa152e2ee4b7e1642a1ffc8d7f61c20a0949f3b414b6bc62",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 50,
+      "asset": "Characters/arthur_cutin_mage.png",
+      "size": [
+        992,
+        1586
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "8679a77c3a77e2183d8a0f84daf16c565edf939eaf8046b165da5e1057251a11",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 51,
+      "asset": "Quests/quest_dungeon_exp_1.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "fd03ca4d032e369ed7ec815f97a7cabad3f001c891d6fda1ec0d3858cb860914",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 52,
+      "asset": "Quests/quest_dungeon_exp_2.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "5d67a4f70b2f72cc38502422e653e0a3f6aed3452bac931239d5417e4b0b8075",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 53,
+      "asset": "Quests/quest_dungeon_exp_3.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "50a18539a46fc37c526dd2f18d2a68769abf9acb558cd616e7f5d06744aeb61e",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 54,
+      "asset": "Quests/quest_dungeon_gold_1.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "575a73c321b306c967f65d6c0ee29c2f0d171ee1c95501482b0851598ed57559",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 55,
+      "asset": "Quests/quest_dungeon_gold_2.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "355fba96813ed4db67b0311baf3bf8c729f612abb24d031530c718eb62d5e7fb",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 56,
+      "asset": "Quests/quest_dungeon_gold_3.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "d22ae73c64c3b9b9a35e5f139e3151f2381a7327f95c844f8314e10ba201b77f",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 57,
+      "asset": "Quests/quest_spar_born.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "b6278d677a86ca1e5c55bfcd46e7233399b89d0165c041f3eb01e3bcbda119ee",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 58,
+      "asset": "Quests/quest_spar_ines.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "4c16535f700d4cff245c36f98f4be41c6a669bc1eec4fb4a2ecacfec7c298880",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 59,
+      "asset": "Quests/quest_start_3.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "49caf51c5b280835a846888cf40e713b31f2054d8db6e38dac25dbb752d2be39",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 60,
+      "asset": "Quests/quest_peak_3.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "4176db4f61b51ef9c7cfd6badd681bebbc97e00277f1c8f7be443ed4989bd8e8",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 61,
+      "asset": "Characters/arthur_full_warrior.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d5263259fdab20eb064e49721968463908b16625a1a374c29ef84e022163944d",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 62,
+      "asset": "Characters/arthur_full_warrior_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "3f055e26c2643c94cf300d7b72f143fb42a1a8fcec385ee33d1b34e36b6bf7a8",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 63,
+      "asset": "Characters/arthur_full_warrior_trouble.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "eab4000f0b87c2d072fe5d84b08d6accbbff7032c49ec75e99e456cffde76766",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 64,
+      "asset": "Characters/arthur_bust_warrior.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "7300b40635bacee8a94e1891fdff0648736a1607019bb0f7548f5db74ff87bd3",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 65,
+      "asset": "Characters/arthur_bust_warrior_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "ce9186b21ce3e844d369a50f63ef13fafcf7dc69f5ede2faef61895c282e028f",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 66,
+      "asset": "Characters/arthur_bust_warrior_trouble.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "cbcf6ebf0c05525e5b3c24d1770a16a0f572851021af04df2cd012f281cb0ec5",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 67,
+      "asset": "Characters/arthur_cutin_warrior.png",
+      "size": [
+        992,
+        1586
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "01a3fef32e2f445228c175ba0c591245d9dffa6d3cac40228e941b8808b55bfc",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 68,
+      "asset": "Characters/arthur_full_guardian.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "4b9cf99824d6be0953e9204c8c0e20af7c7be738b1ca10e9d85007751629c38f",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 69,
+      "asset": "Characters/arthur_full_guardian_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "555a3db8996f8674a12d952232fb7099ce52ea085373738e9726318230178a43",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 70,
+      "asset": "Characters/arthur_full_guardian_trouble.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d91d7a41b74b3feee4eb5a522df84799c010be68d3afbf3da21a70cdfd20c6cb",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 71,
+      "asset": "Characters/arthur_bust_guardian.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "372265b3118bea584853ad997f06cbad70b0ba66a8be9b94a05a30ddc95b2a6f",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 72,
+      "asset": "Characters/arthur_bust_guardian_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "0c482b1f625e4d824237f3980517d74bfd516c16a1888dd7177ecb441d879a03",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 73,
+      "asset": "Characters/arthur_bust_guardian_trouble.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "f4ce59463cc79a63c8bab557183cdfecf1a754423d15534459441fd1af81afb9",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 74,
+      "asset": "Characters/arthur_cutin_guardian.png",
+      "size": [
+        992,
+        1586
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "ecfb2ab08e2bfb0bca46210943ae2a6b90b5740eb6c7e4c6b1d13ed6113aaeb8",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 75,
+      "asset": "Enemies/enemy_knight_bors.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "5afec3508b9f86eed456ad187d27b594a9ac2eb63b1962a692a186611fe2a05b",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 76,
+      "asset": "Enemies/enemy_knight_lamorak.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "ac0a7e9551874c5ceca8be9d570c38f864a3c9a4c4e4d523fadcd8bcb70ac1b1",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 77,
+      "asset": "Enemies/boss_glacies_body.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "29bfe9806cb94d2abe8fbb11fd68f3e747f3749df88af2e252be5722976c7b99",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 78,
+      "asset": "Enemies/boss_glacies_claw.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "aa18bcffbc12fd535600bbb7f04b3355f93f0c3e8ad60cbd38b26987440e8f58",
+      "unity_meta_unchanged": true
+    },
+    {
+      "id": 79,
+      "asset": "Enemies/boss_glacies_wing.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "73815a96aa4e821eac2b5aba97486a93d635f6d2db86368eb53c98dad499ca1f",
+      "unity_meta_unchanged": true
+    }
+  ],
+  "visual_review": "All 80 outputs reviewed in five labeled contact sheets; Ines sprite bow corrected before final review.",
+  "runtime_images_replaced": 72,
+  "runtime_lobby_images_preserved": 8
+}

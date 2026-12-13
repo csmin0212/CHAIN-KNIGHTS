@@ -1,0 +1,427 @@
+{
+  "generation_mode": "built-in image_gen",
+  "additions": 32,
+  "required_additions": 4,
+  "optional_additions": 28,
+  "reused_previous": 80,
+  "total_unique_assets": 112,
+  "file_hash_alpha_and_metadata_checks": "passed",
+  "runtime_images_written": 24,
+  "sprite_sheet_originals": 8,
+  "downstream_work": "Requester: refit, 3x4-to-4x4 sprite conversion, portrait crops, Town.cs keys, build and game captures",
+  "game_build_and_capture": "not run",
+  "assets": [
+    {
+      "asset": "Backgrounds/cg_dream_promise.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "19dbc2458809bb5a39156c1c0166e5ba00d47275c93f11704f57effa408b4e76",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Quests/quest_raid_medium.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "1c0bc2d1b99abe8cc4ae343698c4c5a59649511d2efe686c651ddd36cb2c0bac",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Quests/quest_raid_hard.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "0c028b299b3ae77c20bbc9d7e6a5fd2439a566a1813203e856144a1d3e9a6f78",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Quests/quest_raid_extreme.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "56c08acde5a7fdad6781f4feda4cc27e9ce29a7b91a8ab46cc69375a71c6ce52",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_born_full_smile.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "caa6780f8e958889bdf9fe906fe1cea2b49e0d5ef7f984b19aac98adef117bfb",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_born_bust_smile.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d2d5dad20bf7a71fccfe0ecb7939870a046af2e641542d4e9b9a33e04f74ba53",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_townsfolk_full_trouble.png",
+      "size": [
+        897,
+        1754
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "c31cc79e15be408e6c212bdc19e09672d98e564946c3571fea84d5bb6e89e9b4",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_townsfolk_bust_trouble.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "3ff1a8fe4280721904f7fd46e1773969595f232dcc30f3db0b919e931eabfede",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_farmer_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "c32956e7e8d61f8535ef9ce577dff5d8de675711d3411954baa4f2cd1df06c16",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_farmer_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "9766edf9c797868f4933394a8bee611d5d7f58b5328403c5102a76ac3c5845be",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_farmer.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "65bc5182d80f2dfc8f6e9b84913cb1b0b89a6bc1db32a7ea60b9f3e60d26f747",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_guard_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "3aec330aa93feef0a0d6298630764c848a39bd6636ac63234155745103366ea4",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_guard_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "706dbcfde700c532d78f109d21d42122ac6ee862f445ec847542b875f37f89b4",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_guard.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "59bf20f8c788c4f3e825c7b1e7f5fbd38685d667eb7674f30712cc2aab74da94",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_innkeeper_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "c51c2f4a20f080f450420c1e23a19610ff1e037a688ab8aac198696ecb0430e9",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_innkeeper_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d502ecffee073b3418023422370d2a87bd6f63389f7b1dacba1af02277b8ac61",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_innkeeper.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "1d3a36ca464193932d141cdeeecbc9bcea9629cff92126801ffc9365a4d98b2d",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_shopkeeper_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e3e0b118dd8a395aab6d0d1513fdcfb19c242488eccf6b07747f065b8d5b5523",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_shopkeeper_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "8e2e3df79260ed089affca854fab1c421b3f03b306270a4cfdcfcf2ec83d5676",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_shopkeeper.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "1cfec6872edf18be59d850d390fd081fbc4bb35cc55d2dae6737738aeae3a654",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_smith_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "1f1c983037b1e0fc65d253246c84d62afa31548a28dbadf3750ffe10227a2d1f",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_smith_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "8df54f90b6600501eb45ac78270b7ea74899b4cba33677e0c1df829a042f0c7e",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_smith.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "0fe17f66dd8f6a5571fb45c55c75b455750bfbc92532cdc6ecf33cd15e1c3f46",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_hermit_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "ade5f074e1a3f473ead61abc24d8e4b83bb1898f5c953f89f395416f34e5e478",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_hermit_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "b96703e04f5d8e1315365941f644f71d8e1b745cc04cc82d9f670e268f70ebaf",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_hermit.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "af3207621d5d8af5399dde79bae35b8655a071180a6f6a7df84ffd2a334e3f1f",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_scholar_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e84d1cc5b43106977f01053eaff2120bc50e39c8c7550bc00534e37e76568d7e",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_scholar_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e54448e7e8a93eb74bda08be60d4d3450df25038e4e058d7801d1b8b66660685",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_scholar.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "f9ac426d8bed3b340fdb359ad294d7ea5204016ac7130a3ef4360aa98579e017",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_hunter_full.png",
+      "size": [
+        897,
+        1752
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "9c57e522d5760290bd1ba59173a94cf4c31ae191e8f4585b4f3d77d840c049c7",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Characters/npc_hunter_bust.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "c1458f9c69121493b19e3d545a920cac7aabbc51feaa4162089869e53563ff1f",
+      "existing_meta_preserved": true
+    },
+    {
+      "asset": "Lobby/lobby_sprite_hunter.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "sha256": "0601a6c48207ba441c1a9449b3213d7f771490e64e7b73102ace0a286878aebf",
+      "existing_meta_preserved": true
+    }
+  ]
+}

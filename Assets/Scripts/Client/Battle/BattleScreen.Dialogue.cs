@@ -272,7 +272,8 @@ namespace ChainKnights.Client.Battle
             baseColor = Color.white;
             if (full != null)
             {
-                stand.sizeDelta = new Vector2(600, 980);
+                // 기사 입상(BuildHeroStand)과 같은 상자: 전신 그림이 모두 캔버스의 96%를 채우므로 어른은 기사와 같은 키로 선다
+                stand.sizeDelta = new Vector2(540, 900);
                 art.sprite = full;
                 art.preserveAspect = true;
                 art.rectTransform.Fill();

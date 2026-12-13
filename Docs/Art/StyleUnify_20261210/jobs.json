@@ -1,0 +1,1814 @@
+[
+  {
+    "id": 0,
+    "asset": "Enemies/enemy_chiari_fairy.png",
+    "refs": [
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Chiari fairy of the fairy woods: a short tunic woven from leaves and petals, an acorn-cup cap, one small white flower in the hair, palette fresh green #8FD16A and cream, wing tips green. She hugs a glowing green crystal seed (stolen upgrade material) to her chest while sticking out her tongue. A tiny palm-sized fairy enemy for a fantasy guild card RPG: 4.5-head proportion child-like body, pointed ears, two pairs of clear dragonfly-like wings with thin visible veins and only the tips tinted. Personality: mischievous and annoying, a little thief who teases adventurers - one eye winking with the tongue sticking out, smug grin, cute but clearly deserving a bonk; not scary, not sexy. Floating full body in a teasing pose, round soft linework, Japanese anime cel shading matching the style reference (two-tone shadows, thin rim light, two-dot eye highlights), lines in the darkest tone of each color, never pure black. Square 300x300 canvas, character centered with 8% margin, transparent background, NO white sticker outline, no ground shadow, no text.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "4112e61f282e9bdb820053b6e86aae1167a8c1539fee7162c32ac22706c493d2",
+    "meta_sha256": "aee77fa9c393311acd3ab66f2739907211e5adda89c664bf78c8254b3e49690b",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-159a49b3-368b-43bf-93a9-c1d57e262ad1.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Enemies/enemy_chiari_fairy.png",
+    "source_sha256": "a3fb92bc06905eddfd698ffc81d30694b3840b237f424165966c8b9969967c10",
+    "output": "Assets/Resources/Art/Enemies/enemy_chiari_fairy.png"
+  },
+  {
+    "id": 1,
+    "asset": "Enemies/enemy_gold_fairy.png",
+    "refs": [
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Gold fairy of the mines, same species as the leaf fairy: a small leather apron, miner goggles pushed up on the forehead, a short brown cape, palette gold #E3B53B and warm brown, wing tips amber. He carries a coin sack as big as himself over one shoulder and bites a gold coin with a smug wink. A tiny palm-sized fairy enemy for a fantasy guild card RPG: 4.5-head proportion child-like body, pointed ears, two pairs of clear dragonfly-like wings with thin visible veins and only the tips tinted. Personality: mischievous and annoying, a little thief who teases adventurers - one eye winking with the tongue sticking out, smug grin, cute but clearly deserving a bonk; not scary, not sexy. Floating full body in a teasing pose, round soft linework, Japanese anime cel shading matching the style reference (two-tone shadows, thin rim light, two-dot eye highlights), lines in the darkest tone of each color, never pure black. Square 300x300 canvas, character centered with 8% margin, transparent background, NO white sticker outline, no ground shadow, no text.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "3529fab2f339cc99dc4238cf45c49d839c43bdbb9dd2e87b10a3d97da6de3b02",
+    "meta_sha256": "36d8932c4792252268bd2495a944c66362181619cacc6b575ed785d3a8d05a09",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-e768c8b2-ad17-43e1-878e-c5b8bbe2dba7.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Enemies/enemy_gold_fairy.png",
+    "source_sha256": "1c4852ffef5c5d68fa3d98eecd637606307b5577d07837b11beb7f948b74089d",
+    "output": "Assets/Resources/Art/Enemies/enemy_gold_fairy.png"
+  },
+  {
+    "id": 2,
+    "asset": "Characters/npc_born_full.png",
+    "refs": [
+      "Characters/npc_born_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Born, a gruff veteran gate guard in his fifties, short grey hair, grey moustache, a scar over one brow, steel breastplate over a navy tunic, long spear held upright, broad and solid build. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "e16712864905a4853afbef4e9dbce0e5f86c49c037ccf8504022a08a7120cd5b",
+    "meta_sha256": "88be0d92d13d950d097f65db62e162a7d1556aa4845b1295d93a2457fdc012cb",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-ffb0bcbd-d5c0-45de-9cfb-33b54fdf8224.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_born_full.png",
+    "source_sha256": "bf26eecfbab9dd1eb420a7566687a10e7d84c94cae83cdf9f06f76180b2a33e7",
+    "output": "Assets/Resources/Art/Characters/npc_born_full.png"
+  },
+  {
+    "id": 3,
+    "asset": "Characters/npc_born_bust.png",
+    "refs": [
+      "Characters/npc_born_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Born, a gruff veteran gate guard in his fifties, short grey hair, grey moustache, a scar over one brow, steel breastplate over a navy tunic, long spear held upright, broad and solid build. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "fb5290eaa678f5f7c12b7d0db2442ccacc13a68bf501ef0c90df882f1f855ba4",
+    "meta_sha256": "e410665025fa3f0deedeeeb15196d8051d802e0f13e4875868ec25b9f7ad26c5",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-a2ba0379-6463-4ea0-a522-9e03e430ae50.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_born_bust.png",
+    "source_sha256": "2d9d2b7368a860dece46d86848b435153dfa3e338608f762850d904ba5404243",
+    "output": "Assets/Resources/Art/Characters/npc_born_bust.png"
+  },
+  {
+    "id": 4,
+    "asset": "Characters/npc_born_full_trouble.png",
+    "refs": [
+      "Characters/npc_born_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "d81e4c84b0fa7a94f7f8bf88c1b4ce08f4eeadfa64059acfde83047f0b56755d",
+    "meta_sha256": "41df29540d280f8f4ad5e1a2be871b766ddf9b4ba1bb737de30f12eb0f1072c0",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-6ef2dc55-fc15-4baf-930c-97d5e2f41de3.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_born_full_trouble.png",
+    "source_sha256": "fa42961bf9413cf61d2f8d0992b49cc9f7db0c918609c74f0183db4e9f5df9f4",
+    "output": "Assets/Resources/Art/Characters/npc_born_full_trouble.png"
+  },
+  {
+    "id": 5,
+    "asset": "Characters/npc_born_bust_trouble.png",
+    "refs": [
+      "Characters/npc_born_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "67085a90f76b0b9441e9f9acb2676527f3ae1f6a3a7653c9b06793c0fb9f571a",
+    "meta_sha256": "654470cdafb2d8e0904fb88da906273c055cacd7305751fe1d2f345936a9eb70",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-91646f33-ddb2-4637-b5d3-83a2733159d0.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_born_bust_trouble.png",
+    "source_sha256": "a6b94103644a89670c158623368df7ae12da0e4b50d8474ad0e192af931fd3c3",
+    "output": "Assets/Resources/Art/Characters/npc_born_bust_trouble.png"
+  },
+  {
+    "id": 6,
+    "asset": "Characters/npc_olga_full.png",
+    "refs": [
+      "Characters/npc_olga_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Olga, a kind elderly village chief around seventy, silver braided bun, warm brown eyes, plum fringed shawl with a round brooch, cream blouse, slate-blue long skirt, wooden cane, slightly stooped (full body fills 93% of the height instead of 96%). Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "5045a7daec38ecfefdd7d0efa4b56c32db71aed32b4de5a1926c24c4916236f9",
+    "meta_sha256": "cabb1069de2c2dea721eadb106233bd64044a3fe5f1f1ab28c2536a41e4a6136",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-d70200ce-eb03-493c-a78c-6424d86c451d.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_olga_full.png",
+    "source_sha256": "ba73601428440a5b1fdc8a2a213478afad60d30dc6fd8e48df90512a6d0b2835",
+    "output": "Assets/Resources/Art/Characters/npc_olga_full.png"
+  },
+  {
+    "id": 7,
+    "asset": "Characters/npc_olga_bust.png",
+    "refs": [
+      "Characters/npc_olga_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Olga, a kind elderly village chief around seventy, silver braided bun, warm brown eyes, plum fringed shawl with a round brooch, cream blouse, slate-blue long skirt, wooden cane, slightly stooped (full body fills 93% of the height instead of 96%). Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "729abd95cd871bc9c69bfd140ab5a8b2ce056dc689907f7796ae72b43cb62019",
+    "meta_sha256": "416a0588c097798d72acf9a5532a5fff56075f25bfac5c1c78649c84abfd6e72",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-696e01cf-490c-4f76-9f95-2e4cf3e761c3.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_olga_bust.png",
+    "source_sha256": "f5415fe44a531be8b8d5e1c75bae0f72aa5088b6628811904817f6e95e46d360",
+    "output": "Assets/Resources/Art/Characters/npc_olga_bust.png"
+  },
+  {
+    "id": 8,
+    "asset": "Characters/npc_olga_full_smile.png",
+    "refs": [
+      "Characters/npc_olga_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "e35e7ede0cb2ea30623fde48bbe656405ed853582e54757bd64486a683cb5207",
+    "meta_sha256": "ff76a2cc2bd8d1fa734f1cda45dfc1438ff58d4289c5267fbe0842de916b37a0",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-5724a346-2599-48ad-8e2f-173809ed9502.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_olga_full_smile.png",
+    "source_sha256": "582e3606641cb54f7ea24c74423070c234e4ed2e95119182965bf1ba543a1675",
+    "output": "Assets/Resources/Art/Characters/npc_olga_full_smile.png"
+  },
+  {
+    "id": 9,
+    "asset": "Characters/npc_olga_bust_smile.png",
+    "refs": [
+      "Characters/npc_olga_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "0c0fbd3bdfc83460ae0558267e62ee1f5680bce91d45060f1bfc82a60ae145d1",
+    "meta_sha256": "efa99b02c97a5f4fb228805958a9000a23fb1f27258efd292fb8502b2ed26d17",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-2224413a-a775-4788-972f-8b6f25d2e24f.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_olga_bust_smile.png",
+    "source_sha256": "cae65ab36233d79d999dc8e23fc7b939f1d5fa59e2a0de7ae83f9fb1dffbd2f4",
+    "output": "Assets/Resources/Art/Characters/npc_olga_bust_smile.png"
+  },
+  {
+    "id": 10,
+    "asset": "Characters/npc_olga_full_trouble.png",
+    "refs": [
+      "Characters/npc_olga_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "debd0afc0508d322507525ff48df5698ac916b92bccddcd1a83c47133a39b978",
+    "meta_sha256": "503945f48dea2ea403576a2a2aea89fa51a8d2d1d4647e49bfb5dab107a6cbcb",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-728239e4-03dc-4ad7-baf4-6b86d136ed1f.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_olga_full_trouble.png",
+    "source_sha256": "6b2901f0c401908de36f89c8ca76d5834225fb63db4c0a3b026f8456e957acf9",
+    "output": "Assets/Resources/Art/Characters/npc_olga_full_trouble.png"
+  },
+  {
+    "id": 11,
+    "asset": "Characters/npc_olga_bust_trouble.png",
+    "refs": [
+      "Characters/npc_olga_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "3a6accaff8e97f2cfe957dd6b676d2e642da0e4b11096eb6f2e33971ccc67c61",
+    "meta_sha256": "62da58bfd3ab121ae6da38a59a4b049fba6c09331b8df80f12629d711ec95ee1",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-0b3c1832-94e1-42a0-a8c3-191ea0c4ec03.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_olga_bust_trouble.png",
+    "source_sha256": "3e91d0d5cdcbeb475f90ae4c77fc076afad4bdf74879481bed597ebf5972e524",
+    "output": "Assets/Resources/Art/Characters/npc_olga_bust_trouble.png"
+  },
+  {
+    "id": 12,
+    "asset": "Characters/npc_harley_full.png",
+    "refs": [
+      "Characters/npc_harley_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Harley, a cheerful burly merchant in his forties, brown hair greying at the sides, trimmed beard, rolled-up cream sleeves, rust-red vest, olive apron with leather pouches, a small notebook and pen in hand. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "b5c2830c91390f7f75c0dacf3efbf03afe898776cd3739d065d3865cd6376c6f",
+    "meta_sha256": "daf5f1eadd896364be51fdfa00b2f3b1219856af20cd2b6b211244010ed33501",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-1d8b7a79-8fcd-4cd5-b58a-31b890be8048.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_harley_full.png",
+    "source_sha256": "bc786cd6820a3036b752691f2f58da7b791e8cbaef79f7d6e5c6511ace93e7a8",
+    "output": "Assets/Resources/Art/Characters/npc_harley_full.png"
+  },
+  {
+    "id": 13,
+    "asset": "Characters/npc_harley_bust.png",
+    "refs": [
+      "Characters/npc_harley_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Harley, a cheerful burly merchant in his forties, brown hair greying at the sides, trimmed beard, rolled-up cream sleeves, rust-red vest, olive apron with leather pouches, a small notebook and pen in hand. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "ddab89311eb24af82c35a85c5146a2d616a9b7c3987c82e362997a0ce896c5fe",
+    "meta_sha256": "41147cc152837a517ecb43d2b7d105f435a943b79e33d0824b3d8e6063871e28",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-82bd5ae6-7f51-479d-82d6-9d1a44050f62.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_harley_bust.png",
+    "source_sha256": "037c11d995b78c5976e3744ce42cd5dd71836178060ef37c07f69ce8036defdc",
+    "output": "Assets/Resources/Art/Characters/npc_harley_bust.png"
+  },
+  {
+    "id": 14,
+    "asset": "Characters/npc_harley_full_smile.png",
+    "refs": [
+      "Characters/npc_harley_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "2b5c3ee4c07e1ca5cc63213bd9682c0095d9e268631e31dc79478c390ec36556",
+    "meta_sha256": "b47a3ed65b5eda48b8e6b97cf1d869f346709a6ec5693d6d998a157f86efeb93",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-b8ab0b63-a7b9-4be5-9872-6d6561bf64df.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_harley_full_smile.png",
+    "source_sha256": "27dd30af07f3004b984550155e6c6cf8f01203a061558c18612f62f16dbfcb56",
+    "output": "Assets/Resources/Art/Characters/npc_harley_full_smile.png"
+  },
+  {
+    "id": 15,
+    "asset": "Characters/npc_harley_bust_smile.png",
+    "refs": [
+      "Characters/npc_harley_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "ef64ae20a36a10ef0dfd58d50e41c87b309d1cf281da276fd4523063d2835025",
+    "meta_sha256": "aefb9144b12535c9019d88422880aa9ed4e86e90535ca2b7b264fc45918b95eb",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-5bbf8068-5c2d-4cfa-b633-074581095fd1.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_harley_bust_smile.png",
+    "source_sha256": "35278edb2a20ad233613285783656b639ef39960cbf12e3f896147ad03fdaab2",
+    "output": "Assets/Resources/Art/Characters/npc_harley_bust_smile.png"
+  },
+  {
+    "id": 16,
+    "asset": "Characters/npc_ines_full.png",
+    "refs": [
+      "Characters/npc_ines_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Ines, a calm huntress in her twenties, long auburn ponytail, green eyes, forest-green hooded cloak, brown leather corset and bracers, longbow in hand, quiver on her back. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "1f853178c8d5032b33292b97d6bc9aa5edd060231e932e2bc4ae8e8e3b1a7e85",
+    "meta_sha256": "301e5140886530b07b1a04b1ebf76910bd50547476ced861c2591dbb5e0b4095",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-a04c3270-d68b-41c0-8501-794c70d4d02e.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_ines_full.png",
+    "source_sha256": "b9158a193d12055b5482d6379a6e7b1ebf30bf46ae1d8ebedab42a7b84253f0d",
+    "output": "Assets/Resources/Art/Characters/npc_ines_full.png"
+  },
+  {
+    "id": 17,
+    "asset": "Characters/npc_ines_bust.png",
+    "refs": [
+      "Characters/npc_ines_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Ines, a calm huntress in her twenties, long auburn ponytail, green eyes, forest-green hooded cloak, brown leather corset and bracers, longbow in hand, quiver on her back. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "d487631784f7d28e5eb3ff2cc4eccdad6ee9b2f55edce9e66568b673e40697d0",
+    "meta_sha256": "ebf7cf15ca44104660eeb756bf3d0352724c32f1c85f2a937ad3a8cc8b2c1601",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-7752df31-0da6-49bb-b66c-56d2d4827c88.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_ines_bust.png",
+    "source_sha256": "d9e9dbd7e054926a70e264352ecae54d70112d459c5ff4c9db60a6f51da2ede6",
+    "output": "Assets/Resources/Art/Characters/npc_ines_bust.png"
+  },
+  {
+    "id": 18,
+    "asset": "Characters/npc_ines_full_smile.png",
+    "refs": [
+      "Characters/npc_ines_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "fdcf28af740a67ea66a9672fe60ad19e6470613821432bef9d408f9a411d3598",
+    "meta_sha256": "4f385a84af8f1725e5fbc0defbcac75aaba96f565e2fceba04da363eb8a4dc4e",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-d248c678-f811-4437-84e9-ce04235fb4b6.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_ines_full_smile.png",
+    "source_sha256": "fa435bb4b7cbee19b7c1acec3098272c0af47d8f16cce30a8591ca2559bb7a9f",
+    "output": "Assets/Resources/Art/Characters/npc_ines_full_smile.png"
+  },
+  {
+    "id": 19,
+    "asset": "Characters/npc_ines_bust_smile.png",
+    "refs": [
+      "Characters/npc_ines_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "e767a4dba2f7210765ae67d31d57e965db44a2d07dacb7d50ab2652856a6cb48",
+    "meta_sha256": "46f7b3de522625ab909f905106b9df027f82e3f8ab6caa47aa89db2efd4417c7",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-d11fc566-7532-4cc9-89aa-45bc2240cf91.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_ines_bust_smile.png",
+    "source_sha256": "7a22147d17c26e43f4da2eee438903d3fc422e3ec77e091e7dfed01cccbad932",
+    "output": "Assets/Resources/Art/Characters/npc_ines_bust_smile.png"
+  },
+  {
+    "id": 20,
+    "asset": "Characters/npc_pip_full.png",
+    "refs": [
+      "Characters/npc_pip_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Pip, an energetic village boy about ten years old, messy orange-brown hair, big amber eyes, mustard tunic, teal vest, wooden toy sword held out toward the viewer (child height: full body fills only 80% of the height, feet still at y=1966). Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "f908dd68e983c768693d6427e8ac5c9fa4ddb4667c3f9a6ccc40d2d8083379c6",
+    "meta_sha256": "303f2ff723181704ac7559c82e21fcb5d2d1fba32a6ef8e2d9d8e62b65031b6f",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-7ecac126-6ccb-420b-95b3-82c119302db9.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_pip_full.png",
+    "source_sha256": "60d34386feaf99728f961dea9731fcd0c757291650b9faa75b231e8a66b48253",
+    "output": "Assets/Resources/Art/Characters/npc_pip_full.png"
+  },
+  {
+    "id": 21,
+    "asset": "Characters/npc_pip_bust.png",
+    "refs": [
+      "Characters/npc_pip_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Pip, an energetic village boy about ten years old, messy orange-brown hair, big amber eyes, mustard tunic, teal vest, wooden toy sword held out toward the viewer (child height: full body fills only 80% of the height, feet still at y=1966). Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "2e612e708e04db653856645a25c80c7359f7d4557583ec49fd940d2fbce095fe",
+    "meta_sha256": "a0c5ed832bc8546463c88d1907e6bd590ec2c47871554a8c10dd379eabc06189",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-7d2034f8-2a6d-4847-9ad6-368b8f2b1afa.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_pip_bust.png",
+    "source_sha256": "dbae1250021d5d20f291f6410b26db74892c3d86b220ea0354a3196adc29e5a5",
+    "output": "Assets/Resources/Art/Characters/npc_pip_bust.png"
+  },
+  {
+    "id": 22,
+    "asset": "Characters/npc_pip_full_smile.png",
+    "refs": [
+      "Characters/npc_pip_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "7ec797ea2e5fe8e04d07854794f11cd60e78c0408cb6a8fbc7988631be2454d7",
+    "meta_sha256": "009bbd63f1b6f228083f2c0ad3b208892b12ac8ed37636958a02ffa3c22e7ab7",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-16f26674-79c6-49e5-88c0-da57bce1c12d.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_pip_full_smile.png",
+    "source_sha256": "7db96bb1c051d955b934ece660eff2e2a2355fb76875c241b4e323ace22118c6",
+    "output": "Assets/Resources/Art/Characters/npc_pip_full_smile.png"
+  },
+  {
+    "id": 23,
+    "asset": "Characters/npc_pip_bust_smile.png",
+    "refs": [
+      "Characters/npc_pip_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "c49aa487d1a6f430ae98e5aef1ab6c3db14a8395fba02a953b31e50a7c4dd0c9",
+    "meta_sha256": "228847fd4cfa05aeac23ff945d0b703ae9111d4d632bc0445bdc8b217b426700",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-fa9bf644-74b6-451b-9a51-3890a637869a.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_pip_bust_smile.png",
+    "source_sha256": "d9585f4aad9332cf797fc33a833fe2cf3a64e75980fc478f2386a8fe884f3a67",
+    "output": "Assets/Resources/Art/Characters/npc_pip_bust_smile.png"
+  },
+  {
+    "id": 24,
+    "asset": "Characters/npc_townsfolk_full.png",
+    "refs": [
+      "Characters/npc_townsfolk_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. A townswoman in her twenties, long brown braid over one shoulder, brown eyes, cream puff-sleeve blouse, slate-blue dress with a laced bodice, beige apron, a bread basket held in both hands. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "832807921af61501ce3ac0497ea2b6632f1330505f787010b244caa243a12ca1",
+    "meta_sha256": "cb2cb0a1369175c723840a76b625cd4e98c444c0cedccf82c8cbfcfbd2c51d51",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-7f391db8-575b-4b80-956c-81d230156673.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_townsfolk_full.png",
+    "source_sha256": "340cec02a2fe4e1b83ba3f9ae5f5afda40055c94c7be212f147ca63c469453ee",
+    "output": "Assets/Resources/Art/Characters/npc_townsfolk_full.png"
+  },
+  {
+    "id": 25,
+    "asset": "Characters/npc_townsfolk_bust.png",
+    "refs": [
+      "Characters/npc_townsfolk_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. A townswoman in her twenties, long brown braid over one shoulder, brown eyes, cream puff-sleeve blouse, slate-blue dress with a laced bodice, beige apron, a bread basket held in both hands. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "3fc65c438c7e806f61ee13cdd6e031e45f5b7997241c9d0641e6afe26df4682f",
+    "meta_sha256": "36cafec655cca9bbc0109c20e838e424f3ab2e87373d68a6cca0e8b3cb8443de",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-5515d6e8-108d-4a90-88c9-654c2003fd58.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_townsfolk_bust.png",
+    "source_sha256": "038beca313a0737ce0bb4cb1372397c99504f40076f40889bc261bc826a5cad8",
+    "output": "Assets/Resources/Art/Characters/npc_townsfolk_bust.png"
+  },
+  {
+    "id": 26,
+    "asset": "Characters/npc_townsfolk_full_smile.png",
+    "refs": [
+      "Characters/npc_townsfolk_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "a7d82abd9d86946816632679ae5f7c8157706df7e1fd3ddd54d1fd4e9d99d6e3",
+    "meta_sha256": "38fec88712719394de3b55d2a6716fb8654bcbe12ce9a9be75a7b05234bc36b4",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-569a68eb-7d39-43df-80b0-336df0c159d6.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_townsfolk_full_smile.png",
+    "source_sha256": "feb364de9319dfe6648ee5eafe58bf1a021b5bb923734a3632bc3140f1ebc4e5",
+    "output": "Assets/Resources/Art/Characters/npc_townsfolk_full_smile.png"
+  },
+  {
+    "id": 27,
+    "asset": "Characters/npc_townsfolk_bust_smile.png",
+    "refs": [
+      "Characters/npc_townsfolk_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "59c9e982d69e46e183d656d360c0ea7998c069d5ddc82c2c9674c6c4d8b612d5",
+    "meta_sha256": "8b75bb6cdddccc034bc8680c956f235f408f1a74e68e5c114abfa90ceb7cb5fb",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-8352d353-bf1c-4a7f-b57b-076e8e894e10.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_townsfolk_bust_smile.png",
+    "source_sha256": "892dac4d2657e9f5047dafd1c53a7da73f929ca5ab81004a1b3f00375649d97d",
+    "output": "Assets/Resources/Art/Characters/npc_townsfolk_bust_smile.png"
+  },
+  {
+    "id": 28,
+    "asset": "Characters/npc_granny_full.png",
+    "refs": [
+      "Characters/npc_granny_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. An elderly refugee grandmother, small and stooped, grey chin-length hair, moss-green patched hood and frayed shawl, rust tunic, grey-brown skirt, a slate-blue cloth bundle in her arm, linen bandage on one hand; tired but kind. Show age only with eyelids and two or three wrinkle lines, no semi-realistic wrinkles. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "31581732966200634dd8bb2c56fcd112d8f41cf36f3bbb3ed4177cc54a5801ca",
+    "meta_sha256": "f6a7edc0705d9cd716eb4f359b5deef8459c7d8da447f01601e30d121c061b9f",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-d0b85766-4d80-4652-966b-df744694de65.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_granny_full.png",
+    "source_sha256": "a65f4d3579780079f5e77cf67ffa6cbe53f3ffe42e493c4d1b75034079d225a4",
+    "output": "Assets/Resources/Art/Characters/npc_granny_full.png"
+  },
+  {
+    "id": 29,
+    "asset": "Characters/npc_granny_bust.png",
+    "refs": [
+      "Characters/npc_granny_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. An elderly refugee grandmother, small and stooped, grey chin-length hair, moss-green patched hood and frayed shawl, rust tunic, grey-brown skirt, a slate-blue cloth bundle in her arm, linen bandage on one hand; tired but kind. Show age only with eyelids and two or three wrinkle lines, no semi-realistic wrinkles. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "2f4bc46ae863d3c0e9dc91a44c14a423879b2d8579ca5542053c2a29ac9f6967",
+    "meta_sha256": "06fc829e342e836c13d673fb28ce6f8414827437ddf76d856c67b4bc6b7107b0",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-2f709d8b-d374-44d6-878f-502d000f774f.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_granny_bust.png",
+    "source_sha256": "8cee664bd02042c2d4d6f22055ea703e99204f6c158677a81a774596ada58253",
+    "output": "Assets/Resources/Art/Characters/npc_granny_bust.png"
+  },
+  {
+    "id": 30,
+    "asset": "Lobby/lobby_sprite_born.png",
+    "refs": [
+      "Characters/npc_born_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (Born, grey-haired veteran guard with a spear), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "a72f02490cff5f99dcb6dd231c65b8cced405816e51a977ad36bdde491b93ea0",
+    "meta_sha256": "82a3088bbe96bbd1b9b0570938416418c0e3913108f78462d562c61726f5697a",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-4f890a0d-b241-4504-895b-fe32b58b655c.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_born.png",
+    "source_sha256": "95bb920c862b7ec0d936722e89f63f7999aff74c9e66479561d55ab6e15f9126",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_born.png"
+  },
+  {
+    "id": 31,
+    "asset": "Lobby/lobby_sprite_clerk.png",
+    "refs": [
+      "Characters/npc_clerk_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (Marguerite, guild receptionist with glasses and a navy vest), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "b43b9a021ed076fc68386eb88342a4413afd887a675877b3f5b388a08a3c259f",
+    "meta_sha256": "ad5a866e18b347c615317b825de95f61493fd5b065743c9f029c09a48e892c4c",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-101f885e-0c6a-4736-b0e2-2b732dce7eb9.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_clerk.png",
+    "source_sha256": "9fc7ec38128de16f82fcc7776fcf1be2ca66b86acfb641fcd57171fb324dbc5f",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_clerk.png"
+  },
+  {
+    "id": 32,
+    "asset": "Lobby/lobby_sprite_olga.png",
+    "refs": [
+      "Characters/npc_olga_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (Olga, elderly village chief with a cane and plum shawl), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 42px (slightly stooped) tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "959443a56f048c061762136dc4a4b3e07a81b0dc5f6e9d389e8de9a48f8dddf6",
+    "meta_sha256": "3319d0eab029e84fb5e8d4eefae0c9b5f9bc98aa01015bbf358845a380e53988",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-70e2f60b-177d-4664-a796-5c9f438b460c.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_olga.png",
+    "source_sha256": "677bc69ff2c8fe2db5a654d4924a9b09241a39c5f7981fcc26f41b3db0417656",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_olga.png"
+  },
+  {
+    "id": 33,
+    "asset": "Lobby/lobby_sprite_harley.png",
+    "refs": [
+      "Characters/npc_harley_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (Harley, burly bearded merchant with an apron), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 45px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "7745fd61e73eccfa0ea8dd84dc4792ed0164407465aff2f283c72101f58d8ac5",
+    "meta_sha256": "bd3996311ad73f160aace9a1fda533a3feaa214cfa312b0adee4cac12b1201a6",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-6c23bb89-1285-49ec-b70a-9af1db5a3d89.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_harley.png",
+    "source_sha256": "7994bc741918ceefd2e1d0b9d2947450dbb5e0e5aff0191a7794d66bc3957e66",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_harley.png"
+  },
+  {
+    "id": 34,
+    "asset": "Lobby/lobby_sprite_ines.png",
+    "refs": [
+      "Characters/npc_ines_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (Ines, huntress with a green cloak and bow), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "67da26d74dfd2b063713d3e2df690dbaf921a230c260470c5ffc654e53519865",
+    "meta_sha256": "6cc0b858d088aab90de3eb67e17ec8e13a438023cc3cebcad500ae4ca6efb533",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-501e006f-4f0d-4dc5-829e-32fbd4080eb4.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_ines.png",
+    "source_sha256": "dbf5434bd1f7b984d15ed74c33cffb68b6f5349084fdd5bffb903e820c1b2081",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_ines.png",
+    "previous_attempt": {
+      "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-7f2f827e-c44d-462f-bd76-f8b40e40d2ce.png",
+      "source_sha256": "bbeb8ddcc1148c2609c6aabf9768be9a67ca5147e2402b69ad17da2f51084c56",
+      "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (Ines, huntress with a green cloak and bow), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 44px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+      "raw": "Docs/Art/StyleUnify_20261210/Attempts/lobby_sprite_ines_without_bow.png"
+    },
+    "revision_prompt": "Edit ONLY the missing bow on this 3-column by4-row pixel-art walking sprite sheet of Ines. Preserve exactly the twelve-frame grid, magenta background, body proportions, hair, clothes, walking poses and pixel scale. Add a compact readable curved WOODEN LONGBOW held in her left hand in EVERY frame, with a simple dark bowstring. Keep the quiver and arrows on her back. The bow follows the facing direction: row1 front, row2 left, row3 right, row4 back, and must stay entirely inside each cell with no overlap into adjacent frames. Ines remains the same brown ponytailed green-cloaked huntress. Crisp square pixels, max24 colors, own-color dark outlines, no antialiasing, no white border, no text. Do not change anything else."
+  },
+  {
+    "id": 35,
+    "asset": "Lobby/lobby_sprite_pip.png",
+    "refs": [
+      "Characters/npc_pip_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (Pip, a small village boy with a toy sword), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 38px (child) tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "4dd76574ef356fe24101d90b2592d9f5caa54ff36b49381274abc96fb029741b",
+    "meta_sha256": "729c84741dcf19e77565f7882a4143b788d407dc67e44b588e6db0f4a0c3ac52",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-b5dfbad8-19f8-4164-b907-70c0e47eb9d2.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_pip.png",
+    "source_sha256": "a654a3d1a79171efb03cc2a1091e103a7041c5cbfb1feb1f6d71a61950bc6ea1",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_pip.png"
+  },
+  {
+    "id": 36,
+    "asset": "Lobby/lobby_sprite_townsfolk.png",
+    "refs": [
+      "Characters/npc_townsfolk_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (a townswoman with a brown braid and apron), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 43px tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "d57eeac4b0aab4a23e1d16cd04fef650f11dfbe4d60c4a1e13eb35869e7ec62f",
+    "meta_sha256": "51544fc7675d9b5fbe1087d128507cd03590da41e280831ecfe630f4f8ce8095",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-db622f0c-f4b5-4c95-9cff-bda330d0b808.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_townsfolk.png",
+    "source_sha256": "44f5fd75542a9deaa4e61fcf13215276c4a57fa2ca9648ae386924cbc0392ebd",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_townsfolk.png"
+  },
+  {
+    "id": 37,
+    "asset": "Lobby/lobby_sprite_granny.png",
+    "refs": [
+      "Characters/npc_granny_full.png",
+      "Lobby/lobby_sprite_priest.png"
+    ],
+    "prompt": "16-bit JRPG pixel art walking sprite sheet of the character in the IDENTITY reference (the refugee grandmother in a green hood with a bundle), using EXACTLY the chibi proportions, pixel scale and grid of the PIXEL reference - do not draw the pixel reference's character. Chibi 2.5-head proportion: in each 32x48 cell the body is about 42px (stooped) tall, head about 18px wide, chunky readable arms and legs, eyes as clear 2px marks. Grid of 3 columns x 4 rows: columns = left foot forward / standing / right foot forward; rows = facing down (front), facing left, facing right, facing up (back, no face). Same body height and head size in all 12 cells, feet aligned on one baseline. Crisp square pixels, no anti-aliasing, no dithering, max 24 flat colors. 1-pixel outline in a darker shade of each area's own color, never pure black. Soft daylight from the upper left. Flat pure magenta #FF00FF background, no shadows, no text, no grid lines.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "7709d8189c7d68534808d014a881472c509950e307dd05e540ca18c8a1bedd2b",
+    "meta_sha256": "0192d9bcc4142a9c17631dffd393b00f762dd69a13d18effb7af0019c36f39fc",
+    "generated_size": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-3d1582fc-16ac-4d8f-9eb9-86920514c77d.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_granny.png",
+    "source_sha256": "2f6e833dc931043df6c182e84571ea147ad0e19d89886e461450f9a8b159b35c",
+    "output": "Docs/Art/StyleUnify_20261210/Generated/Lobby/lobby_sprite_granny.png"
+  },
+  {
+    "id": 38,
+    "asset": "Characters/npc_clerk_full.png",
+    "refs": [
+      "Characters/npc_clerk_full.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Marguerite, a 23-year-old guild receptionist, grey-brown updo with a quill pin, grey-green eyes, round glasses, navy guild vest, white shirt with a black ribbon tie, brass buttons, arm covers, a stack of papers and a wax seal stamp; REPLACE the stockings and high heels with a knee-length navy skirt, plain dark tights and low brown loafers. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "21c78166a98ce08d738fe47d784b20343b6588c7881c831d1f843c39b8a04efd",
+    "meta_sha256": "9897789212455c7c8dcd654b770e39246eef875f4dc036d1864679cf1ce07841",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-82074586-2fca-4cb4-a2ed-8c431681d9eb.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_clerk_full.png",
+    "source_sha256": "52c1ff86870faf1cc36c3341bb988567317eda0fcac48a9f195de04bd74f23ac",
+    "output": "Assets/Resources/Art/Characters/npc_clerk_full.png"
+  },
+  {
+    "id": 39,
+    "asset": "Characters/npc_clerk_bust.png",
+    "refs": [
+      "Characters/npc_clerk_bust.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Marguerite, a 23-year-old guild receptionist, grey-brown updo with a quill pin, grey-green eyes, round glasses, navy guild vest, white shirt with a black ribbon tie, brass buttons, arm covers, a stack of papers and a wax seal stamp; REPLACE the stockings and high heels with a knee-length navy skirt, plain dark tights and low brown loafers. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "b507c952575cdc91caf88e49b4e5293b9b1376ac29e6208034b7a29a20f9c990",
+    "meta_sha256": "cfb388bed51cd552990c2c32b98575c09546c02dcd1ded7fe2a77a918a48129d",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-16701c19-32d4-4089-a762-43057590c6cf.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_clerk_bust.png",
+    "source_sha256": "46a54b7ef5a99755d22bb533a1b35ddee4fc3c9fba8d1c03671dec74636213f6",
+    "output": "Assets/Resources/Art/Characters/npc_clerk_bust.png"
+  },
+  {
+    "id": 40,
+    "asset": "Characters/npc_clerk_full_smile.png",
+    "refs": [
+      "Characters/npc_clerk_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "aa8a9ec9d74386c02446c8506c8d0859e4dc3633272aefdb9d740f6655a780c6",
+    "meta_sha256": "3e85df85d66d5a3d3497086a1604671f9df4a59d3da035862609e54735126cc8",
+    "generated_size": [
+      897,
+      1753
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-f911af82-a02f-4fef-8494-4e230d676ffb.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_clerk_full_smile.png",
+    "source_sha256": "093c203cff492edd079c6b2e7547ec826971968ed4f7d6dafe7852b367f5f71c",
+    "output": "Assets/Resources/Art/Characters/npc_clerk_full_smile.png"
+  },
+  {
+    "id": 41,
+    "asset": "Characters/npc_clerk_bust_smile.png",
+    "refs": [
+      "Characters/npc_clerk_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "517040266cb1ad6d8317094acb09e74fc21c34e659717099c270a7261faf3444",
+    "meta_sha256": "15cd45810c960477dbb8997f4089754903ea6500b15f532b1dcccbae34c92325",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-d50903ed-7302-42d0-a9d3-ab389b83f98d.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_clerk_bust_smile.png",
+    "source_sha256": "27400f07d0a8313f1e9d7a0c917d0fec7a6e76070a2f67c4285ac6c14f6e6e37",
+    "output": "Assets/Resources/Art/Characters/npc_clerk_bust_smile.png"
+  },
+  {
+    "id": 42,
+    "asset": "Characters/npc_clerk_full_trouble.png",
+    "refs": [
+      "Characters/npc_clerk_full.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "a753f05cdfde61b9451f95d95edb77a0b3c9b0cf2e33353a1bc2553c37b0b6ba",
+    "meta_sha256": "56498665b3f2ea6f467c4cbe8a671199bd3246501b3337d1ea0d9c0353789f51",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-edb10e7d-9f90-4847-92c5-bb5abe5945a7.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_clerk_full_trouble.png",
+    "source_sha256": "54fd02d79d523ede1eca4106949d7c0179845de4bfa2069803db41d638a27e5a",
+    "output": "Assets/Resources/Art/Characters/npc_clerk_full_trouble.png"
+  },
+  {
+    "id": 43,
+    "asset": "Characters/npc_clerk_bust_trouble.png",
+    "refs": [
+      "Characters/npc_clerk_bust.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "dfa0ee1e11f0cdb833d9aaf1e887cc84ddc4b95697b53a283af34cf9c2ac7c0c",
+    "meta_sha256": "1b9a4d746793d41dc790ed856782b36328a283f02feb52f6fd45a5e411561978",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-18830d72-03ea-4d1f-af98-f3b508963717.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/npc_clerk_bust_trouble.png",
+    "source_sha256": "10f26ad933873bf57bcdf4f6a04c7ef7909b1a6765265297c5de6c5b816b7d23",
+    "output": "Assets/Resources/Art/Characters/npc_clerk_bust_trouble.png"
+  },
+  {
+    "id": 44,
+    "asset": "Characters/arthur_full_mage.png",
+    "refs": [
+      "Characters/arthur_full_mage.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Lumiere, a 21-year-old mage, long wavy black-violet hair with one braid, amethyst eyes, off-shoulder black robe with purple lining that is CLOSED down to the ankles (no leg slit), a collar that covers the chest, low-heeled black boots, crystal staff, potion belt; keep her thin flowing linework and the soft magic gradient. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "97419c4496afd7055ccca00cf741e2ee3656290daea9a1d986a7fe5980a15e79",
+    "meta_sha256": "6b168bbd3d9deb439c7df19dbeb6aaebf811ce4cf9aa4d97ff2acc538821ee32",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-99fcdece-7ae8-4492-a68e-35c9ae22804d.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_mage.png",
+    "source_sha256": "201954bc4aac11ca8d2998d9b3bc51c1e11a3e1abf2fa97308bdc77be4bbe963",
+    "output": "Assets/Resources/Art/Characters/arthur_full_mage.png"
+  },
+  {
+    "id": 45,
+    "asset": "Characters/arthur_full_mage_smile.png",
+    "refs": [
+      "Characters/arthur_full_mage.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "b2168d42fe201f7678756eb995865e556d990102f8779e3357be41f91217a7e5",
+    "meta_sha256": "98796ea42c01599b271708ac75ea36a7b86d9c686661669155e54e2b0998587c",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-3180d62e-29a2-43ef-b087-fca6b6708d18.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_mage_smile.png",
+    "source_sha256": "d73b5bf40ef99c658dded983efdbcf578dcda6f6a9dea79d555bfc2ddfdbc02c",
+    "output": "Assets/Resources/Art/Characters/arthur_full_mage_smile.png"
+  },
+  {
+    "id": 46,
+    "asset": "Characters/arthur_full_mage_trouble.png",
+    "refs": [
+      "Characters/arthur_full_mage.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "78f72fad8daafb5d90f8d7a05e149918bc99862d1aaa358dc758ec438f6f4db7",
+    "meta_sha256": "5f2bc6d1bb100c4faaa3dbcaa85c64146acf6bec7bbfde8ed623d1e2791ef119",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-7294615d-3e01-470d-b790-bd2382a51351.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_mage_trouble.png",
+    "source_sha256": "410b0933181310dbf3fde9424656cc10533648c57d887da8ed6b94477eddc328",
+    "output": "Assets/Resources/Art/Characters/arthur_full_mage_trouble.png"
+  },
+  {
+    "id": 47,
+    "asset": "Characters/arthur_bust_mage.png",
+    "refs": [
+      "Characters/arthur_bust_mage.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Lumiere, a 21-year-old mage, long wavy black-violet hair with one braid, amethyst eyes, off-shoulder black robe with purple lining that is CLOSED down to the ankles (no leg slit), a collar that covers the chest, low-heeled black boots, crystal staff, potion belt; keep her thin flowing linework and the soft magic gradient. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "1da7a2b0964332078e2302fd425008f45540dbaabfa18b4b13f053546484c8fc",
+    "meta_sha256": "485605e83facb0ebcea13f53a42734a04bc069734a1bfb7ae66cfade844464f0",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-3158e881-60c7-4fe7-8632-beba09894163.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_mage.png",
+    "source_sha256": "a522179e2b144469b57a3cde22c6437ca727ad072a3dbc048e31fbcc91ca6fc6",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_mage.png"
+  },
+  {
+    "id": 48,
+    "asset": "Characters/arthur_bust_mage_smile.png",
+    "refs": [
+      "Characters/arthur_bust_mage.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "7e56393824eef19060abd33cec0b0640ec74dd8bd60675ada192f06c6d1dd1c9",
+    "meta_sha256": "f30e078e7913bd1a030e472e683daec82f9af0e993e402e6c1bc9823642165ec",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-c556f2ab-19c6-40b7-9ed0-274dee568871.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_mage_smile.png",
+    "source_sha256": "783388f591372e4d2b22cbaad139d89527c80192d0ab42514e67d6d3577357e1",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_mage_smile.png"
+  },
+  {
+    "id": 49,
+    "asset": "Characters/arthur_bust_mage_trouble.png",
+    "refs": [
+      "Characters/arthur_bust_mage.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "0ab8cacb484886fb484ab5359fd8a96d32fb93c8ae9fc3e70946f3cac061bad3",
+    "meta_sha256": "4f53abf639cbe7a72325df47904bafacdc4bdcf78c59778365dff8a6dd765d98",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-dd3696b2-ef3d-4d15-9704-13df1d7881a9.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_mage_trouble.png",
+    "source_sha256": "27f73c47cf9c388eaa152e2ee4b7e1642a1ffc8d7f61c20a0949f3b414b6bc62",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_mage_trouble.png"
+  },
+  {
+    "id": 50,
+    "asset": "Characters/arthur_cutin_mage.png",
+    "refs": [
+      "Characters/arthur_bust_mage.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Lumiere, a 21-year-old mage, long wavy black-violet hair with one braid, amethyst eyes, off-shoulder black robe with purple lining that is CLOSED down to the ankles (no leg slit), a collar that covers the chest, low-heeled black boots, crystal staff, potion belt; keep her thin flowing linework and the soft magic gradient. Anime cel-shaded extreme close-up battle cut-in portrait, shouting a battle cry with mouth open, intense eyes, hair and clothes blown back hard by wind, strong rim light from the upper front, head and shoulders down to the waist, face centered horizontally at 30% from the top, all key details within the central 56% width, vertical 1000x1600 canvas, same rendering as the style reference (own-color dark lines, two-step cel, one hair highlight band), transparent background, NO white outline, no colored aura, no text",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "1ccde9eff25c3e5928e5971cda67c3a7c1a8da856f8227dcd4949c293cfab687",
+    "meta_sha256": "64f5e49cc73f353384f86b9428b467f5ac494040e57e7087a55bc91f36aed1db",
+    "generated_size": [
+      992,
+      1586
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-73539fbc-1b58-49c3-b7bd-1616e7cffea2.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_cutin_mage.png",
+    "source_sha256": "8679a77c3a77e2183d8a0f84daf16c565edf939eaf8046b165da5e1057251a11",
+    "output": "Assets/Resources/Art/Characters/arthur_cutin_mage.png"
+  },
+  {
+    "id": 51,
+    "asset": "Quests/quest_dungeon_exp_1.png",
+    "refs": [
+      "Quests/quest_dungeon_exp_1.png",
+      "Enemies/enemy_chiari_fairy.png"
+    ],
+    "prompt": "Same scene, same background, same camera and lighting as reference 1. Replace the old fairies with the fairy character in reference 2 (exact same design), 2-4 of them at different depths, teasing and flying around, one in front holding a glowing green crystal seed. Anime cel-shaded fantasy illustration, 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "03cf1b3698cc09da1ac612766f6b9ac53744b513b505b0c2cf8a03ad108ce547",
+    "meta_sha256": "21dd36c4c9589d7f10c44fe1b0cf6558785670300bffaa03db573d80cb8b30ff",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-4c60e01d-e2f2-457e-9f4c-cea52aa25a00.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_dungeon_exp_1.png",
+    "source_sha256": "fd03ca4d032e369ed7ec815f97a7cabad3f001c891d6fda1ec0d3858cb860914",
+    "output": "Assets/Resources/Art/Quests/quest_dungeon_exp_1.png"
+  },
+  {
+    "id": 52,
+    "asset": "Quests/quest_dungeon_exp_2.png",
+    "refs": [
+      "Quests/quest_dungeon_exp_2.png",
+      "Enemies/enemy_chiari_fairy.png"
+    ],
+    "prompt": "Same scene, same background, same camera and lighting as reference 1. Replace the old fairies with the fairy character in reference 2 (exact same design), 2-4 of them at different depths, teasing and flying around, one in front holding a glowing green crystal seed. Anime cel-shaded fantasy illustration, 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "2604e6281ca53f5b01a0db3b22a7c6922ef8540ea33f59b71ff03d8c43eeb662",
+    "meta_sha256": "ea5703e6253c7a18511d0a2c0be0ee71fcf7ba994b2072a4f957b058f61a58ac",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-88829fa3-b802-439d-82aa-a38684cd6bbb.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_dungeon_exp_2.png",
+    "source_sha256": "5d67a4f70b2f72cc38502422e653e0a3f6aed3452bac931239d5417e4b0b8075",
+    "output": "Assets/Resources/Art/Quests/quest_dungeon_exp_2.png"
+  },
+  {
+    "id": 53,
+    "asset": "Quests/quest_dungeon_exp_3.png",
+    "refs": [
+      "Quests/quest_dungeon_exp_3.png",
+      "Enemies/enemy_chiari_fairy.png"
+    ],
+    "prompt": "Same scene, same background, same camera and lighting as reference 1. Replace the old fairies with the fairy character in reference 2 (exact same design), 2-4 of them at different depths, teasing and flying around, one in front holding a glowing green crystal seed. Anime cel-shaded fantasy illustration, 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "a9642a6bb508584008169df1b611ce5982e4b76840f8f2c45feee196e9d74c29",
+    "meta_sha256": "e9fb4bb99849e9f1ac85afb3b010ce64e5af7e50f9d3c6ed8fcd58a945879e63",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-0bb20d53-d5fd-45da-8147-f8d0133c3494.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_dungeon_exp_3.png",
+    "source_sha256": "50a18539a46fc37c526dd2f18d2a68769abf9acb558cd616e7f5d06744aeb61e",
+    "output": "Assets/Resources/Art/Quests/quest_dungeon_exp_3.png"
+  },
+  {
+    "id": 54,
+    "asset": "Quests/quest_dungeon_gold_1.png",
+    "refs": [
+      "Quests/quest_dungeon_gold_1.png",
+      "Enemies/enemy_gold_fairy.png"
+    ],
+    "prompt": "Same scene, same background, same camera and lighting as reference 1. Replace the old bell-shaped fairies with the fairy character in reference 2 (exact same design), 2-4 of them at different depths, one in front carrying a big coin sack and biting a gold coin. Anime cel-shaded fantasy illustration, 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "545e45a82bc3d6e0b747a1ef5316da021c2c922e099718cfc51875c6b3afb8cb",
+    "meta_sha256": "718902ffa99f1189c8a0912182be07d05e754252e48c7b47577fcd11132896a1",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-0f9cb36f-a5ba-45cf-83d2-e27118c829c7.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_dungeon_gold_1.png",
+    "source_sha256": "575a73c321b306c967f65d6c0ee29c2f0d171ee1c95501482b0851598ed57559",
+    "output": "Assets/Resources/Art/Quests/quest_dungeon_gold_1.png"
+  },
+  {
+    "id": 55,
+    "asset": "Quests/quest_dungeon_gold_2.png",
+    "refs": [
+      "Quests/quest_dungeon_gold_2.png",
+      "Enemies/enemy_gold_fairy.png"
+    ],
+    "prompt": "Same scene, same background, same camera and lighting as reference 1. Replace the old bell-shaped fairies with the fairy character in reference 2 (exact same design), 2-4 of them at different depths, one in front carrying a big coin sack and biting a gold coin. Anime cel-shaded fantasy illustration, 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "1026cad40e77c36bf4f9cb9ac8895963f4e7967da3994e6a2d8d8589698d17fc",
+    "meta_sha256": "0e12b65fc2a9fa77a21bcd3a4489a1190986b9fde6d2ebd398d477dd52d6d303",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-653ba0af-ab04-45f5-aa63-afceea1afa27.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_dungeon_gold_2.png",
+    "source_sha256": "355fba96813ed4db67b0311baf3bf8c729f612abb24d031530c718eb62d5e7fb",
+    "output": "Assets/Resources/Art/Quests/quest_dungeon_gold_2.png"
+  },
+  {
+    "id": 56,
+    "asset": "Quests/quest_dungeon_gold_3.png",
+    "refs": [
+      "Quests/quest_dungeon_gold_3.png",
+      "Enemies/enemy_gold_fairy.png"
+    ],
+    "prompt": "Same scene, same background, same camera and lighting as reference 1. Replace the old bell-shaped fairies with the fairy character in reference 2 (exact same design), 2-4 of them at different depths, one in front carrying a big coin sack and biting a gold coin. Anime cel-shaded fantasy illustration, 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "dfc4cf010f81dbf7d49d296e365bed03d204b14326fab0bc1777d3fcd296f241",
+    "meta_sha256": "56b64955f6a03cec63f2d05b36a3cb57d6dd749884dbd6c380234e0ba2a8f92e",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-f282e7dd-c21b-4f1f-aea2-9bfe27ec5ede.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_dungeon_gold_3.png",
+    "source_sha256": "d22ae73c64c3b9b9a35e5f139e3151f2381a7327f95c844f8314e10ba201b77f",
+    "output": "Assets/Resources/Art/Quests/quest_dungeon_gold_3.png"
+  },
+  {
+    "id": 57,
+    "asset": "Quests/quest_spar_born.png",
+    "refs": [
+      "Quests/quest_spar_born.png",
+      "Characters/npc_born_full.png"
+    ],
+    "prompt": "Same scene, same pose and composition as reference 1. Redraw the person to match reference 2 exactly (same face, costume and rendering: own-color dark lines, two-step cel shading, one rim light). Background keeps its current painting. 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "dd6f13280383ea120e6c2cc53dae6d52c36aec7f58f393604fc080138aa46b9d",
+    "meta_sha256": "d9b4e88122ed549488eb93d3ae4fa8b7bb97d7257aa66da720f19c30578b9c4d",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-a72b6fc2-a26f-4d48-93c8-b46bdda42d00.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_spar_born.png",
+    "source_sha256": "b6278d677a86ca1e5c55bfcd46e7233399b89d0165c041f3eb01e3bcbda119ee",
+    "output": "Assets/Resources/Art/Quests/quest_spar_born.png"
+  },
+  {
+    "id": 58,
+    "asset": "Quests/quest_spar_ines.png",
+    "refs": [
+      "Quests/quest_spar_ines.png",
+      "Characters/npc_ines_full.png"
+    ],
+    "prompt": "Same scene, same pose and composition as reference 1. Redraw the person to match reference 2 exactly (same face, costume and rendering: own-color dark lines, two-step cel shading, one rim light). Background keeps its current painting. 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "c1b600725c95eb1eaf2e8012c3080c3e4c7b2d06d68412b705bd7ab734af4274",
+    "meta_sha256": "a23c2b40b0850e9f9f3b42ca51b5f5f955773d8b2b503d47d0dd90208cd3d405",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-4dd3c48c-dfa7-47d7-97a9-e84841d90bc4.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_spar_ines.png",
+    "source_sha256": "4c16535f700d4cff245c36f98f4be41c6a669bc1eec4fb4a2ecacfec7c298880",
+    "output": "Assets/Resources/Art/Quests/quest_spar_ines.png"
+  },
+  {
+    "id": 59,
+    "asset": "Quests/quest_start_3.png",
+    "refs": [
+      "Quests/quest_start_3.png",
+      "Enemies/enemy_knight_bors.png"
+    ],
+    "prompt": "Same scene, same composition as reference 1. Redraw the knight to match reference 2: brighter face, shadow areas under 15%, fewer ornaments. 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "12865f8fd3138a0aab5cf6d3cf8d1f36e233c1283d9ee42d0edc3a0913686170",
+    "meta_sha256": "211b8ddd572d12c4d8d45da1b8981bcbf5d709f9cb0f8197970e765040458062",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-7ab54f50-39bd-4be6-a735-5f8139ba4c6f.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_start_3.png",
+    "source_sha256": "49caf51c5b280835a846888cf40e713b31f2054d8db6e38dac25dbb752d2be39",
+    "output": "Assets/Resources/Art/Quests/quest_start_3.png"
+  },
+  {
+    "id": 60,
+    "asset": "Quests/quest_peak_3.png",
+    "refs": [
+      "Quests/quest_peak_3.png",
+      "Enemies/enemy_knight_lamorak.png"
+    ],
+    "prompt": "Same scene, same composition as reference 1. Redraw the knight to match reference 2: brighter face, shadow areas under 15%, fewer ornaments. 1920x1080, no text.",
+    "transparent": false,
+    "status": "generated",
+    "before_sha256": "49b05bd5f0153c3d6ba18152dcd27723c2402eefba07faf99fe7f9277968092a",
+    "meta_sha256": "726d86f2ed87a7c0376592e5b01ebefbb7c7a48737304e200317871456d35948",
+    "generated_size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_validated": false,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-20035343-5653-4318-8e2e-e589098a485d.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Quests/quest_peak_3.png",
+    "source_sha256": "4176db4f61b51ef9c7cfd6badd681bebbc97e00277f1c8f7be443ed4989bd8e8",
+    "output": "Assets/Resources/Art/Quests/quest_peak_3.png"
+  },
+  {
+    "id": 61,
+    "asset": "Characters/arthur_full_warrior.png",
+    "refs": [
+      "Characters/arthur_full_warrior.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Garen, an 18-year-old warrior, messy auburn-red hair over the eyes, amber-orange eyes, light steel breastplate with leather sleeves, torn red muffler, greatsword resting on his shoulder; keep his angular rough strokes, lower the metal gloss one step, red-brown and navy-grey lines instead of black. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "38c2f002ba3231ba9a837169141c272771e330674dc82cdd45d862bafcf50c92",
+    "meta_sha256": "22b59fd2372bcea0d4604c18b83bd0ef77042956239e0a10c942b0f0ed43fab5",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-93c5a373-1879-40f5-873d-0317f03129d0.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_warrior.png",
+    "source_sha256": "d5263259fdab20eb064e49721968463908b16625a1a374c29ef84e022163944d",
+    "output": "Assets/Resources/Art/Characters/arthur_full_warrior.png"
+  },
+  {
+    "id": 62,
+    "asset": "Characters/arthur_full_warrior_smile.png",
+    "refs": [
+      "Characters/arthur_full_warrior.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "e9455454ab8a954a646b6386cf52fc20b43a9e8e30c7653e9d47038f6de159b7",
+    "meta_sha256": "930afd2cbcbd9feadae5528971cae5d5f5ef192a6e9d16e0b530d19504d96c16",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-22b0f151-a78e-442a-bd31-74f369dd3ebd.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_warrior_smile.png",
+    "source_sha256": "3f055e26c2643c94cf300d7b72f143fb42a1a8fcec385ee33d1b34e36b6bf7a8",
+    "output": "Assets/Resources/Art/Characters/arthur_full_warrior_smile.png"
+  },
+  {
+    "id": 63,
+    "asset": "Characters/arthur_full_warrior_trouble.png",
+    "refs": [
+      "Characters/arthur_full_warrior.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "7b6cf3001fc5f6174cd8f47d9305d6d212ad894f8558890e9bbbd67bd0df71b6",
+    "meta_sha256": "3459b051043f6ec8d96fe73eec980ea023ab962583a39b1283182aff1bf11bde",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-220f6557-1e23-4ac4-82c8-1162ec3d720c.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_warrior_trouble.png",
+    "source_sha256": "eab4000f0b87c2d072fe5d84b08d6accbbff7032c49ec75e99e456cffde76766",
+    "output": "Assets/Resources/Art/Characters/arthur_full_warrior_trouble.png"
+  },
+  {
+    "id": 64,
+    "asset": "Characters/arthur_bust_warrior.png",
+    "refs": [
+      "Characters/arthur_bust_warrior.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Garen, an 18-year-old warrior, messy auburn-red hair over the eyes, amber-orange eyes, light steel breastplate with leather sleeves, torn red muffler, greatsword resting on his shoulder; keep his angular rough strokes, lower the metal gloss one step, red-brown and navy-grey lines instead of black. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "c0962aadd99accae24b310869765b4be57e702379d0ac9c5675fea2eda652cbb",
+    "meta_sha256": "7fdf68ee0ad86f280b2f6241cd633a1370c726c72fb6bfe9006f92e6c13533f2",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-54ce79d5-94e7-45ef-b9aa-ead9f7eb3a24.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_warrior.png",
+    "source_sha256": "7300b40635bacee8a94e1891fdff0648736a1607019bb0f7548f5db74ff87bd3",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_warrior.png"
+  },
+  {
+    "id": 65,
+    "asset": "Characters/arthur_bust_warrior_smile.png",
+    "refs": [
+      "Characters/arthur_bust_warrior.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "03087f38a7398996793fc0797746e5ae869c41ba22575b2b397eea1faefbe013",
+    "meta_sha256": "c5931bca03df848ef3ef949307e1103e68441a5857c86fe46e1f489176f6fdf5",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-d9e8671d-1b6c-46f2-bf6c-77202828a5f5.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_warrior_smile.png",
+    "source_sha256": "ce9186b21ce3e844d369a50f63ef13fafcf7dc69f5ede2faef61895c282e028f",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_warrior_smile.png"
+  },
+  {
+    "id": 66,
+    "asset": "Characters/arthur_bust_warrior_trouble.png",
+    "refs": [
+      "Characters/arthur_bust_warrior.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "8ffdc4eaf2e35d8b1b3cc30d480a6561e011b5535d07c758b9ab6b9d7001dab5",
+    "meta_sha256": "4c07127911dc5850d5335af2f4b4ee949156c9ff7f8d9ebb6fbb2e0db87315b2",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-08814cb1-60cc-4484-8df2-be4c2194e948.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_warrior_trouble.png",
+    "source_sha256": "cbcf6ebf0c05525e5b3c24d1770a16a0f572851021af04df2cd012f281cb0ec5",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_warrior_trouble.png"
+  },
+  {
+    "id": 67,
+    "asset": "Characters/arthur_cutin_warrior.png",
+    "refs": [
+      "Characters/arthur_bust_warrior.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Garen, an 18-year-old warrior, messy auburn-red hair over the eyes, amber-orange eyes, light steel breastplate with leather sleeves, torn red muffler, greatsword resting on his shoulder; keep his angular rough strokes, lower the metal gloss one step, red-brown and navy-grey lines instead of black. Anime cel-shaded extreme close-up battle cut-in portrait, shouting a battle cry with mouth open, intense eyes, hair and clothes blown back hard by wind, strong rim light from the upper front, head and shoulders down to the waist, face centered horizontally at 30% from the top, all key details within the central 56% width, vertical 1000x1600 canvas, same rendering as the style reference (own-color dark lines, two-step cel, one hair highlight band), transparent background, NO white outline, no colored aura, no text",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "90129e8175a98b179bb69bcf8218260674777c5b681612d8de9a37638dc1db9c",
+    "meta_sha256": "3f35e99bff6fcfb3a5bcd6cb9373439b849ceb2a9e479da8167df6bc7159d30d",
+    "generated_size": [
+      992,
+      1586
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-87a6c4c5-167a-4f11-a7ea-3c8a96df8180.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_cutin_warrior.png",
+    "source_sha256": "01a3fef32e2f445228c175ba0c591245d9dffa6d3cac40228e941b8808b55bfc",
+    "output": "Assets/Resources/Art/Characters/arthur_cutin_warrior.png"
+  },
+  {
+    "id": 68,
+    "asset": "Characters/arthur_full_guardian.png",
+    "refs": [
+      "Characters/arthur_full_guardian.png",
+      "Characters/arthur_full_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Isa, a 24-year-old guardian, short dark navy hair swept behind the left ear, sharp steel-blue eyes, heavy plate armor with gold trim, navy tabard, large shield with a compass-and-chain crest, short red cape lining; keep his thick heavy strokes, metal in three flat cel tones only, navy-grey lines instead of black. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Full body, portrait canvas 1200x2000, figure fills 96% of the height (head top near y=40, feet at y=1966), horizontally centered. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "e16ab0134ed738b31f14d5ce8913a93161049855a384d43f327992fc09fe8dbc",
+    "meta_sha256": "6c593f1deafda76a107d6ae14ddfad3321e53fa519e7ada6b62bd9a66a0accdb",
+    "generated_size": [
+      897,
+      1752
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-5d7b81e7-6e7d-4b94-a6e6-0f30a854232d.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_guardian.png",
+    "source_sha256": "4b9cf99824d6be0953e9204c8c0e20af7c7be738b1ca10e9d85007751629c38f",
+    "output": "Assets/Resources/Art/Characters/arthur_full_guardian.png"
+  },
+  {
+    "id": 69,
+    "asset": "Characters/arthur_full_guardian_smile.png",
+    "refs": [
+      "Characters/arthur_full_guardian.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "07ca55c87baa1c485f75e3ca0b832ad2ee61e58e2dddc1eb8373382430892924",
+    "meta_sha256": "2272b4e2d531c7e2e2b28acbcad74a73defe8166ebff07804a5350b4676d9590",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-2b4a7ea2-9c35-415f-b155-79709ceee7c4.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_guardian_smile.png",
+    "source_sha256": "555a3db8996f8674a12d952232fb7099ce52ea085373738e9726318230178a43",
+    "output": "Assets/Resources/Art/Characters/arthur_full_guardian_smile.png"
+  },
+  {
+    "id": 70,
+    "asset": "Characters/arthur_full_guardian_trouble.png",
+    "refs": [
+      "Characters/arthur_full_guardian.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "2b6f34707f456357fbd2ba0217d55639abec84c136b2466afdfb051f6c7d86ec",
+    "meta_sha256": "8203c3725144068bfc96308f81d3eb288dc74048c519b39ea6fad2ef1ccb39a3",
+    "generated_size": [
+      897,
+      1754
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-988bf548-0683-4a37-bf7a-fd38664090a1.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_full_guardian_trouble.png",
+    "source_sha256": "d91d7a41b74b3feee4eb5a522df84799c010be68d3afbf3da21a70cdfd20c6cb",
+    "output": "Assets/Resources/Art/Characters/arthur_full_guardian_trouble.png"
+  },
+  {
+    "id": 71,
+    "asset": "Characters/arthur_bust_guardian.png",
+    "refs": [
+      "Characters/arthur_bust_guardian.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Redraw the character in the IDENTITY reference for a fantasy guild RPG dialogue screen. Isa, a 24-year-old guardian, short dark navy hair swept behind the left ear, sharp steel-blue eyes, heavy plate armor with gold trim, navy tabard, large shield with a compass-and-chain crest, short red cape lining; keep his thick heavy strokes, metal in three flat cel tones only, navy-grey lines instead of black. Keep the exact identity: face shape, age, hair style and color, eye color, costume, props, pose and silhouette. Change ONLY the rendering to match the STYLE reference (Selin): Japanese anime cel shading, clean linework 3-4px outer and 1.5-2px inner at 1200px, line color is the darkest tone of each area's own color (dark brown on hair, red-brown on skin, navy-grey on metal), never pure black. Two-step cel shadows plus one thin rim light from the upper front, shadow areas under 15% of the figure. Hair has one soft highlight band, not several sparkles and not matte. Eyes: two-tone iris, two highlight dots, one solid upper lash line, same eye construction as the style reference. Metal: three flat cel tones and one white highlight line, no rust texture, no painterly grain, no 3D gloss. Saturation and brightness close to the style reference. Modest clothing: no leg slits, no stockings emphasis, no high heels. Chest-up bust, square canvas 1200x1200, same framing and crop as the identity reference. Transparent background, thin WHITE sticker outline 6px following the silhouette. No text, no ground, no shadow on the floor, no extra people.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "a239fc40c017899cff6f25f661bbb04273477c48217ac1b7c8f54904c12e276e",
+    "meta_sha256": "3d8efe36c6934c26ea653cb1a7eef741b7f787a2d5c428b3bd8ddda65abf4b53",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-0d4a4eaf-cc13-4d89-83e1-a2b41460b290.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_guardian.png",
+    "source_sha256": "372265b3118bea584853ad997f06cbad70b0ba66a8be9b94a05a30ddc95b2a6f",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_guardian.png"
+  },
+  {
+    "id": 72,
+    "asset": "Characters/arthur_bust_guardian_smile.png",
+    "refs": [
+      "Characters/arthur_bust_guardian.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: eyes softly curved, open warm smile. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "1f534ea5737c8432851b7ebd2866289d3344b60c0e14fd053213ebb47bec158a",
+    "meta_sha256": "1bf1b45f9891ba95e355a09d61262246c3823e0b732eda565f144f8e38b68cb0",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-74858bbb-2d2c-461a-8955-202ec34edd58.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_guardian_smile.png",
+    "source_sha256": "0c482b1f625e4d824237f3980517d74bfd516c16a1888dd7177ecb441d879a03",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_guardian_smile.png"
+  },
+  {
+    "id": 73,
+    "asset": "Characters/arthur_bust_guardian_trouble.png",
+    "refs": [
+      "Characters/arthur_bust_guardian.png"
+    ],
+    "prompt": "Same character, same pose, same costume, same canvas size and exactly the same position and framing as the reference image. Change ONLY the facial expression: brows knitted, a small sweat drop, uneasy half-open mouth. Keep the line color, cel shading and white 6px sticker outline identical. Transparent background.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "117c4ec23aac5298e5461fe142bede23d4e9acdbffa458918d9446d223a0cc67",
+    "meta_sha256": "483e9e2ae3c20ba1dff9d5af47d3cc22b7e53dc9f3b7e7987d787127c0d94f16",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-e9fddc54-10df-47d7-96f7-46e7a8494a67.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_bust_guardian_trouble.png",
+    "source_sha256": "f4ce59463cc79a63c8bab557183cdfecf1a754423d15534459441fd1af81afb9",
+    "output": "Assets/Resources/Art/Characters/arthur_bust_guardian_trouble.png"
+  },
+  {
+    "id": 74,
+    "asset": "Characters/arthur_cutin_guardian.png",
+    "refs": [
+      "Characters/arthur_bust_guardian.png",
+      "Characters/arthur_bust_priest.png"
+    ],
+    "prompt": "Isa, a 24-year-old guardian, short dark navy hair swept behind the left ear, sharp steel-blue eyes, heavy plate armor with gold trim, navy tabard, large shield with a compass-and-chain crest, short red cape lining; keep his thick heavy strokes, metal in three flat cel tones only, navy-grey lines instead of black. Anime cel-shaded extreme close-up battle cut-in portrait, shouting a battle cry with mouth open, intense eyes, hair and clothes blown back hard by wind, strong rim light from the upper front, head and shoulders down to the waist, face centered horizontally at 30% from the top, all key details within the central 56% width, vertical 1000x1600 canvas, same rendering as the style reference (own-color dark lines, two-step cel, one hair highlight band), transparent background, NO white outline, no colored aura, no text",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "b017bd0b201774df492d1a29dcb94719f925136426750ccc2876194bc06e4764",
+    "meta_sha256": "686720d7b8ac000706d3118a6efdd8250f1973d8ab70b13b2d7e467b33e35c65",
+    "generated_size": [
+      992,
+      1586
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-ae942749-dc57-4429-a48e-4605209710c6.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Characters/arthur_cutin_guardian.png",
+    "source_sha256": "ecfb2ab08e2bfb0bca46210943ae2a6b90b5740eb6c7e4c6b1d13ed6113aaeb8",
+    "output": "Assets/Resources/Art/Characters/arthur_cutin_guardian.png"
+  },
+  {
+    "id": 75,
+    "asset": "Enemies/enemy_knight_bors.png",
+    "refs": [
+      "Enemies/enemy_knight_bors.png",
+      "Enemies/enemy_knight_nadezhda.png"
+    ],
+    "prompt": "Redraw the enemy in reference 1 with the same identity, pose and silhouette. Bors, a middle-aged giant warrior with a beard and a great axe, black-and-orange heavy armor with a torn cape (fire). Make the face clearly visible and lit, shadow areas under 15% of the figure, simplify the ornament density by about a third, lines in the darkest tone of each color (never pure black), two-step cel shading with one rim light, metal in three flat cel tones. Square 600x600 canvas, transparent background, no white outline, no text.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "1c1ecb8555d1d0df3a58c4b081a03d6d393564208e1b97f4de8109a468968524",
+    "meta_sha256": "e326e7cd8dbbb9edd02decc3b60d3c5c68cce0dadc7a6758b60baffa0b9fb88f",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-6813efab-ab21-4991-b659-e0fa015f8813.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Enemies/enemy_knight_bors.png",
+    "source_sha256": "5afec3508b9f86eed456ad187d27b594a9ac2eb63b1962a692a186611fe2a05b",
+    "output": "Assets/Resources/Art/Enemies/enemy_knight_bors.png"
+  },
+  {
+    "id": 76,
+    "asset": "Enemies/enemy_knight_lamorak.png",
+    "refs": [
+      "Enemies/enemy_knight_lamorak.png",
+      "Enemies/enemy_knight_nadezhda.png"
+    ],
+    "prompt": "Redraw the enemy in reference 1 with the same identity, pose and silhouette. Lamorak, a dual-blade assassin knight with purple-black hair and a green scarf, dark segmented armor (wind). Make the face clearly visible and lit, shadow areas under 15% of the figure, simplify the ornament density by about a third, lines in the darkest tone of each color (never pure black), two-step cel shading with one rim light, metal in three flat cel tones. Square 600x600 canvas, transparent background, no white outline, no text.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "9b9663a3a03a46d3da49e0afd6fee59743ddfeb83243b9f2df7b870e5d73e52c",
+    "meta_sha256": "90130b435d2998183523be9f60890a29404f66c50ec8340c9d6c6a5952dc25f0",
+    "generated_size": [
+      1254,
+      1254
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-36ee1e13-9428-4156-9bd0-a31da331ffdd.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Enemies/enemy_knight_lamorak.png",
+    "source_sha256": "ac0a7e9551874c5ceca8be9d570c38f864a3c9a4c4e4d523fadcd8bcb70ac1b1",
+    "output": "Assets/Resources/Art/Enemies/enemy_knight_lamorak.png"
+  },
+  {
+    "id": 77,
+    "asset": "Enemies/boss_glacies_body.png",
+    "refs": [
+      "Enemies/boss_glacies_body.png"
+    ],
+    "prompt": "Redraw the ice dragon part in reference 1 with exactly the same silhouette, pose, size and canvas (800x600). Add clean navy outlines that break along the ice crystal facets (straight segmented edges), two-step cel shading in pale and mid blue, a white highlight line on each crystal plate, glowing white eyes and a blue core where present. Anime game style, transparent background, no white outline, no text.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "50689c2f7056f1a1168b72c30823452967302c60c06f6c25f43422e5a09963d1",
+    "meta_sha256": "9853c377df9ba927593ea614ef5c9374ef26dd287c09907384f41629c10d8859",
+    "generated_size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-c2e764f1-d548-4086-bf61-cf724fa7977e.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Enemies/boss_glacies_body.png",
+    "source_sha256": "29bfe9806cb94d2abe8fbb11fd68f3e747f3749df88af2e252be5722976c7b99",
+    "output": "Assets/Resources/Art/Enemies/boss_glacies_body.png"
+  },
+  {
+    "id": 78,
+    "asset": "Enemies/boss_glacies_claw.png",
+    "refs": [
+      "Enemies/boss_glacies_claw.png"
+    ],
+    "prompt": "Redraw the ice dragon part in reference 1 with exactly the same silhouette, pose, size and canvas (400x300). Add clean navy outlines that break along the ice crystal facets (straight segmented edges), two-step cel shading in pale and mid blue, a white highlight line on each crystal plate, glowing white eyes and a blue core where present. Anime game style, transparent background, no white outline, no text.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "4061d5cc60ba9a4ab9e69ef8a397d2bc79354bc62d236cad517e4a4c793e71c5",
+    "meta_sha256": "90351f98b004f14fae922fb2571fbf013cfe7dd718507ece67aab00b82f478f1",
+    "generated_size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-24a34eda-83c0-4356-8e9b-bdb72a3dbd16.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Enemies/boss_glacies_claw.png",
+    "source_sha256": "aa18bcffbc12fd535600bbb7f04b3355f93f0c3e8ad60cbd38b26987440e8f58",
+    "output": "Assets/Resources/Art/Enemies/boss_glacies_claw.png"
+  },
+  {
+    "id": 79,
+    "asset": "Enemies/boss_glacies_wing.png",
+    "refs": [
+      "Enemies/boss_glacies_wing.png"
+    ],
+    "prompt": "Redraw the ice dragon part in reference 1 with exactly the same silhouette, pose, size and canvas (400x300). Add clean navy outlines that break along the ice crystal facets (straight segmented edges), two-step cel shading in pale and mid blue, a white highlight line on each crystal plate, glowing white eyes and a blue core where present. Anime game style, transparent background, no white outline, no text.",
+    "transparent": true,
+    "status": "generated",
+    "before_sha256": "8ef404680742bb5f20a456bf81896579119f0bc5887fdb819b189fe64ce597c0",
+    "meta_sha256": "320f32dc9f2b24f24c20724ddf0fdca3ad3244387bcf3c210041f400bb79d7d4",
+    "generated_size": [
+      1448,
+      1086
+    ],
+    "mode": "RGBA",
+    "alpha_validated": true,
+    "generation_source": "C:/Users/joy64/.codex/generated_images/01a1dfa3-271d-7da3-b976-848fe1b448d9/exec-96799e99-51b8-4fff-bc04-a73749d354cd.png",
+    "raw": "Docs/Art/StyleUnify_20261210/Generated/Enemies/boss_glacies_wing.png",
+    "source_sha256": "73815a96aa4e821eac2b5aba97486a93d635f6d2db86368eb53c98dad499ca1f",
+    "output": "Assets/Resources/Art/Enemies/boss_glacies_wing.png"
+  }
+]

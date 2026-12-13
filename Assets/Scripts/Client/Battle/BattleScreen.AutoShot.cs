@@ -163,6 +163,7 @@ namespace ChainKnights.Client.Battle
                 Shot(tag + "d1_dream");
                 yield return null;
                 int turn = 0;
+                bool promiseShot = false;
                 while (screen.dreamActive && screen.session != null)
                 {
                     // 턴 머리의 보스 연출 (깨진 결정 · 흰 숨 예고): 장면마다 한 장
@@ -176,6 +177,13 @@ namespace ChainKnights.Client.Battle
                             yield return new WaitForSeconds(lastEvent == "warn" ? 1.3f : talk ? 1.6f : 0.75f);
                             if (screen.bossEventName == lastEvent)
                                 Shot(tag + (talk ? "d1t_" + lastEvent : lastEvent == "warn" ? "d6b_boss_warn" : "d6a_boss_break"));
+                        }
+                        // 3턴 대화 뒤 약속 CG (cg_dream_promise): 다 떠오른 뒤 한 장
+                        if (!promiseShot && GameObject.Find("Promise") != null)
+                        {
+                            promiseShot = true;
+                            yield return new WaitForSeconds(0.9f);
+                            Shot(tag + "d1u_promise");
                         }
                         yield return null;
                     }
@@ -1276,6 +1284,20 @@ namespace ChainKnights.Client.Battle
                 screen.OpenCategory(QuestCategory.Raid);
                 yield return new WaitForSeconds(0.5f);
                 Shot("93_counter_raid");
+                yield return null;
+                // 던전(요정) · 기사 분류: 줄마다 의뢰 그림을 찍는다 (그림체 통일 2026-12-10)
+                foreach (var (category, tag) in new[] { (QuestCategory.Dungeon, "dungeon"), (QuestCategory.Boss, "knight") })
+                {
+                    screen.OpenCategory(category);
+                    yield return new WaitForSeconds(0.5f);
+                    for (int i = 0; i < 6; i++)
+                    {
+                        Shot($"94_counter_{tag}_{i}");
+                        yield return null;
+                        screen.ShiftQuest(1);
+                        yield return new WaitForSeconds(0.4f);
+                    }
+                }
                 yield return new WaitForSeconds(0.3f);
                 Application.Quit();
             }
@@ -1507,6 +1529,22 @@ namespace ChainKnights.Client.Battle
                 yield return new WaitForSeconds(0.5f);
                 Shot("75_inn_rest");
                 yield return null;
+                if (screen.lobbyMenu != null) { Destroy(screen.lobbyMenu.gameObject); screen.lobbyMenu = null; }
+                // 마을 사람 8명: 사람마다 제 도트 · 입상 (그림체 통일 2026-12-10)
+                foreach (var key in new[] { "farmer", "guard", "innkeeper", "shopkeeper", "smith", "hermit", "scholar", "hunter" })
+                {
+                    var npc = ChainKnights.Core.Town.TownData.Npc(key);
+                    screen.TravelTo(npc.Map, new Vector2(npc.X, npc.Y - 110), 3);
+                    yield return new WaitForSeconds(0.6f);
+                    screen.OpenInteractList(npc);
+                    yield return new WaitForSeconds(0.3f);
+                    screen.PickInteract(npc, npc.Actions[0]);
+                    yield return new WaitForSeconds(1.4f);
+                    Shot("76_talk_" + key);
+                    yield return null;
+                    screen.CloseDialogue();
+                    yield return new WaitForSeconds(0.3f);
+                }
                 screen.profile.BattlesWon = wonBefore; screen.profile.RestCount = restBefore;
                 Debug.Log("AutoShot town: flags=" + string.Join(",", screen.profile.TownFlags));
                 Application.Quit();
