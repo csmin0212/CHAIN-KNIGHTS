@@ -630,6 +630,9 @@ namespace ChainKnights.Client.Battle
             }).ToList();
 
             var waves = q.Waves();
+            // 자동 촬영(-enemies)만: 마지막 무리(보스)부터 바로 시작해 적 그림을 확인한다
+            if (autoShotLastWave)
+                waves = new[] { waves[waves.Count - 1] };
             LaunchBattle(new BattleSetup
             {
                 Arthurs = arthurs,
@@ -988,7 +991,14 @@ namespace ChainKnights.Client.Battle
                 var tint = Color.Lerp(Color.white, Ui.ElementColor(enemy.Element), 0.45f);
                 // 요정처럼 제 그림이 있는 적은 그 그림을 제 색으로, 구골은 속성 색을 입힌다
                 string art = enemy.Art ?? "Enemies/enemy_golem";
-                AddPiece(i, -1, name, color, art, enemy.Art != null ? Color.white : tint, new Vector2((i - (enemies.Count - 1) / 2f) * 320, -55), 240, 240, element: enemy.Element);
+                // 혼자 나오는 상대는 크게: 기사는 정사각 그림, 대련 상대는 마을 사람 전신 그림(세로)
+                float w = 240, h = 240;
+                if (enemies.Count == 1 && enemy.Art != null)
+                {
+                    if (enemy.Art.StartsWith("Characters/")) { w = 280; h = 440; }
+                    else { w = 340; h = 340; }
+                }
+                AddPiece(i, -1, name, color, art, enemy.Art != null ? Color.white : tint, new Vector2((i - (enemies.Count - 1) / 2f) * 320, -55), w, h, element: enemy.Element);
             }
             BuildBossBar();
         }
@@ -1017,7 +1027,7 @@ namespace ChainKnights.Client.Battle
                 icon.rectTransform.TopLeft(0, 4, 29, 29);
             var name = Kit.Label(bossBar, boss.Name, 26, Kit.Text);
             name.rectTransform.TopLeft(38, 0, 600, 38);
-            Kit.Label(bossBar, "BOSS", 14, Kit.Gold, face: Kit.Face.Title, look: Kit.Look.Shadow, spacing: 36)
+            Kit.Label(bossBar, CurrentQuest != null && CurrentQuest.Kind == QuestKind.Spar ? "SPAR" : "BOSS", 14, Kit.Gold, face: Kit.Face.Title, look: Kit.Look.Shadow, spacing: 36)
                 .rectTransform.TopLeft(38 + Kit.Width(name) + 14, 8, 140, 26);
             bossPct = Kit.Label(bossBar, "", 26, Color.white, TextAlignmentOptions.MidlineRight, Kit.Face.Title);
             bossPct.rectTransform.TopRight(0, 0, 160, 38);

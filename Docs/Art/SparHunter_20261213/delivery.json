@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-13",
+  "generation_mode": "built-in image_gen",
+  "prompt": "A sparring scene in the same style and composition as reference 1. The person is the hunter in reference 2, same face, costume and rendering (own-color dark lines, two-step cel shading, one rim light), drawing a bow toward the viewer, calm and gruff. Frost-covered hillside hunting ground at a winter morning, pale blue and white tones, bare trees, light mist. Person on the right half slightly above center, lower-left third kept calm. 1920x1080, no text.",
+  "references": [
+    {
+      "path": "Assets/Resources/Art/Quests/quest_spar_ines.png",
+      "sha256": "473bebab03290020a0abe7449311354bdbbf96df3f5c7cb75aca61a22bc28ae3"
+    },
+    {
+      "path": "Assets/Resources/Art/Characters/npc_hunter_full.png",
+      "sha256": "e68339e032571fc1a2853f924f526e3c991ee107bc473bf98e849c16675255c1"
+    }
+  ],
+  "raw": {
+    "path": "Docs/Art/SparHunter_20261213/generated.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "475de9cd473b92de475d9426efba9623d879c69266e0cc459729094c49afc608"
+  },
+  "output": {
+    "path": "Assets/Resources/Art/Quests/quest_spar_hunter.png",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB",
+    "sha256": "95b41fc955cd876652ee696a408b66fdc1a2949d684426e1bde4df25c8b481ee"
+  },
+  "export": "System.Drawing high-quality bicubic resize only; no content edits",
+  "visual_review": "identity, winter scene, bow pose and quiet lower-left composition checked",
+  "game_capture": "not run"
+}

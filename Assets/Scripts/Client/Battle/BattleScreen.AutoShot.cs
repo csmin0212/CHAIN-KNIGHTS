@@ -25,6 +25,9 @@ namespace ChainKnights.Client.Battle
     /// </summary>
     public sealed partial class BattleScreen
     {
+        /// <summary>자동 촬영(-enemies) 중: 전투를 마지막 무리부터 연다.</summary>
+        private bool autoShotLastWave;
+
         private void StartAutoShotIfRequested()
         {
             var args = Environment.GetCommandLineArgs();
@@ -70,6 +73,8 @@ namespace ChainKnights.Client.Battle
                 runner.BeginMenus(this, args[index + 1]);
             else if (args.Contains("-chaincheck"))
                 runner.BeginChainCheck(this, args[index + 1]);
+            else if (args.Contains("-enemies"))
+                runner.BeginEnemies(this, args[index + 1]);
             else if (args.Contains("-battle"))
                 runner.BeginBattle(this, args[index + 1]);
             else if (args.Contains("-coophost"))
@@ -770,6 +775,43 @@ namespace ChainKnights.Client.Battle
                     if (i % 6 == 1)
                         screen.SubmitLobbyChat(i % 12 == 1 ? "도연 왔어요~" : "보급 뽑으러 가요");
                     yield return new WaitForSeconds(4.5f);
+                }
+                Application.Quit();
+            }
+
+            public void BeginEnemies(BattleScreen target, string outputFolder)
+            {
+                screen = target;
+                folder = outputFolder;
+                Directory.CreateDirectory(folder);
+                StartCoroutine(RunEnemies());
+            }
+
+            /// <summary>
+            /// -enemies: 의뢰마다 마지막 무리(보스 · 대련 상대)로 바로 전투를 열어 적 그림을 찍는다.
+            /// 지역 의뢰 전부, 던전 · 레이드 첫 단계, 대련 셋. 파일 이름은 en_의뢰id.
+            /// </summary>
+            private IEnumerator RunEnemies()
+            {
+                screen.autoShotLastWave = true;
+                var quests = QuestCatalog.Regions.SelectMany(r => r.Quests)
+                    .Concat(QuestCatalog.Dungeons.Where(q => q.Id.EndsWith("1")))
+                    .Concat(QuestCatalog.Raids.Take(1))
+                    .Concat(QuestCatalog.Spars).ToList();
+                foreach (var quest in quests)
+                {
+                    screen.quest = quest;
+                    screen.StartBattle();
+                    float start = Time.time;
+                    while (screen.introHold && Time.time - start < 8f)
+                        yield return null;
+                    while (screen.tutorialHold && Time.time - start < 12f)
+                    {
+                        screen.ShowNextTip();
+                        yield return null;
+                    }
+                    yield return new WaitForSeconds(1.2f);
+                    Shot("en_" + quest.Id);
                 }
                 Application.Quit();
             }

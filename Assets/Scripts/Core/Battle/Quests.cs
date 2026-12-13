@@ -135,7 +135,7 @@ namespace ChainKnights.Core.Battle
                 Id = "spar-" + npcKey, Kind = QuestKind.Spar, NameFn = () => L.F("quest.spar", L.T("town.npc." + npcKey)), RankKey = "rank.bronze",
                 DescriptionFn = () => L.T("quest.sparDesc"),
                 Background = "Backgrounds/bg_spar_gate", BackgroundFallback = "Backgrounds/bg_field_start", Music = "bgm_battle",
-                Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Sparring(L.T("town.npc." + npcKey), element, hp, power) } },
+                Waves = () => new[] { (IReadOnlyList<EnemySetup>)new[] { Encounters.Sparring(L.T("town.npc." + npcKey), element, hp, power, "Characters/npc_" + npcKey + "_full") } },
                 Reward = new QuestReward { Gold = 200, Materials = 1, Renown = 5 },
             };
         }
@@ -201,7 +201,7 @@ namespace ChainKnights.Core.Battle
                 Waves = () => new[]
                 {
                     (IReadOnlyList<EnemySetup>)new[] { Encounters.Golem(a, sweep.hp, sweep.power), Encounters.Golem(b, sweep.hp, sweep.power) },
-                    new[] { Encounters.Knight(BossName(), boss.element, boss.hp, boss.power, L.T(bossSingle), L.T(bossAll), boss.defense) },
+                    new[] { Encounters.Knight(BossName(), boss.element, boss.hp, boss.power, L.T(bossSingle), L.T(bossAll), boss.defense, "Enemies/enemy_knight_" + boss.key) },
                 },
                 Reward = new QuestReward { Gold = 1500, Materials = 5, Tokens = 3, Renown = 100, DropCardId = boss.cardId },
             });

@@ -43,7 +43,7 @@ namespace ChainKnights.Core.Battle
         }
 
         /// <summary>지역 기사 보스. 매 턴 단일 강공, 3턴마다 전체 공격(단일의 2/3). HP 3.6만~6만, 공격 1,300~1,900, 방어 80~120.</summary>
-        public static EnemySetup Knight(string name, Element element, int maxHp, int power, string singleName, string allName, int defense = 50)
+        public static EnemySetup Knight(string name, Element element, int maxHp, int power, string singleName, string allName, int defense = 50, string art = null)
         {
             var single = EnemyAction.Attack(singleName, StatType.Physical, power);
             var all = EnemyAction.Attack(allName, StatType.Physical, power * 2 / 3, targetsAll: true);
@@ -55,11 +55,12 @@ namespace ChainKnights.Core.Battle
                 PhysicalDefense = defense,
                 MagicDefense = defense,
                 Brain = new PatternBrain(turn => turn % 3 == 0 ? new[] { all } : new[] { single }),
+                Art = art,
             };
         }
 
-        /// <summary>마을 사람과의 대련 상대. 기사처럼 치지만 약하고, 전체 공격은 없다.</summary>
-        public static EnemySetup Sparring(string name, Element element, int maxHp, int power)
+        /// <summary>마을 사람과의 대련 상대. 기사처럼 치지만 약하고, 전체 공격은 없다. art는 그 사람의 전신 그림.</summary>
+        public static EnemySetup Sparring(string name, Element element, int maxHp, int power, string art = null)
         {
             var hit = EnemyAction.Attack(L.T("enemy.sparHit"), StatType.Physical, power);
             return new EnemySetup
@@ -70,6 +71,7 @@ namespace ChainKnights.Core.Battle
                 PhysicalDefense = 30,
                 MagicDefense = 30,
                 Brain = new PatternBrain(_ => new[] { hit }),
+                Art = art,
             };
         }
 
