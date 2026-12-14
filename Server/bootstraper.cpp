@@ -4,6 +4,8 @@
 #include "world.h"
 #include "packet.h"
 #include "dispatcher.h"
+#include "websocket.h"
+#include <cstring>
 #include <stop_token>
 #include <iostream>
 #include <cstdlib>
@@ -126,7 +128,7 @@ void Bootstraper::accept_work(std::stop_token token)
         for (auto& other : world_->get_users())
             if (other->is_connected() && other->get_remote_ip() == ip)
                 ++same_ip;
-        if (same_ip >= max_per_ip_)
+        if (same_ip >= max_per_ip_ && ip != "127.0.0.1")
         {
             std::cout << "[CONNECTION] refused " << ip << " (" << same_ip << " already)" << std::endl;
             client_sock->close();
@@ -168,31 +170,114 @@ void Bootstraper::reactor_work(std::stop_token token)
         if (auto user = world_->get_user(session->get_sock()->get_native_handle(), World::raw_type_t))
             user->touch();
 
-        const auto& buffer = session->get_recv_buffer();
-        int buffer_index = 0;
-        while (buffer.size() - buffer_index >= sizeof(PacketHeader))
+        auto& buffer = session->get_recv_buffer();
+        using Transport = Session::Transport;
+
+        // 첫 바이트로 방식 정하기: "GET "이면 브라우저(웹 빌드)의 웹소켓, 아니면 지금까지의 TCP 클라이언트
+        if (session->get_transport() == Transport::Unknown)
         {
-            const PacketHeader* header = reinterpret_cast<const PacketHeader*>(buffer.data() + buffer_index);
-            if (header->packet_size < sizeof(PacketHeader) || header->packet_size > MAX_PACKET_SIZE)
+            if (buffer.size() < 4)
+                return 0;
+            bool http = std::memcmp(buffer.data(), "GET ", 4) == 0;
+            session->set_transport(http ? Transport::WsHandshake : Transport::Raw);
+        }
+
+        if (session->get_transport() == Transport::Raw)
+            return parse_packets(session, buffer);
+
+        std::ptrdiff_t consumed_total = 0;
+        if (session->get_transport() == Transport::WsHandshake)
+        {
+            std::size_t end = ws::find_request_end(buffer);
+            if (end == 0)
+                return buffer.size() > 8192 ? -1 : 0;
+            auto hs = ws::accept(buffer, end);
+            if (!hs.ok)
             {
+                // 바로 닫으니 보내기 버퍼를 거치지 않고 직접 쓴다 (짧은 400 응답)
+                ::send(session->get_sock()->get_native_handle(), hs.response.data(), hs.response.size(), MSG_NOSIGNAL);
                 on_disconnect(session);
                 return -1;
             }
-
-            if (buffer.size() - buffer_index < header->packet_size)
-            {
-                break;
-            }
-
-            dispatcher_->add_packet(
-                world_->get_user(session->get_sock()->get_native_handle(), World::raw_type_t),
-                std::vector<std::byte>(buffer.begin() + buffer_index, buffer.begin() + buffer_index + header->packet_size)
-            );
-            buffer_index += header->packet_size;
+            session->send_raw(std::vector<std::byte>(reinterpret_cast<const std::byte*>(hs.response.data()),
+                                                     reinterpret_cast<const std::byte*>(hs.response.data()) + hs.response.size()));
+            if (!accept_websocket(session, hs.forwarded_ip))
+                return -1;
+            session->set_transport(Transport::WebSocket);
+            consumed_total = static_cast<std::ptrdiff_t>(end);
+            if (static_cast<std::size_t>(consumed_total) == buffer.size())
+                return consumed_total;
         }
-        
-        return buffer_index;
+
+        // 웹소켓 프레임 풀기 → 게임 패킷 바이트(plain)로
+        std::vector<std::byte> rest(buffer.begin() + consumed_total, buffer.end());
+        std::size_t used = 0;
+        std::vector<std::byte> pong;
+        auto& plain = session->get_plain_buffer();
+        auto status = ws::decode(rest, used, plain, pong, MAX_PACKET_SIZE);
+        if (!pong.empty())
+            session->send_raw(pong);
+        if (status != ws::Status::Ok)
+        {
+            on_disconnect(session);
+            return -1;
+        }
+        std::ptrdiff_t parsed = parse_packets(session, plain);
+        if (parsed < 0)
+            return -1;
+        plain.erase(plain.begin(), plain.begin() + parsed);
+        return consumed_total + static_cast<std::ptrdiff_t>(used);
     });
+}
+
+std::ptrdiff_t Bootstraper::parse_packets(const std::shared_ptr<Session>& session, const std::vector<std::byte>& buffer)
+{
+    std::size_t buffer_index = 0;
+    while (buffer.size() - buffer_index >= sizeof(PacketHeader))
+    {
+        const PacketHeader* header = reinterpret_cast<const PacketHeader*>(buffer.data() + buffer_index);
+        if (header->packet_size < sizeof(PacketHeader) || header->packet_size > MAX_PACKET_SIZE)
+        {
+            on_disconnect(session);
+            return -1;
+        }
+
+        if (buffer.size() - buffer_index < header->packet_size)
+        {
+            break;
+        }
+
+        dispatcher_->add_packet(
+            world_->get_user(session->get_sock()->get_native_handle(), World::raw_type_t),
+            std::vector<std::byte>(buffer.begin() + buffer_index, buffer.begin() + buffer_index + header->packet_size)
+        );
+        buffer_index += header->packet_size;
+    }
+    return static_cast<std::ptrdiff_t>(buffer_index);
+}
+
+bool Bootstraper::accept_websocket(const std::shared_ptr<Session>& session, const std::string& forwarded_ip)
+{
+    auto user = world_->get_user(session->get_sock()->get_native_handle(), World::raw_type_t);
+    if (user == nullptr)
+        return false;
+    // 앞단 프록시(Caddy)를 거치면 접속 IP가 127.0.0.1이라, 프록시가 넘긴 IP로 한 IP 제한을 다시 센다
+    if (!forwarded_ip.empty() && user->get_remote_ip() == "127.0.0.1")
+    {
+        int same_ip = 0;
+        for (auto& other : world_->get_users())
+            if (other != user && other->is_connected() && other->get_remote_ip() == forwarded_ip)
+                ++same_ip;
+        user->set_remote_ip(forwarded_ip);
+        if (same_ip >= max_per_ip_)
+        {
+            std::cout << "[CONNECTION] refused " << forwarded_ip << " (" << same_ip << " already, websocket)" << std::endl;
+            on_disconnect(session);
+            return false;
+        }
+    }
+    std::cout << "[CONNECTION] websocket " << user->get_remote_ip() << std::endl;
+    return true;
 }
 
 void Bootstraper::sweep_work(std::stop_token token)

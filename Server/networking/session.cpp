@@ -1,5 +1,6 @@
 #include "session.h"
 #include "reactor.h"
+#include "websocket.h"
 #include <memory>
 
 Session::Session(std::weak_ptr<Reactor> reactor, std::shared_ptr<Socket> sock)
@@ -24,6 +25,16 @@ std::vector<std::byte>& Session::get_send_buffer()
 }
 
 bool Session::send(const std::vector<std::byte>& data)
+{
+    Transport t = transport_.load();
+    if (t == Transport::Unknown || t == Transport::WsHandshake)
+        return false; // 첫 바이트가 오기 전 · 웹소켓 손 맞춤 중에는 남의 소식(broadcast)을 보내지 않는다. 입장 응답이 전부를 다시 준다
+    if (t == Transport::WebSocket)
+        return send_raw(ws::frame(data));
+    return send_raw(data);
+}
+
+bool Session::send_raw(const std::vector<std::byte>& data)
 {
     if (auto reactor = reactor_.lock())
     {

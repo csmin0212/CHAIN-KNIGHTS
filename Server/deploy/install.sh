@@ -8,6 +8,13 @@ cd "$(dirname "$0")/.."
 apt-get update -y
 apt-get install -y build-essential python3
 
+# 메모리 1GB짜리 무료 VM(오라클 E2.1.Micro 등)은 C++20 빌드 중에 메모리가 모자란다: 2GB 스왑을 한 번 잡아 둔다
+if [ "$(awk '/MemTotal/{print $2}' /proc/meminfo)" -lt 2000000 ] && ! swapon --show | grep -q /swapfile; then
+    [ -f /swapfile ] || { fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null; }
+    swapon /swapfile
+    grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 make clean >/dev/null
 make -j"$(nproc)"
 
@@ -20,10 +27,9 @@ systemctl daemon-reload
 systemctl enable chainknights-plaza
 systemctl restart chainknights-plaza
 
-# 방화벽: ufw를 쓰면 8080/tcp를 연다 (클라우드 콘솔의 보안 그룹도 따로 열어야 한다)
-if command -v ufw >/dev/null && ufw status | grep -q active; then
-    ufw allow 8080/tcp
-fi
+# 방화벽: 서버 안쪽에서 8080/tcp를 연다 (데스크톱 판이 바로 붙는 포트. 클라우드 콘솔 쪽도 따로 열어야 한다)
+. deploy/open_port.sh
+open_port 8080
 
 sleep 1
 systemctl --no-pager status chainknights-plaza | head -5

@@ -1,0 +1,5 @@
+# install_wss.sh가 {DOMAIN}을 바꿔 /etc/caddy/Caddyfile로 둔다.
+# 443(TLS)에서 받은 웹소켓을 광장 서버로 넘긴다. 광장 서버는 X-Forwarded-For로 진짜 접속 IP를 보고 IP당 제한을 건다.
+{DOMAIN} {
+	reverse_proxy 127.0.0.1:8080
+}
