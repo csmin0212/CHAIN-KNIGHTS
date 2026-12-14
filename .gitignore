@@ -131,3 +131,8 @@ __pycache__/
 
 # 스팀 업로드 때 잠깐 생기는 파일
 /Tools/Steam/app_build.upload.vdf
+
+# 화풍 통일 작업 백업 (원본 · 묶음 zip · 작업 잠금): 수백 MB라 저장소에 넣지 않는다
+Docs/Art/StyleUnify_*/Before/
+Docs/Art/StyleUnify_*/*.zip
+Docs/Art/StyleUnify_*/jobs.lock
