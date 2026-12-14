@@ -79,6 +79,9 @@ namespace ChainKnights.Client.Web
             Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, corners[0]);
             Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, corners[2]);
             float fontPx = fontSize * (canvas != null ? canvas.scaleFactor : 1f);
+            // 유니티는 페이지의 키를 모두 잡아 keypress를 막는다(영문이 HTML 칸에 안 들어간다, 한글 조합만 통과).
+            // 칸이 떠 있는 동안은 놓아준다
+            WebGLInput.captureAllKeyboardInput = false;
             // 유니티 화면 좌표는 아래가 0, HTML은 위가 0
             CKInput_Open(value ?? "", min.x, Screen.height - max.y, max.x - min.x, max.y - min.y, maxLength, fontPx);
         }
@@ -111,6 +114,7 @@ namespace ChainKnights.Client.Web
             tmp = null;
             ui = null;
             CKInput_Close();
+            WebGLInput.captureAllKeyboardInput = true;
             var go = t != null ? t.gameObject : u != null ? u.gameObject : null;
             if (go != null && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == go)
                 EventSystem.current.SetSelectedGameObject(null);
