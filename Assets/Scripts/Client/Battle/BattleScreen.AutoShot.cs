@@ -245,7 +245,7 @@ namespace ChainKnights.Client.Battle
                     // 1턴은 안내대로 창의 결정을 노린다 (2턴 머리에 깨지는 연출을 찍으려고)
                     if (turn == 1 && screen.session.Enemies.Count == 1 && screen.session.Enemies[0].Parts.Count > 0)
                         screen.enemyTarget = TargetRef.Enemy(0, 0);
-                    // 3턴은 이사의 풍 체인 신호를 따른다 (풍 카드 먼저)
+                    // 3턴은 이샤의 풍 체인 신호를 따른다 (풍 카드 먼저)
                     foreach (var card in screen.session.Arthurs[screen.Me].Hand.OrderBy(c => turn == 3 && c.Card.Element == Element.Wind ? 0 : 1).ToList())
                         if (screen.PickedCost + card.Card.Cost <= screen.session.Cost)
                             screen.ToggleCard(card.InstanceId);
@@ -372,10 +372,10 @@ namespace ChainKnights.Client.Battle
                 yield return StepDialogue(tag, new Dictionary<string, string>
                 {
                     { "pro.board#2", "06_board_narr" }, { "pro.board#5", "07_board_hands" }, { "pro.board#11", "08_board_clerk" },
-                    { "pro.names#4", "09_names" }, { "pro.desk.g#choice", "10_desk" }, { "pro.desk.o#choice", "10_desk" },
+                    { "pro.names#4", "09_names" }, { "pro.desk.g#3", "10_desk" }, { "pro.desk.o#1", "10_desk" },
                     { "pro.reg#2", "11_reg_narr" }, { "pro.stamp2#0", "13_stamp" }, { "pro.follow#choice", "14_follow" },
                     { "pro.supply#2", "15_supply" },
-                }, new Dictionary<string, int> { { "pro.desk.g", 1 }, { "pro.desk.o", 1 }, { "pro.follow", 0 } });
+                }, new Dictionary<string, int> { { "pro.follow", 0 } });
                 Debug.Log($"[prologue] {jobKey} 등록 · 마음 {screen.Warmth()} · 파티 {screen.profile.Name}");
 
                 while (screen.session == null || screen.introHold)

@@ -77,7 +77,7 @@ namespace ChainKnights.Client.UI
             switch (job)
             {
                 case Job.Warrior: return "가렌";
-                case Job.Guardian: return "이사";
+                case Job.Guardian: return "이샤";
                 case Job.Mage: return "뤼미에르";
                 case Job.Priest: return "셀린";
                 default: return "마르그리트";

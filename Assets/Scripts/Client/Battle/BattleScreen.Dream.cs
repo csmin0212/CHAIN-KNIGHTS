@@ -108,7 +108,7 @@ namespace ChainKnights.Client.Battle
         }
 
         /// <summary>
-        /// 꿈 3턴 (손패를 그리기 전): 넷 모두에게 풍 카드를 쥐어 준다. 그리기 뒤에는 이사가 풍 체인 신호를 보내고 둘은 그대로 따른다.
+        /// 꿈 3턴 (손패를 그리기 전): 넷 모두에게 풍 카드를 쥐어 준다. 그리기 뒤에는 이샤가 풍 체인 신호를 보내고 둘은 그대로 따른다.
         /// 내가 풍을 내면 넷 체인 → 컷인 → 브레스 → 하얗게.
         /// </summary>
         private void DreamTurnArrange()
@@ -127,7 +127,7 @@ namespace ChainKnights.Client.Battle
                 return;
             aiSignalAt[caller] = -1;
             Signal(caller, SignalKind.Chain, Element.Wind);
-            // 신호를 보낸 이사 자신도 따르게, 내(Me) 부탁으로 넘긴다 (AI는 제 신호를 부탁으로 듣지 않는다)
+            // 신호를 보낸 이샤 자신도 따르게, 내(Me) 부탁으로 넘긴다 (AI는 제 신호를 부탁으로 듣지 않는다)
             var call = new BattleSignal(Me, SignalKind.Chain, Element.Wind);
             for (int i = 0; i < session.Arthurs.Count; i++)
                 if (i != Me)

@@ -145,7 +145,7 @@ namespace ChainKnights.Client.Battle
                     else if (roll < 94)
                         DragCard();
                     else if (roll < 96)
-                        InputSystem.QueueTextEvent(keyboard, "가렌이사ab"[random.Next(6)]);
+                        InputSystem.QueueTextEvent(keyboard, "가렌이샤ab"[random.Next(6)]);
                     else
                         yield return new WaitForSecondsRealtime(0.5f + (float)random.NextDouble() * 2f);
                     actions++;

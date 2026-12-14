@@ -23,8 +23,8 @@ namespace ChainKnights.Client.Battle
             new[] { (Job.Guardian, ""), (Job.Warrior, "smile"), (Job.Mage, ""), (Job.Warrior, ""), (Job.Priest, "smile"), (Job.Guardian, "") },
             // 2턴: 첫 체인 뒤. 뤼미에르가 공을 챙기고, 숨을 모으는 걸 본다
             new[] { (Job.Mage, "smile"), (Job.Warrior, "trouble"), (Job.Mage, ""), (Job.Priest, "trouble"), (Job.Guardian, "") },
-            // 3턴: 흰 숨 예고 뒤. 넷이 맞추자는 약속
-            new[] { (Job.Priest, "trouble"), (Job.Guardian, ""), (Job.Mage, "smile"), (Job.Warrior, ""), (Job.Guardian, "smile"), (Job.Warrior, "smile") },
+            // 3턴: 흰 숨 예고 뒤. 신호에 맞춰 한 번에
+            new[] { (Job.Priest, "trouble"), (Job.Guardian, ""), (Job.Mage, "smile"), (Job.Warrior, ""), (Job.Guardian, ""), (Job.Warrior, "smile") },
         };
 
         private const float TalkStandLeftX = -560, TalkStandRightX = 540, TalkStandBottom = -24;

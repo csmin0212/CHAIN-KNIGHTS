@@ -94,7 +94,7 @@ L.append("""# 요청: 그림체 통일 이미지 (2026-12-10)
 | 3 | NPC 도트 (위 7명 + 마르그리트) | 8 |
 | 4 | 마르그리트 옷 · 뤼미에르 옷 | 6 + 7 |
 | 5 | 의뢰 그림 (요정 6 · 대련 2 · 기사 토벌 2) | 10 |
-| 6 | 가렌 · 이사 선 색, 적 기사 둘 | 7 + 7 + 2 |
+| 6 | 가렌 · 이샤 선 색, 적 기사 둘 | 7 + 7 + 2 |
 | 7 | 글라키에스 선 | 3 |
 | 8 | 기사 넷이 나오는 그림 (꿈 CG 1 · 레이드 의뢰 3) | 4 |
 | | **꼭 필요한 것 합계** (초상 3장은 반신에서 잘라 씀) | **84** |
@@ -151,13 +151,13 @@ Same scene, same composition as reference 1. Redraw the knight to match referenc
 
 ---
 ## 6. 선 색 고치기
-가렌 · 이사는 얼굴 · 포즈 · 옷이 지금과 똑같아야 해요. 바뀌는 것은 선 색(검정 → 자기 색 어두운 톤)과 금속 광택 한 단계뿐이에요.
+가렌 · 이샤는 얼굴 · 포즈 · 옷이 지금과 똑같아야 해요. 바뀌는 것은 선 색(검정 → 자기 색 어두운 톤)과 금속 광택 한 단계뿐이에요.
 
 ### 가렌 (전사)
 """)
 L.append(hero_set("warrior", WARRIOR, "가렌", "거친 선 유지"))
-L.append("\n### 이사 (수호자)\n")
-L.append(hero_set("guardian", GUARDIAN, "이사", "굵은 선 유지"))
+L.append("\n### 이샤 (수호자)\n")
+L.append(hero_set("guardian", GUARDIAN, "이샤", "굵은 선 유지"))
 for key, who, line in [("enemy_knight_bors", "보어스 (시작의 대지 보스)", "Bors, a middle-aged giant warrior with a beard and a great axe, black-and-orange heavy armor with a torn cape (fire)"),
                        ("enemy_knight_lamorak", "라모락 (산 보스)", "Lamorak, a dual-blade assassin knight with purple-black hair and a green scarf, dark segmented armor (wind)")]:
     p = (f"Redraw the enemy in reference 1 with the same identity, pose and silhouette. {line}. Make the face clearly visible and lit, shadow areas under 15% of the figure, simplify the ornament density by about a third, "

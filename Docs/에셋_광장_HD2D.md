@@ -171,7 +171,7 @@ solid pure magenta #FF00FF background, no text, no grid lines, no shadows on the
 | # | 영웅 | 파일 이름 (`Docs/Art/Town_raw/`) | 그 사람만의 문장 (공통 스타일 뒤에) | 상태 |
 |---:|---|---|---|---|
 | 27 | 가렌 · 전사 | `char_warrior_walk.png`, `char_warrior_run.png` | `a young swordsman with spiky red-orange hair and amber eyes, long red scarf, silver plate armor over dark brown clothes, a large sword on his back` | 완료 (2026-11-02 제작·규격 검사) |
-| 28 | 이사 · 수호자 | `char_guardian_walk.png`, `char_guardian_run.png` | `a calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass` | 완료 (2026-11-02 제작·규격 검사) |
+| 28 | 이샤 · 수호자 | `char_guardian_walk.png`, `char_guardian_run.png` | `a calm young knight with short dark navy hair, heavy blue-and-silver armor with gold trim, red-lined blue cape, a big round shield with a gold compass` | 완료 (2026-11-02 제작·규격 검사) |
 | 29 | 뤼미에르 · 마법사 | `char_mage_walk.png`, `char_mage_run.png` | `a young woman with long wavy black-purple hair and violet eyes, black-and-purple witch dress with a high collar, a staff topped with a violet crystal` | 완료 (2026-11-02 제작·규격 검사) |
 | 30 | 셀린 · 사제 | `char_priest_walk.png`, `char_priest_run.png` | `a gentle girl with long blonde hair, green hood and cape, white-and-green priest robe with gold trim, holding a small brown book` | 완료 (2026-11-02 제작·규격 검사) |
 

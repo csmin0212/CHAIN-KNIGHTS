@@ -172,7 +172,7 @@ namespace ChainKnights.Core.Town
                 .Say("clerk", "네, 접수해 드릴게요. 게시판의 「기사 토벌」 항목에 올려 두었어요.")
                 .Say("clerk", "정찰대 보고로는 3턴마다 아주 강력한 전체 공격을 휘두른대요.")
                 .Say("clerk", "덱에 든든한 방어 카드 한 장씩은 꼭 챙겨 가세요.")
-                .Hero("알았어.", (Job.Warrior, "복잡한 방어는 이사한테 다 맡기면 돼."), (Job.Guardian, "모두를 지키는 방어는 제 몫입니다. 걱정 마십시오."), (Job.Mage, "고작 전체 공격 정도야. 제 마법으로 먼저 쓸어버리면 그만이죠."), (Job.Priest, "혹시 다치더라도 회복은 제가 책임지고 맡을게요."));
+                .Hero("알았어.", (Job.Warrior, "복잡한 방어는 이샤한테 다 맡기면 돼."), (Job.Guardian, "모두를 지키는 방어는 제 몫입니다. 걱정 마십시오."), (Job.Mage, "고작 전체 공격 정도야. 제 마법으로 먼저 쓸어버리면 그만이죠."), (Job.Priest, "혹시 다치더라도 회복은 제가 책임지고 맡을게요."));
             N("clerk-boss.later")
                 .Say("clerk", "천천히 하세요. 의뢰서는 어디 안 도망가니까요.");
             N("clerk-boss.wait")
@@ -210,7 +210,7 @@ namespace ChainKnights.Core.Town
             N("harley.trade.no")
                 .Say("harley", "에이, 물건만 실컷 만지작거리고 그냥 가네.");
             N("harley.haggle")
-                .Say("harley", "뭐야, 육백 골드? 이사 너, 눈매 딱 뜨고 흥정하는 꼴이…")
+                .Say("harley", "뭐야, 육백 골드? 이샤 너, 눈매 딱 뜨고 흥정하는 꼴이…")
                 .Say("harley", "딱 닳고 닳은 장사꾼이다, 장사꾼. 에잉, 오백오십 골드! 더는 절대 안 돼.")
                 .Hero("…오백오십 골드라니 꽤 쏠쏠한데. 좋아, 거래하지.", (Job.Guardian, "오백오십 골드라. 타당한 절충안이군요. 다음 거래 땐 육백을 받겠습니다."))
                 .Pick("강화 재료 5개 → 550 골드로 교환", "harley.trade.done", "trade:mat5:gold550")
@@ -275,7 +275,7 @@ namespace ChainKnights.Core.Town
                 .Hero("정찰이라.", (Job.Warrior, "둘 이상? 마침 넷이 모였으니 바로 쳐들어가자."), (Job.Guardian, "그 길목은 무고한 마을 사람들이 오가는 길이죠. 제가 맡겠습니다."), (Job.Mage, "하등한 구골 따위가 괜히 내려왔을 리 없죠. 산 위에서 뭔가 밀어낸 거겠네요."), (Job.Priest, "혹시 다친 행인은 없었나요? …저희가 어서 살펴보고 올게요."))
                 .Pick("좋아, 내가 맡을게.", "born-1.accepted", "accept:born-1")
                 .Pick("정찰 보수부터 확실히 얘기하자고.", "born-1.pay")
-                .Pick("(이사를 툭 친다) 야, 이런 건 네가 말해 봐.", "born-1.isa", null, Job.Warrior);
+                .Pick("(이샤를 툭 친다) 야, 이런 건 네가 말해 봐.", "born-1.isa", null, Job.Warrior);
             N("born-1.pay")
                 .Say("born", "보수 타령이냐? 흠.")
                 .Say("born", "기본 보수는 길드에서 줄 거고, 난 내 쌈짓돈에서 수고비나 조금 얹어 주지.")
@@ -283,7 +283,7 @@ namespace ChainKnights.Core.Town
                 .Pick("충분해. 정찰 맡을게.", "born-1.accepted", "accept:born-1")
                 .Pick("글쎄, 조금 더 생각해 볼게.", "born-1.later");
             N("born-1.isa")
-                .Say("born", "이사 저 친구? 보아하니 융통성 없이 말만 반듯하게 생겼는데.")
+                .Say("born", "이샤 저 친구? 보아하니 융통성 없이 말만 반듯하게 생겼는데.")
                 .Say("born", "…에이, 알았다, 알았어.")
                 .Say("born", "지도를 대충 그려 줄 테니 길목 정찰이나 똑바로 해 와.")
                 .Pick("진작 그럴 것이지. 맡을게.", "born-1.accepted", "accept:born-1");
