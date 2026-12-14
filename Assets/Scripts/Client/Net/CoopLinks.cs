@@ -337,6 +337,8 @@ namespace ChainKnights.Client.Net
         public static List<string> LocalAddresses()
         {
             var result = new List<string>();
+            if (Web.WebBridge.IsWeb)
+                return result; // 브라우저는 네트워크 카드를 볼 수 없다
             try
             {
                 foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())

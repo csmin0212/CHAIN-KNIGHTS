@@ -1,4 +1,5 @@
 using System.IO;
+using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -16,7 +17,8 @@ namespace ChainKnights.Editor
         public void OnPostprocessBuild(BuildReport report)
         {
             string root = Directory.GetCurrentDirectory();
-            string exeDir = Path.GetDirectoryName(report.summary.outputPath);
+            // 웹 빌드는 출력 경로가 폴더 자체 (index.html이 그 안에)
+            string exeDir = report.summary.platform == BuildTarget.WebGL ? report.summary.outputPath : Path.GetDirectoryName(report.summary.outputPath);
             if (string.IsNullOrEmpty(exeDir))
                 return;
             string credits = Path.Combine(root, "Docs", "CREDITS.txt");

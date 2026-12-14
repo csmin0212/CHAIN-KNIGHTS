@@ -63,6 +63,23 @@ namespace ChainKnights.Client.Battle
         private static string PlazaAddress(out bool explicitAddress)
         {
             explicitAddress = true;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // 웹 빌드: 주소창 ?server= > 빌드에 박힌 Net/plaza_web (wss://...) > 설정. LAN 찾기(UDP)는 브라우저에서 못 한다
+            string fromUrl = Web.WebBridge.Query("server").Trim();
+            if (fromUrl.Length > 0)
+                return fromUrl;
+            var webBaked = Resources.Load<TextAsset>("Net/plaza_web");
+            if (webBaked != null)
+            {
+                foreach (var raw in webBaked.text.Split('\n'))
+                {
+                    string line = raw.Trim();
+                    if (line.Length > 0 && !line.StartsWith("#"))
+                        return line;
+                }
+            }
+            return GameSettings.ServerAddress;
+#else
             var args = Environment.GetCommandLineArgs();
             int at = Array.IndexOf(args, "-server");
             if (at >= 0 && at + 1 < args.Length)
@@ -92,6 +109,7 @@ namespace ChainKnights.Client.Battle
             }
             explicitAddress = false;
             return GameSettings.ServerAddress;
+#endif
         }
 
         /// <summary>광장에 들어올 때: 아직 연결이 없으면 설정의 주소로 붙는다 (뒤에서, 화면은 멈추지 않는다).</summary>

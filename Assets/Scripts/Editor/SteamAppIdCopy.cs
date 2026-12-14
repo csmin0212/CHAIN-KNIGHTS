@@ -1,4 +1,5 @@
 using System.IO;
+using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -15,6 +16,8 @@ namespace ChainKnights.Editor
 
         public void OnPostprocessBuild(BuildReport report)
         {
+            if (report.summary.platform == BuildTarget.WebGL)
+                return; // 웹 빌드에는 스팀이 없다
             string source = Path.Combine(Directory.GetCurrentDirectory(), "steam_appid.txt");
             string exeDir = Path.GetDirectoryName(report.summary.outputPath);
             if (!File.Exists(source) || string.IsNullOrEmpty(exeDir))

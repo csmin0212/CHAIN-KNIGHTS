@@ -49,6 +49,7 @@ namespace ChainKnights.Client.Menu
             if (File.Exists(FilePath))
                 File.Delete(FilePath);
             File.Move(temp, FilePath);
+            Web.WebBridge.SyncFiles(); // 웹 빌드: 브라우저 저장소로 내보내기
         }
     }
 }

@@ -12,7 +12,8 @@ namespace ChainKnights.Client.Menu
     public static class GameSettings
     {
         public static float MasterVolume { get => PlayerPrefs.GetFloat("volume.master", 1f); set => PlayerPrefs.SetFloat("volume.master", value); }
-        public static float MusicVolume { get => PlayerPrefs.GetFloat("volume.music", 0.8f); set => PlayerPrefs.SetFloat("volume.music", value); }
+        // 웹은 브라우저 소리가 그대로 커서 처음 음악을 절반으로 (설정에서 올릴 수 있다)
+        public static float MusicVolume { get => PlayerPrefs.GetFloat("volume.music", Web.WebBridge.IsWeb ? 0.4f : 0.8f); set => PlayerPrefs.SetFloat("volume.music", value); }
         public static float SfxVolume { get => PlayerPrefs.GetFloat("volume.sfx", 1f); set => PlayerPrefs.SetFloat("volume.sfx", value); }
         public static bool Fullscreen { get => PlayerPrefs.GetInt("screen.fullscreen", Screen.fullScreen ? 1 : 0) == 1; set => PlayerPrefs.SetInt("screen.fullscreen", value ? 1 : 0); }
         public static int ResolutionIndex { get => PlayerPrefs.GetInt("screen.resolution", -1); set => PlayerPrefs.SetInt("screen.resolution", value); }
@@ -72,6 +73,8 @@ namespace ChainKnights.Client.Menu
 
         public static void ApplyScreen()
         {
+            if (Web.WebBridge.IsWeb)
+                return; // 웹은 브라우저 창 크기를 따른다 (전체 화면은 페이지 단추)
             int index = ResolutionIndex;
             if (index >= 0 && index < Resolutions.Length)
             {
@@ -182,7 +185,7 @@ namespace ChainKnights.Client.Menu
 
             // 아래: 게임 종료 (체험 모드에는 없다)
             Kit.Hairline(t, 30, H - 74, W - 60, 0.3f);
-            if (!GameSettings.Kiosk)
+            if (!GameSettings.Kiosk && !Web.WebBridge.IsWeb) // 웹은 탭을 닫으면 끝
                 Band(t, L.T("ui.quit"), Kit.Navy, Ui.Hex("#F3A79C"), () => { GameSettings.Save(); Application.Quit(); }).TopRight(30, H - 64, 200, 46);
 
             root.gameObject.AddComponent<EscapeToClose>().OnEscape = Close;

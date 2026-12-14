@@ -1,3 +1,5 @@
+#if !UNITY_WEBGL
+// 웹 빌드에는 스팀이 없다: 같은 모양의 빈 껍데기는 SteamStubs.WebGL.cs
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -196,3 +198,4 @@ namespace ChainKnights.Client.Net
         }
     }
 }
+#endif

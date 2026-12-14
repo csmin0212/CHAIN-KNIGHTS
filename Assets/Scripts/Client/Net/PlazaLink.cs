@@ -1,3 +1,5 @@
+#if !UNITY_WEBGL || UNITY_EDITOR
+// 웹 빌드(브라우저)는 소켓을 열 수 없어 웹소켓판을 쓴다: PlazaLink.WebGL.cs
 using System;
 using System.Collections.Concurrent;
 using System.IO;
@@ -157,3 +159,4 @@ namespace ChainKnights.Client.Net
         }
     }
 }
+#endif

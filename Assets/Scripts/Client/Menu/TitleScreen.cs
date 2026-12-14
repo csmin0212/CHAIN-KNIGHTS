@@ -70,7 +70,7 @@ namespace ChainKnights.Client.Menu
             hit.color = Color.clear;
             hit.rectTransform.Fill();
             // 체험 모드에는 「게임 종료」가 없다 (손님이 누르면 다음 손님 앞에서 꺼진 화면이 된다)
-            var quit = GameSettings.Kiosk ? null : Band(root, L.T("ui.quit"), Application.Quit, left: true);
+            var quit = GameSettings.Kiosk || Web.WebBridge.IsWeb ? null : Band(root, L.T("ui.quit"), Application.Quit, left: true);
             // 「게임 종료」 오른쪽에 「크레딧」 (음악 CC-BY 표기가 라이선스 조건). 열려 있는 동안 아무 키 시작은 쉰다
             AnyKey keys = null;
             var credits = Band(root, L.T("title.credits"), () =>

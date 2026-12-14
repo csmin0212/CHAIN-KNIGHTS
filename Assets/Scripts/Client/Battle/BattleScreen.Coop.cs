@@ -80,7 +80,7 @@ namespace ChainKnights.Client.Battle
                     // 스팀이 켜져 있으면 방은 스팀 로비, 아니면 광장 서버 중계, 그것도 없으면 주소 (Docs/설계_스팀_온라인.md 1장)
                     Recent = SteamOnline || PlazaOnline ? null : RecentRooms(),
                     Rooms = SteamOnline ? SteamRoomChips() : PlazaOnline ? OpenRooms().Select(r => (r.id, r.name, RoomCode.Encode(r.id))).ToList() : null,
-                    Relay = SteamOnline || PlazaOnline,
+                    Relay = SteamOnline || PlazaOnline || Web.WebBridge.IsWeb, // 웹은 IP로 못 받는다: 늘 방 코드 화면
                     Code = SteamOnline ? SteamNextCode() : PlazaOnline ? RoomCode.Encode(plazaMyId) : null,
                 }, new PartyScreen.EntryActions
                 {
@@ -210,7 +210,8 @@ namespace ChainKnights.Client.Battle
                 job => DeckRules.Validate(profile, profile.DeckFor(job)) == null ? profile.BattleDeck(job) : StarterDecks.For(job),
                 job => CardText.JobName(job), out string error,
                 // 광장 서버에 붙어 있으면 참가는 서버 중계로 온다: 포트를 열지 않아 방화벽 허용 창이 뜨지 않는다
-                listen: !PlazaOnline);
+                // 웹 빌드는 포트를 열 수 없다: 늘 광장 서버 중계로만
+                listen: !PlazaOnline && !Web.WebBridge.IsWeb);
             if (client == null)
             {
                 Toast(L.F("plaza.hostFailed", error));
@@ -277,6 +278,13 @@ namespace ChainKnights.Client.Battle
                 }
                 plazaStatus = L.F("plaza.codeNotFound", typed);
                 Sound.Play("sfx_defeat", "sfx_button", 0.3f);
+                RefreshPlaza();
+                return;
+            }
+            if (Web.WebBridge.IsWeb)
+            {
+                // 웹 빌드는 주소로 직접 붙을 수 없다 (브라우저는 소켓을 못 연다): 광장 서버가 있어야 방에 들어간다
+                plazaStatus = L.T("plaza.needPlaza");
                 RefreshPlaza();
                 return;
             }
